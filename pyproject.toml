@@ -36,7 +36,7 @@ secrets = ["cryptography==50.0.2"]
 # Optional, pinned DBAPI driver for the guarded MySQL read-only path. The
 # runtime still fails closed with DBAPI_DRIVER_NOT_INSTALLED when this extra is
 # not installed; no connection is attempted by the base installation.
-mysql = ["mysql-connector-python==9.1.0"]
+mysql = ["mysql-connector-python==26.10.0"]
 
 [project.scripts]
 hack-the-mirror = "ui.cli:main"
