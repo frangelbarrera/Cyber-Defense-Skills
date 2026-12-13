@@ -29,7 +29,7 @@ Active discovery is permitted only when all of the following are true:
 - the operation remains within its time, address and concurrency limits; and
 - the action is recorded in the local audit log.
 
-The current discovery implementation performs only bounded TCP connect checks. It does not send application payloads, read banners, follow routes, recurse into newly found hosts or attempt authentication. A TCP connect can still affect fragile equipment, so passive or offline assessment is the default recommendation for OT/ICS, medical, transportation and other safety-critical environments.
+The current discovery implementation performs bounded TCP connect checks and a separately authorized HTTP(S) HEAD request. HEAD binds a signed, single-use authorization to the policy and scope digests, exact host, port and method. It reads no body and refuses all redirects. It reports HTTP/TLS observations, not vulnerability verdicts. TCP connect checks do not send application payloads, read banners, follow routes, recurse into newly found hosts or attempt authentication. Any connection can affect fragile equipment, so passive or offline assessment is the default recommendation for OT/ICS, medical, transportation and other safety-critical environments.
 
 ## Prohibited operations
 
@@ -46,15 +46,14 @@ The MCP and its connected AI must not:
 
 An AI cannot grant itself permission, widen a scope, or turn a read-only operation into a write operation.
 
-For higher-risk adapter work, the repository also provides a local signed
-operator-authorization foundation through ``hack-the-mirror-authorize``. The
-operator creates a short-lived Ed25519 approval outside the MCP conversation;
-future adapters can verify that it is bound to the exact policy digest, scope,
-operation, target and expiry, then consume it once. This proves possession of
-the local authorization key and integrity of the approved payload. It does not
-prove a person's legal identity, target ownership or operational safety, and it
-does not by itself authorize any existing tool. No write-capable remediation
-operation is implemented by this control.
+The network discovery workflow and Android ADB adapter consume local signed
+operator authorizations created with ``hack-the-mirror-authorize``. Each
+short-lived Ed25519 approval binds the exact policy digest, scope, operation,
+target and expiry, then can be consumed once. This proves possession of the
+local authorization key and integrity of the approved payload. It does not
+prove a person's legal identity, target ownership or operational safety. An
+approval for one operation does not authorize another. No write-capable
+remediation operation is implemented by this control.
 
 ## Android ADB read-only boundary
 
@@ -95,7 +94,7 @@ closed when the adapter, policy, audit or safety profile is unavailable.
 |---|---|
 | Local operator policy | Written through the CLI, read on every call, and can only be narrowed by a client-supplied scope. |
 | Explicit active approval | Active discovery requires `active_check` and an exact `active_check_targets` list, including for ordinary IT targets. |
-| Read-only query validation | HTTP is GET-only; SQL is restricted to one SELECT/SHOW statement; file reads are bounded and confined. |
+| Read-only query validation | HTTP GET, and a separately signed one-shot HEAD, stay within scope; HEAD does not follow redirects or read a body. SQL is restricted to one SELECT/SHOW statement; file reads are bounded and confined. |
 | Redaction | Returned strings and structures are redacted, but redaction is defense in depth and cannot guarantee that every encoded or unknown secret is removed. |
 | Local audit | Tool calls are recorded in an append-only local JSONL chain. A process-level guard is not a digital signature or tamper-proof remote log. |
 | Egress guard | Best-effort process-level protection only. Use OS/container/VM network namespaces and external firewalls for isolation. |

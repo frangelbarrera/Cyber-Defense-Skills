@@ -97,6 +97,39 @@ def test_scope_mode_ladder_blocks_live_operations(tmp_path):
     assert result["error"]["code"] == "SCOPE_MODE_FORBIDDEN"
 
 
+def test_http_head_is_single_request_without_redirect_or_body(monkeypatch):
+    import urllib.error
+
+    from integrations import live_read
+
+    scope = ScopeContract.from_payload(_scope(allowed_ports=[80], active_check=True, active_check_targets=["127.0.0.1"]))
+    seen = []
+    class FakeOpener:
+        def open(self, request, timeout):
+            seen.append((request.get_method(), request.full_url, timeout))
+            raise urllib.error.HTTPError(request.full_url, 302, "redirect", {"Location": "http://outside.invalid/"}, None)
+    monkeypatch.setattr(live_read.urllib.request, "build_opener", lambda *_: FakeOpener())
+    result = live_read.http_head(scope, "http://127.0.0.1/x")
+    assert result["observation"] == "redirect_refused"
+    assert result["redirects_followed"] == 0 and result["body_read"] is False
+    assert seen == [("HEAD", "http://127.0.0.1/x", 5)]
+
+
+def test_http_head_tls_error_is_inconclusive(monkeypatch):
+    import urllib.error
+
+    from integrations import live_read
+
+    scope = ScopeContract.from_payload(_scope(allowed_ports=[443], active_check=True, active_check_targets=["127.0.0.1"]))
+    class FakeOpener:
+        def open(self, *_args, **_kwargs):
+            raise urllib.error.URLError("certificate verify failed")
+    monkeypatch.setattr(live_read.urllib.request, "build_opener", lambda *_: FakeOpener())
+    result = live_read.http_head(scope, "https://127.0.0.1/")
+    assert result["status"] == "inconclusive"
+    assert result["observation"] == "tls_error"
+
+
 def test_ot_scope_requires_explicit_per_target_active_check(tmp_path):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={

@@ -1,9 +1,9 @@
 # Architecture
 
-The repository has two simulation-first flows: `hack-the-mirror assess` applies typed
-effects to an in-memory twin, reverts them and reports model-level findings;
-`hack-the-mirror scenario` evaluates declarative conditional graphs using read-only
-observations and checks against a twin or offline JSONL lab export.
+The repository contains three distinct assessment paths: deterministic simulation
+and scenario evaluation; offline evidence ingestion; and selected, bounded live
+reads or authorized active TCP discovery through the MCP operator boundary. These
+paths do not combine into universal device or vulnerability coverage.
 
 ## Knowledge base
 
@@ -68,6 +68,27 @@ simulation twin. The output distinguishes `confirmed`, `partial`,
 `not_observed` and `inconclusive`; ordinary flows and protocol ports never
 count as detections. See [detection-correlation.md](detection-correlation.md).
 
+
+## Extensible security assessment
+
+`integrations.discovery` performs the currently implemented bounded TCP connect
+collection after local policy, exact scope, explicit target approval and the
+single-use signed workflow have passed. It does not send application payloads or
+read banners. `engine/security_assessment.py` consumes the returned endpoint
+results through a deterministic plugin interface and emits the
+`htm.security-assessment/1` report attached to the MCP discovery response.
+
+The only registered assessment plugin is `network.tcp-exposure`. A successful
+connect becomes an informational reachability observation, not a vulnerability
+claim. Closed and timed-out endpoints remain inconclusive. Service
+identification and vulnerability applicability are explicitly marked as not
+assessed. The assessment engine itself performs no network I/O; future collectors
+must implement and test their own authorization and safety contracts before a
+plugin can consume their evidence.
+
+`list_security_assessment_capabilities` reports the implemented plugin and
+assessment engines that are not yet implemented. It is descriptive, not an
+authorization mechanism.
 
 ## External LLM data governance
 

@@ -42,6 +42,7 @@ from engine.redaction import is_secret_field_name, redact_text
 from integrations.operator_scope import (
     ScopeContract,
     ensure_active_check,
+    ensure_active_discovery_approval,
     ensure_mode,
 )
 
@@ -222,6 +223,48 @@ def http_get(  # noqa: C901 - bounded redirect and response policy is intentiona
             "connection to them"
         ),
     }
+
+
+def http_head(scope: ScopeContract, url: str) -> dict[str, Any]:
+    """Make one scoped HTTP(S) HEAD request; redirects and bodies are never followed/read."""
+    ensure_mode(scope, "read-only", "http_head")
+    if not isinstance(url, str) or not url.strip() or len(url) > _MAX_URL_CHARS:
+        raise LiveReadError("LIVE_URL_INVALID", "url must be non-empty text of at most 2048 characters")
+    parsed = urllib.parse.urlsplit(url.strip())
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        raise LiveReadError("LIVE_URL_INVALID", "url must be an http(s) URL with a host")
+    try:
+        port = parsed.port if parsed.port is not None else (443 if parsed.scheme == "https" else 80)
+    except ValueError:
+        raise LiveReadError("LIVE_URL_INVALID", "url carries an invalid port") from None
+    host = parsed.hostname.strip().casefold().rstrip(".")
+    if not scope.host_in_scope(host):
+        raise LiveReadError("SCOPE_TARGET_OUT_OF_SCOPE", "host is outside the scope; no connection was made", {"host": host})
+    ensure_active_discovery_approval(scope, host, "http_head")
+    if not scope.port_allowed(port):
+        raise LiveReadError("SCOPE_PORT_NOT_ALLOWED", "port is outside the scope; no connection was made", {"port": port})
+    request = urllib.request.Request(url.strip(), method="HEAD", headers={"User-Agent": "hack-the-mirror-read-only-operator-mcp", "Accept": "*/*"})  # noqa: S310 - URL scheme and destination are scope-validated
+    opener = urllib.request.build_opener(NoRedirectHandler, urllib.request.ProxyHandler({}))
+    try:
+        response = opener.open(request, timeout=min(scope.max_seconds, 300))  # noqa: S310 - URL scheme and destination are scope-validated
+        try:
+            status = response.status
+            headers = {key.lower(): value for key, value in response.headers.items() if key.lower() in _HEADER_WHITELIST}
+        finally:
+            response.close()
+    except urllib.error.HTTPError as exc:
+        if 300 <= exc.code < 400:
+            return {"status": "inconclusive", "kind": "http-head", "observation": "redirect_refused", "http_status": exc.code, "redirects_followed": 0, "body_read": False, "note": "redirect was not followed"}
+        status = exc.code
+        headers = {key.lower(): value for key, value in exc.headers.items() if key.lower() in _HEADER_WHITELIST}
+    except urllib.error.URLError as exc:
+        reason = str(exc.reason).casefold()
+        category = "tls_error" if any(token in reason for token in ("ssl", "certificate", "tls")) else "unreachable"
+        return {"status": "inconclusive", "kind": "http-head", "observation": category, "body_read": False, "note": "connection result is unknown, not a clean assessment"}
+    except (socket.timeout, TimeoutError, OSError) as exc:
+        category = "tls_error" if any(token in str(exc).casefold() for token in ("ssl", "certificate", "tls")) else "unreachable"
+        return {"status": "inconclusive", "kind": "http-head", "observation": category, "body_read": False, "note": "connection result is unknown, not a clean assessment"}
+    return {"status": "ok", "kind": "http-head", "observation": "http_response", "url": redact_text(url.strip()), "http_status": status, "headers": headers, "redirects_followed": 0, "body_read": False, "started_at": _now(), "note": "single HEAD request; no response body or redirect was read/followed; an HTTP response is not a vulnerability verdict"}
 
 
 class NoRedirectHandler(urllib.request.HTTPRedirectHandler):

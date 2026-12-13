@@ -1,57 +1,63 @@
-# Product scope and safety boundaries — HACK THE MIRROR
+# Product mission and scope — HACK THE MIRROR
 
-This document describes the product as implemented. It is not a roadmap, certification statement or authorization to test any system.
+This charter separates the product direction from what the repository can execute today. It is not a certification statement or authorization to test a system.
 
-## Purpose
+## Mission
 
-HACK THE MIRROR is a defensive OT/ICS assessment and intelligence project. It helps authorized users reason about declarative industrial twins, curated source-attributed knowledge and supported operator-supplied evidence. Reports distinguish modeled facts, imported data, deterministic results and human conclusions.
+HACK THE MIRROR is intended to become an extensible defensive assessment platform for systems and networks that the operator is authorized to inspect. Its intended scope is technology-agnostic: enterprise IT, cloud services, endpoints, mobile devices, software dependencies, connected devices, industrial systems, vehicles, drones and other digital equipment.
 
-The project is not a general-purpose scanner, exploitation framework, autonomous OT operator, vendor engineering suite, safety-system verifier or certification product.
+The platform should combine authorized active inspection with offline evidence review. Depending on the implemented adapter and evidence available, assessment modules may identify vulnerability exposure, insecure configuration, malware indicators, information exposure and process anomalies. A domain appearing in this mission does not mean the repository currently has a working adapter or validated coverage for it.
 
-## Current capabilities
+Digital twins and offline evidence are useful assessment modes. They are not the product boundary.
 
-- **Deterministic twin assessment:** analyzes synthetic or operator-defined models that explicitly declare `simulation: true`. Findings describe the model, not a physical device or production environment.
-- **Bounded scenarios:** scenario actions use registered read-only observation and check handlers. The CLI does not provide a general model-to-shell or arbitrary command bridge.
-- **Offline evidence workflows:** reads only supported, operator-supplied local inventory, telemetry and advisory files. Importers are format-specific; they do not collect live data or establish the authenticity of a source.
-- **Reports and verification:** produces structured assessment output, manifests and integrity digests. Hashes detect changes to specific bytes; they do not authenticate a publisher, collector or operator.
-- **Optional LLM assistance:** disabled by default and bounded to advisory work. It cannot authorize targets, add tools or expand deterministic execution authority.
+## Implemented capabilities
 
-Consult the relevant technical guides for the exact inputs, formats and limitations of each workflow.
+The current executable surface is narrower than the mission:
 
-## Authorization and operating boundaries
+- **Simulation assessment:** deterministic, read-only analysis of declarative twins marked `simulation: true`. Results describe the model, not a physical or production system.
+- **Offline evidence:** format-specific ingestion for supported inventories, network-flow exports, logs, database dumps and saved query exports. Importing a file does not authenticate its source or prove completeness.
+- **Bounded live reads:** selected HTTP, SQL, file, Android ADB and other fixed operations are governed by their documented scope, policy, audit and authorization controls.
+- **Active network discovery:** the MCP workflow can perform bounded TCP connect checks against exact in-scope targets and ports after local policy, per-target operator approval and short-lived signed authorization. It sends no application payload and reads no banners. A separate `http_head` tool makes one signed, scoped HTTP(S) HEAD request, refuses redirects and reads no response body.
+- **Normalized assessment core:** `engine/security_assessment.py` defines an allowlisted plugin interface and currently includes `network.tcp-exposure`. It reports a successful TCP connection as an informational exposure observation. It does not identify the service, establish a vulnerability, or determine CVE applicability.
+- **Fixed Android adapter:** the reviewed ADB surface exposes four bounded read-only operations. It is not a general device agent or a complete mobile-security scanner.
 
-Users and their organizations are responsible for establishing authority to handle supplied files and perform assessments. Possession of a file, address, model or connector does not establish authorization; the software does not independently verify ownership or legal authority.
+`list_security_assessment_capabilities` reports which assessment plugins are implemented and which broad assessment engines are absent. Connector catalogs are descriptive; a catalog entry is not an installed adapter.
 
-The product must not perform or claim to authorize:
+## Not implemented as general assessment engines
 
-- production discovery, active scanning, unsolicited probing or live production-device connections;
-- authentication attempts, password guessing, credential collection or credential testing;
-- exploitation, weaponized payloads, malware deployment, persistence, stealth or propagation;
-- production PLC/RTU/DCS/SCADA/HMI writes, logic or configuration changes, or interaction with protective functions;
-- autonomous target selection, arbitrary shell execution or model-generated executable actions.
+The repository does not currently provide a general-purpose host vulnerability scanner, service-version fingerprinting, a malware-detection engine, a universal software-composition scanner, a data-loss or secret-exposure scanner, a process-anomaly engine, or broad cloud-control-plane assessment. Existing curated knowledge, simulations and test fixtures do not substitute for those collectors and validators.
 
-A declaration of `simulation: true` is a model property, not proof of host or network isolation. The in-process socket guard is best-effort defense in depth and is not a security boundary. Disposable lab environments require isolation enforced outside the application.
+New assessment domains must arrive as reviewed adapters with an explicit evidence contract, bounded resource use, provenance, fixtures and tests. Adding a product name or a knowledge record alone does not create collection or detection capability. Plugins evaluate normalized evidence; they do not acquire authorization or perform I/O.
 
-## Evidence language
+## Architecture and evidence rules
+
+Collectors acquire evidence through a reviewed adapter. The adapter must enforce target scope, operation allowlists, time and result budgets, audit requirements, and any required operator approval before contacting a system. Assessment plugins consume normalized evidence and return typed findings without performing collection. Capability reporting must distinguish implemented, unavailable and prohibited operations.
+
+Reports distinguish:
 
 | Term | Meaning | Does not establish |
 |---|---|---|
-| **Catalogued** | A knowledge record exists with stated provenance and scope. | That a product is installed, affected or tested. |
-| **Modeled** | A property is declared in a twin or synthetic fixture. | Physical device state or engineering accuracy. |
-| **Imported** | Data was read from an operator-supplied file and may have been normalized or projected. | Completeness, authenticity, freshness or correctness of the source. |
-| **Observed** | A literal value or event exists in a named input. | Maliciousness, completeness, authenticity or independent confirmation. |
-| **Matched** | A deterministic rule links supplied or modeled evidence to a bounded knowledge record. | A confirmed incident or exploitable physical device. |
-| **Inferred** | A deterministic join or analyst conclusion goes beyond a literal input field. | Direct observation or certainty. |
-| **Unknown / inconclusive** | Required identity, evidence or evaluation is absent, ambiguous or insufficient. | A clean result or permission to guess. |
+| **Declared / modeled** | A value appears in a simulation model or operator declaration. | The value is true on a live system. |
+| **Imported** | A supported parser read data from an operator-supplied file. | Authenticity, completeness, freshness or correctness of the source. |
+| **Observed** | A value or event was directly returned by an identified, bounded collector. | That the observation is malicious, complete or independently verified. |
+| **Matched** | A deterministic rule linked evidence to a bounded knowledge record. | Exploitability or confirmed impact on the target. |
+| **Inferred** | A deterministic derivation or analyst conclusion based on retained evidence. | Direct observation or certainty. |
+| **Unknown / inconclusive** | Evidence or an evaluation needed for a conclusion is absent, ambiguous or insufficient. | A clean result. |
 
-Use language no stronger than the retained evidence. Unknown firmware is neither vulnerable nor fixed. Vendor and NVD scores remain attributed to their respective sources. Simulated results must not be presented as physical observations or proof that a real safety function was validated.
+Identity and version matching must be exact enough for the claim. A port, hostname, product family or banner alone is not proof that an asset is affected by a vulnerability. Reports must retain the source, method, confidence, affected asset, limitations and relevant references. Missing coverage must remain visible.
 
-## Optional LLM data handling
+## Authorization and safety boundaries
 
-Prefer local processing and send only the minimum authorized context needed for an explicitly supported advisory task. Disclose when a remote provider receives a request. Apply documented size and parsing limits, redact sensitive identifiers where supported, and write the required metadata-only transfer audit before an outbound request; block the request if that audit cannot be recorded. Never put credentials, authorization headers, full prompts or full model responses in the transfer audit. Redaction is not complete data-loss prevention, and provider-side handling remains outside the project's control.
+The operator and their organization are responsible for confirming authority and selecting a safe assessment window. The software does not establish ownership or legal authorization. A model response, natural-language request, IP address, file or MCP connection is not proof of permission.
+
+Live operations must be bounded by the local policy and the exact structured call scope. Active discovery additionally requires explicit target approval and the signed-authorization workflow described in [SECURITY.md](../SECURITY.md). An approval for one method does not authorize a different method. If scope, policy, audit or a required approval is unavailable, execution must fail closed.
+
+The project must not exploit vulnerabilities, guess credentials, fuzz, stress or deny service, inject code or malware, establish persistence, evade monitoring, move laterally, or change a target's state. It must not silently remediate or make production changes. A TCP connection can affect fragile equipment; passive or offline assessment is the recommended default for safety-critical environments.
+
+`simulation: true` is a model property, not proof of host or network isolation. Process-level network guards are defense in depth, not a sandbox. Lab isolation must be enforced outside the application.
 
 ## Product claims
 
-Do not claim universal OT/ICS coverage, guaranteed vulnerability discovery, field detection accuracy from synthetic tests, production safety, certification, authenticated evidence provenance, complete or anonymous LLM transfer, or live production testing. Coverage statements must name their denominator and distinguish catalogued, loaded, consumed and tested data. Passing a test supports only the behavior exercised by that test.
+Do not claim universal detection, guaranteed vulnerability discovery, complete coverage of any device class, malware-free status, production safety, certification, authenticated evidence provenance or validated field accuracy. State the exact adapter, evidence source, operation, coverage denominator and tested behavior. Passing a test supports only the behavior exercised by that test.
 
-For implementation details, see the [architecture](architecture.md), [threat model](threat-model.md), [LLM data governance](llm-data-governance.md), [coverage matrix](coverage-matrix.md) and [knowledge review process](knowledge-review-process.md).
+See [architecture](architecture.md), [security policy](../SECURITY.md), [threat model](threat-model.md), [coverage matrix](coverage-matrix.md), [LLM data governance](llm-data-governance.md) and [knowledge review process](knowledge-review-process.md) for implementation details.

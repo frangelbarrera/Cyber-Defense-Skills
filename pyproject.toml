@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "hack-the-mirror"
 version = "0.3.0"
-description = "Defensive, operator-controlled read-only assessment MCP for declarative simulation twins and operator-supplied offline evidence; bounded authorized live reads, curated knowledge, and public CVE metadata; no exploitation or autonomous action"
+description = "Extensible, operator-controlled defensive assessment platform for authorized systems; bounded live reads and TCP discovery, offline evidence, curated intelligence; no exploitation or autonomous action"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "HACK-THE-MIRROR contributors" }]
-keywords = ["OT", "ICS", "assessment", "digital-twin", "offline-evidence", "MCP", "ATT&CK", "IEC-62443", "security"]
+keywords = ["security-assessment", "network-discovery", "vulnerability-management", "endpoint-security", "cloud-security", "OT", "ICS", "digital-twin", "offline-evidence", "MCP", "security"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Information Technology",

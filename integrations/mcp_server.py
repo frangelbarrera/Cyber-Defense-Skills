@@ -1,9 +1,9 @@
-"""Read-only MCP tools for simulation twins and offline evidence.
+"""Defensive MCP tools for authorized evidence and bounded active discovery.
 
-The optional MCP server deliberately exposes no shell, network, device, write,
-or arbitrary scenario-execution tool. All file inputs are confined to the
-configured workspace and all assessments use the deterministic read-only
-baseline planner.
+The optional MCP server exposes no shell, arbitrary network, device-write,
+or arbitrary scenario-execution tool. Active discovery remains bounded by
+local policy, per-call scope and explicit operator approval. Workspace file
+inputs are confined to the configured root.
 """
 from __future__ import annotations
 
@@ -35,6 +35,8 @@ from engine.ingest.evidence import (
 from engine.kb import KnowledgeBase
 from engine.process_behavior import evaluate_process_behavior
 from engine.redaction import redact_structure
+from engine.security_assessment import assess_tcp_discovery as _assess_tcp_discovery
+from engine.security_assessment import list_assessment_capabilities as _list_assessment_capabilities
 from engine.strict_yaml import load_yaml_text
 from integrations.android_adapter import (
     AndroidAdapterError,
@@ -74,6 +76,7 @@ from integrations.live_read import (
 from integrations.live_read import (
     http_get as _live_http_get,
 )
+from integrations.live_read import http_head as _live_http_head
 from integrations.live_read import (
     read_path as _live_read_path,
 )
@@ -94,6 +97,7 @@ from integrations.operator_policy import load_policy as _load_operator_policy_do
 from integrations.operator_scope import (
     ScopeContract,
     ScopeError,
+    ensure_active_discovery_approval,
     ensure_mode,
 )
 from integrations.operator_scope import (
@@ -2872,6 +2876,51 @@ class Workspace:
         self.record_tool_audit(tool, scope=scope, counters={"returned_units": int(counter_value)})
         return self._bounded(redact_structure(result))
 
+    def operator_http_head(self, scope_payload: Any, url: str, authorization_id: str) -> dict[str, Any]:
+        """Execute one signed, exact-host/port HTTP HEAD request without redirects."""
+        tool = "http_head"
+        scope: ScopeContract | None = None
+        try:
+            policy = self._operator_policy()
+            scope = self._parse_scope(scope_payload, policy=policy)
+            if policy is None:
+                raise ScopeError("SCOPE_POLICY_REQUIRED", "HTTP HEAD requires a local operator policy; no connection was made")
+            import urllib.parse
+            parsed = urllib.parse.urlsplit(url.strip() if isinstance(url, str) else "")
+            if parsed.scheme not in ("http", "https") or not parsed.hostname:
+                raise LiveReadError("LIVE_URL_INVALID", "url must be an http(s) URL with a host")
+            try:
+                port = parsed.port if parsed.port is not None else (443 if parsed.scheme == "https" else 80)
+            except ValueError:
+                raise LiveReadError("LIVE_URL_INVALID", "url carries an invalid port") from None
+            host = parsed.hostname.strip().casefold().rstrip(".")
+            if not scope.host_in_scope(host):
+                raise LiveReadError("SCOPE_TARGET_OUT_OF_SCOPE", "host is outside the scope; no connection was made", {"host": host})
+            ensure_active_discovery_approval(scope, host, tool)
+            if not scope.port_allowed(port):
+                raise LiveReadError("SCOPE_PORT_NOT_ALLOWED", "port is outside the scope; no connection was made", {"port": port})
+            scope_binding = dict(scope_payload)
+            scope_binding.pop("authorization_id", None)
+            expected = {
+                "policy_digest": _authorization_payload_digest(policy),
+                "scope_digest": _authorization_payload_digest(scope_binding),
+                "adapter": "network", "operation": "http-head", "target": host,
+                "port": port, "method": "HEAD",
+            }
+            self.require_tool_audit(tool, scope=scope)
+            if not isinstance(authorization_id, str) or not authorization_id:
+                raise AuthorizationError("AUTHORIZATION_REQUIRED", "a signed one-use authorization_id is required")
+            _verify_and_consume_authorization(self.root, authorization_id, expected)
+            result = _live_http_head(scope, url)
+        except (ScopeError, LiveReadError, AuthorizationError) as exc:
+            self.record_tool_audit(tool, scope=scope, outcome="error", error_code=exc.code)
+            return _operator_error_envelope(exc.code, str(exc), getattr(exc, "details", {}))
+        except Exception as exc:
+            self.record_tool_audit(tool, scope=scope, outcome="error", error_code="HTTP_HEAD_FAILED")
+            return _operator_error_envelope("HTTP_HEAD_FAILED", str(exc)[:300])
+        self.record_tool_audit(tool, scope=scope, counters={"http_status": result.get("http_status", 0), "body_read": False})
+        return self._bounded(redact_structure(result))
+
     def operator_inspect_file(
         self, scope_payload: Any, path: str, allow_reputation_lookup: bool = False
     ) -> dict[str, Any]:
@@ -3183,6 +3232,7 @@ class Workspace:
                 )
             self.require_tool_audit(tool, scope=scope)
             result = _discover_endpoints(scope)
+            result["security_assessment"] = _assess_tcp_discovery(result)
         except (ScopeError, DiscoveryError) as exc:
             self.record_tool_audit(tool, scope=scope, outcome="error", error_code=exc.code)
             return _operator_error_envelope(exc.code, str(exc), getattr(exc, "details", {}))
@@ -3191,7 +3241,10 @@ class Workspace:
             return _operator_error_envelope("DISCOVERY_FAILED", str(exc)[:300])
         self.record_tool_audit(
             tool, scope=scope,
-            counters={"endpoints_returned": len(result.get("results", []))},
+            counters={
+                "endpoints_returned": len(result.get("results", [])),
+                "assessment_findings": len(result["security_assessment"]["findings"]),
+            },
         )
         return self._bounded(redact_structure(result))
 
@@ -3586,7 +3639,7 @@ def create_server(workspace: Workspace):
             "MCP support is optional; install with: pip install 'hack-the-mirror[mcp]'"
         ) from exc
 
-    server = FastMCP("HACK-THE-MIRROR read-only OT twin connector")
+    server = FastMCP("HACK-THE-MIRROR defensive assessment platform")
 
     from intel.nvd_index.mcp import register_cve_tools
 
@@ -3784,6 +3837,12 @@ def create_server(workspace: Workspace):
         return workspace.list_connector_capabilities()
 
     @server.tool()
+    def list_security_assessment_capabilities() -> dict[str, Any]:
+        """List implemented and missing assessment engines; this grants no access."""
+        workspace.record_tool_audit("list_security_assessment_capabilities")
+        return workspace._bounded(_list_assessment_capabilities())
+
+    @server.tool()
     def inspect_connector_export(
         connector_id: str, export_path: str, operation: str = ""
     ) -> dict[str, Any]:
@@ -3886,6 +3945,11 @@ def create_server(workspace: Workspace):
         )
 
     @server.tool()
+    def http_head(scope: dict[str, Any], url: str, authorization_id: str) -> dict[str, Any]:
+        """Send one signed HEAD request to an in-scope host/port; no body or redirects are read."""
+        return workspace.operator_http_head(scope, url, authorization_id)
+
+    @server.tool()
     def inspect_file(
         scope: dict[str, Any],
         path: str,
@@ -3903,11 +3967,15 @@ def create_server(workspace: Workspace):
 
     @server.tool()
     def discover_endpoints(scope: dict[str, Any]) -> dict[str, Any]:
-        """Perform bounded TCP connect checks over the policy-narrowed scope.
+        """Perform approved bounded TCP checks and return normalized exposure observations.
 
         This sends no payload, reads no banners, performs no route discovery and
         never expands beyond the declared policy and call scope. Results are
         open, closed or timeout; every target requires explicit active_check approval.
+        The multi-target workflow additionally consumes a matching signed
+        authorization once before it performs a connection.
+        The attached security_assessment reports reachable ports as informational
+        observations. It does not identify services or confirm vulnerabilities.
         """
         return workspace.operator_discover_endpoints(scope)
 

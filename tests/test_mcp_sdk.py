@@ -62,6 +62,7 @@ def test_mcp_connector_registers_expected_platform_cve_and_registry_tools(tmp_pa
         "audit_tail",
         "credentials_list",
         "read_only_query",
+        "http_head",
         "inspect_file",
         "discover_endpoints",
         "collect_host_facts",
@@ -70,6 +71,7 @@ def test_mcp_connector_registers_expected_platform_cve_and_registry_tools(tmp_pa
         "decide_operator_workflow",
         "execute_approved_operator_workflow",
         "list_connector_capabilities",
+        "list_security_assessment_capabilities",
         "inspect_connector_export",
         "collect_local_endpoint_facts",
         "prepare_android_operation",
@@ -84,6 +86,21 @@ def test_mcp_connector_registers_expected_platform_cve_and_registry_tools(tmp_pa
         "get_mcp_snapshot",
         "diff_mcp_snapshots",
     }
+
+
+def test_mcp_security_assessment_capability_tool_is_descriptive_only(tmp_path):
+    from integrations.mcp_server import Workspace, create_server
+
+    server = create_server(Workspace(tmp_path))
+
+    async def invoke():
+        return await server.call_tool("list_security_assessment_capabilities", {})
+
+    _, result = asyncio.run(invoke())
+    assert result["schema"] == "htm.assessment-capabilities/1"
+    assert [item["plugin_id"] for item in result["implemented"]] == ["network.tcp-exposure"]
+    assert result["safety"]["collector_authorization_required"] is True
+    assert result["safety"]["assessment_engine_performs_network_io"] is False
 
 
 def test_mcp_policy_evaluator_is_metadata_only_and_redacts_secrets(tmp_path):
