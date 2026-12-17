@@ -15,6 +15,7 @@ import hashlib
 import http.server
 import json
 import sqlite3
+import ssl
 import threading
 from pathlib import Path
 
@@ -198,6 +199,9 @@ def test_pinned_https_connection_preserves_original_tls_hostname(monkeypatch):
     class FakeContext:
         def __init__(self):
             self.server_name = None
+            self.check_hostname = True
+            self.verify_mode = ssl.CERT_REQUIRED
+            self.post_handshake_auth = None
 
         def wrap_socket(self, sock, server_hostname):
             self.server_name = server_hostname
