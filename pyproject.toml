@@ -32,7 +32,7 @@ mcp = ["mcp>=1.28,<2"]
 # The local encrypted credential store (integrations.operator_secrets) needs
 # the maintained cryptography package; without it the store fails closed
 # with SECRET_STORE_NOT_IMPLEMENTED. The pin mirrors requirements-ci.txt.
-secrets = ["cryptography==50.0.2"]
+secrets = ["cryptography==51.0.1"]
 # Optional, pinned DBAPI driver for the guarded MySQL read-only path. The
 # runtime still fails closed with DBAPI_DRIVER_NOT_INSTALLED when this extra is
 # not installed; no connection is attempted by the base installation.
