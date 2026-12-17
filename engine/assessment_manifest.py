@@ -143,10 +143,11 @@ def verify_manifest_inputs(
     roles = [item.get("role") if isinstance(item, Mapping) else None for item in declared_inputs]
     if any(not isinstance(role, str) or role not in _INPUT_ROLES for role in roles):
         raise AssessmentManifestError("assessment manifest contains an unsupported input role")
-    if len(set(roles)) != len(roles):
+    valid_roles = [role for role in roles if isinstance(role, str)]
+    if len(set(valid_roles)) != len(valid_roles):
         raise AssessmentManifestError("assessment manifest contains duplicate input roles")
 
-    declared_roles = set(roles)
+    declared_roles = set(valid_roles)
     supplied_roles = set(input_paths)
     if any(not isinstance(role, str) or role not in _INPUT_ROLES for role in supplied_roles):
         raise AssessmentManifestError("supplied input mapping contains an unsupported role")

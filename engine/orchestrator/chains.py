@@ -110,9 +110,11 @@ def build_chains(
                     for hop in path:
                         hop_asset = twin.assets[hop]
                         if hop != entry_asset:
+                            primary_service = hop_asset.primary_service()
+                            protocol = primary_service.protocol if primary_service is not None else None
                             evidence.append(
                                 f"hop {hop} [{twin.zones[hop_asset.zone].kind}] "
-                                f"reachable at {hop_asset.endpoint(hop_asset.primary_service().protocol if hop_asset.primary_service() else None)}"
+                                f"reachable at {hop_asset.endpoint(protocol)}"
                             )
                     evidence.append(
                         f"impact {impact.technique_id} on {impact_asset} "

@@ -177,8 +177,8 @@ wb.remove(wb.active)
 wb.properties.creator = "HACK THE MIRROR contributors"
 
 # ============ Sheet 1: Executive Dashboard ============
-lic_counts = {}
-ver_counts = {}
+lic_counts: dict[str, int] = {}
+ver_counts: dict[str, int] = {}
 for s in sources:
     ls = (s.get("licensing") or {}).get("state", "REVIEW_REQUIRED")
     vs = s.get("verification_state", "DISCOVERED")

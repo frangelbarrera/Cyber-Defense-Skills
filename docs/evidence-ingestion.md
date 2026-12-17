@@ -1,4 +1,4 @@
-# Evidence ingestion (V1/V2 asset inventories and passive flow exports)
+# Evidence ingestion (operator-supplied offline evidence)
 
 Status: implemented as a bounded, passive ingestion flow. Asset inventory V1 and V2 are supported; V1 retains its original claim path.
 
@@ -22,6 +22,14 @@ still covers the original bytes.
 | `windows-evtx-json` | Windows event export the operator already converted to JSON/JSONL (no native EVTX parser) | `engine/ingest/text_evidence.py` |
 | `database-dump-sql` | SQL schema/grant dump (statement-level classification) | `engine/ingest/text_evidence.py` |
 | `database-select-export` | saved read-only SELECT result (CSV, JSON array/object or JSONL) | `engine/ingest/text_evidence.py` |
+| `nmap-xml` | Previously generated Nmap XML output | `engine/ingest/nmap_xml.py` |
+
+The Nmap adapter imports a local file only. It reports host, address, port,
+service, version and CPE values as untrusted observations. It ignores NSE
+script output, starts no scan, opens no socket and performs no CVE matching.
+Vulnerability applicability is explicitly `not_assessed`. The parser uses
+`defusedxml`, rejects DTD/entity constructs and bounds input to 20 MiB, hosts
+to 10,000 and ports to 100,000.
 
 The four text formats are parsed by pure, bounded functions in
 `engine/ingest/text_evidence.py` with shared standing semantics:
@@ -227,8 +235,10 @@ identity of the file it resolved and confinement-checked **in the same
 `stat` call** that enforces the size cap, and passes it to the ingestion
 library (`expected_file_identity`); the opened descriptor's identity is
 compared against it, so the read is bound to exactly the workspace-resolved
-file and a swap to any other regular file after resolution is rejected —
-independently of `O_NOFOLLOW`, which also covers platforms without it.
+file and a swap to any other regular file after resolution is rejected.
+Platforms without `O_NOFOLLOW` reject file acquisition before opening it.
+For native Windows use, run the project under WSL2 as described in
+`docs/getting-started.md`.
 
 **Residual race and what the digest proves.** The acquisition compares
 `(device, inode, size, mtime_ns)` around the read; a same-size in-place
@@ -405,12 +415,14 @@ masquerade as an observation.
   closed); extra-field bounding regressions (hash/size/preview markers,
   budget exhaustion keeping names and counts, entry caps, oversized key
   names rejected, `NaN` values never preserved raw).
+- `tests/test_nmap_xml.py` — Nmap host, address, port, service and CPE parsing;
+  malformed XML, DTD/XXE rejection, invalid values and resource ceilings.
 - `tests/test_mcp_server.py` — workspace confinement, format/limit
   validation, truncation, malformed-input failure at the tool boundary,
   analysis-budget visibility across the MCP boundary, 128 KiB output-limit
   regression with a ~900 KB preserved extra field, invalid class-paging
   arguments rejected at the tool boundary, cross-boundary `claim_class`
-  retrieval, and V2 typed inventory ingestion through the existing MCP tool.
+  retrieval, V2 typed inventory ingestion, and offline Nmap XML ingestion.
 - `tests/test_mcp_sdk.py` — real SDK registration of exactly the eight
   platform tools, the two read-only capability-registry views and the five
   CVE tools, plus the ingestion tool's input schema (including
@@ -419,8 +431,8 @@ masquerade as an observation.
 ## Scope and known limitations (Phases 3/4 remain intentionally partial)
 
 The ingestion layer accepts two JSON inventory contract versions (V1 and
-V2), Suricata EVE and Zeek JSONL exports, and the four operator-exported
-text formats listed above. V2 typed claims are available
+V2), Suricata EVE and Zeek JSONL exports, four operator-exported text
+formats, and offline Nmap XML. V2 typed claims are available
 through the ingestion library and existing read-only MCP ingestion tool.
 Combined report-level projection of V2 process/topology claims is included
 in this PR through the `htm.mcp.claims/1` envelope. It does **not** yet
@@ -488,6 +500,11 @@ Current implemented formats:
 | `asset-inventory-json` | Operator-supplied UTF-8 JSON, V1 and V2 schemas | `htm.evidence-ingest` v2 | Reads a local inventory declaration; does not discover assets |
 | `suricata-eve` | Operator-supplied Suricata EVE JSONL | `htm.evidence-ingest` v2 | Parses an exported event file; does not start or control Suricata |
 | `zeek-json` | Operator-supplied Zeek JSONL | `htm.evidence-ingest` v2 | Parses exported records; does not start or control Zeek |
+| `syslog-text` | Operator-supplied RFC-style syslog text | `htm.evidence-ingest` v2 | Reviews exported text; does not connect to a log service |
+| `windows-evtx-json` | Operator-converted Windows event JSON/JSONL | `htm.evidence-ingest` v2 | No native EVTX parser |
+| `database-dump-sql` | Operator-supplied SQL schema/grant dump | `htm.evidence-ingest` v2 | Statement-level review; does not execute SQL |
+| `database-select-export` | Saved read-only SELECT output in CSV/JSON/JSONL | `htm.evidence-ingest` v2 | Reads saved output; does not execute queries |
+| `nmap-xml` | Operator-supplied Nmap XML | `htm.evidence-ingest` v2 | Imports prior scan output; does not run Nmap or verify current target state |
 
 All implemented adapters are offline-only and declare no network access,
 target interaction, target writes or product-state writes. They preserve

@@ -6,6 +6,7 @@ import collections
 import json
 import statistics
 from pathlib import Path
+from typing import Any
 
 EV = Path(__file__).resolve().parents[1] / "research/cti/ingestions"
 JSONL = EV / "cisco_csaf_2025_cpe_crosslink.jsonl"
@@ -25,7 +26,7 @@ cisco_vendor_cpes = sum(r["cisco_cpes"] for r in recs)
 third_party_cpes = sum(r["third_party_cpes"] for r in recs)
 
 # distribution buckets
-buckets = collections.Counter()
+buckets = collections.Counter[Any]()
 for c in cpe_counts:
     if c == 0:
         buckets["0 (no CPE)"] += 1
@@ -39,8 +40,8 @@ for c in cpe_counts:
         buckets["101+"] += 1
 
 # vendor frequency (re-derive from cpes)
-vendor_freq = collections.Counter()
-product_freq = collections.Counter()
+vendor_freq = collections.Counter[Any]()
+product_freq = collections.Counter[Any]()
 for r in recs:
     for c in r["cpes"]:
         p = c.split(":")
@@ -49,7 +50,7 @@ for r in recs:
             product_freq[(p[3], p[4])] += 1
 
 # top CPE products (cisco)
-cisco_products = collections.Counter()
+cisco_products = collections.Counter[Any]()
 for r in recs:
     for c in r["cpes"]:
         p = c.split(":")

@@ -8,6 +8,7 @@ import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from typing import Any
 
 _MAX_DOWNLOAD_BYTES = 256 * 1024 * 1024  # bounded download guard (bytes)
 
@@ -28,14 +29,14 @@ for pf in sorted(PAGES.glob("*.json")):
         cid = cve.get("id")
         if not cid:
             continue
-        cpes = []
+        fetched_cpes = []
         for cfg in cve.get("configurations", []) or []:
             for node in cfg.get("nodes", []) or []:
                 for cm in node.get("cpeMatch", []) or []:
                     c = cm.get("criteria")
-                    if c and c not in cpes:
-                        cpes.append(c)
-        cve_to_cpes[cid] = cpes
+                    if c and c not in fetched_cpes:
+                        fetched_cpes.append(c)
+        cve_to_cpes[cid] = fetched_cpes
 print(f"Phase 1: {len(cve_to_cpes)} CVEs in NVD dict (2018-2026 pages)", flush=True)
 
 cves = [line.strip() for line in CVE_TXT.read_text().splitlines() if line.strip()]
@@ -59,14 +60,14 @@ for cve in pre:
         for v in d.get("vulnerabilities", []) or []:
             cc = v.get("cve", {})
             if cc.get("id") == cve:
-                cpes = []
+                fetched_cpes = []
                 for cfg in cc.get("configurations", []) or []:
                     for node in cfg.get("nodes", []) or []:
                         for cm in node.get("cpeMatch", []) or []:
                             c = cm.get("criteria")
-                            if c and c not in cpes:
-                                cpes.append(c)
-                cve_to_cpes[cve] = cpes
+                            if c and c not in fetched_cpes:
+                                fetched_cpes.append(c)
+                cve_to_cpes[cve] = fetched_cpes
     time.sleep(6)
 print(f"Phase 2 done: dict now {len(cve_to_cpes)} CVEs", flush=True)
 
@@ -76,12 +77,12 @@ with_cpe = 0
 total_cpes = 0
 not_in_nvd = 0
 cpe_per_cve = []
-per_year = collections.Counter()
-per_year_cpe = collections.Counter()
+per_year = collections.Counter[Any]()
+per_year_cpe = collections.Counter[Any]()
 for cve in cves:
     ypf = cve.split("-")[1] if "-" in cve else "?"
     per_year[ypf] += 1
-    cpes = cve_to_cpes.get(cve)
+    cpes: list[str] | None = cve_to_cpes.get(cve)
     if cpes is None:
         records.append({"cve": cve, "in_nvd": False, "cpes": [], "n_cpes": 0, "year_prefix": ypf})
         cpe_per_cve.append(0)

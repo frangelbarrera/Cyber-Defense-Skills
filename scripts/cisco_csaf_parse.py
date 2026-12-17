@@ -15,6 +15,7 @@ import json
 import re
 import statistics
 from pathlib import Path
+from typing import Any
 
 ADV_DIR = Path(__file__).resolve().parents[1] / "tmp-clones/cisco-csaf-2025/advisories"
 OUT_DIR = Path(__file__).resolve().parents[1] / "research/cti/ingestions"
@@ -78,17 +79,17 @@ def classify(title):
             return fam
     return "Other"
 
-records = []
-all_cves = []
-cvss_per_adv = []
+records: list[dict[str, Any]] = []
+all_cves: list[str] = []
+cvss_per_adv: list[float | None] = []
 cpe_coverage = 0
-status_counts = collections.Counter()
-family_counts = collections.Counter()
-branch_family_counts = collections.Counter()  # from product_tree branch path[1]
-csafpid_freq = collections.Counter()
+status_counts: collections.Counter[str] = collections.Counter()
+family_counts: collections.Counter[str] = collections.Counter()
+branch_family_counts: collections.Counter[str] = collections.Counter()  # from product_tree branch path[1]
+csafpid_freq: collections.Counter[str] = collections.Counter()
 csafpid_advs = collections.defaultdict(set)  # CSAFPID -> set of distinct advisory ids
-name_freq = collections.Counter()
-release_months = collections.Counter()
+name_freq: collections.Counter[str] = collections.Counter()
+release_months: collections.Counter[str] = collections.Counter()
 n_products_per = []
 affected_total = 0
 vulns_total = 0
@@ -109,9 +110,9 @@ for f in files:
     status = tr.get("status", "")
     status_counts[status] += 1
     if released:
-        m = re.match(r"(\d{4}-\d{2})", released)
-        if m:
-            release_months[m.group(1)] += 1
+        month_match = re.match(r"(\d{4}-\d{2})", released)
+        if month_match:
+            release_months[month_match.group(1)] += 1
     vulns = d.get("vulnerabilities", []) or []
     vulns_total += len(vulns)
     cves = [v.get("cve") for v in vulns if v.get("cve")]
@@ -131,7 +132,10 @@ for f in files:
                 scores.append(float(bs))
     max_cvss = max(scores) if scores else None
     cvss_per_adv.append(max_cvss)
-    pids, names, paths, cpe_hits = [], [], [], []
+    pids: list[str] = []
+    names: list[str] = []
+    paths: list[tuple[str, ...]] = []
+    cpe_hits: list[str] = []
     walk(d.get("product_tree", {}), pids, names, paths, cpe_hits)
     if cpe_hits:
         cpe_coverage += 1
@@ -141,8 +145,8 @@ for f in files:
         distinct_csaftpids.add(p)
     for p in set(pids):
         csafpid_advs[p].add(aid)
-    for n in names:
-        name_freq[n] += 1
+    for product_name in names:
+        name_freq[product_name] += 1
     for path in paths:
         if len(path) >= 2:
             branch_family_counts[path[1]] += 1
@@ -161,15 +165,15 @@ with PARSED.open("w", encoding="utf-8") as fh:
 
 n = len(records)
 distinct_cves = set(all_cves)
-sev = collections.Counter()
-for m in cvss_per_adv:
-    if m is None:
+sev: collections.Counter[str] = collections.Counter()
+for score in cvss_per_adv:
+    if score is None:
         sev["none/unknown"] += 1
-    elif m < 4.0:
+    elif score < 4.0:
         sev["low (0-3.9)"] += 1
-    elif m < 7.0:
+    elif score < 7.0:
         sev["medium (4-6.9)"] += 1
-    elif m < 9.0:
+    elif score < 9.0:
         sev["high (7-8.9)"] += 1
     else:
         sev["critical (9-10)"] += 1

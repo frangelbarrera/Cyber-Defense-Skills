@@ -7,6 +7,7 @@ import glob
 import json
 import statistics
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1] / "tmp-clones/cisagov-csaf/csaf_files/OT/white"
 EV = Path(__file__).resolve().parents[1] / "research/cti/ingestions"
@@ -50,15 +51,15 @@ def walk(node, pids, names, vendors, cpes, path=()):
             walk(b, pids, names, vendors, cpes, path)
 
 files = sorted(glob.glob(str(ROOT / "*" / "*.json")))
-records = []
-all_cves = []
-per_year = collections.Counter()
-per_year_cpe = collections.Counter()
-vendor_freq = collections.Counter()
+records: list[dict[str, Any]] = []
+all_cves: list[str] = []
+per_year: collections.Counter[str] = collections.Counter()
+per_year_cpe: collections.Counter[str] = collections.Counter()
+vendor_freq: collections.Counter[str] = collections.Counter()
 cvss_all = []
 affected_total = 0
 cpe_outliers = []
-cve_year_prefix = collections.Counter()
+cve_year_prefix: collections.Counter[str] = collections.Counter()
 
 for f in files:
     try:
@@ -98,7 +99,10 @@ for f in files:
     max_cvss = max(scores) if scores else None
     if max_cvss is not None:
         cvss_all.append(max_cvss)
-    pids, names, vendors, cpes = [], [], [], []
+    pids: list[str] = []
+    names: list[str] = []
+    vendors: list[str] = []
+    cpes: list[str] = []
     walk(d.get("product_tree", {}), pids, names, vendors, cpes)
     for v in vendors:
         vendor_freq[v] += 1
@@ -133,7 +137,7 @@ print(f"CPE outliers ({len(cpe_outliers)}):")
 for y, fn, aid in cpe_outliers:
     print(f"  {y}/{fn} ({aid})")
 print(f"CVSS max/adv (n={len(cvss_all)}): mean={statistics.mean(cvss_all):.1f} median={statistics.median(cvss_all)}")
-sev = collections.Counter()
+sev: collections.Counter[str] = collections.Counter()
 for m in cvss_all:
     if m >= 9:
         sev["critical (9-10)"] += 1

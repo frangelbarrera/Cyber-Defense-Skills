@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 TODAY = "2026-11-18"
 ISO_NOTE = ("ISO.org publisher page anti-bot blocks direct HTTP HEAD from this "
@@ -16,7 +17,7 @@ ISO_NOTE = ("ISO.org publisher page anti-bot blocks direct HTTP HEAD from this "
             "search engine indexing the publisher page (page title + scope snippet "
             "from www.iso.org).")
 
-claims = []
+claims: list[dict[str, Any]] = []
 
 def add(claim_id, claim_type, entity, claim_text, url, name, publisher,
         state, reasoning, value_kind="publisher_reported", review_result=None,

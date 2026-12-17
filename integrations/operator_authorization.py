@@ -73,6 +73,27 @@ def authorization_paths(root: Path) -> tuple[Path, Path, Path, Path]:
     )
 
 
+def _fsync_directory(path: Path) -> None:
+    """Persist directory entries or fail closed if the filesystem cannot sync them."""
+    directory_flag = getattr(os, "O_DIRECTORY", 0)
+    if not directory_flag:
+        raise AuthorizationError(
+            "AUTH_DURABILITY_UNAVAILABLE",
+            "filesystem does not support durable authorization consumption",
+        )
+    try:
+        fd = os.open(path, os.O_RDONLY | directory_flag)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+    except OSError as exc:
+        raise AuthorizationError(
+            "AUTH_DURABILITY_UNAVAILABLE",
+            "authorization consumption could not be durably synchronized",
+        ) from exc
+
+
 def _write_private_key(path: Path, key: Any, passphrase: str) -> None:
     if not isinstance(passphrase, str) or len(passphrase) < 8:
         raise AuthorizationError("AUTH_PASSPHRASE_INVALID", "the key passphrase must contain at least 8 characters")
@@ -223,7 +244,7 @@ def verify_and_consume(root: Path, approval_id: str, expected_payload: dict[str,
     except (TypeError, ValueError) as exc:
         raise AuthorizationError("AUTH_APPROVAL_INVALID", "approval timestamps are invalid") from exc
     now = int(time.time())
-    if created_at > now + 30 or expires_at < now or expires_at <= created_at:
+    if created_at > now + 30 or expires_at <= now or expires_at <= created_at:
         raise AuthorizationError("AUTH_APPROVAL_EXPIRED", "approval is expired or has an invalid time window")
     try:
         signature = base64.urlsafe_b64decode(str(document["signature"]).encode("ascii"))
@@ -237,6 +258,9 @@ def verify_and_consume(root: Path, approval_id: str, expected_payload: dict[str,
     if document.get("public_key_fingerprint") != expected_fingerprint:
         raise AuthorizationError("AUTH_SIGNATURE_INVALID", "approval public-key fingerprint is invalid")
     consumed_path.mkdir(parents=True, mode=0o700, exist_ok=True)
+    _fsync_directory(Path(root))
+    _fsync_directory(consumed_path.parent.parent)
+    _fsync_directory(consumed_path.parent)
     marker = consumed_path / f"{approval_id}.json"
     try:
         fd = os.open(marker, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
@@ -249,6 +273,7 @@ def verify_and_consume(root: Path, approval_id: str, expected_payload: dict[str,
             stream.flush()
             os.fsync(stream.fileno())
         os.chmod(marker, 0o600)
+        _fsync_directory(consumed_path)
     except FileExistsError as exc:
         raise AuthorizationError("AUTH_REPLAY", "approval was already consumed") from exc
     finally:

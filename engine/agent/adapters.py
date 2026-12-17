@@ -157,27 +157,28 @@ class TwinScenarioAdapter:
             evidence = []
             for asset_id, asset in sorted(self.twin.assets.items()):
                 protocols = sorted({service.protocol for service in asset.services})
-                services = [{"protocol": service.protocol, "port": service.port,
+                inventory_services: list[dict[str, Any]] = [{"protocol": service.protocol, "port": service.port,
                              "auth": service.auth, "direction": service.direction}
                             for service in asset.services]
                 item = {"asset_id": asset_id, "name": asset.name, "type": asset.type,
                         "zone": asset.zone, "ip": asset.ip, "protocols": protocols,
-                        "services": services}
+                        "services": inventory_services}
                 assets.append(item)
                 evidence.append({"kind": "simulated_asset_inventory", **item})
             return ActionResult("ok", {"asset_count": len(assets), "assets": assets},
                                 tuple(evidence), "Read-only inventory of declared twin assets and services.")
         if check_name == "product_identity":
-            identities = []
-            complete = []
+            identities: list[dict[str, Any]] = []
+            complete: list[str] = []
             for asset_id, asset in sorted(self.twin.assets.items()):
-                item = {"asset_id": asset_id, "vendor": asset.vendor, "product": asset.product,
+                product_item: dict[str, Any] = {"asset_id": asset_id, "vendor": asset.vendor, "product": asset.product,
                         "model": asset.model, "hardware_revision": asset.hardware_revision,
                         "firmware": asset.firmware, "software_version": asset.software_version}
-                identities.append(item)
-                known = all(isinstance(item[key], str) and item[key].strip()
-                            and item[key].casefold() not in {"unknown", "n/a", "not specified"}
-                            for key in ("vendor", "product", "model"))
+                identities.append(product_item)
+                identity_values = (asset.vendor, asset.product, asset.model)
+                known = all(isinstance(value, str) and value.strip()
+                            and value.casefold() not in {"unknown", "n/a", "not specified"}
+                            for value in identity_values)
                 if known:
                     complete.append(asset_id)
             return ActionResult("ok", {"asset_count": len(identities), "identities": identities,
@@ -192,29 +193,29 @@ class TwinScenarioAdapter:
             protocol = params.get("protocol")
             if not isinstance(protocol, str) or not _PROTOCOL_NAME.fullmatch(protocol):
                 return ActionResult("error", summary="protocol_exposure requires a normalized protocol id.")
-            services = []
+            exposed_services: list[dict[str, Any]] = []
             for asset_id, asset in sorted(self.twin.assets.items()):
                 for service in asset.services:
                     if service.protocol == protocol:
-                        services.append({"asset_id": asset_id, "protocol": service.protocol,
+                        exposed_services.append({"asset_id": asset_id, "protocol": service.protocol,
                                          "port": service.port, "auth": service.auth,
                                          "direction": service.direction})
             alerts = [(line, event) for line, event in self.events
                       if event.get("event") == "alert" and event.get("protocol") == protocol]
-            facts = {"protocol": protocol, "service_count": len(services), "services": services,
-                     "posture": "present" if services else "not_observed",
-                     "posture_status": "confirmed" if services else "unknown",
+            exposure_facts: dict[str, Any] = {"protocol": protocol, "service_count": len(exposed_services), "services": exposed_services,
+                     "posture": "present" if exposed_services else "not_observed",
+                     "posture_status": "confirmed" if exposed_services else "unknown",
                      "lab_alert_events": len(alerts),
                      "lab_alert_signatures": sorted({event["alert_signature"] for _line, event in alerts
                                                      if event.get("alert_signature")}),
                      "lab_alert_signature_ids": sorted({event["alert_signature_id"] for _line, event in alerts
                                                         if type(event.get("alert_signature_id")) is int})}
-            evidence = [{"kind": "simulated_protocol_service", **item} for item in services]
-            evidence.extend([{"source": "lab_jsonl", "line": line, "event": "alert",
+            exposure_evidence: list[dict[str, Any]] = [{"kind": "simulated_protocol_service", **item} for item in exposed_services]
+            exposure_evidence.extend([{"source": "lab_jsonl", "line": line, "event": "alert",
                               "alert_signature": event.get("alert_signature"),
                               "alert_signature_id": event.get("alert_signature_id")}
-                             for line, event in alerts[:max(0, 25-len(evidence))]])
-            return ActionResult("ok", facts, tuple(evidence),
+                             for line, event in alerts[:max(0, 25-len(exposure_evidence))]])
+            return ActionResult("ok", exposure_facts, tuple(exposure_evidence),
                                 f"Declared twin service inventory for {protocol}; "
                                 f"{len(alerts)} offline alert(s) observed; no live traffic was generated.")
         if check_name == "declared_process_dependencies":
@@ -228,18 +229,18 @@ class TwinScenarioAdapter:
                          "provenance": "declared in digital twin"}
                         for asset_id, asset in sorted(self.twin.assets.items())
                         if asset.depends_on]
-            facts = {"declared_dependencies": declared,
+            dependency_facts: dict[str, Any] = {"declared_dependencies": declared,
                      "declared_dependency_count": len(declared),
                      "dependency_status": "declared" if declared else "none_declared"}
-            evidence = tuple({"kind": "simulated_declared_process_dependency",
+            dependency_evidence = tuple({"kind": "simulated_declared_process_dependency",
                               "source": "digital_twin", **item} for item in declared)
-            return ActionResult("ok", facts, evidence,
+            return ActionResult("ok", dependency_facts, dependency_evidence,
                                 "Process dependencies reported exactly as declared in the "
                                 "digital twin; they are modeled declarations, not observed "
                                 "facts, and do not represent network reachability.")
         if check_name != "modbus_read_only_posture":
             return ActionResult("blocked", summary="Requested check is not in the read-only allowlist.")
-        matches = [{"asset_id": asset.id, "asset_type": asset.type, "port": service.port,
+        matches: list[dict[str, Any]] = [{"asset_id": asset.id, "asset_type": asset.type, "port": service.port,
                     "auth": service.auth, "direction": service.direction}
                    for asset in self.twin.assets.values()
                    for service in asset.services_for_protocol(self.protocol)]
@@ -250,7 +251,7 @@ class TwinScenarioAdapter:
         codes = sorted({event["function_code"] for _line, event in requests
                         if type(event.get("function_code")) is int})
         writes = sum(1 for _line, event in requests if event.get("is_write", False) is True)
-        facts = {"protocol": self.protocol,
+        posture_facts: dict[str, Any] = {"protocol": self.protocol,
                  "matching_assets": sorted({item["asset_id"] for item in matches}),
                  "service_matches": len(matches),
                  "unauthenticated_services": sum(item["auth"] == "none" for item in matches),
@@ -261,17 +262,17 @@ class TwinScenarioAdapter:
                  "lab_alert_signature_ids": sorted({event["alert_signature_id"] for _line, event in alerts
                                                     if type(event.get("alert_signature_id")) is int}),
                  "posture": "present" if matches else "unknown"}
-        evidence = [{"source": "digital_twin", **item} for item in matches[:25]]
-        evidence.extend({"source": "lab_jsonl", "line": line,
+        posture_evidence: list[dict[str, Any]] = [{"source": "digital_twin", **item} for item in matches[:25]]
+        posture_evidence.extend({"source": "lab_jsonl", "line": line,
                          "function_code": event.get("function_code"),
                          "is_write": event.get("is_write", False)}
-                        for line, event in requests[:max(0, 25-len(evidence))])
-        evidence.extend({"source": "lab_jsonl", "line": line, "event": "alert",
+                        for line, event in requests[:max(0, 25-len(posture_evidence))])
+        posture_evidence.extend({"source": "lab_jsonl", "line": line, "event": "alert",
                          "alert_signature": event.get("alert_signature"),
                          "alert_signature_id": event.get("alert_signature_id")}
-                        for line, event in alerts[:max(0, 25-len(evidence))])
-        facts["posture_status"] = "confirmed" if matches else "unknown"
-        return ActionResult("ok", facts, tuple(evidence),
+                        for line, event in alerts[:max(0, 25-len(posture_evidence))])
+        posture_facts["posture_status"] = "confirmed" if matches else "unknown"
+        return ActionResult("ok", posture_facts, tuple(posture_evidence),
                             f"{self.protocol}: {len(matches)} declared service match(es), "
                             f"{len(requests)} explicitly attributed lab request(s).")
 

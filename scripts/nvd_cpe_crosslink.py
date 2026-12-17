@@ -15,6 +15,7 @@ import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from typing import Any
 
 _MAX_DOWNLOAD_BYTES = 256 * 1024 * 1024  # bounded download guard (bytes)
 
@@ -87,14 +88,14 @@ for pf in sorted(PAGES.glob("*.json")):
         cid = cve.get("id")
         if not cid:
             continue
-        cpes = []
+        fetched_cpes = []
         for cfg in cve.get("configurations", []) or []:
             for node in cfg.get("nodes", []) or []:
                 for cm in node.get("cpeMatch", []) or []:
                     c = cm.get("criteria")
-                    if c and c not in cpes:
-                        cpes.append(c)
-        cve_to_cpes[cid] = cpes
+                    if c and c not in fetched_cpes:
+                        fetched_cpes.append(c)
+        cve_to_cpes[cid] = fetched_cpes
 print(f"NVD CVE->CPE dict: {len(cve_to_cpes)} CVEs")
 
 # ---- cross-link the 233 Cisco CVEs ----
@@ -105,10 +106,10 @@ with_cpe = 0
 total_cpes = 0
 cisco_vendor_cpes = 0
 third_party_cpes = 0
-cpe_vendor_freq = collections.Counter()
+cpe_vendor_freq = collections.Counter[Any]()
 cpe_per_cve = []
 for cve in cisco_cves:
-    cpes = cve_to_cpes.get(cve)
+    cpes: list[str] | None = cve_to_cpes.get(cve)
     if cpes is None:
         records.append({"cve": cve, "in_nvd": False, "cpes": [], "n_cpes": 0,
                         "cisco_cpes": 0, "third_party_cpes": 0})

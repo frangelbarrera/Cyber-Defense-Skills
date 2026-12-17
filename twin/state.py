@@ -265,6 +265,7 @@ class TwinState:
             return None
         state = self.assets[asset_id]
         delta: StateDelta | None = None
+        before: Any = None
 
         if op == "establish_session":
             state.attacker_sessions += 1

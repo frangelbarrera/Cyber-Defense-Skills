@@ -30,7 +30,7 @@ NA = re.compile(r'^N/A', re.I)
 
 rows = []
 i = 0
-product_buf = []
+product_buf: list[str] = []
 while i < len(keep):
     line = keep[i]
     if DATE_GA.match(line) or DATE_FULL.match(line) or NA.match(line):

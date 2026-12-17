@@ -90,6 +90,7 @@ from engine.applicability import (
     evaluate_applicability,
     evaluate_cve_applicability,
 )
+from engine.ingest.nmap_xml import NmapXmlError, parse_nmap_xml
 from engine.ingest.text_evidence import (
     MAX_TEXT_RECORDS as _TEXT_EVIDENCE_MAX_RECORDS,
 )
@@ -407,6 +408,38 @@ EVIDENCE_CAPABILITY_REGISTRY = (
             "Consumes a result set the operator saved from a read-only query; it does not execute queries.",
             "CSV cells above the stdlib csv field-size limit fail closed as a typed error.",
             "Empty or placeholder cells stay unknown; a value anomaly is an evidence anomaly, not an environment fact.",
+        ],
+    },
+    {
+        "capability_id": "evidence.nmap_xml",
+        "format": "nmap-xml",
+        "status": "implemented",
+        "input": {
+            "kind": "operator_supplied_offline_file",
+            "encoding": "UTF-8 Nmap XML",
+            "max_bytes": _telemetry._MAX_BYTES,
+            "max_hosts": 10_000,
+            "max_ports": 100_000,
+        },
+        "parser": {"id": PARSER_ID, "version": PARSER_VERSION},
+        "execution": {
+            "offline_only": True,
+            "network_access": False,
+            "target_interaction": False,
+            "target_writes": False,
+            "product_state_writes": False,
+        },
+        "output": {
+            "claim_classes": ["observed", "matched", "inferred", "unknown"],
+            "paging": True,
+            "provenance": True,
+        },
+        "implementation": "engine.ingest.evidence:ingest_nmap_xml_file",
+        "tests": ["tests/test_nmap_xml.py", "tests/test_evidence_ingest.py", "tests/test_mcp_server.py"],
+        "limitations": [
+            "Imports a previously generated Nmap XML file; it does not start Nmap or contact targets.",
+            "Host, port, service, version and CPE values are untrusted file observations, not verified runtime facts.",
+            "Does not execute or interpret NSE scripts and does not assess CVE applicability.",
         ],
     },
     {
@@ -846,39 +879,13 @@ def _bounded_extra_fields(extra: Mapping[str, Any]) -> tuple[dict[str, Any], dic
 # single bounded acquisition (digest and parsed bytes are the same read)
 # --------------------------------------------------------------------------
 
-def _acquire_input(
-    path: Path,
-    *,
-    expected_file_identity: tuple[int, int] | None = None,
-) -> tuple[str, int, str]:
-    """Open the evidence file exactly once; return (sha256, size, text).
-
-    The digest is computed over the exact bytes this function returns for
-    parsing, so the provenance digest always describes the content the
-    claims were built from — there is no second read and therefore no
-    window in which the digest and the parsed content can diverge.
-
-    The acquisition is descriptor-based and no-follow: the final open
-    uses ``O_NOFOLLOW``, so a path swapped to a symlink between the
-    preceding checks and the open is rejected (``ELOOP``) instead of
-    followed, and the descriptor — not a re-resolved path — is what gets
-    read and stat-checked. When the caller supplies
-    ``expected_file_identity``, the ``(st_dev, st_ino)`` pair of the file
-    a workspace resolved and confinement-checked, the opened
-    descriptor's identity is compared against it, binding the read to
-    that exact workspace-resolved file; a swap to any other regular
-    file is rejected even on platforms without ``O_NOFOLLOW``.
-
-    Rejections, in order: symbolic links (integrity contract), non-regular
-    files checked via ``Path.stat()`` BEFORE the open (opening a POSIX fifo
-    would block until a writer appears; character/block devices may never
-    reach end-of-file), oversize content enforced on the bytes actually
-    read (the read stops at ``max_bytes + 1``), and files whose inode
-    identity or size changed around the read (modified during acquisition,
-    or ``st_size`` lies about the content). The byte limit is reused live
-    from ``engine.agent.telemetry`` so the repository has one cap.
-    """
-    source = Path(path)
+def _validate_input_path(
+    source: Path, expected_file_identity: tuple[int, int] | None
+) -> None:
+    if not getattr(os, "O_NOFOLLOW", 0):
+        raise EvidenceIngestionError(
+            "platform cannot safely open evidence files without following symbolic links"
+        )
     if expected_file_identity is not None and (
         not isinstance(expected_file_identity, tuple)
         or len(expected_file_identity) != 2
@@ -903,8 +910,47 @@ def _acquire_input(
         raise EvidenceIngestionError(
             f"cannot read evidence file {source.name}: {exc}"
         ) from exc
+
+
+def _acquire_input(
+    path: Path,
+    *,
+    expected_file_identity: tuple[int, int] | None = None,
+) -> tuple[str, int, str]:
+    """Open the evidence file exactly once; return (sha256, size, text).
+
+    The digest is computed over the exact bytes this function returns for
+    parsing, so the provenance digest always describes the content the
+    claims were built from — there is no second read and therefore no
+    window in which the digest and the parsed content can diverge.
+
+    The acquisition is descriptor-based and no-follow: the final open
+    uses ``O_NOFOLLOW``, so a path swapped to a symlink between the
+    preceding checks and the open is rejected (``ELOOP``) instead of
+    followed, and the descriptor — not a re-resolved path — is what gets
+    read and stat-checked. When the caller supplies
+    ``expected_file_identity``, the ``(st_dev, st_ino)`` pair of the file
+    a workspace resolved and confinement-checked, the opened
+    descriptor's identity is compared against it, binding the read to
+    that exact workspace-resolved file. Platforms without ``O_NOFOLLOW``
+    fail closed because a race-resistant symlink check is unavailable.
+
+    Rejections, in order: symbolic links (integrity contract), non-regular
+    files checked via ``Path.stat()`` BEFORE the open (opening a POSIX fifo
+    would block until a writer appears; character/block devices may never
+    reach end-of-file), oversize content enforced on the bytes actually
+    read (the read stops at ``max_bytes + 1``), and files whose inode
+    identity, size, change time or modification time changed around the read (modified during acquisition,
+    or ``st_size`` lies about the content). The byte limit is reused live
+    from ``engine.agent.telemetry`` so the repository has one cap.
+    """
+    source = Path(path)
+    _validate_input_path(source, expected_file_identity)
+    flags = os.O_RDONLY
+    for flag_name in ("O_CLOEXEC", "O_NOFOLLOW", "O_NONBLOCK"):
+        flags |= getattr(os, flag_name, 0)
     try:
-        fd = os.open(source, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+        fd = os.open(source, flags)
     except OSError as exc:
         if exc.errno == errno.ELOOP:
             raise EvidenceIngestionError(
@@ -936,8 +982,14 @@ def _acquire_input(
         ) from exc
     if len(payload) > max_bytes:
         raise EvidenceIngestionError(f"evidence file exceeds {max_bytes} bytes")
-    identity_before = (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
-    identity_after = (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
+    identity_before = (
+        before.st_dev, before.st_ino, before.st_size,
+        before.st_mtime_ns, before.st_ctime_ns,
+    )
+    identity_after = (
+        after.st_dev, after.st_ino, after.st_size,
+        after.st_mtime_ns, after.st_ctime_ns,
+    )
     if identity_before != identity_after or len(payload) != after.st_size:
         raise EvidenceIngestionError(
             f"evidence file changed during acquisition: {source.name}"
@@ -2838,6 +2890,105 @@ def _result_envelope(
     return envelope
 
 
+def ingest_nmap_xml_file(
+    path: str | Path,
+    kb: KnowledgeBase,
+    *,
+    max_claims: int = _DEFAULT_MAX_CLAIMS,
+    claim_class: str = "all",
+    claim_offset: int = 0,
+    max_output_bytes: int | None = None,
+    expected_file_identity: tuple[int, int] | None = None,
+) -> dict[str, Any]:
+    """Import Nmap XML as offline observations; never evaluates vulnerabilities."""
+    del kb  # This importer deliberately performs no knowledge matching.
+    if not isinstance(max_claims, int) or isinstance(max_claims, bool) or max_claims < 1:
+        raise EvidenceIngestionError("max_claims must be a positive integer")
+    _validate_emission_request(claim_class, claim_offset)
+    digest, size, text = _acquire_input(
+        Path(path), expected_file_identity=expected_file_identity
+    )
+    try:
+        parsed = parse_nmap_xml(text)
+    except NmapXmlError as exc:
+        raise EvidenceIngestionError(str(exc)) from exc
+
+    provenance = _provenance(Path(path), digest, size)
+    provenance["declared"] = {
+        "scanner": parsed["scanner"],
+        "scanner_version": parsed["scanner_version"],
+        "host_count": parsed["host_count"],
+        "port_count": parsed["port_count"],
+    }
+    budget = _AnalysisBudget(_MAX_MATCHING_EVALUATIONS, _MAX_INTERMEDIATE_CLAIMS)
+    observed: list[dict[str, Any]] = []
+    records_claimed = 0
+    for host_index, host in enumerate(parsed["hosts"]):
+        port_records = host.pop("ports", [])
+        host_claim = _claim(
+            f"observed:nmap:host:{host_index}",
+            record_index=host_index,
+            source_format="nmap-xml",
+            observation_type="host",
+            value=host,
+        )
+        if not budget.try_claim():
+            budget.observed_complete = False
+            break
+        observed.append(host_claim)
+        records_claimed += 1
+        addresses = host.get("addresses", [])
+        for port_index, port in enumerate(port_records):
+            if not budget.try_claim():
+                budget.observed_complete = False
+                break
+            observed.append(_claim(
+                f"observed:nmap:host:{host_index}:port:{port_index}",
+                record_index=host_index,
+                source_format="nmap-xml",
+                observation_type="port_service",
+                subject={"host_index": host_index, "addresses": addresses},
+                value=port,
+            ))
+        if not budget.observed_complete:
+            break
+
+    unknown: list[dict[str, Any]] = []
+    if budget.try_claim():
+        unknown.append(_claim(
+            "unknown:nmap:vulnerability-applicability",
+            subject="file",
+            status="not_assessed",
+            reason=(
+                "Nmap XML host and service observations are imported as supplied; "
+                "this adapter does not evaluate CVE applicability."
+            ),
+            derived_from=[],
+        ))
+    budget_block = budget.block(parsed["host_count"], records_claimed)
+    inferred: list[dict[str, Any]] = []
+    if budget.exceeded and budget.try_claim():
+        budget_block = budget.block(parsed["host_count"], records_claimed)
+        inferred.append(_budget_finding(budget, budget_block))
+        budget_block = budget.block(parsed["host_count"], records_claimed)
+
+    return _result_envelope(
+        "nmap-xml",
+        provenance,
+        observed,
+        [],
+        inferred,
+        unknown,
+        (len(observed), 0, len(inferred), len(unknown)),
+        max_claims,
+        parsed["limits"],
+        budget_block,
+        claim_class=claim_class,
+        claim_offset=claim_offset,
+        max_output_bytes=max_output_bytes,
+    )
+
+
 def ingest_evidence_file(
     path: str | Path,
     evidence_format: str,
@@ -2865,6 +3016,12 @@ def ingest_evidence_file(
             path, kb, evidence_format, max_claims=max_claims,
             claim_class=claim_class, claim_offset=claim_offset,
             max_output_bytes=max_output_bytes,
+            expected_file_identity=expected_file_identity,
+        )
+    if evidence_format == "nmap-xml":
+        return ingest_nmap_xml_file(
+            path, kb, max_claims=max_claims, claim_class=claim_class,
+            claim_offset=claim_offset, max_output_bytes=max_output_bytes,
             expected_file_identity=expected_file_identity,
         )
     return ingest_text_evidence_file(

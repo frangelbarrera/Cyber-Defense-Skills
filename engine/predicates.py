@@ -186,7 +186,7 @@ def query_matches(query: AssetQuery, asset: Asset, twin: DigitalTwin) -> bool:
         if not have & set(query.service_auths):
             return False
     if query.service_ports:
-        have = {s.port for s in asset.services}
+        have = {str(s.port) for s in asset.services}
         if not have & set(query.service_ports):
             return False
     if query.service_directions:

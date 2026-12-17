@@ -18,6 +18,7 @@ import datetime
 import json
 import re
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -121,7 +122,7 @@ def make_claim(s):
 
 
 # 1. generate new claims
-new_claims = []
+new_claims: list[dict[str, Any]] = []
 for s in sources:
     sid = s["id"]
     if not ent_claims.get(sid):  # no existing claim for this entity
@@ -235,7 +236,7 @@ print(f"evidence_refs inserted into catalogue entries: {insertions}")
 print(f"New matrix records appended: {len(new_mx_records)}")
 # final coverage check
 ledger3 = [json.loads(line) for line in LED_PATH.read_text(encoding="utf-8").splitlines() if line.strip()]
-ent3 = {}
+ent3: dict[str, list[str]] = {}
 for c in ledger3:
     ent3.setdefault(c.get("entity", ""), []).append(c["claim_id"])
 uncovered = [s["id"] for s in sources if not ent3.get(s["id"])]

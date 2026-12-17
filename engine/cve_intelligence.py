@@ -361,7 +361,7 @@ def _select_result(
             False,
             [],
         )
-    unresolved_unknown: list[tuple[int, Mapping[str, Any], ApplicabilityResult]] = []
+    unresolved_unknown: list[tuple[int, NormalizedProductRow, ApplicabilityResult]] = []
     priority = (
         ApplicabilityStatus.AFFECTED,
         ApplicabilityStatus.POTENTIALLY_AFFECTED,
@@ -518,6 +518,9 @@ def assess_cve_intelligence(
                 scopes_provable = bool(affected_scopes) and all(
                     scope is not None for scope in affected_scopes
                 )
+                provable_affected_scopes = [
+                    scope for scope in affected_scopes if scope is not None
+                ]
                 conflicting = []
                 for item in row_results:
                     result = item[2]
@@ -536,7 +539,7 @@ def assess_cve_intelligence(
                         )
                         if candidate_scope is not None and all(
                             version_scopes_disjoint(scope, candidate_scope)
-                            for scope in affected_scopes
+                            for scope in provable_affected_scopes
                         ):
                             continue
                     conflicting.append(item)

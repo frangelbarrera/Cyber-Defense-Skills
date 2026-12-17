@@ -15,7 +15,7 @@ from datetime import date
 from fnmatch import fnmatchcase
 from itertools import combinations
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, cast
 
 import yaml
 
@@ -367,7 +367,8 @@ def _identity_selectors_compatible(
         return None
     if left_sel is None or right_sel is None:
         return None
-    (left_kind, left_value), (right_kind, right_value) = left_sel, right_sel
+    left_kind, left_value = cast(tuple[str, str], left_sel)
+    right_kind, right_value = cast(tuple[str, str], right_sel)
     if left_kind == "exact" and right_kind == "exact":
         if left_value != right_value:
             return False
@@ -427,7 +428,7 @@ def _identity_selectors_compatible(
         return False
     if (
         left_models is not None and right_models is not None
-        and not left_models.intersection(right_models)
+        and not cast(set[str], left_models).intersection(cast(set[str], right_models))
     ):
         return False
 
@@ -468,13 +469,13 @@ def _identity_selectors_compatible(
     left_catalog, right_catalog = catalog_constraint(left), catalog_constraint(right)
     if left_catalog is unprovable or right_catalog is unprovable:
         return None
-    if left_catalog is not None and left_catalog[0] == "exact" and not left_catalog[1]:
+    if left_catalog is not None and cast(tuple[str, set[str]], left_catalog)[0] == "exact" and not cast(tuple[str, set[str]], left_catalog)[1]:
         return False
-    if right_catalog is not None and right_catalog[0] == "exact" and not right_catalog[1]:
+    if right_catalog is not None and cast(tuple[str, set[str]], right_catalog)[0] == "exact" and not cast(tuple[str, set[str]], right_catalog)[1]:
         return False
     if left_catalog is not None and right_catalog is not None:
-        left_kind, left_values = left_catalog
-        right_kind, right_values = right_catalog
+        left_kind, left_values = cast(tuple[str, set[str]], left_catalog)
+        right_kind, right_values = cast(tuple[str, set[str]], right_catalog)
         if left_kind == "exact" and right_kind == "exact":
             if not left_values.intersection(right_values):
                 return False
@@ -1723,9 +1724,9 @@ def _knowledge_quality_reviewer(out: list[Finding]) -> None:
                                f"closed vocabulary: {sorted(bad)} "
                                f"(allowed: {sorted(IMPACT_VOCABULARY)}).")
     index_path = INTEL_DIR / "protocols.yaml"
-    index = _read_yaml(index_path, out)
-    if index is not None:
-        for entry in index.get("protocols", []) or []:
+    protocol_index = _read_yaml(index_path, out)
+    if protocol_index is not None:
+        for entry in protocol_index.get("protocols", []) or []:
             if not isinstance(entry, dict):
                 continue
             domain = entry.get("domain")

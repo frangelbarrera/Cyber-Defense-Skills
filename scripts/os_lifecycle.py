@@ -302,7 +302,7 @@ def _candidate_dates(section: Mapping[str, Any]) -> list[date]:
     candidates: list[date] = []
     direct = section.get("end_date")
     if _is_date(direct):
-        candidates.append(date.fromisoformat(direct))
+        candidates.append(date.fromisoformat(str(direct)))
     reported = section.get("reported_end_dates", [])
     if isinstance(reported, list):
         for item in reported:
@@ -353,7 +353,7 @@ def lifecycle_status_at(record: Mapping[str, Any], as_of: str) -> str:
             if as_of_date <= extended_dates[-1]
             else "end_of_support"
         )
-    if as_of_date < date.fromisoformat(extended_start):
+    if as_of_date < date.fromisoformat(str(extended_start)):
         return "needs_review"
     if as_of_date <= extended_dates[0]:
         return "extended_support"
@@ -792,7 +792,7 @@ def _validate_lifecycle_batch(
             add("OS_LIFECYCLE_CAVEATS", f"{label}.caveats must be a non-empty list of explicit limitations")
 
         if _is_date(review_date) and record.get("lifecycle_status_at_review") in LIFECYCLE_STATES:
-            derived = lifecycle_status_at(record, review_date)
+            derived = lifecycle_status_at(record, str(review_date))
             if derived != record.get("lifecycle_status_at_review"):
                 add(
                     "OS_LIFECYCLE_STATUS_DERIVATION",

@@ -531,8 +531,28 @@ def test_dispatcher_rejects_unsupported_formats(repo_kb, tmp_path):
     assert SUPPORTED_FORMATS == (
         "asset-inventory-json", "suricata-eve", "zeek-json",
         "syslog-text", "windows-evtx-json", "database-dump-sql",
-        "database-select-export",
+        "database-select-export", "nmap-xml",
     )
+
+
+def test_nmap_xml_dispatcher_keeps_observations_separate_from_vulnerability_assessment(
+    repo_kb, tmp_path
+):
+    path = tmp_path / "scan.xml"
+    path.write_text(
+        '<nmaprun scanner="nmap" version="7.95"><host><status state="up"/>'
+        '<address addr="192.0.2.10" addrtype="ipv4"/><ports>'
+        '<port protocol="tcp" portid="443"><state state="open"/>'
+        '<service name="https" product="Example" version="1"/>'
+        '</port></ports></host></nmaprun>',
+        encoding="utf-8",
+    )
+    result = ingest_evidence_file(path, "nmap-xml", repo_kb, max_claims=20)
+    assert result["format"] == "nmap-xml"
+    assert len(result["claims"]["observed"]) == 2
+    assert result["claims"]["matched"] == []
+    assert result["claims"]["unknown"][0]["status"] == "not_assessed"
+    assert result["provenance"]["declared"]["scanner_version"] == "7.95"
 
 
 def test_flow_dispatcher_rejects_inventory_format(repo_kb, tmp_path):
@@ -571,6 +591,33 @@ def test_symlinked_evidence_file_is_rejected_for_integrity(repo_kb, tmp_path):
         pytest.skip("symlinks are unavailable on this platform")
     with pytest.raises(ValueError, match="symbolic link"):
         ingest_inventory_file(link, repo_kb)
+
+
+def test_acquisition_opens_nonblocking_and_close_on_exec(repo_kb, tmp_path, monkeypatch):
+    path = _write(tmp_path, "safe.json", VALID_INVENTORY)
+    real_open = os.open
+    seen_flags = []
+
+    def recording_open(open_path, flags, *args, **kwargs):
+        if Path(open_path) == path:
+            seen_flags.append(flags)
+        return real_open(open_path, flags, *args, **kwargs)
+
+    monkeypatch.setattr(os, "open", recording_open)
+    ingest_inventory_file(path, repo_kb)
+    assert len(seen_flags) == 1
+    for flag_name in ("O_NONBLOCK", "O_CLOEXEC", "O_NOFOLLOW"):
+        flag = getattr(os, flag_name, 0)
+        if flag:
+            assert seen_flags[0] & flag
+
+
+def test_acquisition_fails_closed_without_no_follow_support(repo_kb, tmp_path, monkeypatch):
+    from engine.ingest.evidence import _acquire_input
+    path = _write(tmp_path, "safe.json", VALID_INVENTORY)
+    monkeypatch.delattr(os, "O_NOFOLLOW", raising=False)
+    with pytest.raises(ValueError, match="cannot safely open evidence"):
+        _acquire_input(path)
 
 
 def test_symlink_swap_between_checks_and_open_is_rejected(repo_kb, tmp_path, monkeypatch):
@@ -763,6 +810,44 @@ def test_file_growing_during_acquisition_is_rejected_at_the_byte_cap(
 
     monkeypatch.setattr(os, "fdopen", tampered_fdopen)
     with pytest.raises(ValueError, match="exceeds"):
+        ingest_inventory_file(path, repo_kb)
+
+
+def test_same_size_overwrite_with_restored_mtime_is_rejected(repo_kb, tmp_path, monkeypatch):
+    path = _write(tmp_path, "same-size.json", VALID_INVENTORY)
+    original_mtime = path.stat().st_mtime_ns
+    real_fdopen = os.fdopen
+
+    class _RewriteBeforeRead:
+        def __init__(self, stream):
+            self.stream = stream
+
+        def fileno(self):
+            return self.stream.fileno()
+
+        def read(self, size):
+            before = path.stat()
+            with path.open("r+b") as writer:
+                current = writer.read()
+                changed = current.replace(b"A-1", b"A-9")
+                assert len(changed) == len(current)
+                writer.seek(0)
+                writer.write(changed)
+                writer.flush()
+                os.fsync(writer.fileno())
+            os.utime(path, ns=(before.st_atime_ns, original_mtime))
+            assert path.stat().st_mtime_ns == original_mtime
+            return self.stream.read(size)
+
+        def __enter__(self):
+            self.stream.__enter__()
+            return self
+
+        def __exit__(self, *args):
+            return self.stream.__exit__(*args)
+
+    monkeypatch.setattr(os, "fdopen", lambda fd, *a, **kw: _RewriteBeforeRead(real_fdopen(fd, *a, **kw)))
+    with pytest.raises(ValueError, match="changed during acquisition"):
         ingest_inventory_file(path, repo_kb)
 
 

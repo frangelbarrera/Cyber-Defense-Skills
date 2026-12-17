@@ -10,6 +10,7 @@ import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from typing import Any
 
 _MAX_DOWNLOAD_BYTES = 256 * 1024 * 1024  # bounded download guard (bytes)
 
@@ -81,7 +82,7 @@ fh.close()
 
 # categorize
 recs = [json.loads(line) for line in OUT.read_text().splitlines() if line.strip()]
-cat = collections.Counter()
+cat = collections.Counter[Any]()
 recovered_cpes = 0
 for r in recs:
     if r["gap_type"] == "notnvd":

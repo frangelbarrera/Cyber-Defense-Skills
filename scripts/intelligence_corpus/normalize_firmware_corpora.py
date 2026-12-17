@@ -80,7 +80,7 @@ def main() -> int:
             "provenance": {"source_branch": "andromeda-evolution", "source_commit": commit, "source_tree": tree, "source_path": SOURCE_PATH, "source_blob_sha": blob, "normalizer_version": VERSION},
         })
     validator = Draft202012Validator(json.loads(SCHEMA.read_text(encoding="utf-8")), format_checker=FormatChecker())
-    errors = []
+    errors: list[str] = []
     for i, record in enumerate(normalized):
         errors.extend(f"records[{i}].{'.'.join(map(str, e.absolute_path))}: {e.message}" for e in validator.iter_errors(record))
     if errors:

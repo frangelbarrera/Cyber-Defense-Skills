@@ -14,6 +14,7 @@ import math
 import os
 import re
 import stat
+import urllib.parse
 from pathlib import Path
 from typing import Any, Literal
 
@@ -73,6 +74,8 @@ from integrations.file_inspect import inspect_file as _inspect_file_payload
 from integrations.live_read import (
     LiveReadError,
 )
+from integrations.live_read import _dsn_endpoint as _live_dsn_endpoint
+from integrations.live_read import _sql_guard as _live_sql_guard
 from integrations.live_read import (
     http_get as _live_http_get,
 )
@@ -97,6 +100,7 @@ from integrations.operator_policy import load_policy as _load_operator_policy_do
 from integrations.operator_scope import (
     ScopeContract,
     ScopeError,
+    ensure_active_check,
     ensure_active_discovery_approval,
     ensure_mode,
 )
@@ -146,6 +150,7 @@ _PRODUCT_APPLICABILITY_NOTE = (
     "applicability is unknown, never vulnerable"
 )
 _OPERATOR_AUDIT_LIMIT = 100
+_APPROVED_DISCOVERY_TOKEN = object()
 
 
 def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -388,7 +393,7 @@ def _build_assessment_claim_report(
                     "The declared inventory does not contain every discriminator "
                     "needed for exact product/version applicability. No value was inferred."
                 ),
-                "derived_from": [identity_id],
+                "derived_from": [identity_claim_ids[asset_id]],
                 "provenance": {**twin_source, "asset_id": asset_id},
             })
 
@@ -612,8 +617,8 @@ def _build_assessment_claim_report(
         workspace_root, kb
     )
     for asset_id, asset in sorted(twin.assets.items()):
-        identity_id = identity_claim_ids.get(asset_id)
-        if not identity_id:
+        cve_identity_id = identity_claim_ids.get(asset_id)
+        if not cve_identity_id:
             continue
         vendor_label = str(getattr(asset, "vendor", "UNKNOWN")).strip()
         # #151: the family dimension matches every declared identity label -
@@ -693,7 +698,7 @@ def _build_assessment_claim_report(
                     "The exact declared product label matches more than one curated family. "
                     "No family identity was selected."
                 ),
-                "derived_from": [identity_id],
+                "derived_from": [cve_identity_id],
             })
             continue
         if not family_matches:
@@ -716,7 +721,7 @@ def _build_assessment_claim_report(
                     "product/model identity. No family identity was selected "
                     "and none is inferred."
                 ),
-                "derived_from": [identity_id],
+                "derived_from": [cve_identity_id],
             })
             continue
 
@@ -741,7 +746,7 @@ def _build_assessment_claim_report(
                     "carries no verifiable source attribution. No family "
                     "identity is asserted."
                 ),
-                "derived_from": [identity_id],
+                "derived_from": [cve_identity_id],
             })
             continue
         family_vendor = str(family.get("vendor", "UNKNOWN"))
@@ -771,7 +776,7 @@ def _build_assessment_claim_report(
                 "source_ids": list(family.get("source_ids", [])),
             },
             "evidence_class": "curated_knowledge_not_observed_environment",
-            "derived_from": [identity_id],
+            "derived_from": [cve_identity_id],
             "limitations": (
                 "A generic device-class match does not establish a vendor, exact model, "
                 "firmware, software-support status, vulnerability or privacy behavior."
@@ -808,7 +813,7 @@ def _build_assessment_claim_report(
                     "affected/fixed software or firmware version. The supplied asset has no "
                     "version evidence; outdated-software, vulnerability and privacy conclusions remain UNKNOWN."
                 ),
-                "derived_from": [identity_id],
+                "derived_from": [cve_identity_id],
                 "knowledge_record_id": family_id,
                 "knowledge_catalog": "product_families",
                 "source_urls": source_urls,
@@ -872,8 +877,8 @@ def _build_assessment_claim_report(
     assessed_assets: set[str] = set()
     if cve_budget_exceeded:
         for asset_id in sorted(twin.assets):
-            identity_id = identity_claim_ids.get(asset_id)
-            if identity_id:
+            cve_identity_id = identity_claim_ids.get(asset_id)
+            if cve_identity_id:
                 add({
                     "claim_id": f"UNK:CVE:{asset_id}:BUDGET",
                     "claim_class": "unknown",
@@ -881,12 +886,12 @@ def _build_assessment_claim_report(
                     "subject": {"asset_id": asset_id},
                     "value": {"status": "not_evaluated", "candidate_evaluations": cve_candidates},
                     "reason": "The bounded CVE matching budget was exceeded; applicability was not evaluated.",
-                    "derived_from": [identity_id],
+                    "derived_from": [cve_identity_id],
                 })
     else:
         for assessment in assessments:
-            identity_id = identity_claim_ids.get(assessment.asset_id)
-            if not identity_id:
+            cve_identity_id = identity_claim_ids.get(assessment.asset_id)
+            if not cve_identity_id:
                 continue
             assessed_assets.add(assessment.asset_id)
             entry = kb.cve_intelligence[assessment.cve_id]
@@ -924,13 +929,13 @@ def _build_assessment_claim_report(
                     "source_registry_reviewed_at": assessment.source_registry_reviewed_at,
                 },
                 "evidence_class": "curated_knowledge_not_observed_environment",
-                "derived_from": [identity_id],
+                "derived_from": [cve_identity_id],
             })
         for asset_id in sorted(twin.assets):
             if asset_id in assessed_assets:
                 continue
-            identity_id = identity_claim_ids.get(asset_id)
-            if identity_id:
+            cve_identity_id = identity_claim_ids.get(asset_id)
+            if cve_identity_id:
                 add({
                     "claim_id": f"UNK:CVE:{asset_id}:NO_RECORD_MATCH",
                     "claim_class": "unknown",
@@ -941,7 +946,7 @@ def _build_assessment_claim_report(
                         "No curated CVE product row matched this declared identity. "
                         "This does not establish that the asset is free of vulnerabilities."
                     ),
-                    "derived_from": [identity_id],
+                    "derived_from": [cve_identity_id],
                 })
 
     if process_signals_file is None:
@@ -2799,80 +2804,142 @@ class Workspace:
             ),
         })
 
+    def _prepare_read_only_query(
+        self, scope_payload: Any, scope: ScopeContract, policy: dict[str, Any] | None,
+        kind: str, url: str, sql: str, credential_ref: str, dialect: str, tool: str,
+    ) -> tuple[str, str, dict[str, Any]] | None:
+        requires_network = kind == "http-get" or (kind == "sql" and dialect != "sqlite")
+        if requires_network and policy is None:
+            raise ScopeError(
+                "SCOPE_POLICY_REQUIRED", "no operator policy is installed "
+                "(var/policy/operator-scope.json); live network reads fail closed until the operator writes one through its CLI. No connection was made.",
+            )
+        if policy is None and scope.allowed_paths:
+            raise ScopeError(
+                "SCOPE_POLICY_REQUIRED", "extra filesystem roots (scope allowed_paths) require an operator policy; "
+                "workspace-relative paths need none. No byte was read outside the workspace.",
+            )
+        snapshot = None
+        if requires_network:
+            snapshot = self._authorize_network_query(
+                scope_payload, scope, policy, kind, url, sql, credential_ref, dialect, tool
+            )
+        return snapshot
+
+    def _http_read_binding(
+        self, scope: ScopeContract, url: str, credential_ref: str, tool: str
+    ) -> tuple[str, int, dict[str, Any]]:
+        parsed = urllib.parse.urlsplit(url.strip() if isinstance(url, str) else "")
+        if not isinstance(url, str) or not url.strip() or len(url) > 2048:
+            raise LiveReadError("LIVE_URL_INVALID", "url must be non-empty text of at most 2048 characters")
+        if parsed.scheme not in ("http", "https") or not parsed.hostname:
+            raise LiveReadError("LIVE_URL_INVALID", "url must be an http(s) URL with a host")
+        try:
+            port = parsed.port if parsed.port is not None else (443 if parsed.scheme == "https" else 80)
+        except ValueError:
+            raise LiveReadError("LIVE_URL_INVALID", "url carries an invalid port") from None
+        host = parsed.hostname.strip().casefold().rstrip(".")
+        self._ensure_query_target(scope, host, port, tool)
+        return host, port, {"url": url.strip(), "credential_ref": credential_ref}
+
+    def _sql_read_binding(
+        self, scope: ScopeContract, sql: str, credential_ref: str, dialect: str, tool: str
+    ) -> tuple[str, int, dict[str, Any], tuple[str, str, dict[str, Any]]]:
+        _live_sql_guard(sql)
+        if dialect not in ("postgres", "mysql"):
+            raise LiveReadError("LIVE_SQL_DIALECT_INVALID", "remote SQL dialect must be postgres or mysql")
+        snapshot = self._secret_resolver()(credential_ref)
+        kind_name, dsn, _meta = snapshot
+        if kind_name != "connection_string":
+            raise LiveReadError("LIVE_CREDENTIAL_KIND_INVALID", "a remote SQL read requires a connection_string credential")
+        host, port = _live_dsn_endpoint(dsn, default_port=3306 if dialect == "mysql" else 5432)
+        self._ensure_query_target(scope, host, port, tool)
+        return host, port, {"dialect": dialect, "sql": sql, "credential_ref": credential_ref}, snapshot
+
+    @staticmethod
+    def _ensure_query_target(scope: ScopeContract, host: str, port: int, tool: str) -> None:
+        if not scope.host_in_scope(host):
+            raise LiveReadError("SCOPE_TARGET_OUT_OF_SCOPE", "host is outside the scope; no connection was made", {"host": host})
+        if not scope.port_allowed(port):
+            raise LiveReadError("SCOPE_PORT_NOT_ALLOWED", "port is outside the scope; no connection was made", {"port": port})
+        ensure_active_check(scope, host, tool)
+
+    def _authorize_network_query(
+        self, scope_payload: Any, scope: ScopeContract, policy: dict[str, Any] | None,
+        kind: str, url: str, sql: str, credential_ref: str, dialect: str, tool: str,
+    ) -> tuple[str, str, dict[str, Any]] | None:
+        ensure_mode(scope, "read-only", tool)
+        self.require_tool_audit(tool, scope=scope)
+        scope_binding = dict(scope_payload)
+        scope_binding.pop("authorization_id", None)
+        if kind == "http-get":
+            host, port, request_binding = self._http_read_binding(scope, url, credential_ref, tool)
+            snapshot = None
+            operation, method = "http-get", "GET"
+        else:
+            host, port, request_binding, snapshot = self._sql_read_binding(
+                scope, sql, credential_ref, dialect, tool
+            )
+            operation, method = "sql-read", "SQL-READ"
+        authorization_id = scope_payload.get("authorization_id") if isinstance(scope_payload, dict) else None
+        if not isinstance(authorization_id, str) or not authorization_id:
+            raise AuthorizationError("AUTHORIZATION_REQUIRED", "a signed one-use authorization_id is required for live network reads")
+        expected = {
+            "policy_digest": _authorization_payload_digest(policy),
+            "scope_digest": _authorization_payload_digest(scope_binding),
+            "adapter": "network", "operation": operation, "target": host,
+            "port": port, "method": method,
+            "request_digest": _authorization_payload_digest(request_binding),
+        }
+        _verify_and_consume_authorization(self.root, authorization_id, expected)
+        return snapshot
+
+    def _execute_read_only_query(
+        self, scope: ScopeContract, kind: str, url: str, sql: str, path: str,
+        credential_ref: str, dialect: str,
+        snapshot: tuple[str, str, dict[str, Any]] | None,
+    ) -> dict[str, Any]:
+        if kind == "http-get":
+            return _live_http_get(scope, url, credential_ref, self._secret_resolver())
+        if kind == "sql":
+            resolver = self._secret_resolver()
+            if snapshot is not None:
+                snapshot_ref = credential_ref
+                def resolve_cached(ref: str) -> tuple[str, str, dict[str, Any]]:
+                    if ref == snapshot_ref:
+                        return snapshot
+                    return resolver(ref)
+                resolver = resolve_cached
+            return _live_sql_read(scope, dialect, sql, credential_ref, resolver, self.root, path=path)
+        if kind == "file":
+            return _live_read_path(scope, self.root, path)
+        raise ScopeError("QUERY_KIND_INVALID", "kind must be one of: http-get, sql, file")
+
     def operator_read_only_query(
-        self,
-        scope_payload: Any,
-        kind: str,
-        url: str = "",
-        sql: str = "",
-        path: str = "",
-        credential_ref: str = "",
-        dialect: str = "",
+        self, scope_payload: Any, kind: str, url: str = "", sql: str = "",
+        path: str = "", credential_ref: str = "", dialect: str = "",
     ) -> dict[str, Any]:
         tool = f"read_only_query({kind})" if isinstance(kind, str) else "read_only_query"
         scope: ScopeContract | None = None
         try:
-            # The operator policy gates every network-facing kind: without a
-            # locally written policy the call fails closed before any
-            # connection. Purely local kinds (file reads, sqlite) keep
-            # working and still get narrowed when a policy exists.
             policy = self._operator_policy()
-            requires_network = kind == "http-get" or (
-                kind == "sql" and dialect != "sqlite"
-            )
             scope = self._parse_scope(scope_payload, policy=policy)
-            if requires_network and policy is None:
-                raise ScopeError(
-                    "SCOPE_POLICY_REQUIRED",
-                    "no operator policy is installed "
-                    "(var/policy/operator-scope.json); live network reads "
-                    "fail closed until the operator writes one through its "
-                    "CLI. No connection was made.",
-                )
-            if policy is None and scope.allowed_paths:
-                # Without a policy the client could grant itself arbitrary
-                # extra filesystem roots; extra roots are a policy decision.
-                raise ScopeError(
-                    "SCOPE_POLICY_REQUIRED",
-                    "extra filesystem roots (scope allowed_paths) require an "
-                    "operator policy; workspace-relative paths need none. "
-                    "No byte was read outside the workspace.",
-                )
-            if requires_network:
-                self.require_tool_audit(tool, scope=scope)
-            if kind == "http-get":
-                result = _live_http_get(
-                    scope, url, credential_ref, self._secret_resolver()
-                )
-            elif kind == "sql":
-                result = _live_sql_read(
-                    scope, dialect, sql, credential_ref,
-                    self._secret_resolver(), self.root, path=path,
-                )
-            elif kind == "file":
-                result = _live_read_path(scope, self.root, path)
-            else:
-                raise ScopeError(
-                    "QUERY_KIND_INVALID",
-                    "kind must be one of: http-get, sql, file",
-                )
+            snapshot = self._prepare_read_only_query(
+                scope_payload, scope, policy, kind, url, sql, credential_ref, dialect, tool
+            )
+            result = self._execute_read_only_query(
+                scope, kind, url, sql, path, credential_ref, dialect, snapshot
+            )
         except ScopeError as exc:
             self.record_tool_audit(tool, scope=scope, outcome="error", error_code=exc.code)
             return _operator_error_envelope(exc.code, str(exc), exc.details)
-        except (LiveReadError, SecretStoreError) as exc:
-            self.record_tool_audit(
-                tool, scope=scope, outcome="error", error_code=exc.code
-            )
+        except (LiveReadError, SecretStoreError, AuthorizationError) as exc:
+            self.record_tool_audit(tool, scope=scope, outcome="error", error_code=exc.code)
             return _operator_error_envelope(exc.code, str(exc), getattr(exc, "details", {}))
         except Exception as exc:
             self.record_tool_audit(tool, scope=scope, outcome="error", error_code="LIVE_QUERY_FAILED")
             return _operator_error_envelope("LIVE_QUERY_FAILED", str(exc)[:300])
-        counter_value = (
-            result.get("size_bytes")
-            or result.get("row_count")
-            or result.get("entry_count")
-            or 0
-        )
+        counter_value = result.get("size_bytes") or result.get("row_count") or result.get("entry_count") or 0
         self.record_tool_audit(tool, scope=scope, counters={"returned_units": int(counter_value)})
         return self._bounded(redact_structure(result))
 
@@ -2885,8 +2952,11 @@ class Workspace:
             scope = self._parse_scope(scope_payload, policy=policy)
             if policy is None:
                 raise ScopeError("SCOPE_POLICY_REQUIRED", "HTTP HEAD requires a local operator policy; no connection was made")
+            if not isinstance(url, str) or not url.strip() or len(url) > 2048:
+                raise LiveReadError("LIVE_URL_INVALID", "url must be a non-empty string of at most 2048 characters")
+            url = url.strip()
             import urllib.parse
-            parsed = urllib.parse.urlsplit(url.strip() if isinstance(url, str) else "")
+            parsed = urllib.parse.urlsplit(url)
             if parsed.scheme not in ("http", "https") or not parsed.hostname:
                 raise LiveReadError("LIVE_URL_INVALID", "url must be an http(s) URL with a host")
             try:
@@ -2906,6 +2976,7 @@ class Workspace:
                 "scope_digest": _authorization_payload_digest(scope_binding),
                 "adapter": "network", "operation": "http-head", "target": host,
                 "port": port, "method": "HEAD",
+                "request_digest": _authorization_payload_digest({"url": url.strip()}),
             }
             self.require_tool_audit(tool, scope=scope)
             if not isinstance(authorization_id, str) or not authorization_id:
@@ -2921,6 +2992,37 @@ class Workspace:
         self.record_tool_audit(tool, scope=scope, counters={"http_status": result.get("http_status", 0), "body_read": False})
         return self._bounded(redact_structure(result))
 
+    def _reputation_authorizer(
+        self, scope_payload: Any, scope: ScopeContract, policy: dict[str, Any] | None,
+        tool: str,
+    ):
+        def authorize(request_url: str, host: str, port: int, sha256_hex: str) -> None:
+            authorization_id = scope_payload.get("authorization_id") if isinstance(scope_payload, dict) else None
+            if not isinstance(authorization_id, str) or not authorization_id:
+                raise AuthorizationError(
+                    "AUTHORIZATION_REQUIRED",
+                    "a signed one-use authorization_id is required for external reputation lookup",
+                )
+            scope_binding = dict(scope_payload)
+            scope_binding.pop("authorization_id", None)
+            expected = {
+                "policy_digest": _authorization_payload_digest(policy),
+                "scope_digest": _authorization_payload_digest(scope_binding),
+                "adapter": "network", "operation": "hash-reputation",
+                "target": host, "port": port, "method": "GET",
+                "request_digest": _authorization_payload_digest({"url": request_url, "sha256": sha256_hex}),
+            }
+            self.require_tool_audit(tool, scope=scope)
+            _verify_and_consume_authorization(self.root, authorization_id, expected)
+        return authorize
+
+    def _inspect_source_registry(self) -> dict[str, Any]:
+        try:
+            kb = KnowledgeBase.load(self.root / "knowledge")
+            return kb.source_registry or {}
+        except (OSError, ValueError):
+            return {}
+
     def operator_inspect_file(
         self, scope_payload: Any, path: str, allow_reputation_lookup: bool = False
     ) -> dict[str, Any]:
@@ -2930,61 +3032,39 @@ class Workspace:
             policy = self._operator_policy()
             scope = self._parse_scope(scope_payload, policy=policy)
             if not isinstance(allow_reputation_lookup, bool):
-                raise ScopeError(
-                    "SCOPE_INVALID", "allow_reputation_lookup must be a boolean"
-                )
+                raise ScopeError("SCOPE_INVALID", "allow_reputation_lookup must be a boolean")
             if allow_reputation_lookup and not scope.allows_mode("read-only"):
                 raise ScopeError(
                     "SCOPE_MODE_FORBIDDEN",
-                    "a reputation lookup is a network read and requires scope "
-                    "mode 'read-only'",
+                    "a reputation lookup is a network read and requires scope mode 'read-only'",
                 )
             if allow_reputation_lookup and policy is None:
                 raise ScopeError(
                     "SCOPE_POLICY_REQUIRED",
-                    "no operator policy is installed "
-                    "(var/policy/operator-scope.json); the reputation lookup "
-                    "is a network read and fails closed until the operator "
-                    "writes one through its CLI. No connection was made.",
+                    "no operator policy is installed (var/policy/operator-scope.json); the reputation lookup "
+                    "is a network read and fails closed until the operator writes one through its CLI. No connection was made.",
                 )
             if policy is None and scope.allowed_paths:
                 raise ScopeError(
                     "SCOPE_POLICY_REQUIRED",
-                    "extra filesystem roots (scope allowed_paths) require an "
-                    "operator policy; workspace-relative paths need none. "
-                    "No byte was read outside the workspace.",
+                    "extra filesystem roots (scope allowed_paths) require an operator policy; workspace-relative paths need none. No byte was read outside the workspace.",
                 )
-            # The reputation source registry is best-effort: a workspace
-            # without a knowledge tree still gets hash/type identification,
-            # with the reputation result reported as unknown.
-            source_registry: dict[str, Any] = {}
-            try:
-                kb = KnowledgeBase.load(self.root / "knowledge")
-                source_registry = kb.source_registry or {}
-            except (OSError, ValueError):
-                source_registry = {}
+            registry = self._inspect_source_registry()
+            authorizer = self._reputation_authorizer(scope_payload, scope, policy, tool)
             result = _inspect_file_payload(
-                scope, self.root, path, allow_reputation_lookup, source_registry
+                scope, self.root, path, allow_reputation_lookup, registry,
+                authorize_reputation_lookup=authorizer,
             )
         except ScopeError as exc:
             self.record_tool_audit(tool, scope=scope, outcome="error", error_code=exc.code)
             return _operator_error_envelope(exc.code, str(exc), exc.details)
-        except (LiveReadError, SecretStoreError) as exc:
-            self.record_tool_audit(
-                tool, scope=scope, outcome="error", error_code=exc.code
-            )
+        except (LiveReadError, SecretStoreError, AuthorizationError) as exc:
+            self.record_tool_audit(tool, scope=scope, outcome="error", error_code=exc.code)
             return _operator_error_envelope(exc.code, str(exc), getattr(exc, "details", {}))
         except Exception as exc:
-            self.record_tool_audit(tool, scope=scope, outcome="error", error_code="INSPECT_FAILED")
-            return _operator_error_envelope("INSPECT_FAILED", str(exc)[:300])
-        reputation_status = str(result.get("reputation", {}).get("status", "unknown"))
-        self.record_tool_audit(
-            tool, scope=scope,
-            counters={
-                "reputation_status": reputation_status[:64],
-                "sha256_recorded": True,
-            },
-        )
+            self.record_tool_audit(tool, scope=scope, outcome="error", error_code="FILE_INSPECT_FAILED")
+            return _operator_error_envelope("FILE_INSPECT_FAILED", str(exc)[:300])
+        self.record_tool_audit(tool, scope=scope, counters={"size_bytes": result.get("size_bytes", 0)})
         return self._bounded(redact_structure(result))
 
     def operator_plan_workflow(self, workflow_id: str, scope_payload: Any) -> dict[str, Any]:
@@ -3044,12 +3124,15 @@ class Workspace:
                 "transport": "tcp-connect",
             }
             _verify_and_consume_authorization(self.root, approval_id, expected_authorization)
+            self._operator_workflow.claim(workflow_id, candidate_id)
             execution_scope = dict(scope_payload)
             execution_scope["targets"] = [candidate["target"]]
             execution_scope["allowed_ports"] = [candidate["port"]]
             execution_scope["active_check"] = True
             execution_scope["active_check_targets"] = [candidate["target"]]
-            result = self.operator_discover_endpoints(execution_scope)
+            result = self.operator_discover_endpoints(
+                execution_scope, _workflow_token=_APPROVED_DISCOVERY_TOKEN
+            )
             if result.get("status") == "ok":
                 self._operator_workflow.complete(workflow_id, candidate_id)
             return result
@@ -3219,10 +3302,17 @@ class Workspace:
             self.record_tool_audit(tool, scope=scope, outcome="error", error_code="ANDROID_EXECUTION_FAILED")
             return _operator_error_envelope("ANDROID_EXECUTION_FAILED", str(exc)[:300])
 
-    def operator_discover_endpoints(self, scope_payload: Any) -> dict[str, Any]:
+    def operator_discover_endpoints(
+        self, scope_payload: Any, *, _workflow_token: object | None = None
+    ) -> dict[str, Any]:
         tool = "discover_endpoints"
         scope: ScopeContract | None = None
         try:
+            if _workflow_token is not _APPROVED_DISCOVERY_TOKEN:
+                raise AuthorizationError(
+                    "SIGNED_WORKFLOW_REQUIRED",
+                    "live endpoint discovery requires a signed authorization and single-use workflow approval; no connection was made",
+                )
             policy = self._operator_policy()
             scope = self._parse_scope(scope_payload, policy=policy)
             if policy is None:
@@ -3233,7 +3323,7 @@ class Workspace:
             self.require_tool_audit(tool, scope=scope)
             result = _discover_endpoints(scope)
             result["security_assessment"] = _assess_tcp_discovery(result)
-        except (ScopeError, DiscoveryError) as exc:
+        except (ScopeError, DiscoveryError, AuthorizationError) as exc:
             self.record_tool_audit(tool, scope=scope, outcome="error", error_code=exc.code)
             return _operator_error_envelope(exc.code, str(exc), getattr(exc, "details", {}))
         except Exception as exc:
@@ -3339,7 +3429,7 @@ class Workspace:
         evidence_format: Literal[
             "asset-inventory-json", "suricata-eve", "zeek-json",
             "syslog-text", "windows-evtx-json", "database-dump-sql",
-            "database-select-export",
+            "database-select-export", "nmap-xml",
         ] = "asset-inventory-json",
         max_claims: int = 200,
         claim_class: Literal[
@@ -3733,7 +3823,7 @@ def create_server(workspace: Workspace):
         evidence_format: Literal[
             "asset-inventory-json", "suricata-eve", "zeek-json",
             "syslog-text", "windows-evtx-json", "database-dump-sql",
-            "database-select-export",
+            "database-select-export", "nmap-xml",
         ] = "asset-inventory-json",
         max_claims: int = 200,
         claim_class: Literal[
@@ -3932,8 +4022,10 @@ def create_server(workspace: Workspace):
         ceilings, authorized path roots). A missing or invalid scope returns a
         typed error and no work happens; model text can never widen it. In
         OT/ICS-, medical- or vehicle-like scopes every live operation needs an
-        explicit active_check with the exact target list. http-get: GET only,
-        redirects are refused when they leave the scope. sql: exactly one
+        explicit active_check with the exact target list. Remote HTTP GET and
+        server SQL additionally require a short-lived signed authorization_id
+        in scope, bound to the exact endpoint and request; local file/SQLite
+        reads do not. http-get: GET only; redirects are refused. sql: exactly one
         SELECT/SHOW statement; write statements are rejected before any
         connection. file: one file or single-level directory listing inside
         the workspace or an authorized root; no delete, no truncate, no
@@ -3959,7 +4051,9 @@ def create_server(workspace: Workspace):
 
         The file is never executed, rendered or downloaded. A hash-reputation
         lookup runs only when the operator allowed it for this call, the scope
-        permits network reads and a hash-reputation source is registered;
+        permits network reads, a hash-reputation source is registered, and a
+        short-lived signed authorization_id in scope binds that exact digest
+        request;
         otherwise the reputation result is unknown, which is never a clean
         verdict.
         """
@@ -3967,15 +4061,13 @@ def create_server(workspace: Workspace):
 
     @server.tool()
     def discover_endpoints(scope: dict[str, Any]) -> dict[str, Any]:
-        """Perform approved bounded TCP checks and return normalized exposure observations.
+        """Legacy direct endpoint tool, fail-closed; use signed workflow execution.
 
-        This sends no payload, reads no banners, performs no route discovery and
-        never expands beyond the declared policy and call scope. Results are
-        open, closed or timeout; every target requires explicit active_check approval.
-        The multi-target workflow additionally consumes a matching signed
-        authorization once before it performs a connection.
-        The attached security_assessment reports reachable ports as informational
-        observations. It does not identify services or confirm vulnerabilities.
+        Direct calls never contact a target. Live bounded TCP checks are available
+        only through plan_operator_workflow, decide_operator_workflow and
+        execute_approved_operator_workflow with an exact, short-lived signed
+        authorization. That path sends no payload or banners and reports only
+        normalized exposure observations; it does not confirm vulnerabilities.
         """
         return workspace.operator_discover_endpoints(scope)
 

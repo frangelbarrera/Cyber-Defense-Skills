@@ -3,6 +3,7 @@
 import json
 import re
 from pathlib import Path
+from typing import Any
 
 SOURCES = str(Path(__file__).resolve().parents[1] / "intelligence-corpus/normalized/andromeda-evolution/sources.jsonl")
 CLAIMS = str(Path(__file__).resolve().parents[1] / "intelligence-corpus/normalized/andromeda-evolution/claims.jsonl")
@@ -27,12 +28,12 @@ def main():
     print(f"=== SOURCES: {len(sources)} records ===")
     # license disposition distribution
     from collections import Counter
-    disp = Counter()
-    review_status = Counter()
+    disp = Counter[Any]()
+    review_status = Counter[Any]()
     spdx_present = 0
     publisher_vague = []
     publisher_missing = []
-    access_methods = Counter()
+    access_methods = Counter[Any]()
     for s in sources:
         lic = s.get("license") or {}
         d = lic.get("disposition")
@@ -103,9 +104,9 @@ def main():
     print("\n=== CLAIMS ===")
     claims = load_jsonl(CLAIMS)
     print(f"total claims: {len(claims)}")
-    cstates = Counter()
-    clicense = Counter()
-    Counter()
+    cstates = Counter[Any]()
+    clicense = Counter[Any]()
+    Counter[Any]()
     promoted_c = []
     for c in claims:
         cstates[c.get("review_state")] += 1

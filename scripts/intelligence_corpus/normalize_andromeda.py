@@ -362,7 +362,7 @@ def main() -> int:
         "snapshots": schema_validator("snapshot.schema.json"),
         "claims": schema_validator("claim.schema.json"),
     }
-    source_records.sort(key=lambda x: x["source_id"])
+    source_records.sort(key=lambda x: str(x["source_id"]))
     datasets.sort(key=lambda x: x["dataset_id"])
     snapshots.sort(key=lambda x: x["snapshot_id"])
     claims.sort(key=lambda x: x["claim_id"])

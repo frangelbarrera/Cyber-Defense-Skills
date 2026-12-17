@@ -99,7 +99,7 @@ with tempfile.TemporaryDirectory() as td:
     expect_fail("record_id 200-char overflow", lambda: reader.get_record("sources", "A" * 200))
     expect_fail("record_id empty", lambda: reader.get_record("sources", ""))
     expect_fail("record_id 129 chars (boundary)", lambda: reader.get_record("sources", "A" * 129))
-    expect_ok("record_id 128 chars (boundary)", lambda: reader.get_record("sources", "A" * 128)[:0] or "accepted-len")
+    expect_ok("record_id 128 chars (boundary)", lambda: reader.get_record("sources", "A" * 128))
     # 128 chars won't exist -> not found, but boundary should be accepted by validator
     # so we re-check with a 128-char id that exists:
     pack2 = make_pack(ws / "p2")

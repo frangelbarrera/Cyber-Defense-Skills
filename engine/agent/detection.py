@@ -16,6 +16,27 @@ _RULE_ID = re.compile(r"^[A-Za-z][A-Za-z0-9_.-]{0,63}$")
 _TECHNIQUE_ID = re.compile(r"^T[0-9]{4}(?:\.[0-9]{3})?$")
 
 
+def _rule_matches_event(rule: Mapping[str, Any], event: Mapping[str, Any]) -> bool:
+    return not (
+        ("signature" in rule and event.get("alert_signature") != rule["signature"])
+        or ("signature_id" in rule and event.get("alert_signature_id") != rule["signature_id"])
+        or ("protocol" in rule and event.get("protocol") != rule["protocol"])
+    )
+
+
+def _linked_endpoints(event: Mapping[str, Any], ip_to_assets: Mapping[str, list[str]]) -> tuple[list[dict[str, Any]], list[str]]:
+    endpoint_matches = []
+    linked_ids: set[str] = set()
+    for endpoint_name in ("source", "destination"):
+        endpoint = event.get(endpoint_name)
+        endpoint_assets = ip_to_assets.get(endpoint) if isinstance(endpoint, str) else None
+        linked_endpoint = sorted(asset_id for asset_id in endpoint_assets or [] if isinstance(asset_id, str))
+        if linked_endpoint:
+            endpoint_matches.append({"endpoint": endpoint_name, "ip": endpoint, "asset_ids": linked_endpoint})
+            linked_ids.update(linked_endpoint)
+    return endpoint_matches, sorted(linked_ids)
+
+
 def load_detection_rules(path: str | Path) -> list[dict[str, Any]]:
     """Load a bounded JSON rule file and validate its closed schema."""
     source = Path(path)
@@ -119,24 +140,10 @@ def correlate_alerts(
         matched = []
         asset_ids: set[str] = set()
         for line, event in alerts:
-            if "signature" in rule and event.get("alert_signature") != rule["signature"]:
-                continue
-            if "signature_id" in rule and event.get("alert_signature_id") != rule["signature_id"]:
-                continue
-            if "protocol" in rule and event.get("protocol") != rule["protocol"]:
+            if not _rule_matches_event(rule, event):
                 continue
             matched_alert_lines.add(line)
-            endpoint_matches = []
-            for endpoint_name in ("source", "destination"):
-                endpoint = event.get(endpoint_name)
-                linked_endpoint = sorted(ip_to_assets.get(endpoint, [])) if isinstance(endpoint, str) else []
-                if linked_endpoint:
-                    endpoint_matches.append({
-                        "endpoint": endpoint_name,
-                        "ip": endpoint,
-                        "asset_ids": linked_endpoint,
-                    })
-            linked = sorted({asset_id for item in endpoint_matches for asset_id in item["asset_ids"]})
+            endpoint_matches, linked = _linked_endpoints(event, ip_to_assets)
             asset_ids.update(linked)
             matched.append({
                 "line": line,

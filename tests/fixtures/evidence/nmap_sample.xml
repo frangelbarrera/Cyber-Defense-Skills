@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<nmaprun scanner="nmap" version="7.95">
+  <host starttime="1" endtime="2">
+    <status state="up" />
+    <address addr="192.0.2.10" addrtype="ipv4" />
+    <ports>
+      <port protocol="tcp" portid="443">
+        <state state="open" />
+        <service name="https" product="Example Server" version="1.2" conf="10">
+          <cpe>cpe:/a:example:server:1.2</cpe>
+        </service>
+      </port>
+    </ports>
+  </host>
+</nmaprun>

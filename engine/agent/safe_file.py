@@ -125,9 +125,11 @@ def lock_open_file(stream: BinaryIO, *, label: str) -> None:
     try:
         if os.name == "nt":
             import msvcrt
+            lock_function = "locking"
+            lock_mode = "LK_NBLCK"
 
             os.lseek(descriptor, 0, os.SEEK_SET)
-            msvcrt.locking(descriptor, msvcrt.LK_NBLCK, 1)
+            getattr(msvcrt, lock_function)(descriptor, getattr(msvcrt, lock_mode), 1)
         else:
             import fcntl
 

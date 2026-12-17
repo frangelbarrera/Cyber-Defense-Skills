@@ -14,7 +14,7 @@ import tempfile
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Iterator, cast
 from urllib.parse import urlsplit
 
 from knowledge.csaf import (
@@ -93,6 +93,8 @@ def _revision_identity(imported: dict[str, Any]) -> tuple[str, str, str]:
     ):
         if not isinstance(value, str) or not value.strip():
             raise CSAFImportError(f"{label} must be a non-empty string for revision storage")
+    namespace = cast(str, namespace)
+    version = cast(str, version)
     identity_bytes = _canonical_json([namespace, advisory_id])
     return _sha256(identity_bytes), namespace, version
 
@@ -486,7 +488,7 @@ def store_csaf_revision(
                 )
 
         record = json.loads(serialize_csaf_import(canonical_import))
-        record_metadata = {
+        record_metadata: dict[str, Any] = {
             "identity_sha256": identity_digest,
             "source_sha256": source_digest,
             "publisher_namespace": namespace,

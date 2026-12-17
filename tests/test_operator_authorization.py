@@ -5,6 +5,7 @@ import time
 
 import pytest
 
+from integrations import operator_authorization as authorization_module
 from integrations.operator_authorization import (
     AuthorizationError,
     create_approval,
@@ -39,6 +40,26 @@ def test_signed_approval_is_bound_and_single_use(tmp_path):
         verify_and_consume(tmp_path, token["approval_id"], _payload())
 
 
+def test_signed_approval_consumption_syncs_parent_and_marker_directories(tmp_path, monkeypatch):
+    initialize(tmp_path, "correct horse battery")
+    token = create_approval(
+        tmp_path, _payload(), "correct horse battery", "confirm", "confirm"
+    )
+    synced = []
+    real_sync = authorization_module._fsync_directory
+
+    def record_sync(path):
+        synced.append(path)
+        real_sync(path)
+
+    monkeypatch.setattr(authorization_module, "_fsync_directory", record_sync)
+    result = verify_and_consume(tmp_path, token["approval_id"], _payload())
+    consumed = tmp_path / "var" / "authorization" / "consumed"
+    assert result["status"] == "authorized"
+    assert consumed.parent in synced
+    assert consumed in synced
+
+
 def test_signed_approval_rejects_changed_binding(tmp_path):
     initialize(tmp_path, "correct horse battery")
     token = create_approval(
@@ -64,6 +85,21 @@ def test_signed_approval_rejects_wrong_phrase_and_expiry(tmp_path):
     path.write_text(json.dumps(document), encoding="utf-8")
     with pytest.raises(AuthorizationError, match="expired"):
         verify_and_consume(tmp_path, token["approval_id"], _payload())
+
+
+def test_signed_approval_is_expired_at_exact_expiry_second(tmp_path, monkeypatch):
+    initialize(tmp_path, "correct horse battery")
+    token = create_approval(
+        tmp_path, _payload(), "correct horse battery", "yes", "yes", lifetime_seconds=30
+    )
+    path = tmp_path / "var" / "authorization" / "approvals" / f"{token['approval_id']}.json"
+    document = json.loads(path.read_text(encoding="utf-8"))
+    monkeypatch.setattr(authorization_module.time, "time", lambda: document["expires_at"])
+
+    with pytest.raises(AuthorizationError) as error:
+        verify_and_consume(tmp_path, token["approval_id"], _payload())
+    assert error.value.code == "AUTH_APPROVAL_EXPIRED"
+    assert not (tmp_path / "var" / "authorization" / "consumed" / f"{token['approval_id']}.json").exists()
 
 
 @pytest.mark.parametrize("field", ["created_at", "expires_at"])

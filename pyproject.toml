@@ -21,13 +21,13 @@ classifiers = [
     "Topic :: Security",
 ]
 
-dependencies = ["PyYAML>=6.0"]
+dependencies = ["PyYAML>=6.0", "defusedxml>=0.7.1"]
 
 [project.optional-dependencies]
 # setuptools is part of the pinned CI closure already (requirements-ci.txt);
 # declaring it in dev lets the dev profile build the distribution offline
 # (`pip wheel --no-build-isolation`), which the reproducibility test relies on.
-dev = ["pytest>=7.4", "ruff>=0.4", "jsonschema>=4.22,<5", "setuptools>=68", "mypy>=1.10,<3", "pytest-cov>=5,<8", "types-PyYAML>=6.0", "defusedxml>=0.7.1"]
+dev = ["pytest>=7.4", "ruff>=0.4", "jsonschema>=4.22,<5", "setuptools>=68", "mypy>=1.10,<3", "pytest-cov>=5,<8", "types-PyYAML>=6.0"]
 mcp = ["mcp>=1.28,<2"]
 # The local encrypted credential store (integrations.operator_secrets) needs
 # the maintained cryptography package; without it the store fails closed

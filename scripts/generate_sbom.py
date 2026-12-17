@@ -57,8 +57,8 @@ def _installed_distributions() -> dict[str, metadata.Distribution]:
     """Index all visible distributions by canonical name (first one wins)."""
     index: dict[str, metadata.Distribution] = {}
     for dist in metadata.distributions():
-        name = dist.metadata.get("Name")
-        version = dist.metadata.get("Version")
+        name = dist.metadata["Name"] if "Name" in dist.metadata else None
+        version = dist.metadata["Version"] if "Version" in dist.metadata else None
         if not name or not version:
             continue
         key = _canonical(name)

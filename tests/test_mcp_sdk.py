@@ -88,6 +88,37 @@ def test_mcp_connector_registers_expected_platform_cve_and_registry_tools(tmp_pa
     }
 
 
+def test_direct_discovery_mcp_tool_fails_closed_and_exposes_no_internal_token(tmp_path, monkeypatch):
+    from integrations.mcp_server import Workspace, create_server
+
+    server = create_server(Workspace(tmp_path))
+    tools = {tool.name: tool for tool in asyncio.run(server.list_tools())}
+    schema = tools["discover_endpoints"].inputSchema
+    assert set(schema["properties"]) == {"scope"}
+    assert "_workflow_token" not in str(schema)
+    calls = []
+    monkeypatch.setattr(
+        "integrations.mcp_server._discover_endpoints",
+        lambda scope: calls.append(scope) or {"status": "ok"},
+    )
+
+    async def invoke():
+        return await server.call_tool(
+            "discover_endpoints",
+            {"scope": {
+                "scope_id": "sdk-test", "mode": "read-only",
+                "targets": ["127.0.0.1"], "allowed_ports": [443],
+                "max_seconds": 5, "max_concurrency": 1,
+                "active_check": True, "active_check_targets": ["127.0.0.1"],
+                "authorization_id": "injected-by-caller",
+            }},
+        )
+
+    _, result = asyncio.run(invoke())
+    assert result["error"]["code"] == "SIGNED_WORKFLOW_REQUIRED"
+    assert calls == []
+
+
 def test_mcp_security_assessment_capability_tool_is_descriptive_only(tmp_path):
     from integrations.mcp_server import Workspace, create_server
 
@@ -224,7 +255,7 @@ def test_mcp_ingest_evidence_tool_schema_is_bounded_and_read_only(tmp_path):
     assert properties["evidence_format"]["enum"] == [
         "asset-inventory-json", "suricata-eve", "zeek-json",
         "syslog-text", "windows-evtx-json", "database-dump-sql",
-        "database-select-export",
+        "database-select-export", "nmap-xml",
     ]
     assert properties["claim_class"]["enum"] == [
         "all", "observed", "matched", "inferred", "unknown"

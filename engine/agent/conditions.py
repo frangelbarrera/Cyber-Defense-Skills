@@ -95,16 +95,23 @@ def _evaluate_validated(condition: Mapping[str, Any], context: Mapping[str, Any]
         return (actual is not _MISSING) is condition.get("value", True)
     if actual is _MISSING:
         return False
+    return _evaluate_comparison(actual, op, expected)
+
+
+def _evaluate_comparison(actual: Any, op: str, expected: Any) -> bool:
     if op == "eq":
         return actual == expected
     if op == "ne":
         return actual != expected
     if op == "in":
+        if expected is None:
+            return False
         return actual in expected
     if op == "contains":
         return expected in actual if isinstance(actual, (str, list, tuple, set, frozenset, dict)) else False
     if op in {"gt", "gte", "lt", "lte"}:
-        if isinstance(actual, bool) or not isinstance(actual, (int, float)):
+        if (isinstance(actual, bool) or not isinstance(actual, (int, float))
+                or isinstance(expected, bool) or not isinstance(expected, (int, float))):
             return False
         return {
             "gt": actual > expected, "gte": actual >= expected,

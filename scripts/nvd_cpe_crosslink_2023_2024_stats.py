@@ -6,6 +6,7 @@ import collections
 import json
 import statistics
 from pathlib import Path
+from typing import Any
 
 EV = Path(__file__).resolve().parents[1] / "research/cti/ingestions"
 J23_24 = EV / "cisco_csaf_2023_2024_cpe_crosslink.jsonl"
@@ -28,8 +29,8 @@ def stats(recs, label):
     tpv = sum(r["third_party_cpes"] for r in recs)
     counts = [r["n_cpes"] for r in recs]
     [c for c in counts if c]
-    vendor = collections.Counter()
-    cisco_prod = collections.Counter()
+    vendor = collections.Counter[Any]()
+    cisco_prod = collections.Counter[Any]()
     for r in recs:
         for c in r["cpes"]:
             p = c.split(":")
@@ -37,7 +38,7 @@ def stats(recs, label):
                 vendor[p[3]] += 1
                 if p[3].lower() == "cisco":
                     cisco_prod[p[4]] += 1
-    buckets = collections.Counter()
+    buckets = collections.Counter[Any]()
     for c in counts:
         if c == 0:
             buckets["0 (no CPE)"] += 1

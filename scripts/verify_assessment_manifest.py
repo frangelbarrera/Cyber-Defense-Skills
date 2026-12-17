@@ -141,6 +141,9 @@ def main(argv: list[str] | None = None) -> int:
             audit = document["audit"]
             if not isinstance(audit, dict) or audit.get("log_file") != "audit-log.jsonl":
                 raise AssessmentManifestError("assessment report has an invalid audit log reference")
+            head_hash = audit.get("head_hash")
+            if not isinstance(head_hash, str):
+                raise AssessmentManifestError("assessment report audit head_hash must be a string")
             markdown_path = args.artifact.with_name("report.md")
             try:
                 verify_report_attestation(
@@ -148,7 +151,7 @@ def main(argv: list[str] | None = None) -> int:
                     raw,
                     args.artifact.name,
                     markdown_path,
-                    audit.get("head_hash"),
+                    head_hash,
                 )
             except (OSError, ValueError, TypeError) as exc:
                 raise AssessmentManifestError(

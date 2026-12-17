@@ -16,7 +16,7 @@ from engine.agent.scenario import ScenarioError, load_scenario
 from engine.assessment_manifest import fingerprint_inputs
 from engine.execution.audit import AuditLog, verify_audit_log
 from engine.execution.net_guard import NetworkEgressBlocked, network_guard
-from engine.execution.safety import SafetyGate, SafetyViolation
+from engine.execution.safety import Action, ActionType, SafetyGate, SafetyViolation
 from engine.kb import KBError, KnowledgeBase
 from engine.labcheck import LabCheckError, render_lab_check_markdown, run_lab_check
 from engine.orchestrator.agent import FAIL_ON_CHOICES, Orchestrator
@@ -100,8 +100,8 @@ def cmd_knowledge(args):
         for item in sorted(kb.techniques.values(), key=lambda x: x.id):
             print(f"{item.id} {item.name}")
     if args.list_malware:
-        for item in sorted(kb.malware_profiles.values(), key=lambda x: x.id):
-            print(f"{item.id} {item.name}")
+        for profile in sorted(kb.malware_profiles.values(), key=lambda x: x.id):
+            print(f"{profile.id} {profile.name}")
     return 0
 
 
@@ -162,13 +162,14 @@ def cmd_lab_check(args):
 
 
 def cmd_safety_check(args):
-    from engine.execution.safety import Action, ActionType
     twin = load_twin(Path(__file__).resolve().parent.parent / "twin/labs/minimal_lab.yaml")
     gate = SafetyGate(twin, max_actions_total=10)
     gate.validate(Action(ActionType.READ_TWIN_STATE, "self-test", {}),
                   target_twin_id=twin.meta.id)
+    invalid_action = Action(ActionType.READ_TWIN_STATE, "must fail", {})
+    object.__setattr__(invalid_action, "type", "deploy_exploit")
     try:
-        gate.validate(Action("deploy_exploit", "must fail", {}), target_twin_id=twin.meta.id)
+        gate.validate(invalid_action, target_twin_id=twin.meta.id)
     except SafetyViolation:
         pass
     else:

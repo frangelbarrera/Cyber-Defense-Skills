@@ -228,7 +228,7 @@ def run_lab_check(
         label = next(
             (m.event for m in entry.lab_event_map if ev.function_code in m.function_codes),
             behavior,
-        )
+        ) if entry is not None else behavior
         existing = by_behavior.get(behavior)
         if existing is None:
             by_behavior[behavior] = BehaviorCount(
@@ -253,8 +253,8 @@ def run_lab_check(
     detections: list[PredictedDetection] = []
     misses: list[str] = []
     validated: list[str] = []
-    for behavior in by_behavior.values():
-        for tech_id in behavior.techniques:
+    for behavior_count in by_behavior.values():
+        for tech_id in behavior_count.techniques:
             technique = kb.technique(tech_id)
             if technique is None:
                 continue
@@ -271,7 +271,7 @@ def run_lab_check(
             ]
             detection = PredictedDetection(
                 technique_id=tech_id,
-                behavior=behavior.behavior,
+                behavior=behavior_count.behavior,
                 assets=tuple(dict.fromkeys(assets)),
                 outcomes=tuple(outcomes),
             )
@@ -279,14 +279,14 @@ def run_lab_check(
             for outcome in outcomes:
                 if outcome.detected:
                     validated.append(
-                        f"{tech_id} ({behavior.behavior}) on {outcome.asset_id} "
+                        f"{tech_id} ({behavior_count.behavior}) on {outcome.asset_id} "
                         f"[{outcome.zone_id}]: sensor {', '.join(outcome.detected_by)} "
                         f"declared - this lab traffic was covered by the model's "
                         f"prediction; confirm your sensor actually logged it"
                     )
                 else:
                     misses.append(
-                        f"{tech_id} ({behavior.behavior}) on {outcome.asset_id} "
+                        f"{tech_id} ({behavior_count.behavior}) on {outcome.asset_id} "
                         f"[{outcome.zone_id}]: behavior WAS exercised in the lab but "
                         f"zone lacks {', '.join(outcome.missing_sensors)} - this "
                         f"detection would have been MISSED"

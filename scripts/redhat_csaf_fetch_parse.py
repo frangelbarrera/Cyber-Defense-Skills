@@ -10,6 +10,7 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from typing import Any
 
 _MAX_DOWNLOAD_BYTES = 256 * 1024 * 1024  # bounded download guard (bytes)
 
@@ -94,9 +95,9 @@ n_with_cve = 0
 all_cves = set()
 total_cpe_mentions = 0
 cpe_set = set()
-cpe_vendor_freq = collections.Counter()
-cat_freq = collections.Counter()
-sev_freq = collections.Counter()
+cpe_vendor_freq = collections.Counter[Any]()
+cat_freq = collections.Counter[Any]()
+sev_freq = collections.Counter[Any]()
 for fn in rhsas:
     pf = SCRATCH / fn
     if not pf.exists() or pf.stat().st_size < 50:

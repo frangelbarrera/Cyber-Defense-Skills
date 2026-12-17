@@ -576,6 +576,8 @@ class Service:
         if not isinstance(protocol, str) or not protocol.strip():
             raise TwinValidationError(f"{context}.protocol: must be a non-empty string")
         port = _validated_port(_require(data, "port", context), f"{context}.port")
+        if port is None:
+            raise TwinValidationError(f"{context}.port: must be an integer from 1 through 65535")
         auth = data.get("auth", "unknown")
         direction = data.get("direction", "listens")
         if not isinstance(auth, str):

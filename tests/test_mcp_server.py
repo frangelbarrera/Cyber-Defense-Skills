@@ -714,12 +714,13 @@ def test_evidence_capability_registry_is_descriptive_and_matches_registered_form
     } == {
         "asset-inventory-json", "suricata-eve", "zeek-json",
         "syslog-text", "windows-evtx-json", "database-dump-sql",
-        "database-select-export",
+        "database-select-export", "nmap-xml",
     }
 
     for name in (
         "asset-inventory-json", "suricata-eve", "zeek-json", "syslog-text",
         "windows-evtx-json", "database-dump-sql", "database-select-export",
+        "nmap-xml",
     ):
         execution = by_format[name]["execution"]
         assert execution["offline_only"] is True
@@ -1150,6 +1151,16 @@ def test_mcp_ingest_evidence_file_supports_flow_exports():
     assert result["status"] == "ingested"
     assert result["provenance"]["workspace_relative_path"] == EVE_FLOW_FIXTURE
     assert result["counts"]["observed"] == 4
+
+
+def test_mcp_ingest_evidence_file_supports_nmap_xml_offline_import():
+    fixture = "tests/fixtures/evidence/nmap_sample.xml"
+    result = Workspace(ROOT).ingest_evidence_file(fixture, "nmap-xml")
+    assert result["status"] == "ingested"
+    assert result["provenance"]["workspace_relative_path"] == fixture
+    assert result["counts"]["observed"] == 2
+    assert result["claims"]["matched"] == []
+    assert result["claims"]["unknown"][0]["status"] == "not_assessed"
 
 
 def test_mcp_ingest_evidence_file_rejects_paths_outside_workspace(tmp_path):

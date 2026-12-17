@@ -153,6 +153,8 @@ class AuditLog:
             )
         line = encoded + b"\n"
 
+        if self._fh is None:
+            raise ValueError("audit log is not open")
         _verify_open_file_path(self.path, self._fh)
         current_size = os.fstat(self._fh.fileno()).st_size
         if current_size != self._log_bytes:
@@ -171,7 +173,7 @@ class AuditLog:
 
         self._log_bytes = expected_size
         self._seq += 1
-        self._prev_hash = record["hash"]
+        self._prev_hash = str(record["hash"])
         return self._prev_hash
 
     @property

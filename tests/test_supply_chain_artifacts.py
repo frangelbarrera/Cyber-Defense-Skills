@@ -17,18 +17,23 @@ before it can weaken CI.
 """
 from __future__ import annotations
 
+import base64
+import csv
 import hashlib
 import importlib.util
+import io
 import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import zipfile
 from importlib import metadata
 from pathlib import Path
 
+import defusedxml
 import pytest
 import yaml
 
@@ -300,6 +305,209 @@ def test_check_wheel_fails_closed_on_missing_declared_module(tmp_path):
     assert "engine/agent/runtime.py" in proc.stderr
 
 
+def _load_wheel_checker():
+    spec = importlib.util.spec_from_file_location(
+        "check_wheel_under_test", REPO_ROOT / "scripts" / "check_wheel.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.mark.parametrize(
+    "members, message",
+    [
+        (["engine/__init__.py", "engine/__init__.py"], "duplicate ZIP member"),
+        (["engine/../outside.py"], "unsafe ZIP member path"),
+        (["/engine/absolute.py"], "unsafe ZIP member path"),
+        (["C:/engine/drive.py"], "unsafe ZIP member path"),
+        (["engine/./module.py"], "unsafe ZIP member path"),
+        (["engine//module.py"], "unsafe ZIP member path"),
+        ([r"engine\\backslash.py"], "unsafe ZIP member path"),
+        (["engine/module.py:payload"], "non-portable ZIP path component"),
+        (["engine/CON"], "non-portable ZIP path component"),
+        (["engine/NUL.txt"], "non-portable ZIP path component"),
+        (["engine/trailing."], "non-portable ZIP path component"),
+        (["engine/trailing "], "non-portable ZIP path component"),
+        (["engine/Module.py", "engine/module.py"], "case-insensitive ZIP path collision"),
+        (["Engine/one.py", "engine/two.py"], "case-insensitive ZIP path collision"),
+        (["engine", "engine/module.py"], "file used as a directory"),
+        (["engine/", "engine"], "conflicting file/directory"),
+    ],
+)
+def test_check_wheel_rejects_ambiguous_or_unsafe_zip_members(tmp_path, members, message):
+    checker = _load_wheel_checker()
+    wheel = tmp_path / "adversarial.whl"
+    with zipfile.ZipFile(wheel, "w") as archive:
+        for member in members:
+            archive.writestr(member, "")
+    with pytest.raises(ValueError, match=message):
+        checker.check_wheel(wheel)
+
+
+def test_check_wheel_rejects_symlink_members(tmp_path):
+    checker = _load_wheel_checker()
+    wheel = tmp_path / "symlink.whl"
+    link = zipfile.ZipInfo("engine/agent/runtime.py")
+    link.create_system = 3
+    link.external_attr = (stat.S_IFLNK | 0o777) << 16
+    with zipfile.ZipFile(wheel, "w") as archive:
+        archive.writestr(link, "../../outside.py")
+    with pytest.raises(ValueError, match="non-regular ZIP member"):
+        checker.check_wheel(wheel)
+
+
+def test_wheel_record_rejects_tampered_member_hash(tmp_path):
+    checker = _load_wheel_checker()
+    wheel = tmp_path / "integrity.whl"
+    metadata = "demo-1.0.dist-info/METADATA"
+    record = "demo-1.0.dist-info/RECORD"
+    payload = "demo/module.py"
+    members = {metadata: b"Name: demo\n", payload: b"print('safe')\n"}
+    rows = []
+    for name, data in members.items():
+        digest = base64.urlsafe_b64encode(hashlib.sha256(data).digest()).decode("ascii").rstrip("=")
+        rows.append((name, f"sha256={digest}", str(len(data))))
+    rows.append((record, "", ""))
+    buffer = io.StringIO(newline="")
+    csv.writer(buffer, lineterminator="\n").writerows(rows)
+    members[record] = buffer.getvalue().encode("utf-8")
+    members[payload] = b"print('tampered')\n"
+    with zipfile.ZipFile(wheel, "w") as archive:
+        for name, data in members.items():
+            archive.writestr(name, data)
+    with zipfile.ZipFile(wheel) as archive, pytest.raises(ValueError, match="RECORD hash or size mismatch"):
+        checker._validate_record(archive, list(archive.namelist()), metadata)
+
+
+def test_wheel_record_allows_explicit_unrecorded_directory_entries(tmp_path):
+    checker = _load_wheel_checker()
+    wheel = tmp_path / "directory-entry.whl"
+    metadata = "demo-1.0.dist-info/METADATA"
+    record = "demo-1.0.dist-info/RECORD"
+    payload = "demo/module.py"
+    members = {metadata: b"Name: demo\n", payload: b"print('ok')\n"}
+    rows = []
+    for name, data in members.items():
+        digest = base64.urlsafe_b64encode(hashlib.sha256(data).digest()).decode("ascii").rstrip("=")
+        rows.append((name, f"sha256={digest}", str(len(data))))
+    rows.append((record, "", ""))
+    buffer = io.StringIO(newline="")
+    csv.writer(buffer, lineterminator="\n").writerows(rows)
+    members[record] = buffer.getvalue().encode("utf-8")
+    with zipfile.ZipFile(wheel, "w") as archive:
+        archive.writestr("demo/", "")
+        for name, data in members.items():
+            archive.writestr(name, data)
+    with zipfile.ZipFile(wheel) as archive:
+        names = checker._validated_names(archive)
+        checker._validate_record(archive, names, metadata)
+
+
+def test_wheel_checker_limits_physical_size_and_member_count(tmp_path, monkeypatch):
+    checker = _load_wheel_checker()
+    wheel = tmp_path / "limited.whl"
+    with zipfile.ZipFile(wheel, "w") as archive:
+        archive.writestr("a", "a")
+        archive.writestr("b", "b")
+    monkeypatch.setattr(checker, "_MAX_ZIP_MEMBERS", 1)
+    with zipfile.ZipFile(wheel) as archive, pytest.raises(ValueError, match="more than 1 ZIP members"):
+        checker._validated_names(archive)
+    monkeypatch.setattr(checker, "_MAX_ZIP_MEMBERS", 100_000)
+    monkeypatch.setattr(checker, "_MAX_ARCHIVE_BYTES", 1)
+    with pytest.raises(ValueError, match="regular file"):
+        checker.check_wheel(wheel)
+
+
+def test_wheel_checker_rejects_zip_symlink_as_input(tmp_path):
+    checker = _load_wheel_checker()
+    actual = tmp_path / "actual.whl"
+    actual.write_bytes(b"not a wheel")
+    link = tmp_path / "linked.whl"
+    link.symlink_to(actual)
+    with pytest.raises(ValueError, match="regular file"):
+        checker.check_wheel(link)
+
+
+def test_wheel_checker_handles_invalid_utf8_member_name_without_traceback(tmp_path, capsys):
+    checker = _load_wheel_checker()
+    wheel = tmp_path / "invalid-name.whl"
+    with zipfile.ZipFile(wheel, "w") as archive:
+        archive.writestr("a", "payload")
+    raw = bytearray(wheel.read_bytes())
+    local = raw.index(b"PK\x03\x04")
+    local_name_length = int.from_bytes(raw[local + 26:local + 28], "little")
+    raw[local + 7] |= 0x08
+    raw[local + 30:local + 30 + local_name_length] = b"\xff"
+    central = raw.index(b"PK\x01\x02")
+    central_name_length = int.from_bytes(raw[central + 28:central + 30], "little")
+    raw[central + 9] |= 0x08
+    raw[central + 46:central + 46 + central_name_length] = b"\xff"
+    wheel.write_bytes(raw)
+    assert checker.main(["--wheel", str(wheel)]) == 1
+    assert "FAIL invalid-name.whl: invalid wheel" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("metadata_paths", [[], ["a.dist-info/METADATA", "b.dist-info/METADATA"]])
+def test_missing_dependencies_requires_exactly_one_metadata_file(tmp_path, metadata_paths):
+    checker = _load_wheel_checker()
+    wheel = tmp_path / "metadata-invalid.whl"
+    with zipfile.ZipFile(wheel, "w") as archive:
+        for path in metadata_paths:
+            archive.writestr(path, "")
+    with pytest.raises(ValueError, match="exactly one .dist-info/METADATA"):
+        checker.missing_dependencies(wheel)
+
+
+@pytest.mark.parametrize(
+    "wheel_name, metadata_path, message",
+    [
+        ("hack_the_mirror-0.3.0-py3-none-any.whl", "nested/hack_the_mirror-0.3.0.dist-info/METADATA", "top level"),
+        ("other-0.3.0-py3-none-any.whl", "hack_the_mirror-0.3.0.dist-info/METADATA", "does not match"),
+    ],
+)
+def test_wheel_metadata_must_be_root_level_and_match_filename(
+    tmp_path, wheel_name, metadata_path, message
+):
+    checker = _load_wheel_checker()
+    wheel = tmp_path / wheel_name
+    names = [metadata_path]
+    with pytest.raises(ValueError, match=message):
+        checker._wheel_metadata_path(wheel, names)
+
+
+def test_wheel_metadata_requires_wheel_and_record_files(tmp_path):
+    checker = _load_wheel_checker()
+    wheel = tmp_path / "hack_the_mirror-0.3.0-py3-none-any.whl"
+    metadata = "hack_the_mirror-0.3.0.dist-info/METADATA"
+    with pytest.raises(ValueError, match="required dist-info files"):
+        checker._wheel_metadata_path(wheel, [metadata])
+
+
+def test_wheel_metadata_accepts_optional_build_tag(tmp_path):
+    checker = _load_wheel_checker()
+    wheel = tmp_path / "hack_the_mirror-0.3.0-1local_build-py3-none-any.whl"
+    dist_info = "hack_the_mirror-0.3.0.dist-info"
+    names = [f"{dist_info}/{member}" for member in ("METADATA", "WHEEL", "RECORD")]
+    assert checker._wheel_metadata_path(wheel, names) == f"{dist_info}/METADATA"
+
+
+@pytest.mark.parametrize(
+    "wheel_name, metadata_name, message",
+    [
+        ("hack_the_mirror-0.3.0-local-py3-none-any.whl", "hack_the_mirror-0.3.0.dist-info/METADATA", "build tag"),
+        ("hack_the_mirror-0.3.0-1local-py3-none-any.whl", "hack_the_mirror-0.2.9.dist-info/METADATA", "does not match"),
+        ("hack_the_mirror-0.3.0-py3$-none-any.whl", "hack_the_mirror-0.3.0.dist-info/METADATA", "tags are invalid"),
+        ("hack_the_mirror-0.3$-py3-none-any.whl", "hack_the_mirror-0.3$.dist-info/METADATA", "version component is invalid"),
+    ],
+)
+def test_wheel_metadata_rejects_invalid_build_tag_or_mismatched_version(
+    tmp_path, wheel_name, metadata_name, message
+):
+    checker = _load_wheel_checker()
+    with pytest.raises(ValueError, match=message):
+        checker._wheel_metadata_path(tmp_path / wheel_name, [metadata_name])
+
+
 def _declared_runtime_dependencies() -> list[str]:
     """Parse ``[project] dependencies`` out of pyproject.toml (text-based)."""
     text = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
@@ -356,6 +564,33 @@ def _provision_pyyaml_into_venv(venv_dir: Path) -> None:
                         ignore=shutil.ignore_patterns("__pycache__"))
 
 
+def _provision_defusedxml_into_venv(venv_dir: Path) -> None:
+    """Copy the installed defusedxml package and metadata into a clean venv."""
+    pkg_dir = Path(defusedxml.__file__).resolve().parent
+    distribution = metadata.distribution("defusedxml")
+    metadata_files = [
+        entry for entry in (distribution.files or [])
+        if entry.name == "METADATA" and entry.parent.name.lower().endswith(".dist-info")
+    ]
+    assert len(metadata_files) == 1, "defusedxml distribution must own exactly one METADATA file"
+    dist_info = Path(distribution.locate_file(metadata_files[0])).resolve().parent
+    owned_package = Path(distribution.locate_file("defusedxml")).resolve()
+    assert owned_package == pkg_dir and dist_info.is_dir(), (
+        f"defusedxml distribution metadata does not match imported package {pkg_dir}; "
+        "the clean-venv wheel smoke needs its runtime dependency provisioned offline"
+    )
+    proc = subprocess.run(  # noqa: S603  controlled subprocess.run([venv_py/python, '-m', pip/build, ...]) in the supply-chain reproducibility tests; no shell, argv is fixed by the test
+        [str(venv_dir / "bin" / "python"), "-c",
+         "import sysconfig; print(sysconfig.get_paths()['purelib'])"],
+        capture_output=True, text=True, check=True,
+    )
+    purelib = Path(proc.stdout.strip())
+    shutil.copytree(pkg_dir, purelib / pkg_dir.name,
+                   ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(dist_info, purelib / dist_info.name,
+                    ignore=shutil.ignore_patterns("__pycache__"))
+
+
 def test_built_wheel_passes_derived_check_and_installs(tmp_path):
     """#93: close the wheel blind spot end to end.
 
@@ -363,9 +598,9 @@ def test_built_wheel_passes_derived_check_and_installs(tmp_path):
     gate (``scripts.check_wheel.py``, the same command ci.yml runs, which now
     also fails closed when a declared runtime dependency is missing from the
     wheel METADATA) and (2) installed into a fresh venv together with its
-    single runtime dependency (PyYAML), provisioned offline by copying the
-    exact distribution the interpreter running this suite imports - located
-    from ``yaml.__file__``, never guessed from ``site.getsitepackages()``,
+    runtime dependencies (PyYAML and defusedxml), provisioned offline by
+    copying the exact distributions the interpreter running this suite imports - located
+    from their module files, never guessed from ``site.getsitepackages()``,
     whose layout guessing broke the smoke on interpreters that keep their
     dependencies in user-site/venv/conda layouts. Inside the venv every
     ``[project.scripts]`` entry point must import **from the installed
@@ -423,12 +658,12 @@ def test_built_wheel_passes_derived_check_and_installs(tmp_path):
          "--no-input", str(wheel)],
         check=True, cwd=tmp_path, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
     )
-    # The single runtime dependency (PyYAML) is installed into the venv from
-    # the exact distribution this suite imports, so the smoke stays offline
-    # while the clean venv genuinely carries the dependency.
+    # Runtime dependencies are installed into the venv from the exact
+    # distributions this suite imports, so the smoke stays offline while the
+    # clean venv genuinely carries every package dependency.
     _provision_pyyaml_into_venv(venv_dir)
-    # Dependency closure inside the clean venv must be consistent: the wheel
-    # requires PyYAML and PyYAML must be installed there.
+    _provision_defusedxml_into_venv(venv_dir)
+    # Dependency closure inside the clean venv must be consistent.
     proc = subprocess.run([venv_py, "-m", "pip", "check"], cwd=tmp_path,  # noqa: S603  controlled subprocess.run([venv_py/python, '-m', pip/build, ...]) in the supply-chain reproducibility tests; no shell, argv is fixed by the test
                           capture_output=True, text=True)
     assert proc.returncode == 0, (
@@ -490,17 +725,29 @@ def test_check_wheel_fails_closed_on_missing_declared_dependency(tmp_path):
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
     )
     wheel = next(iter(wheel_dir.glob("hack_the_mirror-*.whl")))
-    tampered = tmp_path / "tampered.whl"
+    tampered = tmp_path / wheel.name
+    with zipfile.ZipFile(wheel) as src:
+        members = {item.filename: src.read(item.filename) for item in src.infolist()}
+        record_name = next(name for name in members if name.endswith(".dist-info/RECORD"))
+        metadata_name = next(name for name in members if name.endswith(".dist-info/METADATA"))
+    stripped = "\n".join(
+        line for line in members[metadata_name].decode("utf-8").splitlines()
+        if not line.startswith("Requires-Dist:")
+    )
+    members[metadata_name] = stripped.encode("utf-8")
+    rows = []
+    for name, data in members.items():
+        if name == record_name:
+            continue
+        digest = base64.urlsafe_b64encode(hashlib.sha256(data).digest()).decode("ascii").rstrip("=")
+        rows.append((name, f"sha256={digest}", str(len(data))))
+    rows.append((record_name, "", ""))
+    record_buffer = io.StringIO(newline="")
+    csv.writer(record_buffer, lineterminator="\n").writerows(rows)
+    members[record_name] = record_buffer.getvalue().encode("utf-8")
     with zipfile.ZipFile(wheel) as src, zipfile.ZipFile(tampered, "w") as dst:
         for item in src.infolist():
-            data = src.read(item.filename)
-            if item.filename.endswith(".dist-info/METADATA"):
-                stripped = "\n".join(
-                    line for line in data.decode("utf-8").splitlines()
-                    if not line.startswith("Requires-Dist:")
-                )
-                data = stripped.encode("utf-8")
-            dst.writestr(item, data)
+            dst.writestr(item, members[item.filename])
     proc = subprocess.run(  # noqa: S603  controlled subprocess.run([venv_py/python, '-m', pip/build, ...]) in the supply-chain reproducibility tests; no shell, argv is fixed by the test
         [sys.executable, "-m", "scripts.check_wheel", "--wheel", str(tampered)],
         cwd=REPO_ROOT, capture_output=True, text=True,

@@ -411,7 +411,7 @@ class Orchestrator:
             ctx.paths = analyze_paths(self.twin)
         elif step.phase == "techniques":
             tech_id = step.detail.get("technique")
-            technique = self.kb.technique(tech_id)
+            technique = self.kb.technique(tech_id) if isinstance(tech_id, str) else None
             if technique is not None:
                 result = sim.simulate_technique(technique, self.twin, state=ctx.state)
                 if result is not None:

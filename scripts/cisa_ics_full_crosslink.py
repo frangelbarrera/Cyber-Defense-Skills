@@ -10,6 +10,7 @@ import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from typing import Any
 
 _MAX_DOWNLOAD_BYTES = 256 * 1024 * 1024  # bounded download guard (bytes)
 
@@ -110,10 +111,10 @@ if BLOCK9_XL.exists():
             continue
         r = json.loads(line)
         if r.get("in_nvd"):
-            cve_to_cpes[r["cve"]] = r.get("cpes", [])
+            cve_to_cpes[r["cve"]] = r.get("cpes") or []
             b9_n += 1
         else:
-            cve_to_cpes.setdefault(r["cve"], None)
+            cve_to_cpes.setdefault(r["cve"], [])
 print(f"Phase 2b: +{b9_n} CVEs from Block 9 (2022-2025, in-NVD) | dict total: {len(cve_to_cpes)}", flush=True)
 
 # ---- Phase 3: cross-link all 12,840 CISA ICS CVEs ----
@@ -124,8 +125,8 @@ for line in PARSED.read_text(encoding="utf-8").splitlines():
     for c in json.loads(line).get("cves", []):
         if c:
             all_cves.add(c)
-all_cves = sorted(all_cves)
-print(f"Phase 3: cross-linking {len(all_cves)} distinct CISA ICS CVEs", flush=True)
+all_cves_sorted = sorted(all_cves)
+print(f"Phase 3: cross-linking {len(all_cves_sorted)} distinct CISA ICS CVEs", flush=True)
 
 records = []
 in_nvd = 0
@@ -133,32 +134,32 @@ with_cpe = 0
 total_cpes = 0
 not_in_nvd = 0
 cpe_per_cve = []
-cpe_vendor_freq = collections.Counter()
-per_prefix = collections.Counter()
-per_prefix_in = collections.Counter()
-per_prefix_cpe = collections.Counter()
-for cve in all_cves:
+cpe_vendor_freq = collections.Counter[Any]()
+per_prefix = collections.Counter[Any]()
+per_prefix_in = collections.Counter[Any]()
+per_prefix_cpe = collections.Counter[Any]()
+for cve in all_cves_sorted:
     ypf = cve.split("-")[1] if "-" in cve else "?"
     per_prefix[ypf] += 1
-    cpes = cve_to_cpes.get(cve)
-    if cpes is None:
+    looked_up_cpes = cve_to_cpes.get(cve)
+    if looked_up_cpes is None:
         records.append({"cve": cve, "in_nvd": False, "cpes": [], "n_cpes": 0, "year_prefix": ypf})
         cpe_per_cve.append(0)
         not_in_nvd += 1
         continue
     in_nvd += 1
     per_prefix_in[ypf] += 1
-    ccount = len(cpes)
+    ccount = len(looked_up_cpes)
     cpe_per_cve.append(ccount)
     total_cpes += ccount
     if ccount > 0:
         with_cpe += 1
         per_prefix_cpe[ypf] += 1
-        for c in cpes:
+        for c in looked_up_cpes:
             parts = c.split(":")
             if len(parts) >= 5:
                 cpe_vendor_freq[parts[3]] += 1
-    records.append({"cve": cve, "in_nvd": True, "cpes": cpes, "n_cpes": ccount, "year_prefix": ypf})
+    records.append({"cve": cve, "in_nvd": True, "cpes": looked_up_cpes, "n_cpes": ccount, "year_prefix": ypf})
 
 OUT = EV / "cisa_ics_full_1999_2026_cpe_crosslink.jsonl"
 with OUT.open("w", encoding="utf-8") as f:

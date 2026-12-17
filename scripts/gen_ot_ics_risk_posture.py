@@ -15,6 +15,7 @@ import urllib.parse
 import urllib.request
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 import yaml
 from docx import Document
@@ -89,7 +90,7 @@ matrix = load(EV / "corroboration_matrix.yaml")
 n_entries = len(cat["sources"])
 n_claims = len(ledger)
 n_matrix = len(matrix["records"])
-lic_dist = Counter()
+lic_dist = Counter[Any]()
 for e in cat["sources"]:
     lic_dist[e.get("licensing", {}).get("state", "MISSING")] += 1
 

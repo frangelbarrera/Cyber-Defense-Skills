@@ -1,8 +1,9 @@
 """Policy-bounded, read-only TCP endpoint discovery.
 
-This module opens only TCP connections to targets and ports already narrowed by
-both the local operator policy and the call scope. It never sends application
-payloads, reads banners, follows routes, or performs recursive discovery.
+This module opens only TCP connections to explicitly scoped IP addresses. It
+rejects hostnames so DNS resolution cannot redirect an approved name to an
+address outside the scope. It never sends application payloads, reads banners,
+follows routes, or performs recursive discovery.
 """
 from __future__ import annotations
 
@@ -33,10 +34,11 @@ def _target_addresses(scope: ScopeContract) -> list[str]:
         try:
             network = ipaddress.ip_network(target, strict=False)
         except ValueError:
-            # Host names are single explicit targets. No DNS expansion is done.
-            if target not in addresses:
-                addresses.append(target)
-            continue
+            raise DiscoveryError(
+                "DISCOVERY_IP_TARGET_REQUIRED",
+                "TCP discovery requires explicitly scoped IP addresses or CIDRs; hostnames are not resolved",
+                {"target": target[:128]},
+            ) from None
         if network.prefixlen == 0:
             raise DiscoveryError(
                 "DISCOVERY_NETWORK_TOO_BROAD",
@@ -57,7 +59,7 @@ def _target_addresses(scope: ScopeContract) -> list[str]:
 
 
 def discover_endpoints(scope: ScopeContract) -> dict[str, Any]:
-    """Attempt bounded TCP connects and return metadata only."""
+    """Attempt bounded TCP connects to explicitly scoped IPs; return metadata only."""
     ensure_mode(scope, "read-only", "discover_endpoints")
     if not scope.targets:
         raise DiscoveryError("DISCOVERY_TARGETS_REQUIRED", "discovery requires at least one scoped target")

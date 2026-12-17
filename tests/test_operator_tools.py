@@ -45,6 +45,47 @@ def _scope(**overrides):
     return base
 
 
+def _signed_get_scope(tmp_path, scope, url, credential_ref=""):
+    from urllib.parse import urlsplit
+
+    from integrations.operator_authorization import create_approval, initialize, payload_digest
+    from integrations.operator_policy import load_policy
+
+    initialize(tmp_path, "correct horse battery")
+    parsed = urlsplit(url)
+    port = parsed.port if parsed.port is not None else (443 if parsed.scheme == "https" else 80)
+    policy = load_policy(tmp_path)
+    assert policy is not None
+    token = create_approval(tmp_path, {
+        "policy_digest": payload_digest(policy),
+        "scope_digest": payload_digest(scope),
+        "adapter": "network", "operation": "http-get",
+        "target": parsed.hostname.casefold().rstrip("."), "port": port,
+        "method": "GET",
+        "request_digest": payload_digest({"url": url.strip(), "credential_ref": credential_ref}),
+    }, "correct horse battery", "AUTHORIZE", "AUTHORIZE")
+    return {**scope, "authorization_id": token["approval_id"]}
+
+
+def _signed_sql_scope(tmp_path, scope, dialect, sql, credential_ref, host, port):
+    from integrations.operator_authorization import create_approval, initialize, payload_digest
+    from integrations.operator_policy import load_policy
+
+    initialize(tmp_path, "correct horse battery")
+    policy = load_policy(tmp_path)
+    assert policy is not None
+    token = create_approval(tmp_path, {
+        "policy_digest": payload_digest(policy),
+        "scope_digest": payload_digest(scope),
+        "adapter": "network", "operation": "sql-read",
+        "target": host, "port": port, "method": "SQL-READ",
+        "request_digest": payload_digest({
+            "dialect": dialect, "sql": sql, "credential_ref": credential_ref,
+        }),
+    }, "correct horse battery", "AUTHORIZE", "AUTHORIZE")
+    return {**scope, "authorization_id": token["approval_id"]}
+
+
 # ---------------------------------------------------------------------------
 # Scope contracts and typed failures
 # ---------------------------------------------------------------------------
@@ -130,6 +171,55 @@ def test_http_head_tls_error_is_inconclusive(monkeypatch):
     assert result["observation"] == "tls_error"
 
 
+def test_dns_resolution_must_match_explicit_ip_scope(monkeypatch):
+    from integrations import live_read
+
+    scope = ScopeContract.from_payload(_scope(targets=["asset.example", "192.0.2.8"]))
+    monkeypatch.setattr(
+        live_read.socket, "getaddrinfo",
+        lambda *_args, **_kwargs: [(2, 1, 6, "", ("192.0.2.8", 443))],
+    )
+    assert live_read._pinned_address(scope, "asset.example", 443) == "192.0.2.8"
+    monkeypatch.setattr(
+        live_read.socket, "getaddrinfo",
+        lambda *_args, **_kwargs: [(2, 1, 6, "", ("127.0.0.1", 443))],
+    )
+    with pytest.raises(live_read.LiveReadError, match="explicitly covered"):
+        live_read._pinned_address(scope, "asset.example", 443)
+
+
+def test_pinned_https_connection_preserves_original_tls_hostname(monkeypatch):
+    from integrations import live_read
+
+    class FakeSocket:
+        def close(self):
+            pass
+
+    class FakeContext:
+        def __init__(self):
+            self.server_name = None
+
+        def wrap_socket(self, sock, server_hostname):
+            self.server_name = server_hostname
+            return sock
+
+    fake_socket = FakeSocket()
+    connects = []
+    monkeypatch.setattr(
+        live_read.socket, "create_connection",
+        lambda address, timeout, source_address: connects.append((address, timeout, source_address)) or fake_socket,
+    )
+    context = FakeContext()
+    connection = live_read._PinnedHTTPSConnection(
+        "sensor.example", "192.0.2.8", context=context, timeout=3,
+    )
+    connection.connect()
+    assert connects == [(("192.0.2.8", 443), 3, None)]
+    assert context.server_name == "sensor.example"
+    assert connection.host == "sensor.example"
+    connection.close()
+
+
 def test_ot_scope_requires_explicit_per_target_active_check(tmp_path):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
@@ -155,8 +245,10 @@ def test_ot_scope_requires_explicit_per_target_active_check(tmp_path):
     # With the exact target listed the check proceeds; the closed port then
     # yields an honest unknown instead of an exception.
     ot_scope["active_check_targets"] = ["127.0.0.1"]
+    url = "http://127.0.0.1:9/inventory"
+    authorized_scope = _signed_get_scope(tmp_path, ot_scope, url)
     result = workspace.operator_read_only_query(
-        ot_scope, "http-get", url="http://127.0.0.1:9/inventory"
+        authorized_scope, "http-get", url=url
     )
     assert result["error"]["code"] == "LIVE_UNREACHABLE"
 
@@ -171,6 +263,11 @@ class _EchoHandler(http.server.BaseHTTPRequestHandler):
         if self.path == "/redirect":
             self.send_response(302)
             self.send_header("Location", "http://example.invalid/escaped")
+            self.end_headers()
+            return
+        if self.path == "/same-origin-redirect":
+            self.send_response(302)
+            self.send_header("Location", "/inventory")
             self.end_headers()
             return
         body = json.dumps({
@@ -223,9 +320,11 @@ def test_secrets_never_cross_the_tool_boundary(tmp_path, http_server):
     blob = json.dumps(listed)
     assert TEST_DSN not in blob and TEST_BEARER not in blob
 
+    scope = _scope(allowed_ports=[http_server])
+    url = f"http://127.0.0.1:{http_server}/inventory"
+    authorized_scope = _signed_get_scope(tmp_path, scope, url, "api")
     result = workspace.operator_read_only_query(
-        _scope(allowed_ports=[http_server]), "http-get",
-        url=f"http://127.0.0.1:{http_server}/inventory", credential_ref="api",
+        authorized_scope, "http-get", url=url, credential_ref="api",
     )
     assert result["status"] == "ok"
     blob = json.dumps(result)
@@ -279,13 +378,58 @@ def test_http_get_in_scope_returns_redacted_body(tmp_path, http_server):
         "allowed_paths": [],
         "asset_domains": [],
     })
+    scope = _scope(allowed_ports=[http_server])
+    url = f"http://127.0.0.1:{http_server}/inventory"
     result = workspace.operator_read_only_query(
-        _scope(allowed_ports=[http_server]), "http-get",
-        url=f"http://127.0.0.1:{http_server}/inventory",
+        _signed_get_scope(tmp_path, scope, url), "http-get", url=url,
     )
     assert result["status"] == "ok"
     assert result["http_status"] == 200
     assert "response-secret-777" not in result["body_text"]
+
+
+def test_http_get_requires_signature_bound_to_exact_url_before_collector(tmp_path, monkeypatch):
+    workspace = Workspace(tmp_path)
+    _install_policy(tmp_path, document={
+        "schema": "htm.operator-scope-policy/1",
+        "targets": ["127.0.0.1"],
+        "allowed_ports": [9],
+        "allowed_paths": [],
+        "asset_domains": [],
+    })
+    scope = _scope(allowed_ports=[9])
+    approved_url = "http://127.0.0.1:9/inventory"
+    authorized_scope = _signed_get_scope(tmp_path, scope, approved_url)
+    calls = []
+    monkeypatch.setattr("integrations.mcp_server._live_http_get", lambda *_: calls.append(True))
+    result = workspace.operator_read_only_query(
+        authorized_scope, "http-get", url="http://127.0.0.1:9/other?x=1"
+    )
+    assert result["error"]["code"] == "AUTH_BINDING_MISMATCH"
+    assert calls == []
+
+
+def test_remote_sql_requires_signed_exact_approval_before_collector(tmp_path, monkeypatch):
+    workspace = Workspace(tmp_path)
+    _install_policy(tmp_path, document={
+        "schema": "htm.operator-scope-policy/1",
+        "targets": ["127.0.0.1"],
+        "allowed_ports": [5432],
+        "allowed_paths": [],
+        "asset_domains": [],
+    })
+    store = SecretStore(tmp_path)
+    store.initialize("correct-horse-9")
+    store.add_credential("db", "connection_string", "postgresql://u:pw@127.0.0.1:5432/app")
+    workspace.secret_store().unlock_with_passphrase("correct-horse-9")
+    calls = []
+    monkeypatch.setattr("integrations.mcp_server._live_sql_read", lambda *_args, **_kwargs: calls.append(True))
+    result = workspace.operator_read_only_query(
+        _scope(allowed_ports=[5432]), "sql", dialect="postgres",
+        sql="SELECT 1", credential_ref="db",
+    )
+    assert result["error"]["code"] == "AUTHORIZATION_REQUIRED"
+    assert calls == []
 
 
 def test_http_redirect_out_of_scope_is_refused(tmp_path, http_server):
@@ -297,11 +441,29 @@ def test_http_redirect_out_of_scope_is_refused(tmp_path, http_server):
         "allowed_paths": [],
         "asset_domains": [],
     })
+    scope = _scope(allowed_ports=[http_server])
+    url = f"http://127.0.0.1:{http_server}/redirect"
     result = workspace.operator_read_only_query(
-        _scope(allowed_ports=[http_server]), "http-get",
-        url=f"http://127.0.0.1:{http_server}/redirect",
+        _signed_get_scope(tmp_path, scope, url), "http-get", url=url,
     )
     assert result["error"]["code"] == "LIVE_REDIRECT_OUT_OF_SCOPE"
+
+
+def test_http_redirect_inside_scope_is_refused_without_following(tmp_path, http_server):
+    workspace = Workspace(tmp_path)
+    _install_policy(tmp_path, document={
+        "schema": "htm.operator-scope-policy/1",
+        "targets": ["127.0.0.1"],
+        "allowed_ports": [http_server],
+        "allowed_paths": [],
+        "asset_domains": [],
+    })
+    scope = _scope(allowed_ports=[http_server])
+    url = f"http://127.0.0.1:{http_server}/same-origin-redirect"
+    result = workspace.operator_read_only_query(
+        _signed_get_scope(tmp_path, scope, url), "http-get", url=url,
+    )
+    assert result["error"]["code"] == "LIVE_REDIRECT_REFUSED"
 
 
 def test_http_out_of_scope_host_is_refused_before_connection(tmp_path):
@@ -393,14 +555,20 @@ def test_sql_server_dialects_fail_honest(tmp_path):
     result = workspace.operator_read_only_query(
         _scope(), "sql", dialect="mysql", sql="SELECT 1"
     )
-    assert result["error"]["code"] in ("DBAPI_DRIVER_NOT_INSTALLED", "LIVE_CREDENTIAL_REQUIRED")
+    assert result["error"]["code"] in (
+        "DBAPI_DRIVER_NOT_INSTALLED", "LIVE_CREDENTIAL_REQUIRED",
+        "CREDENTIAL_STORE_LOCKED",
+    )
     result = workspace.operator_read_only_query(
         _scope(), "sql", dialect="postgres", sql="SELECT 1"
     )
     # The call fails closed before any connection, either because the
     # optional psycopg2 driver is absent in this environment or because no
-    # credential_ref was supplied.
-    assert result["error"]["code"] in ("DBAPI_DRIVER_NOT_INSTALLED", "LIVE_CREDENTIAL_REQUIRED")
+    # credential_ref was supplied, or because the local store is locked.
+    assert result["error"]["code"] in (
+        "DBAPI_DRIVER_NOT_INSTALLED", "LIVE_CREDENTIAL_REQUIRED",
+        "CREDENTIAL_STORE_LOCKED",
+    )
 
 
 def test_paths_outside_scope_and_workspace_are_refused(tmp_path):
@@ -475,6 +643,86 @@ def test_inspect_file_hashes_type_and_unknown_reputation(tmp_path):
     allowed = workspace.operator_inspect_file(_scope(), "sample.bin", allow_reputation_lookup=True)
     assert allowed["reputation"]["status"] == "unknown"
     assert "NOT IMPLEMENTED" in allowed["reputation"]["reason"]
+
+
+def test_reputation_lookup_requires_signed_exact_approval(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from integrations.operator_authorization import create_approval, initialize, payload_digest
+    from integrations.operator_policy import load_policy
+
+    workspace = Workspace(tmp_path)
+    sample = tmp_path / "sample.bin"
+    sample.write_bytes(b"reputation-test-payload")
+    source = {
+        "CIRCL-HASHLOOKUP": {
+            "id": "CIRCL-HASHLOOKUP",
+            "type": "hash_reputation_lookup",
+            "url": "https://hashlookup.circl.lu/lookup/sha256",
+        }
+    }
+    _install_policy(tmp_path, document={
+        "schema": "htm.operator-scope-policy/1",
+        "targets": ["hashlookup.circl.lu", "203.0.113.10"],
+        "allowed_ports": [443],
+        "allowed_paths": [],
+        "asset_domains": [],
+    })
+    monkeypatch.setattr(
+        "integrations.mcp_server.KnowledgeBase.load",
+        lambda _path: SimpleNamespace(source_registry=source),
+    )
+    calls = []
+
+    class Response:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return None
+
+        def read(self, _limit):
+            return b'{"known":true}'
+
+    class Opener:
+        def open(self, request, timeout):
+            calls.append((request.full_url, timeout))
+            return Response()
+
+    monkeypatch.setattr(
+        file_inspect_module.urllib.request,
+        "build_opener",
+        lambda *handlers: (calls.append(("proxy_handlers", len(handlers))) or Opener()),
+    )
+    monkeypatch.setattr(
+        "integrations.live_read.socket.getaddrinfo",
+        lambda *_args, **_kwargs: [(2, 1, 6, "", ("203.0.113.10", 443))],
+    )
+    scope = _scope(targets=["hashlookup.circl.lu", "203.0.113.10"], allowed_ports=[443])
+    denied = workspace.operator_inspect_file(scope, "sample.bin", allow_reputation_lookup=True)
+    assert denied["error"]["code"] == "AUTHORIZATION_REQUIRED"
+    assert not any(isinstance(item, tuple) and item[0].startswith("https://") for item in calls)
+
+    initialize(tmp_path, "correct horse battery")
+    policy = load_policy(tmp_path)
+    assert policy is not None
+    digest = hashlib.sha256(sample.read_bytes()).hexdigest()
+    request_url = f"https://hashlookup.circl.lu/lookup/sha256/{digest}"
+    token = create_approval(tmp_path, {
+        "policy_digest": payload_digest(policy),
+        "scope_digest": payload_digest(scope),
+        "adapter": "network", "operation": "hash-reputation",
+        "target": "hashlookup.circl.lu", "port": 443, "method": "GET",
+        "request_digest": payload_digest({"url": request_url, "sha256": digest}),
+    }, "correct horse battery", "AUTHORIZE", "AUTHORIZE")
+    approved_scope = {**scope, "authorization_id": token["approval_id"]}
+    allowed = workspace.operator_inspect_file(
+        approved_scope, "sample.bin", allow_reputation_lookup=True
+    )
+    assert allowed["reputation"]["status"] == "known"
+    assert (request_url, 5) in calls
 
 
 # ---------------------------------------------------------------------------
@@ -995,6 +1243,8 @@ def test_postgres_dsn_enforcement_happens_before_any_connection(tmp_path, monkey
     store.add_credential("hostaddr-smuggle", "connection_string", "host=127.0.0.1 hostaddr=10.9.8.7 port=5432 dbname=app")
     store.add_credential("service-smuggle", "connection_string", "host=127.0.0.1 port=5432 service=redirect dbname=app")
     store.add_credential("url-hostaddr", "connection_string", "postgresql://u:pw@127.0.0.1:5432/db?hostaddr=10.9.8.7")
+    store.add_credential("url-host-override", "connection_string", "postgresql://u:pw@127.0.0.1:5432/db?host=10.9.8.7")
+    store.add_credential("url-port-override", "connection_string", "postgresql://u:pw@127.0.0.1:5432/db?port=9")
     # One unlock per process: resolve the workspace's cached store AFTER all
     # credentials are persisted.
     workspace.secret_store().unlock_with_passphrase("correct-horse-9")
@@ -1058,6 +1308,14 @@ def test_postgres_dsn_enforcement_happens_before_any_connection(tmp_path, monkey
     assert result["error"]["code"] == "LIVE_DSN_INVALID", result
     connect_mock.assert_not_called()
 
+    for credential_ref in ("url-host-override", "url-port-override"):
+        result = workspace.operator_read_only_query(
+            _scope(allowed_ports=[5432]), "sql", dialect="postgres",
+            sql="SELECT 1", credential_ref=credential_ref,
+        )
+        assert result["error"]["code"] == "LIVE_DSN_INVALID", result
+        connect_mock.assert_not_called()
+
     # An in-scope endpoint passes enforcement and ONLY THEN connects.
     fake_cursor = MagicMock()
     fake_cursor.description = [("id",)]
@@ -1065,12 +1323,53 @@ def test_postgres_dsn_enforcement_happens_before_any_connection(tmp_path, monkey
     fake_connection = MagicMock()
     fake_connection.cursor.return_value.__enter__.return_value = fake_cursor
     connect_mock.return_value = fake_connection
+    scope = _scope(allowed_ports=[5432])
     result = workspace.operator_read_only_query(
-        _scope(allowed_ports=[5432]), "sql", dialect="postgres",
+        _signed_sql_scope(tmp_path, scope, "postgres", "SELECT 1", "in-scope", "127.0.0.1", 5432),
+        "sql", dialect="postgres",
         sql="SELECT 1", credential_ref="in-scope",
     )
     assert result["status"] == "ok", result
     connect_mock.assert_called_once()
+
+
+def test_sql_uses_same_credential_snapshot_for_authorization_and_execution(tmp_path, monkeypatch):
+    workspace = Workspace(tmp_path)
+    _install_policy(tmp_path, document={
+        "schema": "htm.operator-scope-policy/1",
+        "targets": ["127.0.0.1", "127.0.0.2"],
+        "allowed_ports": [5432],
+        "allowed_paths": [],
+        "asset_domains": [],
+    })
+    dsn_a = "postgresql://u:pw@127.0.0.1:5432/db"
+    dsn_b = "postgresql://u:pw@127.0.0.2:5432/db"
+    resolution_count = 0
+
+    def rotating_resolver(_credential_ref):
+        nonlocal resolution_count
+        resolution_count += 1
+        return "connection_string", dsn_a if resolution_count == 1 else dsn_b, {}
+
+    monkeypatch.setattr(workspace, "_secret_resolver", lambda: rotating_resolver)
+    seen_dsns = []
+
+    def fake_sql_read(_scope, _dialect, _sql, credential_ref, resolve_secret, _root, path=""):
+        del path
+        seen_dsns.append(resolve_secret(credential_ref)[1])
+        return {"status": "ok", "kind": "sql", "row_count": 0}
+
+    monkeypatch.setattr("integrations.mcp_server._live_sql_read", fake_sql_read)
+    scope = _scope(targets=["127.0.0.1", "127.0.0.2"], allowed_ports=[5432])
+    authorized = _signed_sql_scope(
+        tmp_path, scope, "postgres", "SELECT 1", "rotating-ref", "127.0.0.1", 5432,
+    )
+    result = workspace.operator_read_only_query(
+        authorized, "sql", dialect="postgres", sql="SELECT 1", credential_ref="rotating-ref",
+    )
+    assert result["status"] == "ok", result
+    assert seen_dsns == [dsn_a]
+    assert resolution_count == 1
 
 
 def test_sqlite_reads_disable_extension_loading(tmp_path, monkeypatch):
@@ -1160,7 +1459,7 @@ def test_policy_cli_roundtrip(tmp_path):
 # ---------------------------------------------------------------------------
 
 
-def test_discovery_outside_policy_is_refused_before_socket(tmp_path, monkeypatch):
+def test_direct_discovery_requires_signed_workflow_before_socket(tmp_path, monkeypatch):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
         "schema": "htm.operator-scope-policy/1",
@@ -1177,12 +1476,14 @@ def test_discovery_outside_policy_is_refused_before_socket(tmp_path, monkeypatch
         raise AssertionError("out-of-policy discovery opened a socket")
 
     monkeypatch.setattr("integrations.discovery.socket.create_connection", forbidden_socket)
-    result = workspace.operator_discover_endpoints(_scope(targets=["10.9.8.7"]))
-    assert result["error"]["code"] == "SCOPE_TARGET_NOT_IN_POLICY"
+    result = workspace.operator_discover_endpoints(
+        _scope(targets=["10.9.8.7"], active_check=True, active_check_targets=["10.9.8.7"])
+    )
+    assert result["error"]["code"] == "SIGNED_WORKFLOW_REQUIRED"
     assert called is False
 
 
-def test_discovery_requires_explicit_active_approval_for_ordinary_targets(tmp_path, monkeypatch):
+def test_direct_discovery_rejects_even_scoped_active_target_without_signed_workflow(tmp_path, monkeypatch):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
         "schema": "htm.operator-scope-policy/1",
@@ -1199,13 +1500,19 @@ def test_discovery_requires_explicit_active_approval_for_ordinary_targets(tmp_pa
         raise AssertionError("discovery without approval opened a socket")
 
     monkeypatch.setattr("integrations.discovery.socket.create_connection", forbidden_socket)
-    result = workspace.operator_discover_endpoints(_scope())
-    assert result["error"]["code"] == "SCOPE_ACTIVE_DISCOVERY_APPROVAL_REQUIRED"
+    result = workspace.operator_discover_endpoints(
+        _scope(active_check=True, active_check_targets=["127.0.0.1"])
+    )
+    assert result["error"]["code"] == "SIGNED_WORKFLOW_REQUIRED"
     assert called is False
 
 
 def test_circl_timeout_is_unknown_and_sends_only_digest(monkeypatch):
-    scope = ScopeContract.from_payload(_scope(targets=["hashlookup.circl.lu"], allowed_ports=[443]))
+    monkeypatch.setattr(
+        "integrations.live_read.socket.getaddrinfo",
+        lambda *_args, **_kwargs: [(2, 1, 6, "", ("203.0.113.10", 443))],
+    )
+    scope = ScopeContract.from_payload(_scope(targets=["hashlookup.circl.lu", "203.0.113.10"], allowed_ports=[443]))
 
     class TimeoutOpener:
         def open(self, request, timeout):
@@ -1222,6 +1529,7 @@ def test_circl_timeout_is_unknown_and_sends_only_digest(monkeypatch):
             "type": "hash_reputation_lookup",
             "url": "https://hashlookup.circl.lu/lookup/sha256",
         }},
+        authorize_lookup=lambda *_: None,
     )
     assert result["status"] == "unknown"
     assert "did not respond" in result["reason"]

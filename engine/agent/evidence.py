@@ -164,6 +164,8 @@ class EvidenceStore:
             )
         line = encoded + b"\n"
 
+        if self._fh is None:
+            raise ValueError("evidence store is not open")
         verify_open_file_path(self.path, self._fh, label="evidence store")
         current_size = os.fstat(self._fh.fileno()).st_size
         if current_size != self._store_bytes:

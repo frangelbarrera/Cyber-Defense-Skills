@@ -4,6 +4,7 @@ import collections
 import json
 import re
 from pathlib import Path
+from typing import Any
 
 SCRATCH = Path(__file__).resolve().parents[1] / "tmp-clones/siemens-csaf"
 EV = Path(__file__).resolve().parents[1] / "research/cti/ingestions"
@@ -39,9 +40,9 @@ n_cve = 0
 all_cves = set()
 total_cpe = 0
 cpe_set = set()
-cpe_vendor_freq = collections.Counter()
-cat_freq = collections.Counter()
-sev_freq = collections.Counter()
+cpe_vendor_freq = collections.Counter[Any]()
+cat_freq = collections.Counter[Any]()
+sev_freq = collections.Counter[Any]()
 files = sorted(SCRATCH.glob("SSA-[0-9]*.json"))
 files = [f for f in files if f.stat().st_size > 500]
 for pf in files:

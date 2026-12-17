@@ -4,9 +4,8 @@ Three kinds and none more in this change, all behind one tool
 (``read_only_query``) and one mandatory, client-supplied scope:
 
 - ``http-get``: a single GET request to an inventory or API URL whose host
-  and port are inside the scope. No request body, no other verb, redirects
-  are followed only while every hop stays in scope (an out-of-scope
-  redirect is refused BEFORE any connection to it is made).
+  and port are inside the scope. No request body, no other verb, and no
+  redirect is followed; the operator must approve a redirected URL separately.
 - ``sql``: exactly one statement per call, starting with SELECT or SHOW.
   INSERT/UPDATE/DELETE/DDL/COPY/INTO-OUTFILE/FOR-UPDATE and multi-statement
   strings are rejected before a connection is opened. Dialects: ``sqlite``
@@ -24,10 +23,13 @@ Failures are typed; an unreachable target is reported as unknown, never as
 from __future__ import annotations
 
 import hashlib
+import http.client
+import ipaddress
 import os
 import re
 import socket
 import sqlite3
+import ssl
 import stat
 import time
 import urllib.error
@@ -50,7 +52,6 @@ _MAX_URL_CHARS = 2048
 _MAX_SQL_CHARS = 8192
 _MAX_HTTP_BODY_BYTES = 256 * 1024
 _MAX_HTTP_OUTPUT_CHARS = 64 * 1024
-_MAX_HTTP_REDIRECTS = 5
 _MAX_SQL_ROWS = 200
 _MAX_SQL_CELL_CHARS = 1024
 _MAX_READ_BYTES = 2 * 1024 * 1024
@@ -86,6 +87,84 @@ class LiveReadError(ValueError):
         super().__init__(message)
         self.code = code
         self.details = details or {}
+
+
+def _pinned_address(scope: ScopeContract, host: str, port: int) -> str:
+    """Resolve once and require every candidate address to be explicitly in scope."""
+    try:
+        literal = ipaddress.ip_address(host)
+    except ValueError:
+        try:
+            results = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+        except OSError as exc:
+            raise LiveReadError("LIVE_UNREACHABLE", "the scoped host could not be resolved") from exc
+        addresses = list(dict.fromkeys(str(result[4][0]).split("%", 1)[0] for result in results))
+    else:
+        addresses = [str(literal)]
+    if not addresses or any(not scope.host_in_scope(address) for address in addresses):
+        raise LiveReadError(
+            "SCOPE_RESOLVED_ADDRESS_OUT_OF_SCOPE",
+            "every resolved destination IP must also be explicitly covered by a scope IP/CIDR target; no connection was made",
+        )
+    return addresses[0]
+
+
+class _PinnedHTTPConnection(http.client.HTTPConnection):
+    def __init__(self, host: str, pinned_ip: str, **kwargs: Any) -> None:
+        self._pinned_ip = pinned_ip
+        super().__init__(host, **kwargs)
+
+    def connect(self) -> None:
+        self.sock = socket.create_connection(
+            (self._pinned_ip, self.port), self.timeout, getattr(self, "source_address", None)
+        )
+
+
+class _PinnedHTTPSConnection(http.client.HTTPSConnection):
+    def __init__(self, host: str, pinned_ip: str, **kwargs: Any) -> None:
+        self._pinned_ip = pinned_ip
+        super().__init__(host, **kwargs)
+
+    def connect(self) -> None:
+        sock = socket.create_connection(
+            (self._pinned_ip, self.port), self.timeout, getattr(self, "source_address", None)
+        )
+        context = getattr(self, "_context", None) or ssl._create_default_https_context()
+        server_name = self.host.strip("[]")
+        self.sock = context.wrap_socket(sock, server_hostname=server_name)
+
+
+class _PinnedHTTPHandler(urllib.request.HTTPHandler):
+    def __init__(self, pinned_ip: str) -> None:
+        super().__init__()
+        self._pinned_ip = pinned_ip
+
+    def http_open(self, request):
+        return self.do_open(
+            lambda host, **kwargs: _PinnedHTTPConnection(host, self._pinned_ip, **kwargs),
+            request,
+        )
+
+
+class _PinnedHTTPSHandler(urllib.request.HTTPSHandler):
+    def __init__(self, pinned_ip: str) -> None:
+        super().__init__()
+        self._pinned_ip = pinned_ip
+
+    def https_open(self, request):
+        return self.do_open(
+            lambda host, **kwargs: _PinnedHTTPSConnection(host, self._pinned_ip, **kwargs),
+            request, context=getattr(self, "_context", None),
+            check_hostname=getattr(self, "_check_hostname", None),
+        )
+
+
+def _build_pinned_opener(scope: ScopeContract, host: str, port: int) -> urllib.request.OpenerDirector:
+    pinned_ip = _pinned_address(scope, host, port)
+    return urllib.request.build_opener(
+        NoRedirectHandler, urllib.request.ProxyHandler({}),
+        _PinnedHTTPHandler(pinned_ip), _PinnedHTTPSHandler(pinned_ip),
+    )
 
 
 def _now() -> str:
@@ -155,9 +234,10 @@ def http_get(  # noqa: C901 - bounded redirect and response policy is intentiona
         # Never inherit HTTP(S)_PROXY/ALL_PROXY from the host environment.
         # A proxy would make the effective destination differ from the scoped
         # hostname and must be explicitly designed into a future policy.
-        opener = urllib.request.build_opener(
-            NoRedirectHandler, urllib.request.ProxyHandler({})
-        )
+        current_parsed = urllib.parse.urlsplit(current_url)
+        current_host = (current_parsed.hostname or "").strip().casefold().rstrip(".")
+        current_port = current_parsed.port or (443 if current_parsed.scheme == "https" else 80)
+        opener = _build_pinned_opener(scope, current_host, current_port)
         timeout = min(remaining, 300)
         try:
             response = opener.open(request, timeout=timeout)  # noqa: S310 - URL scheme and every redirect are validated before opening
@@ -169,14 +249,12 @@ def http_get(  # noqa: C901 - bounded redirect and response policy is intentiona
                         "LIVE_REDIRECT_INVALID",
                         f"the target returned HTTP {exc.code} without a Location header",
                     ) from None
-                redirects_followed += 1
-                if redirects_followed > _MAX_HTTP_REDIRECTS:
-                    raise LiveReadError(
-                        "LIVE_REDIRECT_LOOP",
-                        f"more than {_MAX_HTTP_REDIRECTS} redirects were refused",
-                    ) from None
-                current_url = _validate_redirect(scope, current_url, location)
-                continue
+                _validate_redirect(scope, current_url, location)
+                raise LiveReadError(
+                    "LIVE_REDIRECT_REFUSED",
+                    "redirects require their own explicit operator approval; "
+                    "the redirected URL was not requested",
+                ) from None
             raise LiveReadError(
                 "LIVE_HTTP_ERROR",
                 f"the target returned HTTP {exc.code}",
@@ -218,9 +296,8 @@ def http_get(  # noqa: C901 - bounded redirect and response policy is intentiona
         "body_text": body_text,
         "started_at": _now(),
         "note": (
-            "one read-only GET per hop; no write body, no scan, no recursive "
-            "discovery; redirects leaving the scope are refused before any "
-            "connection to them"
+            "one read-only GET; no write body, no scan, no recursive discovery; "
+            "all redirects are refused before any follow-up connection"
         ),
     }
 
@@ -244,7 +321,7 @@ def http_head(scope: ScopeContract, url: str) -> dict[str, Any]:
     if not scope.port_allowed(port):
         raise LiveReadError("SCOPE_PORT_NOT_ALLOWED", "port is outside the scope; no connection was made", {"port": port})
     request = urllib.request.Request(url.strip(), method="HEAD", headers={"User-Agent": "hack-the-mirror-read-only-operator-mcp", "Accept": "*/*"})  # noqa: S310 - URL scheme and destination are scope-validated
-    opener = urllib.request.build_opener(NoRedirectHandler, urllib.request.ProxyHandler({}))
+    opener = _build_pinned_opener(scope, host, port)
     try:
         response = opener.open(request, timeout=min(scope.max_seconds, 300))  # noqa: S310 - URL scheme and destination are scope-validated
         try:
@@ -528,12 +605,21 @@ def _server_read(  # noqa: C901 - fail-closed dialect, credential, endpoint and 
             "allowed_ports; no connection was made",
             {"port": dsn_port},
         )
+    pinned_ip = _pinned_address(scope, dsn_host, dsn_port)
+    if dialect == "mysql":
+        try:
+            ipaddress.ip_address(dsn_host)
+        except ValueError:
+            raise LiveReadError(
+                "LIVE_DNS_TLS_UNSUPPORTED",
+                "MySQL hostname pinning cannot preserve TLS identity with this driver; use an explicitly scoped IP target",
+            ) from None
     started = _now()
     try:
         if dialect == "postgres":
-            rows, columns = _postgres_fetch(dsn, statement, scope.max_seconds)
+            rows, columns = _postgres_fetch(dsn, statement, scope.max_seconds, dsn_host, dsn_port, pinned_ip)
         elif dialect == "mysql":
-            rows, columns = _mysql_fetch(dsn, statement, scope.max_seconds)
+            rows, columns = _mysql_fetch(dsn, statement, scope.max_seconds, pinned_ip)
         else:  # pragma: no cover - dialect validation is above
             raise LiveReadError("LIVE_SQL_DIALECT_NOT_IMPLEMENTED", "dialect is not implemented")
     except LiveReadError:
@@ -613,10 +699,10 @@ def _dsn_endpoint(dsn: str, default_port: int = _DSN_DEFAULT_PORT) -> tuple[str,
         # from the one this guard validated. They are refused outright: the
         # scope can only reason about an explicit, single host and port.
         query = urllib.parse.parse_qs(parsed.query)
-        if "hostaddr" in query or "service" in query:
+        if any(key.casefold() in {"host", "hostaddr", "port", "service"} for key in query):
             raise LiveReadError(
                 "LIVE_DSN_INVALID",
-                "the connection string carries hostaddr/service parameters "
+                "the connection string carries host/port/service override parameters "
                 "that could redirect the connection outside the validated "
                 "endpoint; no connection was made",
             )
@@ -678,11 +764,14 @@ def _dsn_endpoint(dsn: str, default_port: int = _DSN_DEFAULT_PORT) -> tuple[str,
     return host.strip().casefold().rstrip("."), port
 
 
-def _postgres_fetch(dsn: str, statement: str, max_seconds: int) -> tuple[list, list]:
+def _postgres_fetch(
+    dsn: str, statement: str, max_seconds: int, host: str, port: int, pinned_ip: str
+) -> tuple[list, list]:
     import psycopg2
 
     connection = psycopg2.connect(
-        dsn, connect_timeout=min(max_seconds, 300), application_name="hack-the-mirror-readonly"
+        dsn, host=host, port=port, hostaddr=pinned_ip,
+        connect_timeout=min(max_seconds, 300), application_name="hack-the-mirror-readonly"
     )
     try:
         connection.set_session(readonly=True, autocommit=True)
@@ -753,10 +842,11 @@ def _mysql_config(dsn: str) -> dict[str, Any]:
     }
 
 
-def _mysql_fetch(dsn: str, statement: str, max_seconds: int) -> tuple[list, list]:
+def _mysql_fetch(dsn: str, statement: str, max_seconds: int, pinned_ip: str) -> tuple[list, list]:
     import mysql.connector  # type: ignore[import-not-found]
 
     config = _mysql_config(dsn)
+    config["host"] = pinned_ip
     connection = mysql.connector.connect(
         **config,
         connection_timeout=min(max_seconds, 300),

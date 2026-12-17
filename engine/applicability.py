@@ -52,8 +52,8 @@ def _version(value: Any, scheme: str = "numeric") -> tuple[int, ...] | None:
         match = _SIEMENS_UPDATE.fullmatch(candidate)
         if match is None:
             return None
-        parts = [int(part) for part in match.group(1).split(".")]
-        parts.append(int(match.group(2)))
+        parts = match.group(1).split(".")
+        parts.append(match.group(2))
     else:
         return None
     return tuple(int(part) for part in parts)
@@ -334,12 +334,15 @@ def evaluate_applicability(asset: Mapping[str, Any],
     if not isinstance(scheme, str) or scheme not in SUPPORTED_VERSION_SCHEMES:
         return ApplicabilityResult(ApplicabilityStatus.UNKNOWN,
             "unsupported vendor version scheme requires a dedicated comparator", True)
-    bounds = {key: _version(criteria[key], scheme) for key in names if criteria.get(key) is not None}
-    if any(value is None for value in bounds.values()):
+    parsed_bounds = {key: _version(criteria[key], scheme) for key in names if criteria.get(key) is not None}
+    if any(value is None for value in parsed_bounds.values()):
         return ApplicabilityResult(ApplicabilityStatus.UNKNOWN,
             "unsupported advisory version syntax requires vendor-specific comparison", True)
+    bounds: dict[str, tuple[int, ...]] = {
+        key: value for key, value in parsed_bounds.items() if value is not None
+    }
 
-    lower_candidates = [
+    lower_candidates: list[tuple[tuple[int, ...], bool]] = [
         (bounds[name], name.endswith("excluding"))
         for name in ("version_start_including", "version_start_excluding") if name in bounds
     ]

@@ -5,6 +5,7 @@ Tier 1 (CSAF CPE field) + Tier 3 (NVD cross-link) percentages, embeds a comparis
 import datetime as dt
 import json
 from pathlib import Path
+from typing import Any
 
 import matplotlib
 from docx import Document
@@ -32,12 +33,12 @@ ACCENT = RGBColor(0xC0, 0x39, 0x2B)
 GREY = RGBColor(0x50, 0x60, 0x70)
 
 # ---------- gather provider data ----------
-def load_jsonl(p):
+def load_jsonl(p: Path) -> list[dict[str, Any]]:
     if not p.exists():
         return []
     return [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
 
-def tier1_from_parsed(records):
+def tier1_from_parsed(records: list[dict[str, Any]]) -> dict[str, Any]:
     n = len(records)
     with_cpe = sum(1 for r in records if r.get("n_cpes", 0) > 0)
     cves = set()
@@ -51,14 +52,14 @@ def tier1_from_parsed(records):
     return {"n": n, "with_cpe": with_cpe, "pct": (100*with_cpe/n) if n else 0,
             "distinct_cves": len(cves), "distinct_cpes": len(cpe_set)}
 
-def tier3_from_crosslink(records):
+def tier3_from_crosslink(records: list[dict[str, Any]]) -> dict[str, Any]:
     n = len(records)
     in_nvd = sum(1 for r in records if r.get("in_nvd"))
     with_cpe = sum(1 for r in records if r.get("in_nvd") and r.get("n_cpes", 0) > 0)
     return {"n": n, "in_nvd": in_nvd, "with_cpe": with_cpe,
             "pct": (100*with_cpe/n) if n else 0, "in_nvd_pct": (100*in_nvd/n) if n else 0}
 
-providers = []
+providers: list[dict[str, Any]] = []
 # Cisco
 cisco_p = tier1_from_parsed(load_jsonl(ING / "cisco_csaf_2017_2022_parsed.jsonl"))
 # Cisco 2023-2024 parsed? combine — use summary numbers for 9-yr total
@@ -122,9 +123,9 @@ for p in providers:
 print(f"Cross-provider Tier 1: {t1_sum}/{t1_tot} = {cross_t1_pct:.2f}%")
 
 # ---------- chart: Tier 1 vs Tier 3 grouped bar ----------
-names = [p["name"] for p in providers]
-t1 = [p["t1_pct"] for p in providers]
-t3 = [p["t3_pct"] if p["t3_pct"] is not None else 0 for p in providers]
+names: list[str] = [str(p["name"]) for p in providers]
+t1: list[float] = [float(p["t1_pct"]) for p in providers]
+t3: list[float] = [float(p["t3_pct"]) if p["t3_pct"] is not None else 0.0 for p in providers]
 t3_labels = [f"{p['t3_pct']:.1f}%" if p["t3_pct"] is not None else "pending" for p in providers]
 
 fig, ax = plt.subplots(figsize=(9, 4.8), constrained_layout=True)

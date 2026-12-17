@@ -6,6 +6,7 @@ import collections
 import json
 import statistics
 from pathlib import Path
+from typing import Any
 
 EV = Path(__file__).resolve().parents[1] / "research/cti/ingestions"
 PERIODS = [
@@ -27,8 +28,8 @@ def stats(recs, label):
     cv = sum(r["cisco_cpes"] for r in recs)
     tpv = sum(r["third_party_cpes"] for r in recs)
     counts = [r["n_cpes"] for r in recs]
-    vendor = collections.Counter()
-    cisco_prod = collections.Counter()
+    vendor = collections.Counter[Any]()
+    cisco_prod = collections.Counter[Any]()
     for r in recs:
         for c in r["cpes"]:
             p = c.split(":")

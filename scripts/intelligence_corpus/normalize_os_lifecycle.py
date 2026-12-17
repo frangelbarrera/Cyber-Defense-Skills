@@ -160,7 +160,7 @@ def lifecycle_status_at(record,as_of):
         return 'needs_review'
     if not stable_date(start):
         return 'needs_review' if now<=ext[-1] else 'end_of_support'
-    if now<date.fromisoformat(start):
+    if now<date.fromisoformat(str(start)):
         return 'needs_review'
     if now<=ext[0]:
         return 'extended_support'
@@ -177,7 +177,9 @@ def build_metrics(cache,records,evidence,matrix,source_id,dataset_id,snapshot_id
     bindings=[{'key':k,'record_id':rid,'family':fam,'version':ver,'claim':claim,'match':match,'context':context} for k,rid,fam,ver,claim,match,context in CPE]
     expected=set(FAMILY)|{x['key'] for x in bindings}
     if set(cache)!=expected:
-        raise ValueError(f'NVD cache keys mismatch: missing={sorted(expected-set(cache))}, extra={sorted(set(cache)-expected)}')
+        missing=sorted(key for key in expected-set(cache) if key is not None)
+        extra=sorted(key for key in set(cache)-expected if key is not None)
+        raise ValueError(f'NVD cache keys mismatch: missing={missing}, extra={extra}')
     out=[]
     def add(scope,family,key,count,claim,lr=None,cpe=None,match='family_level_only',context=''):
         if claim not in evidence or claim not in matrix:
@@ -191,6 +193,8 @@ def build_metrics(cache,records,evidence,matrix,source_id,dataset_id,snapshot_id
         add('family_keyword_search',family,key,cache[key],'CL-NVD-ICS-RTOS-EOL-CVE-INTERSECTION',context='Family keyword-search result; no individual product/version is established.')
     by_id={x['id']:x for x in records}
     for b in bindings:
+        if b['key'] is None:
+            raise ValueError('CPE binding has no key')
         rid=b['record_id']
         lr=None
         if rid is not None:

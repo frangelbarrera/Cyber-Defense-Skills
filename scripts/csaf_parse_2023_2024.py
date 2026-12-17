@@ -9,6 +9,7 @@ import collections
 import json
 import re
 from pathlib import Path
+from typing import Any
 
 YEARS = ["2023", "2024"]
 BASE = Path(__file__).resolve().parents[1] / "tmp-clones"
@@ -76,9 +77,9 @@ def classify(title):
             return fam
     return "Other"
 
-records = []
-all_cves = []
-per_year = {}
+records: list[dict[str, Any]] = []
+all_cves: list[str] = []
+per_year: dict[str, dict[str, Any]] = {}
 csafpid_advs = collections.defaultdict(set)
 distinct_csaftpids = set()
 
@@ -88,12 +89,12 @@ for year in YEARS:
     yr_cves = []
     yr_cvss = []
     yr_cpe = 0
-    yr_fam = collections.Counter()
-    yr_months = collections.Counter()
+    yr_fam: collections.Counter[str] = collections.Counter()
+    yr_months: collections.Counter[str] = collections.Counter()
     yr_vulns = 0
     yr_affected = 0
     yr_products = []
-    yr_csafpid_freq = collections.Counter()
+    yr_csafpid_freq: collections.Counter[str] = collections.Counter()
     for f in files:
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
@@ -107,9 +108,9 @@ for year in YEARS:
         released = tr.get("initial_release_date", "")
         status = tr.get("status", "")
         if released:
-            m = re.match(r"(\d{4}-\d{2})", released)
-            if m:
-                yr_months[m.group(1)] += 1
+            month_match = re.match(r"(\d{4}-\d{2})", released)
+            if month_match:
+                yr_months[month_match.group(1)] += 1
         vulns = d.get("vulnerabilities", []) or []
         yr_vulns += len(vulns)
         cves = [v.get("cve") for v in vulns if v.get("cve")]
@@ -129,7 +130,10 @@ for year in YEARS:
                     scores.append(float(bs))
         max_cvss = max(scores) if scores else None
         yr_cvss.append(max_cvss)
-        pids, names, paths, cpe_hits = [], [], [], []
+        pids: list[str] = []
+        names: list[str] = []
+        paths: list[tuple[str, ...]] = []
+        cpe_hits: list[str] = []
         walk(d.get("product_tree", {}), pids, names, paths, cpe_hits)
         if cpe_hits:
             yr_cpe += 1
@@ -175,12 +179,12 @@ def sev_bucket(m):
 
 print("=== Cisco CSAF 2023+2024 ingestion ===")
 for y in YEARS:
-    p = per_year[y]
-    sev = collections.Counter(sev_bucket(m) for m in p["cvss"])
+    year_data = per_year[y]
+    sev = collections.Counter(sev_bucket(score) for score in year_data["cvss"])
     with_cve = sum(1 for r in records if r["year"] == y and r["cves"])
-    print(f"{y}: adv={p['n']} vulns={p['vulns']} cve_mentions={p['cves_mentioned']} distinct_cves={p['distinct_cves']} with_cve={with_cve} cpe={p['cpe_coverage']}/{p['n']} affected={p['affected']} csafpid_entries={p['csafpid_entries']} distinct_csafpid={p['distinct_csafpid_in_year']}")
+    print(f"{y}: adv={year_data['n']} vulns={year_data['vulns']} cve_mentions={year_data['cves_mentioned']} distinct_cves={year_data['distinct_cves']} with_cve={with_cve} cpe={year_data['cpe_coverage']}/{year_data['n']} affected={year_data['affected']} csafpid_entries={year_data['csafpid_entries']} distinct_csafpid={year_data['distinct_csafpid_in_year']}")
     print(f"  CVSS: {dict(sev)}")
-    print(f"  months: {dict(sorted(p['months'].items()))}")
+    print(f"  months: {dict(sorted(year_data['months'].items()))}")
 n = len(records)
 csafpid_cross_doc = sum(1 for s in csafpid_advs.values() if len(s) > 1)
 print(f"COMBINED: adv={n} vulns={sum(per_year[y]['vulns'] for y in YEARS)} cve_mentions={len(all_cves)} distinct_cves={len(distinct_cves)} cpe={sum(per_year[y]['cpe_coverage'] for y in YEARS)}/{n} affected={sum(per_year[y]['affected'] for y in YEARS)}")
@@ -204,17 +208,17 @@ md.append("\n## Per-year breakdown\n")
 md.append("| Year | Advisories | Vulns | CVE mentions | Distinct CVEs | CPE coverage | Affected | Distinct CSAFPID |")
 md.append("|---|---:|---:|---:|---:|---:|---:|---:|")
 for y in YEARS:
-    p = per_year[y]
-    md.append(f"| {y} | {p['n']} | {p['vulns']} | {p['cves_mentioned']} | {p['distinct_cves']} | {p['cpe_coverage']}/{p['n']} | {p['affected']} | {p['distinct_csafpid_in_year']} |")
+    year_data = per_year[y]
+    md.append(f"| {y} | {year_data['n']} | {year_data['vulns']} | {year_data['cves_mentioned']} | {year_data['distinct_cves']} | {year_data['cpe_coverage']}/{year_data['n']} | {year_data['affected']} | {year_data['distinct_csafpid_in_year']} |")
 md.append("\n## CVSS severity (max base score per advisory, per year)\n")
 for y in YEARS:
-    sev = collections.Counter(sev_bucket(m) for m in per_year[y]["cvss"])
+    sev = collections.Counter(sev_bucket(score) for score in per_year[y]["cvss"])
     md.append(f"**{y}:** " + " | ".join(f"{k}={sev.get(k,0)}" for k in ["critical (9-10)","high (7-8.9)","medium (4-6.9)","low (0-3.9)","none/unknown"]))
 md.append("\n## Release cadence (by month, per year)\n")
 for y in YEARS:
-    md.append(f"**{y}:** " + " | ".join(f"{m}={c}" for m, c in sorted(per_year[y]["months"].items())))
+    md.append(f"**{y}:** " + " | ".join(f"{month}={c}" for month, c in sorted(per_year[y]["months"].items())))
 md.append("\n## Product families — by advisory title keyword (2023+2024 combined)\n")
-combined_fam = collections.Counter()
+combined_fam: collections.Counter[str] = collections.Counter()
 for r in records:
     combined_fam[r["family"]] += 1
 for fam, c in combined_fam.most_common():
