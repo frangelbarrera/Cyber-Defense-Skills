@@ -106,7 +106,7 @@ starlette==1.7.0; python_version < "3.11"
 tomli==2.5.0; python_version >= "3.11"
 tomli==2.5.0; python_version < "3.11"
 tomli_w==1.2.0
-types-PyYAML==6.0.12.20261122
+types-PyYAML==6.0.12.20261206
 typing-extensions==4.16.0
 typing-inspection==0.4.5
 urllib3==2.8.0
