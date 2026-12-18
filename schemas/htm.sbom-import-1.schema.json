@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hack-the-mirror:schema:htm.sbom-import:1",
+  "title": "HACK-THE-MIRROR SBOM import metadata v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "source", "offline", "deployment_status"],
+  "properties": {
+    "format": {"enum": ["cyclonedx-json", "spdx-json"]},
+    "source": {"type": "string", "minLength": 1},
+    "offline": {"const": true},
+    "deployment_status": {"const": "unknown_until_correlated"}
+  }
+}

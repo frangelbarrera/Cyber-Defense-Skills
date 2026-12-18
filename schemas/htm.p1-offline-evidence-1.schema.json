@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hack-the-mirror:schema:htm.p1-offline-evidence:1",
+  "title": "HACK-THE-MIRROR P1 offline evidence envelope v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["status", "format", "parser", "provenance", "claims", "counts", "evidence_semantics"],
+  "properties": {
+    "status": {"const": "ingested"},
+    "format": {"enum": ["osv", "sbom", "wazuh"]},
+    "parser": {"type": "object", "required": ["id", "version"]},
+    "provenance": {"type": "object", "required": ["source_file", "sha256", "size_bytes", "parser"]},
+    "claims": {"type": "object", "required": ["observed", "matched", "inferred", "unknown"]},
+    "counts": {"type": "object", "required": ["observed", "matched", "inferred", "unknown"]},
+    "evidence_semantics": {"type": "string", "minLength": 1}
+  }
+}

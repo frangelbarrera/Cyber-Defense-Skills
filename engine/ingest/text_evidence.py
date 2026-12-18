@@ -155,31 +155,119 @@ def _serialize_record(record: Any) -> str:
         return str(record)[:4096]
 
 
-def _parse_json_records(text: str, format_id: str) -> list[tuple[int, Any]]:
-    """Parse a JSON array, one JSON object or JSONL into (line_no, record)."""
-    stripped = text.lstrip()
-    if stripped.startswith("["):
-        try:
-            payload = json.loads(stripped)
-        except (json.JSONDecodeError, ValueError) as exc:
-            raise TextEvidenceError(
-                f"{format_id} JSON export is not valid JSON: {exc}"
-            ) from exc
-        if not isinstance(payload, list):
-            raise TextEvidenceError(f"{format_id} JSON export must be an array of records")
-        return [(index + 1, record) for index, record in enumerate(payload)]
+def _skip_json_whitespace(text: str, position: int) -> int:
+    while position < len(text) and text[position] in " \t\r\n":
+        position += 1
+    return position
+
+
+def _validate_json_array_tail(text: str, format_id: str, position: int) -> None:  # noqa: C901
+    """Check unparsed array tail closure without decoding records."""
+    stack: list[str] = []
+    in_string = False
+    escaped = False
+    while position < len(text):
+        char = text[position]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+        elif char == '"':
+            in_string = True
+        elif char in "[{":
+            stack.append("]" if char == "[" else "}")
+        elif char in "]}":
+            if stack:
+                if stack.pop() != char:
+                    raise TextEvidenceError(f"{format_id} JSON export has mismatched delimiters")
+            elif char == "]":
+                if _skip_json_whitespace(text, position + 1) != len(text):
+                    raise TextEvidenceError(f"{format_id} JSON export has trailing data")
+                return
+            else:
+                raise TextEvidenceError(f"{format_id} JSON export has mismatched delimiters")
+        position += 1
+    raise TextEvidenceError(f"{format_id} JSON export is not a closed array")
+
+
+def _parse_json_array_records(
+    text: str, format_id: str, max_records: int, position: int,
+) -> tuple[list[tuple[int, Any]], bool]:
+    decoder = json.JSONDecoder()
+    position = _skip_json_whitespace(text, position)
+    if position < len(text) and text[position] == "]":
+        if _skip_json_whitespace(text, position + 1) != len(text):
+            raise TextEvidenceError(f"{format_id} JSON export has trailing data")
+        return [], False
     records: list[tuple[int, Any]] = []
-    for line_no, line in enumerate(text.splitlines(), start=1):
+    while True:
+        try:
+            record, position = decoder.raw_decode(text, position)
+        except (json.JSONDecodeError, ValueError) as exc:
+            raise TextEvidenceError(f"{format_id} JSON export is not valid JSON: {exc}") from exc
+        records.append((len(records) + 1, record))
+        position, finished, truncated = _next_json_array_position(
+            text, format_id, position, len(records), max_records
+        )
+        if finished:
+            return records, truncated
+
+
+def _next_json_array_position(
+    text: str, format_id: str, position: int, count: int, max_records: int,
+) -> tuple[int, bool, bool]:
+    position = _skip_json_whitespace(text, position)
+    if position >= len(text):
+        raise TextEvidenceError(f"{format_id} JSON export is not a closed array")
+    if text[position] == "]":
+        if _skip_json_whitespace(text, position + 1) != len(text):
+            raise TextEvidenceError(f"{format_id} JSON export has trailing data")
+        return position, True, False
+    if text[position] != ",":
+        raise TextEvidenceError(f"{format_id} JSON export is not a valid array")
+    next_position = _skip_json_whitespace(text, position + 1)
+    if next_position >= len(text) or text[next_position] == "]":
+        raise TextEvidenceError(f"{format_id} JSON export has an empty array item")
+    if count >= max_records:
+        _validate_json_array_tail(text, format_id, next_position)
+        return next_position, True, True
+    return next_position, False, False
+
+
+def _parse_jsonl_records(
+    text: str, format_id: str, max_records: int,
+) -> tuple[list[tuple[int, Any]], bool]:
+    records: list[tuple[int, Any]] = []
+    for line_no, line in enumerate(io.StringIO(text), start=1):
         candidate = line.strip()
         if not candidate:
             continue
+        if len(records) >= max_records:
+            return records, True
         try:
             records.append((line_no, json.loads(candidate)))
         except (json.JSONDecodeError, ValueError) as exc:
             raise TextEvidenceError(
                 f"{format_id} JSONL export has an invalid record on line {line_no}: {exc}"
             ) from exc
-    return records
+    return records, False
+
+
+def _parse_json_records(
+    text: str,
+    format_id: str,
+    max_records: int,
+) -> tuple[list[tuple[int, Any]], bool]:
+    """Decode at most ``max_records`` JSON array or JSONL records."""
+    if isinstance(max_records, bool) or not isinstance(max_records, int) or max_records < 1:
+        raise ValueError("max_records must be a positive integer")
+    position = _skip_json_whitespace(text, 0)
+    if position < len(text) and text[position] == "[":
+        return _parse_json_array_records(text, format_id, max_records, position + 1)
+    return _parse_jsonl_records(text, format_id, max_records)
 
 
 def _text_evidence_result(
@@ -336,19 +424,19 @@ def parse_windows_evtx_json(
     max_records: int = MAX_TEXT_RECORDS,
 ) -> dict[str, Any]:
     """Parse an operator-converted Windows event export (JSON array or JSONL)."""
-    records = _parse_json_records(text, "windows-evtx-json")
+    records, truncated_file = _parse_json_records(text, "windows-evtx-json", max_records)
     observed: list[dict[str, Any]] = []
     unknown: list[dict[str, Any]] = []
     inferred: list[dict[str, Any]] = []
     provider_counts: dict[str, int] = {}
     first_claim_by_provider: dict[str, str] = {}
     secret_records = 0
-    truncated_file = False
     total = 0
     for line_no, record in records:
-        if total >= max_records:
-            truncated_file = True
-            break
+        # Every input record consumes the same budget, whether it is a JSON
+        # object or malformed evidence. Otherwise scalar values can bypass
+        # max_records while still producing one claim per record.
+        total += 1
         if not isinstance(record, dict):
             unknown.append(_claim(
                 f"unknown:evtx:{line_no}",
@@ -358,7 +446,6 @@ def parse_windows_evtx_json(
                 evidence_class="operator_supplied_file",
             ))
             continue
-        total += 1
         event_id = _first_present(record, (
             "EventID", "event_id", ("Event", "EventID"),
             ("System", "EventID"), ("Event", "System", "EventID"),

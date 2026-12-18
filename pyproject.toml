@@ -126,3 +126,4 @@ twin = ["labs/*.yaml"]
 # both the sdist and installed wheel for offline validation and provenance.
 [tool.setuptools.data-files]
 "share/hack-the-mirror/intelligence-corpus/schemas" = ["intelligence-corpus/schemas/*.json"]
+"share/hack-the-mirror/schemas" = ["schemas/*.json"]

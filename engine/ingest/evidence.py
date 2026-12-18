@@ -500,6 +500,39 @@ EVIDENCE_CAPABILITY_REGISTRY = (
         ],
     },
     {
+        "capability_id": "evidence.osv_offline",
+        "format": "osv",
+        "status": "implemented",
+        "input": {"kind": "operator_supplied_local_file", "encoding": "UTF-8 JSON"},
+        "parser": {"id": "htm.p1-offline-adapters", "version": 1},
+        "execution": {"offline_only": True, "network_access": False, "target_interaction": False, "target_writes": False, "product_state_writes": False},
+        "output": {"claim_classes": ["observed", "unknown"], "provenance": True},
+        "implementation": "engine.ingest.p1_adapters:import_osv",
+        "limitations": ["OSV records are vulnerability intelligence; deployment and applicability remain unknown until correlated."],
+    },
+    {
+        "capability_id": "evidence.sbom_offline",
+        "format": "sbom",
+        "status": "implemented",
+        "input": {"kind": "operator_supplied_local_file", "encoding": "CycloneDX JSON or SPDX JSON"},
+        "parser": {"id": "htm.p1-offline-adapters", "version": 1},
+        "execution": {"offline_only": True, "network_access": False, "target_interaction": False, "target_writes": False, "product_state_writes": False},
+        "output": {"claim_classes": ["observed", "unknown"], "provenance": True, "universal_assets": True},
+        "implementation": "engine.ingest.p1_adapters:import_sbom",
+        "limitations": ["SBOM package presence does not prove installation, execution, reachability or vulnerability applicability."],
+    },
+    {
+        "capability_id": "evidence.wazuh_export",
+        "format": "wazuh",
+        "status": "implemented",
+        "input": {"kind": "operator_supplied_local_file", "encoding": "bounded JSON"},
+        "parser": {"id": "htm.p1-offline-adapters", "version": 1},
+        "execution": {"offline_only": True, "network_access": False, "target_interaction": False, "target_writes": False, "product_state_writes": False},
+        "output": {"claim_classes": ["observed", "unknown"], "provenance": True},
+        "implementation": "engine.ingest.p1_adapters:import_wazuh",
+        "limitations": ["Read-only export only; active response, command monitoring and live agent access are disabled."],
+    },
+    {
         "capability_id": "evidence.robotics_domain_pack",
         "format": "robotics-domain-evidence",
         "status": "not_implemented",
@@ -3024,6 +3057,22 @@ def ingest_evidence_file(
             claim_offset=claim_offset, max_output_bytes=max_output_bytes,
             expected_file_identity=expected_file_identity,
         )
+    if evidence_format in ("osv", "sbom", "wazuh"):
+        from engine.ingest.p1_adapters import (
+            P1ImportError,
+            import_osv,
+            import_sbom,
+            import_wazuh,
+        )
+        try:
+            importer = {"osv": import_osv, "sbom": import_sbom, "wazuh": import_wazuh}[evidence_format]
+            return importer(
+                path,
+                max_claims=max_claims,
+                max_output_bytes=max_output_bytes,
+            )
+        except P1ImportError as exc:
+            raise EvidenceIngestionError(str(exc)) from exc
     return ingest_text_evidence_file(
         path, kb, evidence_format, max_claims=max_claims,
         claim_class=claim_class, claim_offset=claim_offset,

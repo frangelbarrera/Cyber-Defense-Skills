@@ -53,8 +53,8 @@ _CONNECTORS: tuple[dict[str, Any], ...] = (
         "id": "endpoint",
         "name": "Computer/server endpoint",
         "transport": ["offline-export", "read-only-agent", "ssh-no-shell"],
-        "implemented": ["offline-evidence", "bounded-tcp-discovery"],
-        "planned": ["software-inventory", "security-log", "endpoint-health", "sbom"],
+        "implemented": ["offline-evidence", "bounded-tcp-discovery", "wazuh-export-read-only", "sbom-export"],
+        "planned": ["software-inventory", "security-log", "endpoint-health"],
         "prohibited": ["remote-shell", "persistence", "configuration-write"],
     },
 )

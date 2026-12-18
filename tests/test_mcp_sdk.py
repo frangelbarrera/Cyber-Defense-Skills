@@ -255,7 +255,7 @@ def test_mcp_ingest_evidence_tool_schema_is_bounded_and_read_only(tmp_path):
     assert properties["evidence_format"]["enum"] == [
         "asset-inventory-json", "suricata-eve", "zeek-json",
         "syslog-text", "windows-evtx-json", "database-dump-sql",
-        "database-select-export", "nmap-xml",
+        "database-select-export", "nmap-xml", "osv", "sbom", "wazuh",
     ]
     assert properties["claim_class"]["enum"] == [
         "all", "observed", "matched", "inferred", "unknown"

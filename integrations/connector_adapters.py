@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import stat
 from pathlib import Path
 from typing import Any
@@ -35,6 +36,82 @@ class ConnectorAdapterError(ValueError):
         self.details = details or {}
 
 
+def _safe_open_flags() -> tuple[int, int]:
+    if (
+        not hasattr(os, "O_NOFOLLOW")
+        or not hasattr(os, "O_DIRECTORY")
+        or os.open not in getattr(os, "supports_dir_fd", set())
+        or not hasattr(os, "O_NONBLOCK")
+    ):
+        raise ConnectorAdapterError(
+            "CONNECTOR_EXPORT_UNAVAILABLE",
+            "platform lacks safe workspace-file open primitives",
+        )
+
+    directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | getattr(os, "O_CLOEXEC", 0)
+    file_flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | getattr(os, "O_CLOEXEC", 0)
+    return directory_flags, file_flags
+
+
+def _relative_export_path(root: Path, export_path: str) -> Path:
+    requested = Path(export_path)
+    if requested.is_absolute():
+        try:
+            relative = requested.relative_to(root)
+        except ValueError as exc:
+            raise ConnectorAdapterError(
+                "CONNECTOR_EXPORT_OUT_OF_SCOPE", "export must remain inside the workspace"
+            ) from exc
+    else:
+        relative = requested
+    parts = relative.parts
+    if not parts or any(part in {"", ".", ".."} for part in parts):
+        raise ConnectorAdapterError("CONNECTOR_EXPORT_OUT_OF_SCOPE", "export path is not a safe workspace-relative path")
+    return relative
+
+
+def _open_workspace_root(root: Path, directory_flags: int) -> int:
+    root_before = root.stat()
+    root_fd = os.open(root, directory_flags)
+    try:
+        root_opened = os.fstat(root_fd)
+    except OSError:
+        os.close(root_fd)
+        raise
+    if (root_before.st_dev, root_before.st_ino) != (root_opened.st_dev, root_opened.st_ino):
+        os.close(root_fd)
+        raise ConnectorAdapterError(
+            "CONNECTOR_EXPORT_UNAVAILABLE", "workspace changed while opening the export root"
+        )
+    return root_fd
+
+
+def _open_workspace_export(root: Path, export_path: str) -> tuple[int, str]:
+    """Open an export relative to one anchored workspace descriptor."""
+    directory_flags, file_flags = _safe_open_flags()
+    relative = _relative_export_path(root, export_path)
+    parts = relative.parts
+
+    root_fd = _open_workspace_root(root, directory_flags)
+    current_fd = root_fd
+    try:
+        for component in parts[:-1]:
+            next_fd = os.open(component, directory_flags, dir_fd=current_fd)
+            if current_fd != root_fd:
+                os.close(current_fd)
+            current_fd = next_fd
+        info = os.stat(parts[-1], dir_fd=current_fd, follow_symlinks=False)
+        if stat.S_ISLNK(info.st_mode):
+            raise ConnectorAdapterError("CONNECTOR_EXPORT_INVALID", "export must not be a symbolic link")
+        if not stat.S_ISREG(info.st_mode) or info.st_size > _MAX_EXPORT_BYTES:
+            raise ConnectorAdapterError("CONNECTOR_EXPORT_INVALID", "export must be a bounded regular file")
+        return os.open(parts[-1], file_flags, dir_fd=current_fd), relative.as_posix()
+    finally:
+        if current_fd != root_fd:
+            os.close(current_fd)
+        os.close(root_fd)
+
+
 def connector_contracts() -> dict[str, dict[str, Any]]:
     contracts: dict[str, dict[str, Any]] = {
         connector_id: {
@@ -56,7 +133,7 @@ def connector_contracts() -> dict[str, dict[str, Any]]:
     return contracts
 
 
-def inspect_connector_export(root: Path, connector_id: str, export_path: str, operation: str = "") -> dict[str, Any]:
+def _validate_export_request(connector_id: str, export_path: str, operation: str) -> None:
     if connector_id not in _CONNECTOR_SCHEMAS:
         raise ConnectorAdapterError("CONNECTOR_UNKNOWN", "connector_id is not in the reviewed adapter registry")
     definition = _CONNECTOR_SCHEMAS[connector_id]
@@ -64,28 +141,48 @@ def inspect_connector_export(root: Path, connector_id: str, export_path: str, op
         raise ConnectorAdapterError("CONNECTOR_OPERATION_UNSUPPORTED", "operation is not supported by this offline adapter")
     if not isinstance(export_path, str) or not export_path.strip():
         raise ConnectorAdapterError("CONNECTOR_EXPORT_REQUIRED", "an operator-supplied export path is required")
-    candidate = (root / export_path).resolve()
-    if not candidate.is_relative_to(root.resolve()):
-        raise ConnectorAdapterError("CONNECTOR_EXPORT_OUT_OF_SCOPE", "export must remain inside the workspace")
+
+
+def _read_export_snapshot(root: Path, export_path: str) -> tuple[bytes, str]:
     try:
-        info = candidate.stat()
+        root_path = root.resolve()
+        descriptor, relative_path = _open_workspace_export(root_path, export_path)
+        try:
+            stream = os.fdopen(descriptor, "rb")
+        except (OSError, ValueError) as exc:
+            os.close(descriptor)
+            raise ConnectorAdapterError("CONNECTOR_EXPORT_UNAVAILABLE", "export cannot be read") from exc
+        with stream:
+            before = os.fstat(stream.fileno())
+            if not stat.S_ISREG(before.st_mode) or before.st_size > _MAX_EXPORT_BYTES:
+                raise ConnectorAdapterError("CONNECTOR_EXPORT_INVALID", "export must be a bounded regular file")
+            raw = stream.read(_MAX_EXPORT_BYTES + 1)
+            after = os.fstat(stream.fileno())
     except OSError as exc:
         raise ConnectorAdapterError("CONNECTOR_EXPORT_UNAVAILABLE", "export cannot be read") from exc
-    if not stat.S_ISREG(info.st_mode) or info.st_size > _MAX_EXPORT_BYTES:
-        raise ConnectorAdapterError("CONNECTOR_EXPORT_INVALID", "export must be a bounded regular file")
+    if (
+        len(raw) > _MAX_EXPORT_BYTES
+        or len(raw) != before.st_size
+        or (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns)
+        != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns)
+    ):
+        raise ConnectorAdapterError(
+            "CONNECTOR_EXPORT_INVALID", "export changed while being read or exceeded its size limit"
+        )
+    return raw, relative_path
+
+
+def _parse_export_document(raw: bytes) -> dict[str, Any]:
     try:
-        document = json.loads(candidate.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        document = json.loads(raw.decode("utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError, RecursionError) as exc:
         raise ConnectorAdapterError("CONNECTOR_EXPORT_INVALID", "export must be valid UTF-8 JSON") from exc
     if not isinstance(document, dict):
         raise ConnectorAdapterError("CONNECTOR_EXPORT_INVALID", "export root must be a JSON object")
-    declared = document.get("connector_id", connector_id)
-    if declared != connector_id:
-        raise ConnectorAdapterError("CONNECTOR_ID_MISMATCH", "export connector_id does not match the selected adapter")
-    asset = document.get("asset", {})
-    facts = document.get("facts", [])
-    if not isinstance(asset, dict) or not isinstance(facts, list) or len(facts) > _MAX_FACTS:
-        raise ConnectorAdapterError("CONNECTOR_EXPORT_INVALID", "asset must be an object and facts a bounded list")
+    return document
+
+
+def _normalize_facts(facts: list[Any]) -> list[dict[str, Any]]:
     normalized_facts: list[dict[str, Any]] = []
     for index, fact in enumerate(facts):
         if not isinstance(fact, dict):
@@ -99,6 +196,21 @@ def inspect_connector_export(root: Path, connector_id: str, export_path: str, op
             else:
                 normalized[key] = "[BOUNDED_VALUE]"
         normalized_facts.append(normalized)
+    return normalized_facts
+
+
+def inspect_connector_export(root: Path, connector_id: str, export_path: str, operation: str = "") -> dict[str, Any]:
+    _validate_export_request(connector_id, export_path, operation)
+    raw, relative_path = _read_export_snapshot(root, export_path)
+    document = _parse_export_document(raw)
+    declared = document.get("connector_id", connector_id)
+    if declared != connector_id:
+        raise ConnectorAdapterError("CONNECTOR_ID_MISMATCH", "export connector_id does not match the selected adapter")
+    asset = document.get("asset", {})
+    facts = document.get("facts", [])
+    if not isinstance(asset, dict) or not isinstance(facts, list) or len(facts) > _MAX_FACTS:
+        raise ConnectorAdapterError("CONNECTOR_EXPORT_INVALID", "asset must be an object and facts a bounded list")
+    normalized_facts = _normalize_facts(facts)
     result = {
         "status": "ok",
         "connector_id": connector_id,
@@ -111,9 +223,9 @@ def inspect_connector_export(root: Path, connector_id: str, export_path: str, op
         "fact_count": len(normalized_facts),
         "evidence_class": "operator_supplied_export",
         "provenance": {
-            "workspace_relative_path": candidate.relative_to(root.resolve()).as_posix(),
+            "workspace_relative_path": relative_path,
             "source_kind": "operator_supplied_export",
-            "sha256": hashlib.sha256(candidate.read_bytes()).hexdigest(),
+            "sha256": hashlib.sha256(raw).hexdigest(),
         },
         "limitations": [
             "No physical connector, radio, USB, router, autopilot or industrial session was opened.",

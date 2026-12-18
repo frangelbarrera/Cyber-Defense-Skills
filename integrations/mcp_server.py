@@ -3429,7 +3429,7 @@ class Workspace:
         evidence_format: Literal[
             "asset-inventory-json", "suricata-eve", "zeek-json",
             "syslog-text", "windows-evtx-json", "database-dump-sql",
-            "database-select-export", "nmap-xml",
+            "database-select-export", "nmap-xml", "osv", "sbom", "wazuh",
         ] = "asset-inventory-json",
         max_claims: int = 200,
         claim_class: Literal[
@@ -3823,7 +3823,7 @@ def create_server(workspace: Workspace):
         evidence_format: Literal[
             "asset-inventory-json", "suricata-eve", "zeek-json",
             "syslog-text", "windows-evtx-json", "database-dump-sql",
-            "database-select-export", "nmap-xml",
+            "database-select-export", "nmap-xml", "osv", "sbom", "wazuh",
         ] = "asset-inventory-json",
         max_claims: int = 200,
         claim_class: Literal[

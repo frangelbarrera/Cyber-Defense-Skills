@@ -27,6 +27,7 @@ from engine.ingest import (
     ingest_flow_file,
     ingest_inventory_file,
 )
+from engine.ingest.text_evidence import TextEvidenceError, parse_windows_evtx_json
 from engine.kb import KnowledgeBase
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -521,7 +522,51 @@ def test_invalid_max_claims_is_rejected(repo_kb, tmp_path, bad_limit):
 def test_unsupported_format_raises_the_public_exception_type(repo_kb, tmp_path):
     path = _write(tmp_path, "bad.json", {"schema": INVENTORY_SCHEMA_TAG, "assets": []})
     with pytest.raises(EvidenceIngestionError):
-        ingest_inventory_file(path, repo_kb)
+        ingest_evidence_file(path, "nessus-export", repo_kb)
+
+
+def test_evtx_non_object_records_consume_record_limit_and_report_truncation():
+    result = parse_windows_evtx_json(json.dumps([None, 7, {"EventID": 4624}]), max_records=1)
+    assert result["declared"]["record_count"] == 1
+    assert result["declared"]["records_beyond_limit_not_parsed"] is True
+    malformed = [claim for claim in result["unknown"] if claim.get("reason") == "evtx_record_not_an_object"]
+    assert [claim["claim_id"] for claim in malformed] == ["unknown:evtx:1"]
+    assert result["observed"] == []
+
+
+def test_evtx_non_object_jsonl_records_count_toward_the_limit():
+    result = parse_windows_evtx_json('"not-an-object"\n{"EventID": 4624}\n', max_records=1)
+    assert result["declared"]["record_count"] == 1
+    assert result["declared"]["records_beyond_limit_not_parsed"] is True
+    assert result["observed"] == []
+    malformed = [claim for claim in result["unknown"] if claim.get("reason") == "evtx_record_not_an_object"]
+    assert [claim["claim_id"] for claim in malformed] == ["unknown:evtx:1"]
+
+
+def test_evtx_exact_record_limit_is_not_reported_as_truncated():
+    result = parse_windows_evtx_json(json.dumps([None]), max_records=1)
+    assert result["declared"]["record_count"] == 1
+    assert result["declared"]["records_beyond_limit_not_parsed"] is False
+    assert len([claim for claim in result["unknown"] if claim.get("reason") == "evtx_record_not_an_object"]) == 1
+
+
+@pytest.mark.parametrize("payload", ["[null, garbage]", "null\nnot json\n"])
+def test_evtx_does_not_decode_records_after_limit(payload):
+    result = parse_windows_evtx_json(payload, max_records=1)
+    assert result["declared"]["record_count"] == 1
+    assert result["declared"]["records_beyond_limit_not_parsed"] is True
+
+
+@pytest.mark.parametrize("payload", ['[{"EventID":1}, {"EventID":2}', '[{"EventID":1}, garbage'])
+def test_evtx_rejects_unclosed_array_even_after_record_limit(payload):
+    with pytest.raises(TextEvidenceError, match="not a closed array"):
+        parse_windows_evtx_json(payload, max_records=1)
+
+
+@pytest.mark.parametrize("bad_limit", [0, -1, True, 1.5, "1"])
+def test_evtx_rejects_invalid_record_limit(bad_limit):
+    with pytest.raises(ValueError, match="max_records"):
+        parse_windows_evtx_json("null", max_records=bad_limit)
 
 
 def test_dispatcher_rejects_unsupported_formats(repo_kb, tmp_path):
@@ -531,7 +576,7 @@ def test_dispatcher_rejects_unsupported_formats(repo_kb, tmp_path):
     assert SUPPORTED_FORMATS == (
         "asset-inventory-json", "suricata-eve", "zeek-json",
         "syslog-text", "windows-evtx-json", "database-dump-sql",
-        "database-select-export", "nmap-xml",
+        "database-select-export", "nmap-xml", "osv", "sbom", "wazuh",
     )
 
 

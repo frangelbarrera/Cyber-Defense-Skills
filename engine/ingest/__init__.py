@@ -13,6 +13,12 @@ from engine.ingest.evidence import (
     ingest_inventory_file,
     list_evidence_capabilities,
 )
+from engine.ingest.p1_adapters import (
+    P1ImportError,
+    import_osv,
+    import_sbom,
+    import_wazuh,
+)
 
 __all__ = [
     "INVENTORY_SCHEMA_TAG",
@@ -27,4 +33,8 @@ __all__ = [
     "ingest_inventory_file",
     "evaluate_inventory_identity",
     "list_evidence_capabilities",
+    "P1ImportError",
+    "import_osv",
+    "import_sbom",
+    "import_wazuh",
 ]

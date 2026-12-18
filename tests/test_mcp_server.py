@@ -714,13 +714,13 @@ def test_evidence_capability_registry_is_descriptive_and_matches_registered_form
     } == {
         "asset-inventory-json", "suricata-eve", "zeek-json",
         "syslog-text", "windows-evtx-json", "database-dump-sql",
-        "database-select-export", "nmap-xml",
+        "database-select-export", "nmap-xml", "osv", "sbom", "wazuh",
     }
 
     for name in (
         "asset-inventory-json", "suricata-eve", "zeek-json", "syslog-text",
         "windows-evtx-json", "database-dump-sql", "database-select-export",
-        "nmap-xml",
+        "nmap-xml", "osv", "sbom", "wazuh",
     ):
         execution = by_format[name]["execution"]
         assert execution["offline_only"] is True
