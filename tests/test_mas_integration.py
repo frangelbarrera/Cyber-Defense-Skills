@@ -197,7 +197,7 @@ def test_high_objection_keeps_mas_incomplete(tmp_path, monkeypatch):
                 confidence="medium",
                 evidence_refs=(
                     EvidenceRef(
-                        ref_type="htm.twin",
+                        ref_type="cds.twin",
                         id=task.request.scope_asset_ids[0],
                         sha256="b" * 64,
                     ),
@@ -309,7 +309,7 @@ def test_mas_represents_real_findings_without_fabrication(tmp_path):
         for outcome in mas["results"]
         for claim in (outcome.get("result") or {}).get("claims", [])
         for ref in claim["evidence_refs"]
-        if ref["ref_type"] == "htm.finding"
+        if ref["ref_type"] == "cds.finding"
     ]
     # Every MAS finding claim points at a REAL engine finding id.
     assert mas_finding_refs, "water twin produces findings; MAS must represent them"

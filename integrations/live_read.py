@@ -208,7 +208,7 @@ def http_get(  # noqa: C901 - bounded redirect and response policy is intentiona
             {"port": port},
         )
     headers = {
-        "User-Agent": "hack-the-mirror-read-only-operator-mcp",
+        "User-Agent": "cyber-defense-skills-read-only-operator-mcp",
         "Accept": "*/*",
     }
     if credential_ref:
@@ -320,7 +320,7 @@ def http_head(scope: ScopeContract, url: str) -> dict[str, Any]:
     ensure_active_discovery_approval(scope, host, "http_head")
     if not scope.port_allowed(port):
         raise LiveReadError("SCOPE_PORT_NOT_ALLOWED", "port is outside the scope; no connection was made", {"port": port})
-    request = urllib.request.Request(url.strip(), method="HEAD", headers={"User-Agent": "hack-the-mirror-read-only-operator-mcp", "Accept": "*/*"})  # noqa: S310 - URL scheme and destination are scope-validated
+    request = urllib.request.Request(url.strip(), method="HEAD", headers={"User-Agent": "cyber-defense-skills-read-only-operator-mcp", "Accept": "*/*"})  # noqa: S310 - URL scheme and destination are scope-validated
     opener = _build_pinned_opener(scope, host, port)
     try:
         response = opener.open(request, timeout=min(scope.max_seconds, 300))  # noqa: S310 - URL scheme and destination are scope-validated
@@ -771,7 +771,7 @@ def _postgres_fetch(
 
     connection = psycopg2.connect(
         dsn, host=host, port=port, hostaddr=pinned_ip,
-        connect_timeout=min(max_seconds, 300), application_name="hack-the-mirror-readonly"
+        connect_timeout=min(max_seconds, 300), application_name="cyber-defense-skills-readonly"
     )
     try:
         connection.set_session(readonly=True, autocommit=True)

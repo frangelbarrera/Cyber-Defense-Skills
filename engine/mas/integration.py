@@ -67,7 +67,7 @@ def cve_assessment_dicts(ctx: Any) -> tuple[dict[str, Any], ...] | None:
 def canonical_finding_payload(data: Mapping[str, Any]) -> dict[str, Any]:
     """Canonical finding representation whose sha256 MAS can re-verify.
 
-    This is THE representation referenced by ``htm.finding`` digests: the
+    This is THE representation referenced by ``cds.finding`` digests: the
     snapshot recomputes exactly this form (same fields, same coercion, same
     truncation) when it validates incoming records.
     """

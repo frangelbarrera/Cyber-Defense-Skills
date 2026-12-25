@@ -4,7 +4,7 @@ Status: implemented for `knowledge/intelligence/sources.yaml`
 Registry: 257 records (256 v1 records unchanged plus the new approved
 `FIRST-EPSS` id) · `schema_version: 2` · reviewed 2026-11-24  
 Validators: `knowledge/source_contract.py` (runtime),
-`schemas/htm.intelligence-source-registry-2.schema.json` (document schema)  
+`schemas/cds.intelligence-source-registry-2.schema.json` (document schema)  
 Tests: `tests/test_source_contract_v2.py`, `tests/test_source_reconciliation_decisions.py`
 
 ## Purpose and compatibility strategy

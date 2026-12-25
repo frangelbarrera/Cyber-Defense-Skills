@@ -1,17 +1,17 @@
 # Product references and roadmap
 
-The most viable way to extend HACK-THE-MIRROR is to interoperate with specialized tools and turn their outputs into traceable evidence. A single universal engine is not a realistic promise: mature products cover different domains and depend on their own sensors, agents, catalogs and rules.
+The most viable way to extend CYBER-DEFENSE-SKILLS is to interoperate with specialized tools and turn their outputs into traceable evidence. A single universal engine is not a realistic promise: mature products cover different domains and depend on their own sensors, agents, catalogs and rules.
 
 ## What established tools provide
 
-| Product | Documented strength | Idea for HACK-THE-MIRROR | Comparison limit |
+| Product | Documented strength | Idea for CYBER-DEFENSE-SKILLS | Comparison limit |
 |---|---|---|---|
-| Tenable Nessus | Vulnerability and configuration assessment across systems, devices and applications, with prioritization and remediation guidance. [1] | Prioritize by severity and context while retaining each result's source and evidence. | This is not a practical evaluation of HACK-THE-MIRROR or a comparison of accuracy. |
-| Qualys VMDR | Asset and vulnerability management using scanners, agents and passive sensors; includes prioritization, SCA and CIS assessment. [2] | Ingest inventories from multiple methods and distinguish sensor coverage from declared coverage. | This does not imply that HACK-THE-MIRROR has equivalent sensors or coverage. |
+| Tenable Nessus | Vulnerability and configuration assessment across systems, devices and applications, with prioritization and remediation guidance. [1] | Prioritize by severity and context while retaining each result's source and evidence. | This is not a practical evaluation of CYBER-DEFENSE-SKILLS or a comparison of accuracy. |
+| Qualys VMDR | Asset and vulnerability management using scanners, agents and passive sensors; includes prioritization, SCA and CIS assessment. [2] | Ingest inventories from multiple methods and distinguish sensor coverage from declared coverage. | This does not imply that CYBER-DEFENSE-SKILLS has equivalent sensors or coverage. |
 | Rapid7 InsightVM | Network vulnerability assessment within an exposure and asset-management platform. [3] | Unify exposure and asset context through common data contracts. | The product page does not establish equivalent technical depth or results. |
 | Greenbone / OpenVAS | Vulnerability management and scanning platform with public documentation for Greenbone Community Edition. [4] | Import reports produced by already-authorized scanning tools. | Report import does not implement or validate the scanning engine. |
 | Wazuh | Syscollector gathers software inventory, and the vulnerability detector correlates data with vulnerability sources. [5] | Correlate exact identity and version with versioned intelligence, while exposing unknowns. | Results depend on configured agents, inventory and sources. |
-| ProjectDiscovery Nuclei | Template-based scanner for web, network, cloud and other surfaces; templates send requests to targets. [6] | Evaluate report formats as future evidence sources, with separate scope controls for execution. | HACK-THE-MIRROR must not execute imported templates or send active requests implicitly. |
+| ProjectDiscovery Nuclei | Template-based scanner for web, network, cloud and other surfaces; templates send requests to targets. [6] | Evaluate report formats as future evidence sources, with separate scope controls for execution. | CYBER-DEFENSE-SKILLS must not execute imported templates or send active requests implicitly. |
 | OWASP ZAP | Separates passive scanning from active scanning; active scanning sends known attacks. [7] | Design adapters by operation and label passive observation separately from active testing. | Active scanning is outside the product's current policy. |
 | Nmap | Discovers hosts, ports, services and versions through network probes. [8] | Import existing XML as offline observation without launching Nmap from MCP. | An imported file does not authenticate its source or confirm the asset's current state. |
 
@@ -37,7 +37,7 @@ The most viable way to extend HACK-THE-MIRROR is to interoperate with specialize
 
 ## Frameworks and reference sources
 
-NIST CSF 2.0 organizes cybersecurity outcomes into functions and categories. [9] The NIS2 Directive sets obligations for entities within its scope in the European Union. [10] The Cyber Resilience Act defines cybersecurity requirements for products with digital elements and obligations under the regulation's schedule. [11] CIS Controls v8.1 provides prioritized safeguards. [12] HACK-THE-MIRROR can link evidence to these frameworks through explicit, versioned mappings. Qualified owners remain responsible for legal interpretation and applicability.
+NIST CSF 2.0 organizes cybersecurity outcomes into functions and categories. [9] The NIS2 Directive sets obligations for entities within its scope in the European Union. [10] The Cyber Resilience Act defines cybersecurity requirements for products with digital elements and obligations under the regulation's schedule. [11] CIS Controls v8.1 provides prioritized safeguards. [12] CYBER-DEFENSE-SKILLS can link evidence to these frameworks through explicit, versioned mappings. Qualified owners remain responsible for legal interpretation and applicability.
 
 ## References
 

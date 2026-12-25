@@ -35,6 +35,10 @@ from engine.ingest.evidence import (
 )
 from engine.kb import KnowledgeBase
 from engine.process_behavior import evaluate_process_behavior
+from engine.operations.indicators import analyze_hash as _analyze_hash
+from engine.operations.indicators import analyze_url as _analyze_url
+from engine.operations.runner import OperationError as LiveOperationError
+from engine.operations.runner import run_reviewed_local_operation
 from engine.redaction import redact_structure
 from engine.security_assessment import assess_tcp_discovery as _assess_tcp_discovery
 from engine.security_assessment import list_assessment_capabilities as _list_assessment_capabilities
@@ -83,6 +87,10 @@ from integrations.live_read import http_head as _live_http_head
 from integrations.live_read import (
     read_path as _live_read_path,
 )
+from integrations.live_tool_catalog import (
+    list_live_tool_catalog as _list_live_tool_catalog,
+    plan_live_operation as _plan_live_operation,
+)
 from integrations.live_read import (
     sql_read as _live_sql_read,
 )
@@ -109,6 +117,7 @@ from integrations.operator_scope import (
 )
 from integrations.operator_secrets import SecretStore, SecretStoreError
 from integrations.operator_workflow import OperatorWorkflow, WorkflowError
+from integrations.skill_catalog import load_skill_catalog
 from twin.adapters.yaml_loader import load_twin
 
 _MAX_OUTPUT_BYTES = 128 * 1024
@@ -968,7 +977,7 @@ def _build_assessment_claim_report(
         process_source = {
             "source_path": process_signals_file.relative_to(workspace_root).as_posix(),
             "source_kind": "operator_supplied_offline_file",
-            "parser": "htm.process-signals/1",
+            "parser": "cds.process-signals/1",
         }
         for index, series in enumerate(process_signal_series):
             rule = kb.process_behavior_rules[series["rule_id"]]
@@ -1071,7 +1080,7 @@ def _build_assessment_claim_report(
     total_emitted = sum(emitted_counts.values())
     total_candidates = sum(totals.values())
     return {
-        "schema": "htm.mcp.claims/1",
+        "schema": "cds.mcp.claims/1",
         "class_vocabulary": {
             "observed": (
                 "A literal value from a twin declaration or normalized operator file; "
@@ -1384,7 +1393,7 @@ def _project_evidence_data_quality(envelope: dict[str, Any]) -> list[dict[str, A
     """Project deterministic data-quality findings with addressable V2 subjects."""
     projected: list[dict[str, Any]] = []
     is_v2_inventory = (
-        envelope.get("limits", {}).get("inventory_schema") == "htm.asset-inventory/2"
+        envelope.get("limits", {}).get("inventory_schema") == "cds.asset-inventory/2"
     )
     for claim in envelope["claims"]["inferred"]:
         subject: dict[str, Any]
@@ -1431,7 +1440,7 @@ def _project_evidence_unknown(
     """Project UNKNOWN claims into domain-correct completeness dimensions."""
     projected: list[dict[str, Any]] = []
     is_v2_inventory = (
-        envelope.get("limits", {}).get("inventory_schema") == "htm.asset-inventory/2"
+        envelope.get("limits", {}).get("inventory_schema") == "cds.asset-inventory/2"
     )
     for claim in envelope["claims"]["unknown"]:
         claim_id = claim["claim_id"]
@@ -1955,7 +1964,7 @@ def _build_evidence_assessment_claim_report(
     )
 
     return {
-        "schema": "htm.mcp.claims/1",
+        "schema": "cds.mcp.claims/1",
         "class_vocabulary": {
             "observed": (
                 "A literal value from a supplied operator evidence file; per-claim "
@@ -2141,8 +2150,8 @@ class Workspace:
             )
         except (UnicodeError, json.JSONDecodeError, ValueError) as exc:
             raise ValueError(f"invalid process signal JSON: {self._relative_error(exc)}") from None
-        if not isinstance(payload, dict) or payload.get("schema") != "htm.process-signals/1":
-            raise ValueError("process signal file schema must be htm.process-signals/1")
+        if not isinstance(payload, dict) or payload.get("schema") != "cds.process-signals/1":
+            raise ValueError("process signal file schema must be cds.process-signals/1")
         if set(payload) != {"schema", "series"}:
             raise ValueError("process signal file may contain only schema and series")
         series_items = payload.get("series")
@@ -2613,7 +2622,7 @@ class Workspace:
         }
 
         return self._bounded({
-            "schema": "htm.intelligence-capability-registry/1",
+            "schema": "cds.intelligence-capability-registry/1",
             "authority": "descriptive_only_not_an_authorization",
             "catalogs": catalogs,
             "specialized_indexes": {
@@ -3148,6 +3157,78 @@ class Workspace:
                 item["contract"] = contracts[item["id"]]
         return self._bounded(result)
 
+    def list_live_tool_catalog(self, query: str = "", limit: int = 100) -> dict[str, Any]:
+        """Return live-tool metadata and installed-binary availability only."""
+        return self._bounded(_list_live_tool_catalog(query=query, limit=limit))
+
+    def plan_live_operation(
+        self, tool_id: str, scope: dict[str, Any], target: dict[str, Any]
+    ) -> dict[str, Any]:
+        """Build an exact live-operation approval payload without executing it."""
+        result = _plan_live_operation(tool_id, scope=scope, target=target)
+        self.record_tool_audit(
+            "plan_live_operation",
+            counters={
+                "tool_id": tool_id[:64] if isinstance(tool_id, str) else "invalid",
+                "execution": "not_performed",
+            },
+        )
+        return self._bounded(result)
+
+    def analyze_hash_indicator(
+        self, indicator: str, algorithms: list[str] | None = None
+    ) -> dict[str, Any]:
+        """Analyze a hash offline; reputation enrichment is a separate connector."""
+        result = _analyze_hash(indicator, algorithms)
+        self.record_tool_audit(
+            "analyze_hash_indicator",
+            counters={"network_access": False, "sample_executed": False},
+        )
+        return self._bounded(result)
+
+    def analyze_url_indicator(self, url: str) -> dict[str, Any]:
+        """Analyze URL structure offline; no DNS, HTTP or redirects occur."""
+        result = _analyze_url(url)
+        self.record_tool_audit(
+            "analyze_url_indicator",
+            counters={"network_access": False, "redirects_followed": False},
+        )
+        return self._bounded(result)
+
+    def execute_live_operation(
+        self,
+        tool_id: str,
+        scope: dict[str, Any],
+        target: dict[str, Any],
+        approval_id: str,
+    ) -> dict[str, Any]:
+        """Execute one reviewed local adapter after exact signed approval."""
+        if not isinstance(scope, dict) or not isinstance(target, dict):
+            return _operator_error_envelope(
+                "LIVE_OPERATION_INPUT_INVALID", "scope and target must be objects"
+            )
+        expected = {
+            "policy_digest": hashlib.sha256(repr(scope).encode("utf-8")).hexdigest(),
+            "scope_digest": hashlib.sha256(repr(scope).encode("utf-8")).hexdigest(),
+            "adapter": tool_id,
+            "operation": "execute_reviewed_adapter",
+            "target": target,
+        }
+        try:
+            _verify_and_consume_authorization(self.root, approval_id, expected)
+            result = run_reviewed_local_operation(tool_id, target)
+            self.record_tool_audit(
+                "execute_live_operation",
+                outcome="ok" if result.get("status") == "ok" else "error",
+                error_code=None if result.get("status") == "ok" else "LIVE_TOOL_ERROR",
+                counters={"tool_id": tool_id[:64], "execution": "performed"},
+            )
+            return self._bounded(result)
+        except (LiveOperationError, AuthorizationError, ValueError) as exc:
+            code = getattr(exc, "code", "LIVE_OPERATION_FAILED")
+            self.record_tool_audit("execute_live_operation", outcome="error", error_code=code)
+            return _operator_error_envelope(code, str(exc))
+
     def operator_inspect_connector_export(
         self, connector_id: str, export_path: str, operation: str = ""
     ) -> dict[str, Any]:
@@ -3227,7 +3308,7 @@ class Workspace:
                 "approval_payload": approval_payload,
                 "question": f"¿Autorizas ejecutar solo '{operation}' en el dispositivo Android exacto '{normalized_device}'?",
                 "limitations": [
-                    "Create the signed approval outside the MCP conversation with hack-the-mirror-authorize.",
+                    "Create the signed approval outside the MCP conversation with cyber-defense-skills-authorize.",
                     "The approval binds the exact scope, device, operation and output limits.",
                 ],
             }
@@ -3632,7 +3713,7 @@ class Workspace:
 
         Both workspace files are ingested by the existing offline pipeline
         (identity-bound, fail-closed, bounded) and composed into a single
-        ``htm.mcp.claims/1`` claim report. Observed claims keep per-file
+        ``cds.mcp.claims/1`` claim report. Observed claims keep per-file
         provenance; matched claims stay exact curated matches and identify
         their record; missing version evidence stays ``unknown``, as do the
         dimensions the evidence cannot supply (OS identity and
@@ -3726,10 +3807,10 @@ def create_server(workspace: Workspace):
         from mcp.server.fastmcp import FastMCP
     except ImportError as exc:
         raise RuntimeError(
-            "MCP support is optional; install with: pip install 'hack-the-mirror[mcp]'"
+            "MCP support is optional; install with: pip install 'cyber-defense-skills[mcp]'"
         ) from exc
 
-    server = FastMCP("HACK-THE-MIRROR defensive assessment platform")
+    server = FastMCP("CYBER-DEFENSE-SKILLS defensive assessment platform")
 
     from intel.nvd_index.mcp import register_cve_tools
 
@@ -3818,6 +3899,16 @@ def create_server(workspace: Workspace):
         return workspace.list_evidence_capabilities()
 
     @server.tool()
+    def list_skill_catalog(query: str = "", limit: int = 50) -> dict[str, Any]:
+        """List local skill metadata without executing skills or granting authority.
+
+        Results are bounded frontmatter records only. Skill documents and any
+        scripts they reference are not executed by this discovery tool.
+        """
+        workspace.record_tool_audit("list_skill_catalog")
+        return load_skill_catalog(workspace.root, query=query, limit=limit)
+
+    @server.tool()
     def ingest_evidence_file(
         evidence_path: str,
         evidence_format: Literal[
@@ -3853,7 +3944,7 @@ def create_server(workspace: Workspace):
         """Combine an operator inventory and an offline flow export into one claim-typed report.
 
         Both workspace files are ingested by the existing offline pipeline and
-        composed into a single htm.mcp.claims/1 report that keeps per-file
+        composed into a single cds.mcp.claims/1 report that keeps per-file
         provenance on every observed claim. Exact curated matches stay matched
         and identify their record; missing version evidence stays unknown, as
         do the dimensions the evidence cannot supply (OS identity and
@@ -3927,6 +4018,46 @@ def create_server(workspace: Workspace):
         return workspace.list_connector_capabilities()
 
     @server.tool()
+    def list_live_tool_catalog(query: str = "", limit: int = 100) -> dict[str, Any]:
+        """List reviewed live-tool profiles and detect installed binaries without executing them.
+
+        This is a capability catalog, not authorization. It never launches a
+        process, connects to a host, uploads a sample or invokes a browser.
+        """
+        workspace.record_tool_audit("list_live_tool_catalog")
+        return workspace.list_live_tool_catalog(query=query, limit=limit)
+
+    @server.tool()
+    def plan_live_operation(
+        tool_id: str, scope: dict[str, Any], target: dict[str, Any]
+    ) -> dict[str, Any]:
+        """Create an exact approval payload for a live tool without executing it.
+
+        Unimplemented adapters are returned as blocked. Implemented adapters
+        still require the existing operator policy, scope and approval workflow.
+        """
+        return workspace.plan_live_operation(tool_id, scope, target)
+
+    @server.tool()
+    def analyze_hash_indicator(
+        indicator: str, algorithms: list[str] | None = None
+    ) -> dict[str, Any]:
+        """Normalize a hash without downloading, executing or querying a sample."""
+        return workspace.analyze_hash_indicator(indicator, algorithms)
+
+    @server.tool()
+    def analyze_url_indicator(url: str) -> dict[str, Any]:
+        """Analyze URL structure without DNS, HTTP, redirects or content retrieval."""
+        return workspace.analyze_url_indicator(url)
+
+    @server.tool()
+    def execute_live_operation(
+        tool_id: str, scope: dict[str, Any], target: dict[str, Any], approval_id: str
+    ) -> dict[str, Any]:
+        """Execute one fixed local read-only adapter with an exact signed approval."""
+        return workspace.execute_live_operation(tool_id, scope, target, approval_id)
+
+    @server.tool()
     def list_security_assessment_capabilities() -> dict[str, Any]:
         """List implemented and missing assessment engines; this grants no access."""
         workspace.record_tool_audit("list_security_assessment_capabilities")
@@ -3957,7 +4088,7 @@ def create_server(workspace: Workspace):
         """Prepare one exact Android ADB read-only operation without contacting the device.
 
         The returned approval_payload must be approved outside the MCP conversation
-        with hack-the-mirror-authorize. No arbitrary command, shell text or device
+        with cyber-defense-skills-authorize. No arbitrary command, shell text or device
         write is accepted.
         """
         return workspace.operator_prepare_android_operation(
@@ -4091,7 +4222,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--workspace",
         type=Path,
-        default=Path(os.environ.get("HTM_MCP_WORKSPACE", Path.cwd())),
+        default=Path(os.environ.get("CDS_MCP_WORKSPACE", Path.cwd())),
         help="workspace root; all tool file paths must resolve beneath it",
     )
     args = parser.parse_args(argv)

@@ -2,11 +2,11 @@
 
 Status: Implemented (first vertical slice) on `work/issue-364-universal-asset-model`
 Date: 2026-11-24
-Scope: `engine/assets/`, `schemas/htm.universal-assets-1.schema.json`, `tests/test_universal_asset_model.py`, `tests/fixtures/universal/`
+Scope: `engine/assets/`, `schemas/cds.universal-assets-1.schema.json`, `tests/test_universal_asset_model.py`, `tests/fixtures/universal/`
 
 ## 1. Decision
 
-HACK THE MIRROR adopts a small canonical, domain-neutral asset model —
+Cyber Defense Skills adopts a small canonical, domain-neutral asset model —
 `engine.assets` — that existing and future representations map *onto*, rather
 than a replacement for the asset-inventory V1/V2 contracts or the digital-twin
 model. This follows the accepted P0 contract-gap review decision
@@ -21,7 +21,7 @@ universal model.
 | Twin `Asset` | `twin/models.py:640-891` | OT-oriented closed vocabularies; identity as plain `"unknown"`-defaulted strings; no hostname; no typed identifiers; single `ip` string |
 | Inventory V1/V2 | `engine/ingest/evidence.py` | Identity limited to flat strings; serial/MAC/CPE/purl fall into uninterpreted `extra_fields`; no conflict state; version-fallback rule duplicated with `applicability.py` |
 | MCP identity projection | `integrations/mcp_server.py:203-256` | Uppercase `"UNKNOWN"` defaults; a 4th near-copy of the placeholder vocabulary |
-| Product identity (intelligence) | `schemas/intelligence/product-identity.schema.json` | Correct typed-identifier design but orphaned from the `htm.*` runtime contract family and unconsumed |
+| Product identity (intelligence) | `schemas/intelligence/product-identity.schema.json` | Correct typed-identifier design but orphaned from the `cds.*` runtime contract family and unconsumed |
 | Intelligence-corpus `entity_ref` | the public knowledge schemas | Knowledge-archive identity, not an asset model |
 
 Seven divergent identity-field representations existed (twin, V1 fields,
@@ -65,7 +65,7 @@ collection, or instance-level identifiers (serial, MAC, cloud ids).
   scoped to one source (cross-snapshot resolution is future work and must not
   overload it). Documents may carry the uid only if it matches the derived
   value (fail-closed).
-- **Interchange document**: `htm.universal-assets/1` — parseable, serializable,
+- **Interchange document**: `cds.universal-assets/1` — parseable, serializable,
   with stable sha256 content fingerprints (canonical JSON, sorted keys).
   Fail-closed loading: 20 MiB byte cap, textual depth cap 100, duplicate JSON
   key rejection, ≤10 000 assets, bounded per-asset collections, RFC 3339
@@ -147,9 +147,9 @@ anywhere in the model.
   regression boundary.
 - `pyproject.toml` gains `engine.assets` in the setuptools packages list
   (required for wheel completeness); mypy/coverage already cover `engine`.
-- The interchange document is additive (`htm.universal-assets/1`), following
-  the `htm.<domain>/<major>` naming convention and the schema/parser split
-  (`schemas/htm.universal-assets-1.schema.json` validates structure; the
+- The interchange document is additive (`cds.universal-assets/1`), following
+  the `cds.<domain>/<major>` naming convention and the schema/parser split
+  (`schemas/cds.universal-assets-1.schema.json` validates structure; the
   parser enforces the rest fail-closed).
 - V1 documents are rejected by the V2 adapter with an explicit error rather
   than converted: synthesizing mandatory field provenance would fabricate
@@ -181,7 +181,7 @@ constants, enforced fail-closed, mirroring the ingestor's budget discipline.
 ## 11. Migration steps (for future consumers)
 
 1. Consumers read `engine.assets` adapters (`from_inventory_v2`, `from_twin`)
-   or parse `htm.universal-assets/1` documents.
+   or parse `cds.universal-assets/1` documents.
 2. The identity-mapping/placeholder duplication in `evidence.py` /
    `applicability.py` / `mcp_server.py` should converge on
    `engine.assets.core.usable_text` / `PLACEHOLDERS` in a follow-up that

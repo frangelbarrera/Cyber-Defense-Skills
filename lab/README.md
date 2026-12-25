@@ -13,7 +13,7 @@ This lab is an optional, isolated demonstration service. It is separate from the
 - The service is a small custom Modbus/TCP slave with 128 in-memory holding registers.
 - It supports function codes 3 (read holding registers), 6 (write single register) and 16 (write multiple registers).
 - Each connection and request is emitted as one JSON object per stdout line.
-- The Compose **healthcheck probes the service from loopback every 2 seconds**; those connect/disconnect records are emitted with `"healthcheck": true` so they can never be confused with analyst or test-client traffic. `hack-the-mirror lab-check` counts them separately ("healthcheck probes excluded") and they never trigger the connection-flood pattern.
+- The Compose **healthcheck probes the service from loopback every 2 seconds**; those connect/disconnect records are emitted with `"healthcheck": true` so they can never be confused with analyst or test-client traffic. `cyber-defense-skills lab-check` counts them separately ("healthcheck probes excluded") and they never trigger the connection-flood pattern.
 - No data is persistent and the service does not represent a real vendor PLC.
 
 Never publish the service on `0.0.0.0`, bridge it to a plant network, or aim any test client at a production device. The Modbus writes are permitted only against this local demo container.
@@ -48,14 +48,14 @@ The JSONL includes `listening`, `connect`, `request` and `disconnect` records. R
 docker compose logs --no-log-prefix modbus-slave | grep -v '"healthcheck": true' > lab-log.jsonl
 ```
 
-`hack-the-mirror lab-check` already separates them, so leaving them in the file only affects the raw event count, not the flood analysis or behavior mapping.
+`cyber-defense-skills lab-check` already separates them, so leaving them in the file only affects the raw event count, not the flood analysis or behavior mapping.
 
 ## Compare with the modeled lab
 
 From the repository root:
 
 ```bash
-hack-the-mirror lab-check lab/lab-log.jsonl \
+cyber-defense-skills lab-check lab/lab-log.jsonl \
   --twin twin/labs/modbus_docker_lab.yaml \
   --markdown out/modbus-lab-check.md
 ```
@@ -67,8 +67,8 @@ The checker does not parse IDS/SIEM alert output. It compares the lab server's o
 You can also run the conditional read-only scenario using the same exported file:
 
 ```bash
-hack-the-mirror scenario validate knowledge/scenarios/modbus-observation.yaml
-hack-the-mirror scenario run knowledge/scenarios/modbus-observation.yaml \
+cyber-defense-skills scenario validate knowledge/scenarios/modbus-observation.yaml
+cyber-defense-skills scenario run knowledge/scenarios/modbus-observation.yaml \
   --twin twin/labs/modbus_docker_lab.yaml \
   --telemetry-jsonl lab/lab-log.jsonl \
   --report-dir out/modbus-scenario

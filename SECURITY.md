@@ -2,7 +2,7 @@
 
 ## Product boundary
 
-HACK THE MIRROR is a defensive assessment tool. It can analyze offline evidence, simulation twins, read-only interfaces and explicitly approved, bounded active discovery. It is not an exploitation framework and must not be used to inject code, malware or exploit payloads.
+Cyber Defense Skills is a defensive assessment tool. It can analyze offline evidence, simulation twins, read-only interfaces and explicitly approved, bounded active discovery. It is not an exploitation framework and must not be used to inject code, malware or exploit payloads.
 
 The project does not independently verify ownership, authorization, evidence authenticity, host safety or the operational condition of a target. The operator is responsible for confirming authorization and choosing a safe assessment window. A prompt, model response, IP address, MCP connection or local file is not proof of permission.
 
@@ -47,7 +47,7 @@ The MCP and its connected AI must not:
 An AI cannot grant itself permission, widen a scope, or turn a read-only operation into a write operation.
 
 The network discovery workflow and Android ADB adapter consume local signed
-operator authorizations created with ``hack-the-mirror-authorize``. Each
+operator authorizations created with ``cyber-defense-skills-authorize``. Each
 short-lived Ed25519 approval binds the exact policy digest, scope, operation,
 target and expiry, then can be consumed once. This proves possession of the
 local authorization key and integrity of the approved payload. It does not
@@ -108,7 +108,7 @@ Assessment data, audit records and encrypted credential references are intended 
 
 ## Reporting a vulnerability
 
-Use a private GitHub Security Advisory in the [HACK-THE-MIRROR repository](https://github.com/frangelbarrera/HACK-THE-MIRROR) for safety bypasses, authorization failures, secret exposure, operational content injection or supply-chain issues. Include the affected version, reproduction steps and impact.
+Use a private GitHub Security Advisory in the [CYBER-DEFENSE-SKILLS repository](https://github.com/frangelbarrera/CYBER-DEFENSE-SKILLS) for safety bypasses, authorization failures, secret exposure, operational content injection or supply-chain issues. Include the affected version, reproduction steps and impact.
 
 ## Supported versions
 

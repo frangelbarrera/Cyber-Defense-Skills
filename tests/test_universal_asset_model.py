@@ -387,13 +387,13 @@ def test_profile_catalog_lists_versioned_profiles() -> None:
 
 def test_malformed_json_fails_closed() -> None:
     with pytest.raises(UniversalAssetModelError, match="malformed JSON"):
-        load_universal_assets_text('{"schema": "htm.universal-assets/1", ')
+        load_universal_assets_text('{"schema": "cds.universal-assets/1", ')
 
 
 def test_duplicate_json_keys_fail_closed() -> None:
     with pytest.raises(UniversalAssetModelError, match="duplicate JSON object key"):
         load_universal_assets_text(
-            '{"schema": "htm.universal-assets/1", "schema": "htm.universal-assets/1",'
+            '{"schema": "cds.universal-assets/1", "schema": "cds.universal-assets/1",'
             ' "source_label": "t", "assets": []}'
         )
 
@@ -408,7 +408,7 @@ def test_excessive_nesting_fails_closed() -> None:
 def test_oversized_document_fails_closed() -> None:
     big = "x" * (21 * 1024 * 1024)
     with pytest.raises((UniversalAssetModelError, ValueError)):
-        load_universal_assets_text('{"schema": "htm.universal-assets/1",'
+        load_universal_assets_text('{"schema": "cds.universal-assets/1",'
                                    f' "source_label": "{big}", "assets": []}}')
 
 
@@ -442,7 +442,7 @@ def test_unknown_top_level_and_asset_keys_fail_closed() -> None:
 
 def _v2_document() -> dict:
     return {
-        "schema": "htm.asset-inventory/2",
+        "schema": "cds.asset-inventory/2",
         "generated_at": "2026-11-24T09:00:00Z",
         "collection": {"method": "manual", "source_system": "site-walkthrough",
                        "collected_at": "2026-11-20T10:00:00Z"},
@@ -546,8 +546,8 @@ def test_inventory_v2_adapter_preserves_unsupported_values() -> None:
 
 
 def test_inventory_v1_documents_are_rejected_without_provenance_fabrication() -> None:
-    with pytest.raises(UniversalAssetModelError, match="htm.asset-inventory/2 only"):
-        from_inventory_v2({"schema": "htm.asset-inventory/1", "assets": []})
+    with pytest.raises(UniversalAssetModelError, match="cds.asset-inventory/2 only"):
+        from_inventory_v2({"schema": "cds.asset-inventory/1", "assets": []})
 
 
 def test_inventory_adapter_fails_closed_on_duplicates_and_dangling_refs() -> None:
@@ -588,7 +588,7 @@ def test_twin_adapter_maps_declarations_without_inventing_provenance() -> None:
 def test_universal_fixture_and_outputs_validate_against_schema() -> None:
     jsonschema = pytest.importorskip("jsonschema")
     schema = json.loads(
-        (Path(__file__).parent.parent / "schemas" / "htm.universal-assets-1.schema.json")
+        (Path(__file__).parent.parent / "schemas" / "cds.universal-assets-1.schema.json")
         .read_text(encoding="utf-8")
     )
     jsonschema.Draft202012Validator.check_schema(schema)
@@ -748,7 +748,7 @@ def test_v2_adapter_requires_source_contract_provenance() -> None:
     # P1-3: a declared recognized field without provenance is rejected by the
     # shared source-contract validator, before any canonical record exists.
     document = {
-        "schema": "htm.asset-inventory/2",
+        "schema": "cds.asset-inventory/2",
         "assets": [{"asset_id": "a1", "type": "PLC", "vendor": "Siemens",
                     "model": "S7-1500"}],
     }
@@ -756,7 +756,7 @@ def test_v2_adapter_requires_source_contract_provenance() -> None:
         from_inventory_v2(document, source_label="p")
     # Missing provenance object entirely.
     document2 = {
-        "schema": "htm.asset-inventory/2",
+        "schema": "cds.asset-inventory/2",
         "assets": [{"asset_id": "a1", "vendor": "Siemens"}],
     }
     with pytest.raises(UniversalAssetModelError, match="source.*contract"):
@@ -765,30 +765,30 @@ def test_v2_adapter_requires_source_contract_provenance() -> None:
     good = _v2_asset("a1", vendor="Siemens")
     good["field_provenance"]["ip"] = _prov()
     with pytest.raises(UniversalAssetModelError, match="source.*contract"):
-        from_inventory_v2({"schema": "htm.asset-inventory/2", "assets": [good]},
+        from_inventory_v2({"schema": "cds.asset-inventory/2", "assets": [good]},
                           source_label="p")
     # Invalid provenance basis / bad timestamp / bad confidence.
     bad_basis = _v2_asset("a1", vendor="Siemens")
     bad_basis["field_provenance"]["vendor"]["basis"] = "guessed"
     with pytest.raises(UniversalAssetModelError, match="source.*contract"):
-        from_inventory_v2({"schema": "htm.asset-inventory/2", "assets": [bad_basis]},
+        from_inventory_v2({"schema": "cds.asset-inventory/2", "assets": [bad_basis]},
                           source_label="p")
     bad_time = _v2_asset("a1", vendor="Siemens")
     bad_time["field_provenance"]["vendor"]["collected_at"] = "2026-13-45T99:00:00Z"
     with pytest.raises(UniversalAssetModelError, match="source.*contract"):
-        from_inventory_v2({"schema": "htm.asset-inventory/2", "assets": [bad_time]},
+        from_inventory_v2({"schema": "cds.asset-inventory/2", "assets": [bad_time]},
                           source_label="p")
     # Asset count limit from the source contract.
     with pytest.raises(UniversalAssetModelError, match="source.*contract"):
         from_inventory_v2({
-            "schema": "htm.asset-inventory/2",
+            "schema": "cds.asset-inventory/2",
             "assets": [_v2_asset(f"a{i}") for i in range(10_001)],
         }, source_label="p")
 
 
 def test_v2_adapter_rejects_invalid_paths_and_duplicate_path_ids() -> None:
     base = {
-        "schema": "htm.asset-inventory/2",
+        "schema": "cds.asset-inventory/2",
         "assets": [_v2_asset("a", type="PLC"), _v2_asset("b", type="HMI")],
     }
     # Duplicate path ids.
@@ -826,7 +826,7 @@ def test_multiple_paths_between_same_endpoints_are_preserved() -> None:
     # P1-4: two distinct paths (different ports/protocols/directions) between
     # the same ordered pair are preserved, with one synthetic relationship.
     document = {
-        "schema": "htm.asset-inventory/2",
+        "schema": "cds.asset-inventory/2",
         "assets": [_v2_asset("hmi", type="HMI"), _v2_asset("plc", type="PLC")],
         "communication_paths": [
             _v2_path("p1", source_asset_id="hmi", destination_asset_id="plc",
@@ -1168,7 +1168,7 @@ def test_declared_feedback_loops_convert_without_depends_on_cycles() -> None:
     # Reviewer A-F1 / C-F3: legal feedback-marked V2 cycles (and twins)
     # must convert; feedback-marked edges are feedback_dependency only.
     document = {
-        "schema": "htm.asset-inventory/2",
+        "schema": "cds.asset-inventory/2",
         "assets": [
             _v2_asset("a", type="PLC", depends_on=["b"], feedback_dependencies=["b"]),
             _v2_asset("b", type="HMI", depends_on=["a"], feedback_dependencies=["a"]),
@@ -1198,7 +1198,7 @@ def test_declared_feedback_loops_convert_without_depends_on_cycles() -> None:
                for r in asset.relationships)
     # Undeclared cycles are still rejected.
     undeclared = {
-        "schema": "htm.asset-inventory/2",
+        "schema": "cds.asset-inventory/2",
         "assets": [
             _v2_asset("a", type="PLC", depends_on=["b"]),
             _v2_asset("b", type="HMI", depends_on=["a"]),
@@ -1246,7 +1246,7 @@ def test_relationship_cap_covers_v2_source_limits_plus_paths() -> None:
     # must convert; the canonical cap covers the source limits.
     targets = [_v2_asset(f"t{i}", type="PLC") for i in range(200)]
     document = {
-        "schema": "htm.asset-inventory/2",
+        "schema": "cds.asset-inventory/2",
         "assets": [_v2_asset("hist", type="HISTORIAN")] + targets,
         "communication_paths": [
             _v2_path(f"p{i}", source_asset_id="hist",
@@ -1263,7 +1263,7 @@ def test_relationship_cap_covers_v2_source_limits_plus_paths() -> None:
 def test_direction_aware_path_relationship_synthesis() -> None:
     # Reviewer A-F6: destination_to_source synthesizes from destination.
     document = {
-        "schema": "htm.asset-inventory/2",
+        "schema": "cds.asset-inventory/2",
         "assets": [_v2_asset("a", type="PLC"), _v2_asset("b", type="HMI")],
         "communication_paths": [
             _v2_path("p1", source_asset_id="a", destination_asset_id="b",
@@ -1293,7 +1293,7 @@ def test_path_description_and_schema_mac_alignment() -> None:
     import json as _json
     schema = _json.loads(
         (Path(__file__).parent.parent / "schemas"
-         / "htm.universal-assets-1.schema.json").read_text(encoding="utf-8")
+         / "cds.universal-assets-1.schema.json").read_text(encoding="utf-8")
     )
     validator = jsonschema.Draft202012Validator(schema)
     document = _document([_asset("x", interfaces=[{"mac": "AA.BB.CC.DD.EE.FF"}])])
@@ -1301,7 +1301,7 @@ def test_path_description_and_schema_mac_alignment() -> None:
     assert errors, "dotted MAC must be schema-invalid now"
     # Reviewer C-F1/F2: whitespace path ids and self-loops are rejected by
     # the shared source contract itself.
-    base = {"schema": "htm.asset-inventory/2",
+    base = {"schema": "cds.asset-inventory/2",
             "assets": [_v2_asset("a", type="PLC")]}
     whitespace = dict(base, communication_paths=[
         {"path_id": "pa th", "source_asset_id": "a",
@@ -1320,7 +1320,7 @@ def test_v2_process_function_and_criticality_are_preserved() -> None:
     # Reviewer A-F5/C-F4: V2 process/criticality declarations survive in
     # the declared-context profile instead of being dropped.
     document = {
-        "schema": "htm.asset-inventory/2",
+        "schema": "cds.asset-inventory/2",
         "assets": [
             _v2_asset("p1", type="PLC", role="process_controller",
                       process_function={"process_area": "mixing",
@@ -1403,7 +1403,7 @@ def test_non_finite_profile_json_is_rejected_fail_closed() -> None:
 def test_v2_process_context_at_contract_maximum_converts() -> None:
     # A-F1: a contract-legal near-maximum process_function converts.
     document = {
-        "schema": "htm.asset-inventory/2",
+        "schema": "cds.asset-inventory/2",
         "assets": [
             _v2_asset("p1", type="PLC",
                       process_function={"process_area": "mixing",
@@ -1474,7 +1474,7 @@ def test_self_loop_paths_rejected_everywhere() -> None:
 def test_v2_unknown_collection_fields_rejected() -> None:
     # C-F2: the shared validator now matches the ingestor's collection rule.
     document = {
-        "schema": "htm.asset-inventory/2",
+        "schema": "cds.asset-inventory/2",
         "collection": {"method": "manual", "surprise": 1},
         "assets": [_v2_asset("a", type="PLC")],
     }

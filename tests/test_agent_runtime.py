@@ -141,7 +141,7 @@ def test_scenario_runner_rejects_a_caller_supplied_adapter(minimal_twin):
 
 
 def test_kill_switch_prevents_every_handler_execution(minimal_twin, monkeypatch):
-    monkeypatch.setenv("HTM_KILL", "1")
+    monkeypatch.setenv("CDS_KILL", "1")
     adapter = TwinScenarioAdapter(minimal_twin)
     calls = {"observe": 0, "execute": 0}
 

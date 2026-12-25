@@ -4,7 +4,7 @@ mission catalogue, evidence ledger and corroboration matrix.
 
 Reads research/cti/{master_dataset_catalogue.yaml,
 evidence_ledger.jsonl, corroboration_matrix.yaml}.
-Writes $HACK_THE_MIRROR_ROOT/download/ANDROMEDA_EVOLUTION_STRATEGIC_REPORT.docx.
+Writes $CYBER_DEFENSE_SKILLS_ROOT/download/ANDROMEDA_EVOLUTION_STRATEGIC_REPORT.docx.
 
 Uses python-docx (sensible default; the docx skill prefers docx-js, but
 python-docx is available and produces a valid professional report).
@@ -55,7 +55,7 @@ for lvl in (1, 2, 3):
     st = doc.styles[f"Heading {lvl}"]
     st.font.color.rgb = RGBColor(0x1F, 0x38, 0x64)
 
-doc.core_properties.author = "HACK THE MIRROR contributors"
+doc.core_properties.author = "Cyber Defense Skills contributors"
 doc.core_properties.title = "ANDROMEDA Evolution Strategic Research Report"
 
 
@@ -136,7 +136,7 @@ run.font.bold = True
 run.font.color.rgb = RGBColor(0x1F, 0x38, 0x64)
 sub = doc.add_paragraph()
 sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
-sr = sub.add_run("HACK-THE-MIRROR — cybersecurity intelligence data plane\nBranch: andromeda-evolution  |  Research cut: 2026-11-16")
+sr = sub.add_run("CYBER-DEFENSE-SKILLS — cybersecurity intelligence data plane\nBranch: andromeda-evolution  |  Research cut: 2026-11-16")
 sr.font.size = Pt(12)
 sr.font.color.rgb = RGBColor(0x40, 0x40, 0x40)
 doc.add_paragraph()
@@ -156,7 +156,7 @@ doc.add_page_break()
 # ================= 1. Executive summary =================
 H("1. Executive summary", 1)
 P("ANDROMEDA is the data acquisition, normalization, correlation and distribution plane "
-  "for public cybersecurity intelligence being built for the HACK-THE-MIRROR OT/ICS "
+  "for public cybersecurity intelligence being built for the CYBER-DEFENSE-SKILLS OT/ICS "
   "assessment platform. This mission executed an autonomous, multi-agent, source-attributed "
   "research pass across global vulnerability, OT/ICS, software, operating-system, networking "
   "and exploit-reference domains, publishing three verified checkpoints on the "

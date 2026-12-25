@@ -2,7 +2,7 @@
 
 One water/Modbus plant cell runs end to end from operator evidence files
 through the existing ``engine.ingest`` pipeline into a single
-``htm.mcp.claims/1`` claim report: distinct per-file provenance, exact
+``cds.mcp.claims/1`` claim report: distinct per-file provenance, exact
 curated matches with record identity, ``unknown`` under missing version
 evidence, bounded assessment-scope unknowns for the dimensions the
 evidence cannot supply (OS identity and lifecycle/patch with per-asset
@@ -48,7 +48,7 @@ def test_evidence_assessment_combines_both_sources_with_distinct_provenance(repo
     """Inventory and flow facts share one report and keep per-file provenance."""
     assert report["status"] == "assessed"
     claim_report = report["claim_report"]
-    assert claim_report["schema"] == "htm.mcp.claims/1"
+    assert claim_report["schema"] == "cds.mcp.claims/1"
 
     inventory_source = claim_report["sources"]["inventory"]
     flow_source = claim_report["sources"]["flows"]
@@ -439,7 +439,7 @@ def test_scope_os_gap_asset_lists_are_bounded(tmp_path):
     assets[0]["operating_system"] = OS_VALUE
     inventory = tmp_path / "large-inventory.json"
     inventory.write_text(json.dumps({
-        "schema": "htm.asset-inventory/1",
+        "schema": "cds.asset-inventory/1",
         "assets": assets,
     }), encoding="utf-8")
     envelope = ingest_inventory_file(inventory, KnowledgeBase.load(ROOT / "knowledge"))

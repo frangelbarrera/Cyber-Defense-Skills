@@ -18,7 +18,7 @@
     ],
     "prompts": [],
     "resources": [],
-    "schema": "htm.mcp-inventory/1",
+    "schema": "cds.mcp-inventory/1",
     "servers": [
       {
         "auth_scopes": [
@@ -76,7 +76,7 @@
     ],
     "prompts": [],
     "resources": [],
-    "schema": "htm.mcp-inventory/1",
+    "schema": "cds.mcp-inventory/1",
     "servers": [
       {
         "auth_scopes": [
@@ -116,8 +116,8 @@
   },
   "execution_authority": false,
   "expected": {
-    "after_fingerprint": "51b17ec7fe02b5089b382f6a4ce4cce6b96934f1103af7bc78876d4306ec8375",
-    "before_fingerprint": "9147540125d88bb4da39521dc7d647f21c1366928c0cb94f10769c88702ce436",
+    "after_fingerprint": "e5d02edbf516af237453ac632f3346bd43dc90ea73029bfca357533f1556a687",
+    "before_fingerprint": "d0fbd9057c258acea996494fe9893731dd61a62433ee66d0a7485cabfae16fdf",
     "change_count": 1,
     "changes": [
       {
@@ -142,12 +142,12 @@
       "A metadata change is evidence of drift, not proof of malicious intent.",
       "SHA-256 supports comparison integrity; it does not authenticate the source."
     ],
-    "schema": "htm.mcp-diff/1",
+    "schema": "cds.mcp-diff/1",
     "status": "UNKNOWN"
   },
   "fixture_id": "mcp01-poisoning",
   "network_access": false,
   "safety": "Synthetic metadata only; no real server, credentials, or target data.",
   "scenario": "poisoning",
-  "schema": "htm.mcp-inventory-fixture/1"
+  "schema": "cds.mcp-inventory-fixture/1"
 }

@@ -227,7 +227,7 @@ def test_pinned_https_connection_preserves_original_tls_hostname(monkeypatch):
 def test_ot_scope_requires_explicit_per_target_active_check(tmp_path):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [9],
         "allowed_paths": [],
@@ -312,7 +312,7 @@ def test_secrets_never_cross_the_tool_boundary(tmp_path, http_server):
     store.add_credential("api", "bearer", TEST_BEARER)
     workspace.secret_store().unlock_with_passphrase("correct-horse-9")
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [http_server],
         "allowed_paths": [],
@@ -376,7 +376,7 @@ def test_credential_ref_resolution_is_in_process(tmp_path):
 def test_http_get_in_scope_returns_redacted_body(tmp_path, http_server):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [http_server],
         "allowed_paths": [],
@@ -395,7 +395,7 @@ def test_http_get_in_scope_returns_redacted_body(tmp_path, http_server):
 def test_http_get_requires_signature_bound_to_exact_url_before_collector(tmp_path, monkeypatch):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [9],
         "allowed_paths": [],
@@ -416,7 +416,7 @@ def test_http_get_requires_signature_bound_to_exact_url_before_collector(tmp_pat
 def test_remote_sql_requires_signed_exact_approval_before_collector(tmp_path, monkeypatch):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [5432],
         "allowed_paths": [],
@@ -439,7 +439,7 @@ def test_remote_sql_requires_signed_exact_approval_before_collector(tmp_path, mo
 def test_http_redirect_out_of_scope_is_refused(tmp_path, http_server):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [http_server],
         "allowed_paths": [],
@@ -456,7 +456,7 @@ def test_http_redirect_out_of_scope_is_refused(tmp_path, http_server):
 def test_http_redirect_inside_scope_is_refused_without_following(tmp_path, http_server):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [http_server],
         "allowed_paths": [],
@@ -473,7 +473,7 @@ def test_http_redirect_inside_scope_is_refused_without_following(tmp_path, http_
 def test_http_out_of_scope_host_is_refused_before_connection(tmp_path):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [80],
         "allowed_paths": [],
@@ -508,7 +508,7 @@ def test_sql_write_statements_are_rejected_before_any_connection(tmp_path):
     workspace = Workspace(tmp_path)
     (tmp_path / "databases").mkdir(exist_ok=True)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [443],
         "allowed_paths": [str(tmp_path / "databases")],
@@ -579,7 +579,7 @@ def test_paths_outside_scope_and_workspace_are_refused(tmp_path):
     workspace = Workspace(tmp_path)
     (tmp_path / "logs").mkdir(exist_ok=True)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [443],
         "allowed_paths": [str(tmp_path / "logs")],
@@ -606,7 +606,7 @@ def test_file_read_is_redacted_and_bounded(tmp_path):
     logs = tmp_path / "logs"
     logs.mkdir(exist_ok=True)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [443],
         "allowed_paths": [str(logs)],
@@ -666,7 +666,7 @@ def test_reputation_lookup_requires_signed_exact_approval(tmp_path, monkeypatch)
         }
     }
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["hashlookup.circl.lu", "203.0.113.10"],
         "allowed_ports": [443],
         "allowed_paths": [],
@@ -788,7 +788,7 @@ def test_sql_guard_is_quote_and_comment_aware(tmp_path):
     workspace = Workspace(tmp_path)
     (tmp_path / "databases").mkdir(exist_ok=True)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [443],
         "allowed_paths": [str(tmp_path / "databases")],
@@ -833,7 +833,7 @@ def test_sql_rows_with_secret_named_columns_are_fully_redacted(tmp_path):
     db_dir = tmp_path / "databases"
     db_dir.mkdir(exist_ok=True)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [443],
         "allowed_paths": [str(tmp_path / "databases")],
@@ -990,7 +990,7 @@ def test_audit_log_is_append_only_and_redacted(tmp_path):
     assert after.startswith(before)
     assert len(after.splitlines()) == len(before.splitlines()) + 1
     entry = json.loads(after.splitlines()[0])
-    assert entry["schema"] == "htm.operator-audit/1"
+    assert entry["schema"] == "cds.operator-audit/1"
     assert "ts" in entry and "tool" in entry and "outcome" in entry
 
 
@@ -1024,7 +1024,7 @@ def _install_policy(tmp_path, *, document=None):
     logs.mkdir(exist_ok=True)
     if document is None:
         document = {
-            "schema": "htm.operator-scope-policy/1",
+            "schema": "cds.operator-scope-policy/1",
             "targets": ["127.0.0.1"],
             "allowed_ports": [443],
             "allowed_paths": [str(logs)],
@@ -1061,7 +1061,7 @@ def test_network_kinds_require_the_operator_policy(tmp_path):
 def test_android_prepare_is_planned_bounded_and_does_not_contact_adb(tmp_path, monkeypatch):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["serial-01"],
         "allowed_ports": [1],
         "allowed_paths": [],
@@ -1152,7 +1152,7 @@ def test_scope_may_only_narrow_the_policy(tmp_path):
 def test_policy_may_list_a_wide_network_exactly(tmp_path):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["10.0.0.0/8"],
         "allowed_ports": [443],
         "allowed_paths": [],
@@ -1177,7 +1177,7 @@ def test_policy_may_list_a_wide_network_exactly(tmp_path):
 def test_policy_ot_mark_forces_active_check_without_client_declaration(tmp_path):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [9],
         "allowed_paths": [],
@@ -1230,7 +1230,7 @@ def test_postgres_dsn_enforcement_happens_before_any_connection(tmp_path, monkey
 
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [5432],
         "allowed_paths": [],
@@ -1340,7 +1340,7 @@ def test_postgres_dsn_enforcement_happens_before_any_connection(tmp_path, monkey
 def test_sql_uses_same_credential_snapshot_for_authorization_and_execution(tmp_path, monkeypatch):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1", "127.0.0.2"],
         "allowed_ports": [5432],
         "allowed_paths": [],
@@ -1384,7 +1384,7 @@ def test_sqlite_reads_disable_extension_loading(tmp_path, monkeypatch):
     (tmp_path / "databases").mkdir(exist_ok=True)
     events = []
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [443],
         "allowed_paths": [str(tmp_path / "databases")],
@@ -1448,7 +1448,7 @@ def test_policy_cli_roundtrip(tmp_path):
     # The CLI refuses a policy whose root is the filesystem root "/".
     source = tmp_path / "root-policy.json"
     source.write_text(json.dumps({
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [443],
         "allowed_paths": ["/"],
@@ -1466,7 +1466,7 @@ def test_policy_cli_roundtrip(tmp_path):
 def test_direct_discovery_requires_signed_workflow_before_socket(tmp_path, monkeypatch):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [443],
         "allowed_paths": [],
@@ -1490,7 +1490,7 @@ def test_direct_discovery_requires_signed_workflow_before_socket(tmp_path, monke
 def test_direct_discovery_rejects_even_scoped_active_target_without_signed_workflow(tmp_path, monkeypatch):
     workspace = Workspace(tmp_path)
     _install_policy(tmp_path, document={
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [443],
         "allowed_paths": [],

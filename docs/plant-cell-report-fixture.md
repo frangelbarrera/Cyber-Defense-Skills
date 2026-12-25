@@ -11,7 +11,7 @@ repository root:
 
 ```bash
 python -m pip install -e ".[mcp]"
-hack-the-mirror-ot-mcp --workspace .
+cyber-defense-skills-ot-mcp --workspace .
 ```
 
 Call `run_read_only_assessment` with:

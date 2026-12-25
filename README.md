@@ -1,48 +1,57 @@
-# HACK-THE-MIRROR
-> **Technical summary:** HACK THE MIRROR is a defensive, operator-controlled assessment platform for declarative digital-twin analysis and operator-supplied offline evidence. It provides bounded, read-only assessment workflows and explicitly authorized live reads; it does not exploit, write to, install on, or autonomously act on systems, and the LLM/MCP never grants authorization. Current implementation limits and supported platform scope are documented in [SECURITY.md](SECURITY.md), with measured coverage in [docs/coverage-matrix.md](docs/coverage-matrix.md).
+# Cyber Defense Skills
+
+> **About:** Defensive cybersecurity skills for an AI agent. CVE lookup, authorized scanning, malware triage, host review, secret exposure. Read-only outside the operator scope.
+
+This repository provides the local MCP server and the `defense-skills` specialist catalog. Connect it to an MCP-capable AI client over local stdio; the client may be ChatGPT, Claude, Gemini, DeepSeek, or another compatible model. The model coordinates investigations, but the server enforces structured operator scope, local policy, approvals, audit, rate limits, and read-only boundaries.
+
+## Specialists available now
+
+- **Vulnerability intelligence** — `lookup_cve` and `search_cves` query NVD metadata and enrich results with CISA KEV and FIRST EPSS without downloading the NVD corpus.
+- **Network exposure** — plan, approve, and execute one bounded TCP-connect objective against operator-written IPs/CIDRs and ports. No payloads, banners, fuzzing, brute force, or exploitation.
+- **Malware triage** — `inspect_file` hashes one operator-supplied file and can perform explicitly authorized hash-reputation lookup. The file is never executed, rendered, uploaded, or returned.
+- **Host evidence review** — `ingest_evidence_file` and `run_evidence_assessment` review operator-exported Windows, Linux, macOS, inventory, log, database, flow, and Nmap evidence offline.
+- **Defensive exposure review** — inspect bounded local files and supported exports without probing third-party services or exfiltrating secrets.
+- **Security report interpretation** — explain evidence, curated records, advisories, confidence, uncertainty, and gaps without turning catalog data into facts.
+- **Official legal and regulatory sources** — read an operator-supplied official URL only when it is inside structured read-only scope; this is source indexing, not legal advice.
+
+The exact tool sequence for each specialist is documented in [`skills/defense-skills/`](skills/defense-skills/) and [the integration guide](docs/defense-skills.md). If a capability is not implemented by the server, the AI must say so rather than imply universal coverage.
+
+## Live operations layer
+
+The MCP server exposes a bounded live-tool catalog through `list_live_tool_catalog`, an approval-only planner through `plan_live_operation`, and `execute_live_operation` for reviewed local adapters. Nmap safe discovery, ClamAV file scanning, Semgrep SAST and Trivy filesystem scanning are implemented as fixed, read-only subprocess profiles; VirusTotal hash lookup and hosted intelligence remain connector-dependent and are explicitly unavailable until their connectors are reviewed. Installed binaries are detected without execution.
+
+The `analyze_hash_indicator` and `analyze_url_indicator` tools provide offline indicator analysis. Hashes are normalized conservatively and remain `unknown` without a source lookup. URLs are parsed without DNS, HTTP, redirects or content retrieval. See [Live Defensive Operations](docs/live-operations.md).
 
 ## Installation
 
-HACK THE MIRROR is available through two package registries: PyPI (Python) and npm (Node.js). Choose the installation method that matches your environment.
-
-### Python — PyPI
-
 Requires Python 3.10 or newer.
 
-Install HACK THE MIRROR:
-
 ```bash
-python -m pip install hack-the-mirror
+python -m pip install "cyber-defense-skills[mcp]"
+cyber-defense-skills-mcp --workspace .
 ```
 
-To install the optional MCP server integration:
+Example local MCP configuration:
 
-```bash
-python -m pip install "hack-the-mirror[mcp]"
+```json
+{
+  "mcpServers": {
+    "cyber-defense-skills": {
+      "command": "cyber-defense-skills-mcp"
+    }
+  }
+}
 ```
 
-Start the MCP server:
+The distribution brand is **Cyber Defense Skills**: PyPI `cyber-defense-skills` and npm `cyber-defense-skills`. The `defense-skills` directory contains the specialist catalog.
 
-```bash
-hack-the-mirror-mcp --workspace .
-```
+## Safety boundary
 
-### Node.js — npm
-
-Install the HACK THE MIRROR server package:
-
-```bash
-npm install @the-mirror/server
-```
-
-### Package registries
-
-- **PyPI:** https://pypi.org/project/hack-the-mirror/
-- **npm:** https://www.npmjs.com/package/@the-mirror/server
+This is a defensive, operator-controlled assessment surface. It does not exploit vulnerabilities, deliver payloads, execute malware, guess credentials, perform lateral movement, write to controllers or production systems, or silently remediate. Live activity requires the operator's local policy, exact structured scope, and the approvals described in [SECURITY.md](SECURITY.md). OT/ICS, medical, vehicle, camera, drone, and other safety-sensitive environments default to passive or offline evidence unless an exact active check is explicitly approved.
 
 ## Product vision and target capabilities
 
-**HACK THE MIRROR is intended to become a technology-agnostic, defensive cyber-security assessment platform.** Its central objective is to build and continuously enrich a broad understanding of technologies, identify vulnerabilities, weaknesses, exposure and anomalous conditions, and help operators assess their environments without exploiting systems or intentionally changing their state. The project is blue-team oriented: it is not an autonomous penetration-testing or exploitation framework.
+**Cyber Defense Skills is intended to become a technology-agnostic, defensive cyber-security assessment platform.** Its central objective is to build and continuously enrich a broad understanding of technologies, identify vulnerabilities, weaknesses, exposure and anomalous conditions, and help operators assess their environments without exploiting systems or intentionally changing their state. The project is blue-team oriented: it is not an autonomous penetration-testing or exploitation framework.
 
 This section describes the **target product vision**, not a claim that every capability is already implemented in the current Alpha release. Current implementation status and supported inputs are documented separately below and in the project coverage documentation.
 
@@ -63,7 +72,7 @@ The objective is broad technological coverage, not a promise that every product,
 
 ### Online-first threat and technology intelligence
 
-The knowledge architecture should be **online-first, with a compact offline baseline**. HACK THE MIRROR should not attempt to vendor, mirror or embed massive copies of public documentation and vulnerability datasets in the repository. Instead, it should expose maintained source catalogs and lightweight connectors to public information services, preferably free and openly accessible APIs and databases, and retrieve relevant material on demand through the MCP/LLM workflow.
+The knowledge architecture should be **online-first, with a compact offline baseline**. Cyber Defense Skills should not attempt to vendor, mirror or embed massive copies of public documentation and vulnerability datasets in the repository. Instead, it should expose maintained source catalogs and lightweight connectors to public information services, preferably free and openly accessible APIs and databases, and retrieve relevant material on demand through the MCP/LLM workflow.
 
 Relevant source categories include:
 
@@ -80,7 +89,7 @@ External retrieval must be bounded and efficient: query only what is relevant to
 
 ### Authorized asset and environment discovery
 
-HACK THE MIRROR should be able to build an evidence-based picture of an environment instead of depending exclusively on manually supplied inventories. It should combine operator-provided information with authorized collection and discovery, as permitted by the selected assessment mode and scope.
+Cyber Defense Skills should be able to build an evidence-based picture of an environment instead of depending exclusively on manually supplied inventories. It should combine operator-provided information with authorized collection and discovery, as permitted by the selected assessment mode and scope.
 
 Potential evidence sources include asset inventories and CMDB exports, configuration backups, software and hardware manifests, SBOMs, firmware metadata, logs, security events, flow records, packet captures, network-device telemetry, cloud and virtualization inventory APIs, and approved read-only interfaces. The platform should identify, where evidence permits, manufacturers, models, product families, versions, firmware, operating systems, services, protocols, dependencies, exposed interfaces, configurations and relationships between assets.
 
@@ -107,7 +116,7 @@ A product/version match must not automatically be reported as a confirmed vulner
 
 ### Environment relationships, analysis memory and correlation
 
-HACK THE MIRROR should maintain an efficient, bounded representation of the environment under assessment. This model should relate assets to hardware and software components, services, interfaces, protocols, dependencies, communication paths, zones, trust relationships and business or operational functions where known.
+Cyber Defense Skills should maintain an efficient, bounded representation of the environment under assessment. This model should relate assets to hardware and software components, services, interfaces, protocols, dependencies, communication paths, zones, trust relationships and business or operational functions where known.
 
 Correlation should operate at both asset level and environment level. The platform should be able to identify potential attack paths or exposure chains, vulnerable dependencies, risky communication relationships, segmentation weaknesses and combinations of findings that increase overall risk. Relationships must retain their evidence basis and must distinguish observed communication from declared topology and inferred relationships. Unknown or unobserved links must not be represented as facts.
 
@@ -133,9 +142,9 @@ Reports should list findings across severity levels and provide traceable eviden
 
 
 
-**HACK THE MIRROR** is intended to become an operator-controlled, technology-agnostic defensive assessment platform for authorized systems and networks. The current release analyzes simulation twins and supported offline evidence, provides selected bounded live reads, and performs explicitly approved TCP endpoint discovery through a local MCP. Discovery requires local policy, exact target/port scope, per-target approval and a short-lived signed authorization. The current network check sends no application payload and reads no banner; its assessment plugin reports reachability only. The platform never exploits, writes to targets, injects code or malware, guesses credentials, fuzzes services, or performs destructive testing.
+**Cyber Defense Skills** is intended to become an operator-controlled, technology-agnostic defensive assessment platform for authorized systems and networks. The current release analyzes simulation twins and supported offline evidence, provides selected bounded live reads, and performs explicitly approved TCP endpoint discovery through a local MCP. Discovery requires local policy, exact target/port scope, per-target approval and a short-lived signed authorization. The current network check sends no application payload and reads no banner; its assessment plugin reports reachability only. The platform never exploits, writes to targets, injects code or malware, guesses credentials, fuzzes services, or performs destructive testing.
 
-[![CI](https://github.com/frangelbarrera/HACK-THE-MIRROR/actions/workflows/ci.yml/badge.svg)](https://github.com/frangelbarrera/HACK-THE-MIRROR/actions/workflows/ci.yml)
+[![CI](https://github.com/frangelbarrera/CYBER-DEFENSE-SKILLS/actions/workflows/ci.yml/badge.svg)](https://github.com/frangelbarrera/CYBER-DEFENSE-SKILLS/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.10–3.12](https://img.shields.io/badge/Python-3.10--3.12-blue.svg)](pyproject.toml)
 
@@ -147,8 +156,8 @@ Reports should list findings across severity levels and provide traceable eviden
 - Produces reproducible CLI/MCP reports; optional MCP tools use local stdio.
 - Exposes scope-declared read-only operator tools (``read_only_query``, ``inspect_file``, ``audit_tail``, ``credentials_list``) with typed errors, secret redaction on every returned string, and a local append-only JSONL audit log under ``var/audit/``. The operator's client supplies a structured scope object per call; the server validates its structure and enforces it (the server cannot verify scope provenance, which stays the client's responsibility).
 - Provides ``inspect_connector_export`` for bounded, operator-supplied JSON exports from Android, iOS, Wi-Fi/LAN, SCADA/ICS, drones and endpoints. Android additionally has one reviewed ADB read-only adapter with exactly ``device-identity``, ``app-manifest``, ``security-settings`` and ``diagnostic-logs``; it requires an already paired/authorized device, fixed bounded arguments, local policy/scope and an external signed approval. It never accepts shell, scripts or arbitrary commands and never writes, installs, unlocks or extracts backups.
-- Includes a local signed-authorization foundation for future high-risk adapters. ``hack-the-mirror-authorize`` creates short-lived, single-use approvals outside the MCP conversation; it proves integrity and possession of the local authorization key, not legal identity or ownership. No write-capable remediation operation is enabled by this feature.
-- Includes a versioned, deny-by-default Policy Broker and metadata-only Logical Gateway. ``hack-the-mirror-policy`` evaluates exact operation metadata, verifies configured external Ed25519 approval attestations and honors a local deny-all kill switch; it never invokes or forwards tools. See [Policy Broker and Logical Gateway](docs/policy-broker-gateway.md).
+- Includes a local signed-authorization foundation for future high-risk adapters. ``cyber-defense-skills-authorize`` creates short-lived, single-use approvals outside the MCP conversation; it proves integrity and possession of the local authorization key, not legal identity or ownership. No write-capable remediation operation is enabled by this feature.
+- Includes a versioned, deny-by-default Policy Broker and metadata-only Logical Gateway. ``cyber-defense-skills-policy`` evaluates exact operation metadata, verifies configured external Ed25519 approval attestations and honors a local deny-all kill switch; it never invokes or forwards tools. See [Policy Broker and Logical Gateway](docs/policy-broker-gateway.md).
 - Includes a separate local enforcement simulation that atomically records verified approval use and rejects replay; it remains disconnected from MCP handlers and never executes operations. See [Replay-Resistant Enforcement Simulation](docs/replay-resistant-enforcement-simulation.md).
 
 ## Coverage snapshot
@@ -177,14 +186,14 @@ For proactive investigations, the MCP also exposes an interactive operator workf
 Python 3.10 or newer is required.
 
 ```bash
-git clone https://github.com/frangelbarrera/HACK-THE-MIRROR
-cd HACK-THE-MIRROR
+git clone https://github.com/frangelbarrera/CYBER-DEFENSE-SKILLS
+cd CYBER-DEFENSE-SKILLS
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
 
-hack-the-mirror safety-check
-hack-the-mirror assess twin/labs/water_treatment_lab.yaml --report-dir out/water
+cyber-defense-skills safety-check
+cyber-defense-skills assess twin/labs/water_treatment_lab.yaml --report-dir out/water
 ```
 
 For local validation, run `pytest -q` and `ruff check .`. See the [installation and first-assessment guide](docs/getting-started.md) for Windows, macOS, and additional workflows.
@@ -195,27 +204,27 @@ The full workspace MCP server is available over local stdio after installing the
 
 ```bash
 python -m pip install -e ".[mcp]"
-hack-the-mirror-ot-mcp --workspace .
+cyber-defense-skills-ot-mcp --workspace .
 ```
 
-Both `hack-the-mirror-ot-mcp` and `hack-the-mirror-mcp` start the full workspace server, which registers the simulation-twin, knowledge, offline-evidence, scope-declared operator, CVE metadata, and local MCP inventory/snapshot/diff tools. Inventory analysis is offline: it does not connect to declared MCP endpoints or invoke discovered tools. The CVE-metadata-only server remains separately available as `python -m intel.nvd_index.mcp`. Use this local configuration (no hosted MCP URL is provided):
+Both `cyber-defense-skills-ot-mcp` and `cyber-defense-skills-mcp` start the full workspace server, which registers the simulation-twin, knowledge, offline-evidence, scope-declared operator, CVE metadata, and local MCP inventory/snapshot/diff tools. Inventory analysis is offline: it does not connect to declared MCP endpoints or invoke discovered tools. The CVE-metadata-only server remains separately available as `python -m intel.nvd_index.mcp`. Use this local configuration (no hosted MCP URL is provided):
 
 ```json
 {
   "mcpServers": {
-    "hack-the-mirror": {
-      "command": "hack-the-mirror-mcp"
+    "cyber-defense-skills": {
+      "command": "cyber-defense-skills-mcp"
     }
   }
 }
 ```
 
-CVE lookups use **remote mode by default**: query NVD, CISA KEV, and EPSS without downloading the NVD corpus; small KEV/EPSS metadata caches live under `var/intel/cache/` for 24 hours. **Local mode is optional** and requires an explicit `python -m intel.nvd_index.sync` to download public feeds and build the SQLite index. Selecting local mode does not start a sync.The Node.js distribution is published on npm as @the-mirror/server. The Python distribution is available on PyPI as hack-the-mirror. Both installation options are documented in the Installation section above. Operator tools are scope-declared: the operator's client supplies a structured scope object per call, and the server — not the model — validates and enforces it. The server cannot verify who produced the scope; provenance is the client's responsibility.
+CVE lookups use **remote mode by default**: query NVD, CISA KEV, and EPSS without downloading the NVD corpus; small KEV/EPSS metadata caches live under `var/intel/cache/` for 24 hours. **Local mode is optional** and requires an explicit `python -m intel.nvd_index.sync` to download public feeds and build the SQLite index. Selecting local mode does not start a sync.The Node.js distribution is published on npm as cyber-defense-skills. The Python distribution is available on PyPI as cyber-defense-skills. Both installation options are documented in the Installation section above. Operator tools are scope-declared: the operator's client supplies a structured scope object per call, and the server — not the model — validates and enforces it. The server cannot verify who produced the scope; provenance is the client's responsibility.
 
 ## Documentation
 
 - [Coverage and documentation index](docs/coverage-matrix.md)
-- [Offline PCAP analysis schema](schemas/htm.pcap-analysis-1.schema.json)
+- [Offline PCAP analysis schema](schemas/cds.pcap-analysis-1.schema.json)
 - [Evidence ingestion and capability registry](docs/evidence-ingestion.md)
 - [Competitor references and product roadmap](docs/competitive-landscape.md)
 - [Getting started and MCP capability discovery](docs/getting-started.md)

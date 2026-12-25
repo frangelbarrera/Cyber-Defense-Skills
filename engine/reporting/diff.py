@@ -72,7 +72,7 @@ def load_assessment(path: str | Path) -> dict[str, Any]:
     except (json.JSONDecodeError, RecursionError) as exc:
         raise ValueError(f"{path}: invalid assessment report JSON: {exc}") from exc
     if "report_schema" not in data or "executive_summary" not in data:
-        raise ValueError(f"{path}: not a HACK THE MIRROR assessment report")
+        raise ValueError(f"{path}: not a Cyber Defense Skills assessment report")
     return data
 
 
@@ -135,7 +135,7 @@ def diff_assessments(old: dict[str, Any], new: dict[str, Any]) -> AssessmentDiff
 
 def render_diff_markdown(diff: AssessmentDiff) -> str:
     lines = [
-        "# HACK THE MIRROR - Assessment diff",
+        "# Cyber Defense Skills - Assessment diff",
         "",
         f"- Old run: {escape_markdown_text(diff.old_generated_at or 'n/a')} (twin {markdown_code(diff.twin_old)})",
         f"- New run: {escape_markdown_text(diff.new_generated_at or 'n/a')} (twin {markdown_code(diff.twin_new)})",

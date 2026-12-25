@@ -127,8 +127,8 @@ LIFECYCLE_BATCHES: tuple[dict[str, Any], ...] = (
 )
 LIFECYCLE_PATH = LIFECYCLE_BATCHES[0]["lifecycle_path"]
 COVERAGE_PATH = LIFECYCLE_BATCHES[0]["coverage_path"]
-SCHEMA_VERSION = "htm.os-lifecycle/1"
-COVERAGE_SCHEMA_VERSION = "htm.os-lifecycle-coverage/1"
+SCHEMA_VERSION = "cds.os-lifecycle/1"
+COVERAGE_SCHEMA_VERSION = "cds.os-lifecycle-coverage/1"
 MAX_LIFECYCLE_YAML_BYTES = 8 * 1024 * 1024
 UNKNOWN_VALUES = {"UNKNOWN", "NEEDS_REVIEW"}
 LIFECYCLE_STATES = {

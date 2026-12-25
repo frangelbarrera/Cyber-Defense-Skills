@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hack-the-mirror.local/intelligence-corpus/schemas/dataset.schema.json",
+  "$id": "https://cyber-defense-skills.local/intelligence-corpus/schemas/dataset.schema.json",
   "title": "Centaurus Dataset",
   "type": "object",
   "additionalProperties": false,

@@ -18,7 +18,7 @@ All decisions are deterministic for the same policy version, normalized request,
 
 ## Versioned policy format
 
-Policies use schema `htm.policy-broker/1`, an explicit semantic version, an immutable `policy_id`/version pair, a hard `default_decision: deny`, exact connector/operation/target/effect selectors, data classes, risk class, and optional external approval authority public keys. A rule must be explicit; no regex, prefix, wildcard, shell command, arbitrary parameter, or caller-supplied risk level is interpreted as authority.
+Policies use schema `cds.policy-broker/1`, an explicit semantic version, an immutable `policy_id`/version pair, a hard `default_decision: deny`, exact connector/operation/target/effect selectors, data classes, risk class, and optional external approval authority public keys. A rule must be explicit; no regex, prefix, wildcard, shell command, arbitrary parameter, or caller-supplied risk level is interpreted as authority.
 
 Install a policy version, then activate it explicitly:
 
@@ -35,7 +35,7 @@ A minimal read-only rule has this shape:
 
 ```json
 {
-  "schema": "htm.policy-broker/1",
+  "schema": "cds.policy-broker/1",
   "policy_id": "operations",
   "version": "1.0.0",
   "default_decision": "deny",
@@ -61,7 +61,7 @@ For `approval_required` rules, `approval_authorities` contains an authority ID a
 
 A request contains only `request_id`, `connector`, `operation`, `target`, `effect`, `data_classes`, and optionally a non-secret `approval_reference`. Arbitrary operation parameters and payloads are rejected and are never copied into a decision. Returned references are represented by a digest.
 
-An external attestation uses schema `htm.external-approval/1` and contains an approval ID, authority ID, non-secret reference, decision `approved`, issued/expiry epoch seconds, request digest, policy digest, and signature. The signature covers the canonical JSON object with sorted keys, compact separators, UTF-8 encoding, and the `signature` field omitted. The attestation must expire within 15 minutes and match the exact normalized request, ticket reference, configured authority, and active policy digest. The evaluator verifies but does not consume the attestation; a future live-action integration must add replay-resistant, atomic single-use consumption outside this evaluator.
+An external attestation uses schema `cds.external-approval/1` and contains an approval ID, authority ID, non-secret reference, decision `approved`, issued/expiry epoch seconds, request digest, policy digest, and signature. The signature covers the canonical JSON object with sorted keys, compact separators, UTF-8 encoding, and the `signature` field omitted. The attestation must expire within 15 minutes and match the exact normalized request, ticket reference, configured authority, and active policy digest. The evaluator verifies but does not consume the attestation; a future live-action integration must add replay-resistant, atomic single-use consumption outside this evaluator.
 
 Verification proves only possession of the configured signing key and integrity of the attested payload. It does not establish a person's identity, legal authority, ownership of the target, or safety of an operation.
 

@@ -1,6 +1,6 @@
 # External LLM data-transfer governance
 
-HACK THE MIRROR supports optional LLM calls for assessment candidate
+Cyber Defense Skills supports optional LLM calls for assessment candidate
 prioritization and conditional-scenario branch selection. These calls are
 external data transfers; deterministic operation remains the default.
 
@@ -43,7 +43,7 @@ Before transmission, the policy:
   directly follows a version phrase in free text. An address-shaped value
   such as `1.2.3.4` under those keys can therefore reach the provider;
   operators who classify such strings as sensitive must add them to
-  `HTM_LLM_SENSITIVE_VALUES_JSON`. Under those keys IPv6 and MAC redaction
+  `CDS_LLM_SENSITIVE_VALUES_JSON`. Under those keys IPv6 and MAC redaction
   is skipped as well.
 
 Pseudonyms carry a random per-request namespace. The same identifier remains
@@ -63,15 +63,15 @@ internal host short name, customer code or private DNS namespace. Configure
 JSON arrays through environment variables:
 
 ```bash
-export HTM_LLM_SENSITIVE_VALUES_JSON='["Plant Alpha","Line-01","Customer-42"]'
-export HTM_LLM_SENSITIVE_DNS_SUFFIXES_JSON='["corp.example","plant.internal"]'
+export CDS_LLM_SENSITIVE_VALUES_JSON='["Plant Alpha","Line-01","Customer-42"]'
+export CDS_LLM_SENSITIVE_DNS_SUFFIXES_JSON='["corp.example","plant.internal"]'
 ```
 
 PowerShell:
 
 ```powershell
-$env:HTM_LLM_SENSITIVE_VALUES_JSON = '["Plant Alpha","Line-01","Customer-42"]'
-$env:HTM_LLM_SENSITIVE_DNS_SUFFIXES_JSON = '["corp.example","plant.internal"]'
+$env:CDS_LLM_SENSITIVE_VALUES_JSON = '["Plant Alpha","Line-01","Customer-42"]'
+$env:CDS_LLM_SENSITIVE_DNS_SUFFIXES_JSON = '["corp.example","plant.internal"]'
 ```
 
 These are literal values, not regular expressions. Matching is case-insensitive
@@ -139,7 +139,7 @@ anchor the head hash if stronger chain-of-custody is required.
 When using --planner llm, the application writes transfer metadata to the
 run's report directory before making the HTTP request. When calling the Python
 APIs directly, provide audit_path to prioritize_plan or LLMBranchSelector,
-or set HTM_LLM_TRANSFER_AUDIT_PATH.
+or set CDS_LLM_TRANSFER_AUDIT_PATH.
 
 If the audit path is absent or cannot be written, the outbound call is not
 made and the engine keeps its deterministic fallback. This is intentionally

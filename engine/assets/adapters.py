@@ -3,7 +3,7 @@
 Two adapters are shipped with this issue, both reusing existing parsed
 representations instead of creating duplicate parsing paths:
 
-- ``from_inventory_v2`` maps an ``htm.asset-inventory/2`` document onto
+- ``from_inventory_v2`` maps an ``cds.asset-inventory/2`` document onto
   canonical assets. The source contract is validated by the shared
   validator that owns the ingestor's rules
   (``engine.ingest.evidence.validate_asset_inventory_v2_document``): a
@@ -53,7 +53,7 @@ from engine.ingest.evidence import (
 if TYPE_CHECKING:
     from twin.models import DigitalTwin
 
-_V2_SCHEMA_TAG = "htm.asset-inventory/2"
+_V2_SCHEMA_TAG = "cds.asset-inventory/2"
 
 #: Maps the closed twin/V2 asset-type vocabulary onto canonical kinds.
 #: Unknown V2 type strings (V2 preserves them as free text) map to "other"
@@ -349,7 +349,7 @@ def _path_summary_relationships(
 def from_inventory_v2(
     document: Any, source_label: str = "inventory-v2"
 ) -> UniversalAssetCollection:
-    """Map an ``htm.asset-inventory/2`` document onto canonical assets.
+    """Map an ``cds.asset-inventory/2`` document onto canonical assets.
 
     The document is validated against the source contract FIRST by the
     shared validator (``validate_asset_inventory_v2_document``): provenance
@@ -363,7 +363,7 @@ def from_inventory_v2(
         tag = document.get("schema")
         raise UniversalAssetModelError(
             f"inventory document schema {tag!r} is not supported here; the canonical "
-            "adapter accepts htm.asset-inventory/2 only (V1 documents keep their "
+            "adapter accepts cds.asset-inventory/2 only (V1 documents keep their "
             "existing dual-version ingestion path instead of a provenance-fabricating "
             "conversion)"
         )
@@ -373,7 +373,7 @@ def from_inventory_v2(
         )
     except EvidenceIngestionError as exc:
         raise UniversalAssetModelError(
-            f"inventory document failed the source htm.asset-inventory/2 contract: {exc}"
+            f"inventory document failed the source cds.asset-inventory/2 contract: {exc}"
         ) from exc
     assets = [
         _v2_asset_from_item(item, index, source_label, provenance)

@@ -1,4 +1,4 @@
-schema_version: htm.os-lifecycle/1
+schema_version: cds.os-lifecycle/1
 reviewed_at: '2026-11-29'
 records:
 - id: MS-WINDOWS-11-25H2-PRO

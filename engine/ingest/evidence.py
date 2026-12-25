@@ -113,10 +113,10 @@ from twin.models import (
     _find_directed_cycle,
 )
 
-PARSER_ID = "htm.evidence-ingest"
+PARSER_ID = "cds.evidence-ingest"
 PARSER_VERSION = 2
-INVENTORY_SCHEMA_TAG = "htm.asset-inventory/1"
-INVENTORY_SCHEMA_TAG_V2 = "htm.asset-inventory/2"
+INVENTORY_SCHEMA_TAG = "cds.asset-inventory/1"
+INVENTORY_SCHEMA_TAG_V2 = "cds.asset-inventory/2"
 
 # The inventory contract is intentionally small. Identity fields mirror the
 # canonical applicability matcher inputs; nothing else is interpreted.
@@ -192,7 +192,7 @@ _MAX_EXTRA_FIELD_PREVIEW_BYTES = 256
 
 # This registry is descriptive metadata, not an authorization or execution API.
 # Only entries marked "implemented" are accepted by ingest_evidence_file.
-EVIDENCE_CAPABILITY_REGISTRY_SCHEMA = "htm.evidence-capability-registry/1"
+EVIDENCE_CAPABILITY_REGISTRY_SCHEMA = "cds.evidence-capability-registry/1"
 EVIDENCE_CAPABILITY_REGISTRY = (
     {
         "capability_id": "evidence.asset_inventory_json",
@@ -2354,7 +2354,7 @@ def ingest_inventory_file(
     max_output_bytes: int | None = None,
     expected_file_identity: tuple[int, int] | None = None,
 ) -> dict[str, Any]:
-    """Ingest one operator-supplied asset inventory (htm.asset-inventory/1)."""
+    """Ingest one operator-supplied asset inventory (cds.asset-inventory/1)."""
     if not isinstance(max_claims, int) or isinstance(max_claims, bool) or max_claims < 1:
         raise EvidenceIngestionError("max_claims must be a positive integer")
     _validate_emission_request(claim_class, claim_offset)
@@ -3211,7 +3211,7 @@ def validate_asset_inventory_v2_document(
     list[dict[str, dict[str, Any]]],
     list[dict[str, dict[str, Any]]],
 ]:
-    """Validate one ``htm.asset-inventory/2`` document against the source contract.
+    """Validate one ``cds.asset-inventory/2`` document against the source contract.
 
     This is the single shared implementation of the V2 contract rules,
     extracted from the ingestor so downstream consumers (the universal

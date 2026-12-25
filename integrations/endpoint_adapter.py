@@ -1,4 +1,4 @@
-"""Read-only facts from the endpoint running HACK THE MIRROR.
+"""Read-only facts from the endpoint running Cyber Defense Skills.
 
 This adapter intentionally uses Python and bounded local files only. It does
 not invoke a shell, spawn a process, contact a remote host or change state.

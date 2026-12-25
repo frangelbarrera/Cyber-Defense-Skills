@@ -60,9 +60,9 @@ def test_transfer_record_contains_hash_and_metadata_not_payload_or_credentials(t
 
 
 def test_selector_blocks_external_call_without_local_audit_path(monkeypatch):
-    monkeypatch.setenv("HTM_AGENT_LLM_BASE_URL", "https://llm.example.test/v1")
-    monkeypatch.setenv("HTM_AGENT_LLM_API_KEY", "secret-key")
-    monkeypatch.setenv("HTM_AGENT_LLM_MODEL", "test-model")
+    monkeypatch.setenv("CDS_AGENT_LLM_BASE_URL", "https://llm.example.test/v1")
+    monkeypatch.setenv("CDS_AGENT_LLM_API_KEY", "secret-key")
+    monkeypatch.setenv("CDS_AGENT_LLM_MODEL", "test-model")
     selector = LLMBranchSelector()
     choice = selector.choose({}, [("node-a", "observe", "read"), ("node-b", "check", "verify")])
     assert choice is not None
@@ -71,9 +71,9 @@ def test_selector_blocks_external_call_without_local_audit_path(monkeypatch):
 
 
 def test_selector_audits_redacted_payload_before_call(monkeypatch, tmp_path):
-    monkeypatch.setenv("HTM_AGENT_LLM_BASE_URL", "https://llm.example.test/v1")
-    monkeypatch.setenv("HTM_AGENT_LLM_API_KEY", "secret-key")
-    monkeypatch.setenv("HTM_AGENT_LLM_MODEL", "test-model")
+    monkeypatch.setenv("CDS_AGENT_LLM_BASE_URL", "https://llm.example.test/v1")
+    monkeypatch.setenv("CDS_AGENT_LLM_API_KEY", "secret-key")
+    monkeypatch.setenv("CDS_AGENT_LLM_MODEL", "test-model")
     captured = {}
 
     class Response:
@@ -129,9 +129,9 @@ def test_selector_blocks_external_call_when_local_audit_write_fails(monkeypatch,
     whose parent is a non-directory), so ``append_transfer_audit`` raises and
     the kill-switch engages.
     """
-    monkeypatch.setenv("HTM_AGENT_LLM_BASE_URL", "https://llm.example.test/v1")
-    monkeypatch.setenv("HTM_AGENT_LLM_API_KEY", "secret-key")
-    monkeypatch.setenv("HTM_AGENT_LLM_MODEL", "test-model")
+    monkeypatch.setenv("CDS_AGENT_LLM_BASE_URL", "https://llm.example.test/v1")
+    monkeypatch.setenv("CDS_AGENT_LLM_API_KEY", "secret-key")
+    monkeypatch.setenv("CDS_AGENT_LLM_MODEL", "test-model")
 
     # If the external request had been dispatched, this flag would be set.
     dispatched = {}
@@ -167,9 +167,9 @@ def test_selector_blocks_external_call_when_local_audit_write_fails(monkeypatch,
 
 
 def test_selector_rejects_remote_plaintext_http_before_audit(monkeypatch, tmp_path):
-    monkeypatch.setenv("HTM_AGENT_LLM_BASE_URL", "http://provider.example/v1")
-    monkeypatch.setenv("HTM_AGENT_LLM_API_KEY", "secret-key")
-    monkeypatch.setenv("HTM_AGENT_LLM_MODEL", "test-model")
+    monkeypatch.setenv("CDS_AGENT_LLM_BASE_URL", "http://provider.example/v1")
+    monkeypatch.setenv("CDS_AGENT_LLM_API_KEY", "secret-key")
+    monkeypatch.setenv("CDS_AGENT_LLM_MODEL", "test-model")
     selector = LLMBranchSelector(audit_path=tmp_path / "audit.jsonl")
     choice = selector.choose({}, [("node-a", "observe", "read"), ("node-b", "check", "verify")])
     assert choice is not None and choice.source == "deterministic_fallback"
@@ -212,11 +212,11 @@ def test_transfer_audit_tampering_is_detected_and_blocks_future_append(tmp_path)
 
 def test_redaction_preserves_technical_utility_and_same_request_relationships(monkeypatch):
     monkeypatch.setenv(
-        "HTM_LLM_SENSITIVE_VALUES_JSON",
+        "CDS_LLM_SENSITIVE_VALUES_JSON",
         json.dumps(["Plant Alpha", "Control Room A"]),
     )
     monkeypatch.setenv(
-        "HTM_LLM_SENSITIVE_DNS_SUFFIXES_JSON",
+        "CDS_LLM_SENSITIVE_DNS_SUFFIXES_JSON",
         json.dumps(["corp.example"]),
     )
     context = {
@@ -290,8 +290,8 @@ def test_free_text_redacts_email_sid_unc_and_ipv6_but_keeps_https_urls():
 
 
 def test_configured_exact_values_and_dns_suffixes_use_safe_boundaries(monkeypatch):
-    monkeypatch.setenv("HTM_LLM_SENSITIVE_VALUES_JSON", json.dumps(["line-01"]))
-    monkeypatch.setenv("HTM_LLM_SENSITIVE_DNS_SUFFIXES_JSON", json.dumps(["corp.example"]))
+    monkeypatch.setenv("CDS_LLM_SENSITIVE_VALUES_JSON", json.dumps(["line-01"]))
+    monkeypatch.setenv("CDS_LLM_SENSITIVE_DNS_SUFFIXES_JSON", json.dumps(["corp.example"]))
     safe, counts = sanitize_llm_context({
         "description": (
             "line-01 pipeline-01 line-010 plc-01.corp.example "
@@ -312,11 +312,11 @@ def test_configured_exact_values_and_dns_suffixes_use_safe_boundaries(monkeypatc
 @pytest.mark.parametrize(
     ("environment_name", "raw_value"),
     [
-        ("HTM_LLM_SENSITIVE_VALUES_JSON", '{"not":"a list"}'),
-        ("HTM_LLM_SENSITIVE_VALUES_JSON", '["x"]'),
-        ("HTM_LLM_SENSITIVE_VALUES_JSON", '["valid value", 42]'),
-        ("HTM_LLM_SENSITIVE_DNS_SUFFIXES_JSON", '["192.0.2.10"]'),
-        ("HTM_LLM_SENSITIVE_DNS_SUFFIXES_JSON", '["invalid..domain"]'),
+        ("CDS_LLM_SENSITIVE_VALUES_JSON", '{"not":"a list"}'),
+        ("CDS_LLM_SENSITIVE_VALUES_JSON", '["x"]'),
+        ("CDS_LLM_SENSITIVE_VALUES_JSON", '["valid value", 42]'),
+        ("CDS_LLM_SENSITIVE_DNS_SUFFIXES_JSON", '["192.0.2.10"]'),
+        ("CDS_LLM_SENSITIVE_DNS_SUFFIXES_JSON", '["invalid..domain"]'),
     ],
 )
 def test_invalid_redaction_policy_is_rejected_without_echoing_values(
@@ -331,10 +331,10 @@ def test_invalid_redaction_policy_is_rejected_without_echoing_values(
 def test_scenario_selector_fails_closed_on_invalid_privacy_configuration(
     monkeypatch, tmp_path
 ):
-    monkeypatch.setenv("HTM_AGENT_LLM_BASE_URL", "https://llm.example.test/v1")
-    monkeypatch.setenv("HTM_AGENT_LLM_API_KEY", "test-key")
-    monkeypatch.setenv("HTM_AGENT_LLM_MODEL", "test-model")
-    monkeypatch.setenv("HTM_LLM_SENSITIVE_VALUES_JSON", '["x"]')
+    monkeypatch.setenv("CDS_AGENT_LLM_BASE_URL", "https://llm.example.test/v1")
+    monkeypatch.setenv("CDS_AGENT_LLM_API_KEY", "test-key")
+    monkeypatch.setenv("CDS_AGENT_LLM_MODEL", "test-model")
+    monkeypatch.setenv("CDS_LLM_SENSITIVE_VALUES_JSON", '["x"]')
 
     def forbidden(*_args, **_kwargs):
         raise AssertionError("invalid privacy policy must block the request")
@@ -356,11 +356,11 @@ def test_scenario_selector_fails_closed_on_invalid_privacy_configuration(
 def test_scenario_selector_resolves_pseudonymized_candidate_locally(
     monkeypatch, tmp_path
 ):
-    monkeypatch.setenv("HTM_AGENT_LLM_BASE_URL", "https://llm.example.test/v1")
-    monkeypatch.setenv("HTM_AGENT_LLM_API_KEY", "test-key")
-    monkeypatch.setenv("HTM_AGENT_LLM_MODEL", "test-model")
+    monkeypatch.setenv("CDS_AGENT_LLM_BASE_URL", "https://llm.example.test/v1")
+    monkeypatch.setenv("CDS_AGENT_LLM_API_KEY", "test-key")
+    monkeypatch.setenv("CDS_AGENT_LLM_MODEL", "test-model")
     monkeypatch.setenv(
-        "HTM_LLM_SENSITIVE_DNS_SUFFIXES_JSON",
+        "CDS_LLM_SENSITIVE_DNS_SUFFIXES_JSON",
         json.dumps(["corp.example"]),
     )
     captured = {}
@@ -422,7 +422,7 @@ def test_free_text_redacts_mac_and_ipv4_but_preserves_firmware_versions():
 
 
 def test_dynamic_mapping_keys_are_sanitized_and_schema_keys_are_preserved(monkeypatch):
-    monkeypatch.setenv("HTM_LLM_SENSITIVE_DNS_SUFFIXES_JSON", json.dumps(["corp.example"]))
+    monkeypatch.setenv("CDS_LLM_SENSITIVE_DNS_SUFFIXES_JSON", json.dumps(["corp.example"]))
     safe, _counts = sanitize_llm_context({
         "assets": {
             "plc-01.corp.example": {"asset_id": "ASSET-0001"},
@@ -573,10 +573,10 @@ def test_mixed_text_containing_pem_header_is_replaced_wholesale():
 def test_scenario_selector_fails_closed_when_policy_renames_wrapper_keys(
     monkeypatch, tmp_path, wrapper_key
 ):
-    monkeypatch.setenv("HTM_AGENT_LLM_BASE_URL", "https://llm.example.test/v1")
-    monkeypatch.setenv("HTM_AGENT_LLM_API_KEY", "test-key")
-    monkeypatch.setenv("HTM_AGENT_LLM_MODEL", "test-model")
-    monkeypatch.setenv("HTM_LLM_SENSITIVE_VALUES_JSON", json.dumps([wrapper_key]))
+    monkeypatch.setenv("CDS_AGENT_LLM_BASE_URL", "https://llm.example.test/v1")
+    monkeypatch.setenv("CDS_AGENT_LLM_API_KEY", "test-key")
+    monkeypatch.setenv("CDS_AGENT_LLM_MODEL", "test-model")
+    monkeypatch.setenv("CDS_LLM_SENSITIVE_VALUES_JSON", json.dumps([wrapper_key]))
     audit_path = tmp_path / "audit.jsonl"
     selector = LLMBranchSelector(audit_path=audit_path)
     choice = selector.choose(
@@ -597,9 +597,9 @@ def test_scenario_selector_fails_closed_when_policy_renames_wrapper_keys(
 def test_scenario_selector_pseudonymizes_private_transition_ids_without_duplicate_facts(
     monkeypatch, tmp_path
 ):
-    monkeypatch.setenv("HTM_AGENT_LLM_BASE_URL", "https://llm.example.test/v1")
-    monkeypatch.setenv("HTM_AGENT_LLM_API_KEY", "test-key")
-    monkeypatch.setenv("HTM_AGENT_LLM_MODEL", "test-model")
+    monkeypatch.setenv("CDS_AGENT_LLM_BASE_URL", "https://llm.example.test/v1")
+    monkeypatch.setenv("CDS_AGENT_LLM_API_KEY", "test-key")
+    monkeypatch.setenv("CDS_AGENT_LLM_MODEL", "test-model")
     captured = {}
 
     class Response:

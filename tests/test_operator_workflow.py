@@ -29,7 +29,7 @@ def _scope() -> dict:
 def _policy(root: Path) -> None:
     source = root / "policy.json"
     source.write_text(json.dumps({
-        "schema": "htm.operator-scope-policy/1",
+        "schema": "cds.operator-scope-policy/1",
         "targets": ["127.0.0.1"],
         "allowed_ports": [9, 10],
         "allowed_paths": [str(root)],

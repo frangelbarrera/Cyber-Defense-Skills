@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:hack-the-mirror:schema:htm.pcap.analysis:1",
-  "title": "HACK-THE-MIRROR Offline PCAP Analysis v1",
+  "$id": "urn:cyber-defense-skills:schema:cds.pcap.analysis:1",
+  "title": "CYBER-DEFENSE-SKILLS Offline PCAP Analysis v1",
   "description": "Bounded, offline TShark packet metadata and deterministic five-tuple aggregation. No asset identity or application protocol is inferred.",
   "type": "object",
   "required": [
@@ -16,7 +16,7 @@
   ],
   "properties": {
     "schema": {
-      "const": "htm.pcap.analysis/1"
+      "const": "cds.pcap.analysis/1"
     },
     "source": {
       "$ref": "#/$defs/source"
@@ -89,7 +89,7 @@
           "maxLength": 200
         },
         "fields_schema": {
-          "const": "htm.pcap.fields/1"
+          "const": "cds.pcap.fields/1"
         }
       },
       "additionalProperties": false

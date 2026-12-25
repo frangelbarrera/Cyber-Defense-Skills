@@ -27,7 +27,7 @@ _SHA = "a" * 64
 
 
 def _ref(**overrides):
-    base = {"ref_type": "htm.evidence", "id": "record-1", "seq": 1, "sha256": _SHA}
+    base = {"ref_type": "cds.evidence", "id": "record-1", "seq": 1, "sha256": _SHA}
     base.update(overrides)
     return base
 
@@ -59,7 +59,7 @@ def _claim_payload(**overrides):
         "asset_ids": ["WS-01"],
         "epistemic_status": "matched",
         "confidence": "medium",
-        "evidence_refs": [_ref(ref_type="htm.kb", id="cve-2024-0001", seq=None, sha256=None)],
+        "evidence_refs": [_ref(ref_type="cds.kb", id="cve-2024-0001", seq=None, sha256=None)],
         "severity": None,
     }
     base.update(overrides)
@@ -144,7 +144,7 @@ def test_idempotency_key_is_sha256_of_identity():
 
 
 def test_ref_kb_without_hash_is_valid():
-    ref = parse_evidence_ref(_ref(ref_type="htm.kb", seq=None, sha256=None))
+    ref = parse_evidence_ref(_ref(ref_type="cds.kb", seq=None, sha256=None))
     assert ref.sha256 is None
 
 
@@ -181,7 +181,7 @@ def test_duplicate_json_keys_are_rejected_by_exact_key_check():
 
 def test_nonexistent_evidence_ref_type_rejected():
     with pytest.raises(ValueError, match="unknown ref_type"):
-        parse_task_request(_task_payload(evidence_refs=[_ref(ref_type="htm.other")]))
+        parse_task_request(_task_payload(evidence_refs=[_ref(ref_type="cds.other")]))
 
 
 def test_evidence_ref_missing_sha256_rejected():

@@ -22,9 +22,9 @@ from engine.mcp_inventory import (
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_FIXTURES_ROOT = REPO_ROOT / "tests" / "fixtures" / "mcp_inventory"
 CATALOG_NAME = "expectations.json"
-CATALOG_SCHEMA = "htm.mcp-inventory-harness/1"
-REPORT_SCHEMA = "htm.mcp-inventory-harness-report/1"
-FIXTURE_SCHEMA = "htm.mcp-inventory-fixture/1"
+CATALOG_SCHEMA = "cds.mcp-inventory-harness/1"
+REPORT_SCHEMA = "cds.mcp-inventory-harness-report/1"
+FIXTURE_SCHEMA = "cds.mcp-inventory-fixture/1"
 _REQUIRED_SCENARIOS = {
     "poisoning",
     "indirect_injection",
@@ -65,7 +65,7 @@ def _evaluate_fixture(fixture: dict[str, Any]) -> dict[str, Any]:
             parse_inventory_text(fixture["current_inventory_text"])
         except McpInventoryError as exc:
             return {
-                "schema": "htm.mcp-diff/1",
+                "schema": "cds.mcp-diff/1",
                 "status": "INCOMPLETE",
                 "change_count": 0,
                 "changes": [],

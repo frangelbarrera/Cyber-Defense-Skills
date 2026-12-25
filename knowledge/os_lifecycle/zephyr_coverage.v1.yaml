@@ -1,4 +1,4 @@
-schema_version: htm.os-lifecycle-coverage/1
+schema_version: cds.os-lifecycle-coverage/1
 reviewed_at: '2026-11-18'
 exhaustive_claim: false
 record_file: zephyr.v1.yaml

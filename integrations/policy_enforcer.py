@@ -21,8 +21,8 @@ from integrations.logical_gateway import LogicalGateway
 from integrations.operator_audit import OperatorAuditLog
 from integrations.policy_broker import PolicyBrokerError, PolicyStore
 
-LEDGER_SCHEMA = "htm.replay-ledger/1"
-SIMULATION_SCHEMA = "htm.policy-enforcement-simulation/1"
+LEDGER_SCHEMA = "cds.replay-ledger/1"
+SIMULATION_SCHEMA = "cds.policy-enforcement-simulation/1"
 _LEDGER_RELATIVE = Path("var/policy-enforcer/replay.sqlite3")
 _LEDGER_APPLICATION_ID = 0x48544D45
 _LEDGER_USER_VERSION = 1

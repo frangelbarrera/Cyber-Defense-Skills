@@ -1,4 +1,4 @@
-# HACK THE MIRROR - OT Attack Simulation Assessment: Water Treatment Digital Twin \(Example Lab\)
+# Cyber Defense Skills - OT Attack Simulation Assessment: Water Treatment Digital Twin \(Example Lab\)
 
 > **SIMULATION-ONLY ASSESSMENT.** This report describes an evaluation of a declared
 > digital twin / isolated lab model. It contains no exploit content. It must never be
@@ -7,7 +7,7 @@
 ## 1. Executive summary
 
 - **Twin**: ` water-treatment-twin ` (7 assets, 4 zones, 8 connections, 14 declared services) - simulation flag: true
-- **Planner**: heuristic | **Generated**: 2026\-11\-30T01\:54\:37\.967024\+00\:00
+- **Planner**: heuristic | **Generated**: 2026\-12\-25T14\:23\:49\.226991\+00\:00
 - **Findings**: 17 (critical: 3, high: 8, medium: 5, low: 1, info: 0)
 - **Attack paths**: 0 IT-to-OT direct, 4 IT-to-OT via DMZ, 5 into SAFETY zone
 - **Attack chains (entry->impact)**: 12
@@ -18,7 +18,7 @@
 
 ## 2. Scope, safety and method
 
-HACK\-THE\-MIRROR operates exclusively on the declared simulation twin\. Results are statements about the MODEL, not about any physical system\. Severity reflects the simulation posture only\. Techniques are simulated at the model level\: state effects are applied to the twin's runtime state and fully reverted \(and verified\) at run end\. No packets are generated, no exploits are executed, no state persists after the run\.
+CYBER\-DEFENSE\-SKILLS operates exclusively on the declared simulation twin\. Results are statements about the MODEL, not about any physical system\. Severity reflects the simulation posture only\. Techniques are simulated at the model level\: state effects are applied to the twin's runtime state and fully reverted \(and verified\) at run end\. No packets are generated, no exploits are executed, no state persists after the run\.
 
 The assessment followed the planned phases below. Every action was executed through the Safe Execution Layer (allowlisted actions, twin binding, kill-switch, rate limits) and recorded in a hash-chained audit log. Technique effects mutate the twin's runtime state during simulation and are reverted (and verified) in a dedicated phase before this report was written.
 
@@ -1484,10 +1484,10 @@ These are inventory-to-advisory comparisons against the declared digital twin on
 ## Appendix: audit and reproducibility
 
 - Audit log: ` audit-log.jsonl ` - hash chain verified: **yes**
-- Audit head hash: ` 3691e1dbb5d257fe2bc236f0eb52df4d5d0106bdfd083903cf6a5493be2ee434 `
+- Audit head hash: ` 18dc914b15babed683626289053250fba5f7aa1bca738130b4b4979b8e819a9c `
 - Plan steps executed: 50
 - Twin state reverted cleanly: **yes**
-- Tool: hack\-the\-mirror v0\.3\.0, report schema ` hack-the-mirror.v0.3 `
+- Tool: cyber\-defense\-skills v0\.3\.0, report schema ` cyber-defense-skills.v0.3 `
 
-Re-run with: `hack-the-mirror assess <twin.yaml> --report-dir <dir>` (short alias: `htm`).
-Diff against a previous run: `hack-the-mirror diff <old-report.json> <new-report.json>`.
+Re-run with: `cyber-defense-skills assess <twin.yaml> --report-dir <dir>` (short alias: `htm`).
+Diff against a previous run: `cyber-defense-skills diff <old-report.json> <new-report.json>`.

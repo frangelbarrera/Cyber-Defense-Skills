@@ -86,8 +86,8 @@ def test_chains_built_with_path_evidence(water_twin, knowledge, tmp_path):
 def test_assessment_json_structure(water_twin, knowledge, tmp_path):
     _run(water_twin, knowledge, tmp_path)
     data = json.loads((tmp_path / "report" / "report.json").read_text())
-    assert data["report_schema"] == "hack-the-mirror.v0.3"
-    assert data["tool"]["name"] == "hack-the-mirror"
+    assert data["report_schema"] == "cyber-defense-skills.v0.3"
+    assert data["tool"]["name"] == "cyber-defense-skills"
     assert data["scope"]["simulation_only"] is True
     assert data["executive_summary"]["attack_paths_to_safety"] >= 1
     assert data["executive_summary"]["state_effects_applied"] > 0
@@ -107,7 +107,7 @@ def test_markdown_contains_expected_sections(water_twin, knowledge, tmp_path):
     _run(water_twin, knowledge, tmp_path)
     md = (tmp_path / "report" / "report.md").read_text()
     for section in (
-        "# HACK THE MIRROR - OT Attack Simulation Assessment",
+        "# Cyber Defense Skills - OT Attack Simulation Assessment",
         "## 1. Executive summary",
         "## 3. AI disclosure",
         "## 4. Findings",
@@ -169,7 +169,7 @@ def test_fail_on_high_exit_code(water_twin, knowledge, tmp_path):
 
 
 def test_llm_not_configured_is_disclosed_not_silent(water_twin, knowledge, tmp_path, monkeypatch):
-    monkeypatch.delenv("HTM_LLM_BASE_URL", raising=False)
+    monkeypatch.delenv("CDS_LLM_BASE_URL", raising=False)
     result = _run(water_twin, knowledge, tmp_path, planner="llm")
     assessment = build_assessment(result.context, tool_version="test")
     ai = assessment["ai_disclosure"]
@@ -179,7 +179,7 @@ def test_llm_not_configured_is_disclosed_not_silent(water_twin, knowledge, tmp_p
 
 
 def test_kill_switch_aborts_mid_run(water_twin, knowledge, tmp_path, monkeypatch):
-    monkeypatch.setenv("HTM_KILL", "1")
+    monkeypatch.setenv("CDS_KILL", "1")
     result = _run(water_twin, knowledge, tmp_path)
     assert result.exit_code == 3
     assert result.context.aborted_reason

@@ -20,7 +20,7 @@ def test_read_only_assessment_cli_outputs_evidence(monkeypatch, capsys, water_tw
     assert output["status"] in {"completed", "inconclusive"}
     assert output["terminal_reached"] is True
     manifest = output["assessment_manifest"]
-    assert manifest["schema"] == "hack-the-mirror.assessment-manifest"
+    assert manifest["schema"] == "cyber-defense-skills.assessment-manifest"
     assert manifest["execution"]["mode"] == "offline_read_only_simulation"
     assert manifest["inputs"][0]["role"] == "simulation_twin"
     assert manifest["inputs"][0]["sha256"]

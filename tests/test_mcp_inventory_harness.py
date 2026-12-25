@@ -35,7 +35,7 @@ def _fixture_bytes() -> dict[str, str]:
 
 def test_catalog_has_unique_ids_required_scenarios_and_correct_fixture_hashes():
     catalog = json.loads((DEFAULT_FIXTURES_ROOT / "expectations.json").read_text(encoding="utf-8"))
-    assert catalog["schema"] == "htm.mcp-inventory-harness/1"
+    assert catalog["schema"] == "cds.mcp-inventory-harness/1"
     ids = [case["id"] for case in catalog["cases"]]
     assert len(ids) == len(set(ids)) == 10
     assert {case["scenario"] for case in catalog["cases"]} == _REQUIRED_SCENARIOS
@@ -63,7 +63,7 @@ def test_all_fixtures_are_explicitly_synthetic_and_non_executable():
 
 def test_harness_matches_every_complete_golden_result():
     report = run_harness()
-    assert report["schema"] == "htm.mcp-inventory-harness-report/1"
+    assert report["schema"] == "cds.mcp-inventory-harness-report/1"
     assert report["totals"] == {"cases": 10, "passed": 10, "failed": 0}
     assert all(case["passed"] and not case["mismatches"] for case in report["cases"])
 

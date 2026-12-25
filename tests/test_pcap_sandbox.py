@@ -743,7 +743,7 @@ def test_analyze_capture_combines_parser_provenance_and_flow_results(tmp_path, m
         sandbox_address_space_limit_bytes=512 * 1024 * 1024,
         sandbox_cpu_limit_seconds=16,
         sandbox_wall_limit_seconds=15.0,
-        fields_version="htm.pcap.fields/1",
+        fields_version="cds.pcap.fields/1",
         packets=packets,
         packets_emitted=len(packets),
         packet_limit=10,
@@ -774,7 +774,7 @@ def test_analyze_capture_combines_parser_provenance_and_flow_results(tmp_path, m
     assert result.flow_result.flows_emitted == 1
     assert result.flow_result.packets_aggregated == 1
     document = result.to_document()
-    assert document["schema"] == "htm.pcap.analysis/1"
+    assert document["schema"] == "cds.pcap.analysis/1"
     assert document["source"]["sha256"] == "a" * 64
     assert document["sandbox"]["network_isolated"] is True
     assert document["sandbox"]["resource_limiter_version"] == "prlimit from util-linux 2.40"
@@ -791,7 +791,7 @@ def test_analyze_capture_combines_parser_provenance_and_flow_results(tmp_path, m
     assert len(document["packets"]) == 1
     assert len(document["flows"]) == 1
     jsonschema = pytest.importorskip("jsonschema")
-    schema_path = Path(__file__).resolve().parents[1] / "schemas" / "htm.pcap-analysis-1.schema.json"
+    schema_path = Path(__file__).resolve().parents[1] / "schemas" / "cds.pcap-analysis-1.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     jsonschema.Draft202012Validator.check_schema(schema)
     errors = list(jsonschema.Draft202012Validator(schema).iter_errors(document))
@@ -824,7 +824,7 @@ def test_analyze_capture_propagates_parser_and_flow_truncation(tmp_path, monkeyp
         sandbox_address_space_limit_bytes=512 * 1024 * 1024,
         sandbox_cpu_limit_seconds=16,
         sandbox_wall_limit_seconds=15.0,
-        fields_version="htm.pcap.fields/1",
+        fields_version="cds.pcap.fields/1",
         packets=packets,
         packets_emitted=len(packets),
         packet_limit=10,

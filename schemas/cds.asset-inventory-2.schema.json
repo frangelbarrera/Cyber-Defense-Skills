@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:hack-the-mirror:schema:htm.asset-inventory:2",
-  "title": "HACK-THE-MIRROR Asset Inventory v2",
+  "$id": "urn:cyber-defense-skills:schema:cds.asset-inventory:2",
+  "title": "CYBER-DEFENSE-SKILLS Asset Inventory v2",
   "description": "Versioned operator-supplied inventory. Structured field assertions require field-level provenance and are not direct device observations unless the cited source supports that interpretation.",
   "type": "object",
   "additionalProperties": false,
@@ -11,7 +11,7 @@
   ],
   "properties": {
     "schema": {
-      "const": "htm.asset-inventory/2"
+      "const": "cds.asset-inventory/2"
     },
     "generated_at": {
       "type": "string",

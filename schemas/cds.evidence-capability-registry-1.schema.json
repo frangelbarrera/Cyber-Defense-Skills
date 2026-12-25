@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:hack-the-mirror:schema:htm.evidence-capability-registry:1",
-  "title": "HACK-THE-MIRROR Evidence Capability Registry v1",
+  "$id": "urn:cyber-defense-skills:schema:cds.evidence-capability-registry:1",
+  "title": "CYBER-DEFENSE-SKILLS Evidence Capability Registry v1",
   "description": "Descriptive inventory of evidence adapters and product-scope boundaries. Registry entries never grant authorization.",
   "type": "object",
   "required": ["schema", "authority", "capabilities"],
   "properties": {
-    "schema": {"const": "htm.evidence-capability-registry/1"},
+    "schema": {"const": "cds.evidence-capability-registry/1"},
     "authority": {"const": "descriptive_only_not_an_authorization"},
     "capabilities": {
       "type": "array",

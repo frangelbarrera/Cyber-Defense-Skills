@@ -38,13 +38,13 @@ def _register_list_tool(server: Any, workspace: Any) -> None:
         """List one page of a local inventory without connecting or invoking tools."""
         workspace.record_tool_audit("list_mcp_inventory")
         if type(offset) is not int or offset < 0:
-            return workspace._bounded(_incomplete("offset must be a non-negative integer", schema="htm.mcp-inventory/1"))
+            return workspace._bounded(_incomplete("offset must be a non-negative integer", schema="cds.mcp-inventory/1"))
         if type(limit) is not int or not 1 <= limit <= 100:
-            return workspace._bounded(_incomplete("limit must be an integer from 1 to 100", schema="htm.mcp-inventory/1"))
+            return workspace._bounded(_incomplete("limit must be an integer from 1 to 100", schema="cds.mcp-inventory/1"))
         try:
             inventory = _load_workspace_file(workspace, inventory_path, label="inventory_path", loader=load_inventory_file)
         except (McpInventoryError, ValueError, OSError):
-            return workspace._bounded(_incomplete("inventory could not be safely loaded or validated", schema="htm.mcp-inventory/1"))
+            return workspace._bounded(_incomplete("inventory could not be safely loaded or validated", schema="cds.mcp-inventory/1"))
         records = inventory[collection]
         page = records[offset : offset + limit]
         counts = {name: len(inventory[name]) for name in _COLLECTIONS}
@@ -74,7 +74,7 @@ def _register_create_snapshot_tool(server: Any, workspace: Any) -> None:
             return workspace._bounded(create_snapshot(inventory))
         except (McpInventoryError, ValueError, OSError):
             return workspace._bounded({
-                "schema": "htm.mcp-snapshot/1", **_incomplete("inventory could not be safely loaded or validated")
+                "schema": "cds.mcp-snapshot/1", **_incomplete("inventory could not be safely loaded or validated")
             })
 
 
@@ -88,7 +88,7 @@ def _register_get_snapshot_tool(server: Any, workspace: Any) -> None:
             return workspace._bounded(snapshot)
         except (McpInventoryError, ValueError, OSError):
             return workspace._bounded({
-                "schema": "htm.mcp-snapshot/1", **_incomplete("snapshot could not be safely loaded or verified")
+                "schema": "cds.mcp-snapshot/1", **_incomplete("snapshot could not be safely loaded or verified")
             })
 
 
@@ -104,7 +104,7 @@ def _register_diff_tool(server: Any, workspace: Any) -> None:
             after = _load_workspace_file(workspace, after_snapshot_path, label="after_snapshot_path", loader=load_snapshot_file)
         except (McpInventoryError, ValueError, OSError):
             return workspace._bounded({
-                "schema": "htm.mcp-diff/1", "status": "INCOMPLETE", "change_count": 0, "changes": [],
+                "schema": "cds.mcp-diff/1", "status": "INCOMPLETE", "change_count": 0, "changes": [],
                 "limitations": ["The current snapshot could not be safely loaded or verified."],
             })
         if not before_snapshot_path:
@@ -113,7 +113,7 @@ def _register_diff_tool(server: Any, workspace: Any) -> None:
             before = _load_workspace_file(workspace, before_snapshot_path, label="before_snapshot_path", loader=load_snapshot_file)
         except (McpInventoryError, ValueError, OSError):
             return workspace._bounded({
-                "schema": "htm.mcp-diff/1", "status": "INCOMPLETE", "change_count": 0, "changes": [],
+                "schema": "cds.mcp-diff/1", "status": "INCOMPLETE", "change_count": 0, "changes": [],
                 "limitations": ["The baseline snapshot could not be safely loaded or verified."],
             })
         return workspace._bounded(diff_snapshots(before, after))

@@ -24,7 +24,7 @@ from engine.reporting.diff import diff_assessments, load_assessment, render_diff
 from twin.adapters.yaml_loader import load_twin
 from twin.models import TwinValidationError
 
-BANNER = f"""HACK-THE-MIRROR v{engine.__version__}
+BANNER = f"""CYBER-DEFENSE-SKILLS v{engine.__version__}
 Simulation-only OT assessment. Never target production OT networks.
 Targets must declare simulation: true.
 """
@@ -48,7 +48,7 @@ def _speaker(args):
 def _resolve_knowledge(value=None):
     import os
     candidates = [Path(value)] if value else []
-    env_dir = os.environ.get("HTM_KNOWLEDGE")
+    env_dir = os.environ.get("CDS_KNOWLEDGE")
     if env_dir:
         candidates.append(Path(env_dir))
     candidates += [Path.cwd() / "knowledge", Path(__file__).resolve().parent.parent / "knowledge"]
@@ -281,7 +281,7 @@ def cmd_scenario_run(args):
 def build_parser():
     root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(
-        prog="hack-the-mirror",
+        prog="cyber-defense-skills",
         description="Simulation-only OT assessment against digital twins and offline lab evidence.")
     sub = parser.add_subparsers(dest="command", required=True)
     labs = sub.add_parser("labs")

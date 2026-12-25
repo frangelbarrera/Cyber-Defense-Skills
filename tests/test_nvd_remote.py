@@ -43,8 +43,8 @@ def _nvd_cve(cve_id: str = "CVE-2026-1234") -> dict:
 
 
 def _set_test_paths(monkeypatch, tmp_path):
-    monkeypatch.setenv("HTM_INTEL_DB", str(tmp_path / "var" / "intel" / "nvd.sqlite"))
-    monkeypatch.delenv("HTM_CVE_SOURCE", raising=False)
+    monkeypatch.setenv("CDS_INTEL_DB", str(tmp_path / "var" / "intel" / "nvd.sqlite"))
+    monkeypatch.delenv("CDS_CVE_SOURCE", raising=False)
 
 
 class _StubTransport:
@@ -166,7 +166,7 @@ def test_remote_rate_limit_is_typed_and_never_fabricates_a_result(monkeypatch, t
 
 def test_remote_search_uses_nvd_keyword_api_and_caps_results_at_20(monkeypatch, tmp_path):
     _set_test_paths(monkeypatch, tmp_path)
-    monkeypatch.setenv("HTM_CVE_SOURCE", "remote")
+    monkeypatch.setenv("CDS_CVE_SOURCE", "remote")
     items = [
         {"cve": {**_nvd_cve(f"CVE-2026-{index:04d}"), "descriptions": [
             {"lang": "en", "value": f"remote query result {index}"}

@@ -1,4 +1,4 @@
-# Contributing to HACK-THE-MIRROR
+# Contributing to CYBER-DEFENSE-SKILLS
 
 Thanks for helping improve defensible OT/ICS security tooling. Contributions must preserve the project's safety boundaries and keep claims tied to evidence.
 
@@ -21,7 +21,7 @@ Thanks for helping improve defensible OT/ICS security tooling. Contributions mus
 
 ```bash
 git clone <REPO_URL>
-cd HACK-THE-MIRROR
+cd CYBER-DEFENSE-SKILLS
 python -m venv .venv
 source .venv/bin/activate
 PIP_CONSTRAINT=requirements-ci.txt python -m pip install -e '.[dev,mcp]'

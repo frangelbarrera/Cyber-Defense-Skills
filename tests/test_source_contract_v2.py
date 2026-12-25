@@ -21,7 +21,7 @@ from twin.strict_yaml import load_yaml_text
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_PATH = ROOT / "knowledge" / "intelligence" / "sources.yaml"
-SCHEMA_PATH = ROOT / "schemas" / "htm.intelligence-source-registry-2.schema.json"
+SCHEMA_PATH = ROOT / "schemas" / "cds.intelligence-source-registry-2.schema.json"
 
 REVIEWED_RUNTIME_IDS = (
     "CVE-PROJECT", "NVD", "CISA-KEV", "CISA-ICS", "MITRE-ATTACK-ICS",

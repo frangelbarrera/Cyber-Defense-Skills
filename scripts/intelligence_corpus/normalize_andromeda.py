@@ -129,9 +129,9 @@ def main() -> int:
     source_records = [{
         "source_id": SOURCE_REGISTRY_ID,
         "name": "Andromeda research workspace",
-        "publisher": {"publisher_id": "HACK-THE-MIRROR-REPO", "name": "HACK THE MIRROR repository"},
+        "publisher": {"publisher_id": "CYBER-DEFENSE-SKILLS-REPO", "name": "Cyber Defense Skills repository"},
         "source_type": "research", "domain_scopes": ["cross_domain"], "authority": "research",
-        "homepage": "https://hack-the-mirror.invalid/HACK-THE-MIRROR",
+        "homepage": "https://cyber-defense-skills.invalid/CYBER-DEFENSE-SKILLS",
         "access_method": "git",
         "license": {"spdx_id": None, "disposition": "unknown",
                     "notes": "Repository research artifacts contain heterogeneous source content; no blanket license is inferred."},
@@ -261,7 +261,7 @@ def main() -> int:
     profile_source_id = "SRC-ANDROMEDA-MALWARE-PROFILES"
     source_records.append({
         "source_id": profile_source_id, "name": "Andromeda curated malware behavior profiles",
-        "publisher": {"publisher_id": "HACK-THE-MIRROR-REPO", "name": "HACK THE MIRROR repository"},
+        "publisher": {"publisher_id": "CYBER-DEFENSE-SKILLS-REPO", "name": "Cyber Defense Skills repository"},
         "source_type": "threat_intelligence", "domain_scopes": ["ot_ics", "cross_domain"],
         "authority": "research", "access_method": "git",
         "license": {"spdx_id": None, "disposition": "review_required",
@@ -311,7 +311,7 @@ def main() -> int:
     dossier_source_id = "SRC-ANDROMEDA-DOSSIER"
     source_records.append({
         "source_id": dossier_source_id, "name": "Andromeda cross-domain research dossier",
-        "publisher": {"publisher_id": "HACK-THE-MIRROR-REPO", "name": "HACK THE MIRROR repository"},
+        "publisher": {"publisher_id": "CYBER-DEFENSE-SKILLS-REPO", "name": "Cyber Defense Skills repository"},
         "source_type": "research", "domain_scopes": ["cross_domain"], "authority": "research",
         "access_method": "git",
         "license": {"spdx_id": None, "disposition": "review_required",

@@ -1,4 +1,4 @@
-"""Markdown renderer for HACK-THE-MIRROR assessment reports."""
+"""Markdown renderer for CYBER-DEFENSE-SKILLS assessment reports."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def render_markdown(assessment: dict[str, Any]) -> str:
     scope = assessment["scope"]
     twin = scope["twin"]
     summary = assessment["executive_summary"]
-    title = f"# HACK THE MIRROR - OT Attack Simulation Assessment: {escape_markdown_text(twin['name'])}"
+    title = f"# Cyber Defense Skills - OT Attack Simulation Assessment: {escape_markdown_text(twin['name'])}"
     lines += [title, "", BANNER, ""]
 
     # ---------------------------------------------------- executive summary
@@ -410,9 +410,9 @@ def render_markdown(assessment: dict[str, Any]) -> str:
         f"- Tool: {escape_markdown_text(assessment['tool']['name'])} v{escape_markdown_text(assessment['tool']['version'])}, "
         f"report schema {markdown_code(assessment['report_schema'])}",
         "",
-        "Re-run with: `hack-the-mirror assess <twin.yaml> --report-dir <dir>` "
+        "Re-run with: `cyber-defense-skills assess <twin.yaml> --report-dir <dir>` "
         "(short alias: `htm`).",
-        "Diff against a previous run: `hack-the-mirror diff <old-report.json> <new-report.json>`.",
+        "Diff against a previous run: `cyber-defense-skills diff <old-report.json> <new-report.json>`.",
         "",
     ]
     # ------------------------------------------------------- multiagent (MAS)

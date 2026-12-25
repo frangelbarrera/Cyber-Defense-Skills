@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hack-the-mirror.local/schemas/intelligence/product-identity.schema.json",
+  "$id": "https://cyber-defense-skills.local/schemas/intelligence/product-identity.schema.json",
   "title": "Andromeda Product Identity",
   "description": "Evidence-backed canonical technology identity; not proof that an instance is deployed or vulnerable.",
   "type": "object",

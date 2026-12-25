@@ -17,8 +17,8 @@ from engine.agent.safe_file import read_regular_file_bytes
 from engine.agent.telemetry import _reject_deep_nesting
 from engine.assets.core import validate_rfc3339
 
-INVENTORY_SCHEMA = "htm.mcp-inventory/1"
-SNAPSHOT_SCHEMA = "htm.mcp-snapshot/1"
+INVENTORY_SCHEMA = "cds.mcp-inventory/1"
+SNAPSHOT_SCHEMA = "cds.mcp-snapshot/1"
 CANONICALIZATION_VERSION = "json-utf8-sorted-keys-compact-v1"
 MAX_DOCUMENT_BYTES = 2 * 1024 * 1024
 MAX_RECORDS_PER_COLLECTION = 10_000
@@ -230,7 +230,7 @@ def _record(collection: str, item: Any, known_servers: set[str]) -> dict[str, An
 
 
 def normalize_inventory(value: Mapping[str, Any]) -> dict[str, Any]:
-    """Validate and canonicalize one ``htm.mcp-inventory/1`` document."""
+    """Validate and canonicalize one ``cds.mcp-inventory/1`` document."""
     if not isinstance(value, Mapping):
         raise McpInventoryError("inventory must be a JSON object")
     unknown = sorted(set(value) - _TOP_LEVEL_FIELDS)

@@ -36,24 +36,24 @@ jobs:
           python -m pip install -e ".[dev,mcp]"
       - name: First-run safety and catalog checks
         run: |
-          hack-the-mirror safety-check
-          hack-the-mirror labs list
+          cyber-defense-skills safety-check
+          cyber-defense-skills labs list
           for twin in twin/labs/*.yaml; do
             echo "Validating ${twin}"
-            hack-the-mirror twin validate "${twin}"
+            cyber-defense-skills twin validate "${twin}"
           done
-          hack-the-mirror knowledge
+          cyber-defense-skills knowledge
       - name: Run documented water-treatment assessment
         run: |
-          hack-the-mirror assess twin/labs/water_treatment_lab.yaml --report-dir out/water-treatment
+          cyber-defense-skills assess twin/labs/water_treatment_lab.yaml --report-dir out/water-treatment
           test -s out/water-treatment/report.md
           test -s out/water-treatment/report.json
       - name: Generate and verify offline baseline report and manifest
         run: |
           mkdir -p out/baseline
           python -m scripts.run_read_only_assessment --twin twin/labs/minimal_lab.yaml --output out/baseline/assessment-report.json --manifest-output out/baseline/assessment-manifest.json
-          hack-the-mirror-verify-assessment out/baseline/assessment-report.json --twin twin/labs/minimal_lab.yaml | tee out/baseline/report-verification.json
-          hack-the-mirror-verify-assessment out/baseline/assessment-manifest.json --twin twin/labs/minimal_lab.yaml | tee out/baseline/manifest-verification.json
+          cyber-defense-skills-verify-assessment out/baseline/assessment-report.json --twin twin/labs/minimal_lab.yaml | tee out/baseline/report-verification.json
+          cyber-defense-skills-verify-assessment out/baseline/assessment-manifest.json --twin twin/labs/minimal_lab.yaml | tee out/baseline/manifest-verification.json
           python - <<'PY'
           import json
           from pathlib import Path
@@ -68,8 +68,8 @@ jobs:
           PY
       - name: Run documented read-only scenario
         run: |
-          hack-the-mirror scenario validate knowledge/scenarios/modbus-observation.yaml
-          hack-the-mirror scenario run knowledge/scenarios/modbus-observation.yaml --twin twin/labs/minimal_lab.yaml --report-dir out/scenario
+          cyber-defense-skills scenario validate knowledge/scenarios/modbus-observation.yaml
+          cyber-defense-skills scenario run knowledge/scenarios/modbus-observation.yaml --twin twin/labs/minimal_lab.yaml --report-dir out/scenario
           python - <<'PY'
           import json
           from pathlib import Path
@@ -186,9 +186,9 @@ jobs:
           PY
       - name: Run the documented offline lab checker and scenario
         run: |
-          hack-the-mirror lab-check lab/lab-log.jsonl --twin twin/labs/modbus_docker_lab.yaml --markdown out/modbus-lab-check.md
-          hack-the-mirror scenario validate knowledge/scenarios/modbus-observation.yaml
-          hack-the-mirror scenario run knowledge/scenarios/modbus-observation.yaml --twin twin/labs/modbus_docker_lab.yaml --telemetry-jsonl lab/lab-log.jsonl --report-dir out/modbus-scenario
+          cyber-defense-skills lab-check lab/lab-log.jsonl --twin twin/labs/modbus_docker_lab.yaml --markdown out/modbus-lab-check.md
+          cyber-defense-skills scenario validate knowledge/scenarios/modbus-observation.yaml
+          cyber-defense-skills scenario run knowledge/scenarios/modbus-observation.yaml --twin twin/labs/modbus_docker_lab.yaml --telemetry-jsonl lab/lab-log.jsonl --report-dir out/modbus-scenario
           python - <<'PY'
           import json
           from pathlib import Path

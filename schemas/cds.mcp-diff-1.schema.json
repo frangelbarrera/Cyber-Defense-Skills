@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:hack-the-mirror:schema:htm.mcp-diff:1",
-  "title": "HACK-THE-MIRROR MCP Snapshot Diff v1",
+  "$id": "urn:cyber-defense-skills:schema:cds.mcp-diff:1",
+  "title": "CYBER-DEFENSE-SKILLS MCP Snapshot Diff v1",
   "description": "Semantic metadata drift comparison; changes are not proof of malicious intent and no change is not a safety verdict.",
   "type": "object",
   "required": ["schema", "status", "change_count", "changes", "limitations"],
   "properties": {
-    "schema": {"const": "htm.mcp-diff/1"},
+    "schema": {"const": "cds.mcp-diff/1"},
     "status": {"enum": ["UNKNOWN", "INCOMPLETE"]},
     "before_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "after_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},

@@ -120,10 +120,10 @@ def review_results(
         request = claim_requests(result)
         for claim in result.claims:
             claim_ref = any(
-                ref.ref_type == "htm.evidence" for ref in claim.evidence_refs
+                ref.ref_type == "cds.evidence" for ref in claim.evidence_refs
             )
             twin_only = bool(claim.evidence_refs) and all(
-                ref.ref_type == "htm.twin" for ref in claim.evidence_refs
+                ref.ref_type == "cds.twin" for ref in claim.evidence_refs
             )
             # 1. provenance gap (invariant guard; the contract also rejects it)
             if claim.epistemic_status != "unknown" and not claim.evidence_refs:
@@ -172,7 +172,7 @@ def review_results(
                     )
             # 4. identity conflicts flagged by the engine's applicability analysis
             intel_ref_ids = {
-                ref.id.lower() for ref in claim.evidence_refs if ref.ref_type == "htm.intel"
+                ref.id.lower() for ref in claim.evidence_refs if ref.ref_type == "cds.intel"
             }
             for conflict in identity_conflicts:
                 conflict_cve = str(conflict.get("cve_id", "")).lower()
@@ -227,7 +227,7 @@ def review_results(
             intel_refs = [
                 ref.id
                 for ref in claim.evidence_refs
-                if ref.ref_type == "htm.intel"
+                if ref.ref_type == "cds.intel"
             ]
             if intel_refs and intel_lookup is not None:
                 for cve_id in intel_refs:
@@ -252,7 +252,7 @@ def review_results(
     if intel_stale:
         for task_id in sorted(results):
             for claim in results[task_id].claims:
-                if any(ref.ref_type == "htm.intel" for ref in claim.evidence_refs):
+                if any(ref.ref_type == "cds.intel" for ref in claim.evidence_refs):
                     drafts.append(
                         DraftObjection(
                             target_task_id=task_id,

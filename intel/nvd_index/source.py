@@ -20,7 +20,7 @@ def source_path() -> Path:
 
 def active_source() -> str:
     """Return the env override, saved choice, or safe zero-download default."""
-    env_source = os.environ.get("HTM_CVE_SOURCE", "").strip().lower()
+    env_source = os.environ.get("CDS_CVE_SOURCE", "").strip().lower()
     if env_source in _VALID_SOURCES:
         return env_source
     try:

@@ -43,7 +43,7 @@ class LogicalGateway:
         except Exception:
             # An unexpected evaluator or storage failure is not permission.
             result = {
-                "schema": "htm.logical-gateway-decision/1",
+                "schema": "cds.logical-gateway-decision/1",
                 "decision": "unknown",
                 "policy_permits": False,
                 "execution_authority": False,

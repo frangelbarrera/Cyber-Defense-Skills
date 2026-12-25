@@ -1,14 +1,14 @@
 # Asset Inventory v2 — contract design and implementation gate
 
 - Design date: 2026-11-09
-- Proposed schema tag: `htm.asset-inventory/2`
+- Proposed schema tag: `cds.asset-inventory/2`
 - Status: **design artifact only; not yet accepted by the ingestion parser or MCP**
 - Scope: structured asset role/type, process function, contextual criticality, functional dependencies, communication-path declarations and field-level provenance.
-- Compatibility: `htm.asset-inventory/1` remains unchanged and must continue to work.
+- Compatibility: `cds.asset-inventory/1` remains unchanged and must continue to work.
 
 ## 1. Why a versioned contract is required
 
-The current `engine/ingest/evidence.py` accepts `htm.asset-inventory/1`. It recognizes identity fields, zones, IP addresses and protocol labels. Unknown asset-level fields are preserved in `observed:extra_fields` and generate a data-quality finding, but they are deliberately not interpreted.
+The current `engine/ingest/evidence.py` accepts `cds.asset-inventory/1`. It recognizes identity fields, zones, IP addresses and protocol labels. Unknown asset-level fields are preserved in `observed:extra_fields` and generate a data-quality finding, but they are deliberately not interpreted.
 
 The twin model already has closed vocabularies and typed structures in `twin/models.py`:
 
@@ -22,7 +22,7 @@ The key semantic boundary is that functional dependencies and network communicat
 
 ## 2. Contract files
 
-- JSON Schema: `schemas/htm.asset-inventory-2.schema.json`
+- JSON Schema: `schemas/cds.asset-inventory-2.schema.json`
 - Fictional example: `tests/fixtures/evidence/asset_inventory_v2_design_example.json`
 
 The example is synthetic and exists to exercise the proposed shape. It is **not** currently an ingestible fixture.
@@ -31,7 +31,7 @@ The example is synthetic and exists to exercise the proposed shape. It is **not*
 
 ```json
 {
-  "schema": "htm.asset-inventory/2",
+  "schema": "cds.asset-inventory/2",
   "generated_at": "RFC3339 timestamp with timezone",
   "collection": {
     "method": "cmdb-export",

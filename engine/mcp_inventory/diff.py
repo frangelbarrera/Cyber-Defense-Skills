@@ -72,7 +72,7 @@ def _change(
 
 def _empty_diff(status: str, reason: str, **fingerprints: str) -> dict[str, Any]:
     return {
-        "schema": "htm.mcp-diff/1", "status": status, "change_count": 0,
+        "schema": "cds.mcp-diff/1", "status": status, "change_count": 0,
         "changes": [], "limitations": [reason], **fingerprints,
     }
 
@@ -114,7 +114,7 @@ def _complete_diff(baseline: Mapping[str, Any], current: Mapping[str, Any], chan
     if incomplete:
         limitations.append("One or both inventories declare coverage limitations; interpret this diff as incomplete evidence.")
     return {
-        "schema": "htm.mcp-diff/1", "status": "INCOMPLETE" if incomplete else "UNKNOWN",
+        "schema": "cds.mcp-diff/1", "status": "INCOMPLETE" if incomplete else "UNKNOWN",
         "before_fingerprint": baseline["fingerprint"], "after_fingerprint": current["fingerprint"],
         "change_count": len(changes), "changes": changes, "limitations": limitations,
     }
@@ -146,7 +146,7 @@ def diff_snapshot_text(before_text: str | None, after_text: str) -> dict[str, An
         baseline = parse_snapshot_text(before_text) if before_text is not None else None
     except (McpInventoryError, TypeError, ValueError):
         return {
-            "schema": "htm.mcp-diff/1", "status": "INCOMPLETE", "change_count": 0, "changes": [],
+            "schema": "cds.mcp-diff/1", "status": "INCOMPLETE", "change_count": 0, "changes": [],
             "limitations": ["One or more snapshot documents could not be parsed and validated."],
         }
     return diff_snapshots(baseline, current)

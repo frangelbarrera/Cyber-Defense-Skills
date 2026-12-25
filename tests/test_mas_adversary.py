@@ -38,10 +38,10 @@ def _request(task_id: str, scope=("WS-01",)) -> TaskRequest:
 def _claim(claim_id: str, *, status="matched", confidence="medium", refs="kb",
            assets=("WS-01",), severity=None, statement="CVE-2024-0001 applicability") -> Claim:
     ref_map = {
-        "kb": EvidenceRef(ref_type="htm.kb", id="cve-2024-0001"),
-        "twin": EvidenceRef(ref_type="htm.twin", id="WS-01", sha256=_SHA),
-        "evidence": EvidenceRef(ref_type="htm.evidence", id="record-0", seq=0, sha256=_SHA),
-        "intel": EvidenceRef(ref_type="htm.intel", id="cve-2024-0001"),
+        "kb": EvidenceRef(ref_type="cds.kb", id="cve-2024-0001"),
+        "twin": EvidenceRef(ref_type="cds.twin", id="WS-01", sha256=_SHA),
+        "evidence": EvidenceRef(ref_type="cds.evidence", id="record-0", seq=0, sha256=_SHA),
+        "intel": EvidenceRef(ref_type="cds.intel", id="cve-2024-0001"),
         "none": None,
     }
     evidence = () if refs == "none" else (ref_map[refs],)
@@ -295,8 +295,8 @@ def test_rule8_checks_every_intel_ref_and_skips_stale():
         epistemic_status="matched",
         confidence="medium",
         evidence_refs=(
-            EvidenceRef(ref_type="htm.intel", id="cve-2024-0001"),
-            EvidenceRef(ref_type="htm.intel", id="cve-2024-0002"),
+            EvidenceRef(ref_type="cds.intel", id="cve-2024-0001"),
+            EvidenceRef(ref_type="cds.intel", id="cve-2024-0002"),
         ),
     )
     result = SpecialistResult(

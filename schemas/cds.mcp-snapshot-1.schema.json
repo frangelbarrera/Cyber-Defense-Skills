@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:hack-the-mirror:schema:htm.mcp-snapshot:1",
-  "title": "HACK-THE-MIRROR MCP Snapshot v1",
+  "$id": "urn:cyber-defense-skills:schema:cds.mcp-snapshot:1",
+  "title": "CYBER-DEFENSE-SKILLS MCP Snapshot v1",
   "description": "Canonical offline MCP metadata snapshot. The digest is not source authentication.",
   "type": "object",
   "required": ["schema", "snapshot_id", "inventory_ref", "canonicalization_version", "source_label", "generated_at", "servers", "tools", "prompts", "resources", "dependencies", "permissions", "limitations", "integrity_statement", "fingerprint"],
   "properties": {
-    "schema": {"const": "htm.mcp-snapshot/1"},
+    "schema": {"const": "cds.mcp-snapshot/1"},
     "snapshot_id": {"type": "string", "pattern": "^mcp-snapshot:[0-9a-f]{24}$"},
     "inventory_ref": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
     "canonicalization_version": {"const": "json-utf8-sorted-keys-compact-v1"},

@@ -42,7 +42,7 @@ MAX_PARSER_CGROUP_MEMORY_BYTES = 512 * 1024 * 1024
 MAX_PARSER_CGROUP_SWAP_BYTES = 0
 MAX_PARSER_CGROUP_TASKS = 64
 MAX_PARSER_CGROUP_CLEANUP_SECONDS = 2.0
-PARSER_CGROUP_ROOT_ENV = "HTM_PCAP_CGROUP_ROOT"
+PARSER_CGROUP_ROOT_ENV = "CDS_PCAP_CGROUP_ROOT"
 
 _ALLOWED_CAPTURE_MAGIC_HEADERS = frozenset({
     b"\xd4\xc3\xb2\xa1",  # PCAP, little-endian microsecond timestamps
@@ -211,7 +211,7 @@ class OfflineCaptureAnalysisResult:
         parser = self.parser_result
         flows = self.flow_result
         return {
-            "schema": "htm.pcap.analysis/1",
+            "schema": "cds.pcap.analysis/1",
             "source": {
                 "kind": "operator_supplied_offline_capture",
                 "sha256": parser.capture_sha256,
@@ -1758,7 +1758,7 @@ class OfflinePcapSandbox:
                 sandbox_address_space_limit_bytes=status.address_space_limit_bytes,
                 sandbox_cpu_limit_seconds=status.cpu_limit_seconds,
                 sandbox_wall_limit_seconds=status.wall_limit_seconds,
-                fields_version="htm.pcap.fields/1",
+                fields_version="cds.pcap.fields/1",
                 packets=packets,
                 packets_emitted=len(packets),
                 packet_limit=max_packets,

@@ -17,9 +17,9 @@ blocks all outbound sockets during execution; planning is the one documented
 exception).
 
 Configuration (environment variables):
-  HTM_LLM_BASE_URL  e.g. https://api.openai.com/v1 (OpenAI-compatible)
-  HTM_LLM_API_KEY   bearer token
-  HTM_LLM_MODEL     model name
+  CDS_LLM_BASE_URL  e.g. https://api.openai.com/v1 (OpenAI-compatible)
+  CDS_LLM_API_KEY   bearer token
+  CDS_LLM_MODEL     model name
 """
 
 from __future__ import annotations
@@ -71,12 +71,12 @@ class LLMStatus:
 
 
 def _config() -> tuple[str, str, str]:
-    base = os.environ.get("HTM_LLM_BASE_URL", "").rstrip("/")
-    key = os.environ.get("HTM_LLM_API_KEY", "")
-    model = os.environ.get("HTM_LLM_MODEL", "")
+    base = os.environ.get("CDS_LLM_BASE_URL", "").rstrip("/")
+    key = os.environ.get("CDS_LLM_API_KEY", "")
+    model = os.environ.get("CDS_LLM_MODEL", "")
     if not (base and key and model):
         raise LLMPlannerUnavailable(
-            "LLM planner requested but HTM_LLM_BASE_URL / HTM_LLM_API_KEY / HTM_LLM_MODEL "
+            "LLM planner requested but CDS_LLM_BASE_URL / CDS_LLM_API_KEY / CDS_LLM_MODEL "
             "are not fully configured"
         )
     return base, key, model
@@ -134,7 +134,7 @@ def prioritize_plan(
         return plan, LLMStatus(
             mode="llm",
             status="context_invalid",
-            model=os.environ.get("HTM_LLM_MODEL", ""),
+            model=os.environ.get("CDS_LLM_MODEL", ""),
             detail="Technology context failed local validation; external request blocked and deterministic order kept.",
         )
     tech_indices = [i for i, s in enumerate(plan.steps) if s.phase == "techniques"]
@@ -156,7 +156,7 @@ def prioritize_plan(
         return plan, LLMStatus(mode="llm", status="not_configured", detail=str(exc))
 
     if audit_path is None:
-        audit_path = os.environ.get("HTM_LLM_TRANSFER_AUDIT_PATH")
+        audit_path = os.environ.get("CDS_LLM_TRANSFER_AUDIT_PATH")
     if not audit_path:
         return plan, LLMStatus(mode="llm", status="audit_unavailable", model=model,
             detail="No local transfer-audit path configured; external request blocked.")

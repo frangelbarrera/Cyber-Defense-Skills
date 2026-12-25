@@ -1,4 +1,4 @@
-schema_version: htm.os-lifecycle/1
+schema_version: cds.os-lifecycle/1
 reviewed_at: '2026-11-18'
 records:
 - id: ZEPHYR-3-7-0-LTS

@@ -1,5 +1,5 @@
 {
-  "schema": "htm.asset-inventory/1",
+  "schema": "cds.asset-inventory/1",
   "generated_at": "2026-11-05T09:00:00-05:00",
   "collection": {
     "method": "cmdb-export",

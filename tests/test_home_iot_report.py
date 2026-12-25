@@ -17,7 +17,7 @@ def test_home_iot_report_matches_only_the_sourced_generic_smart_tv_class():
     claim_report = report["claim_report"]
     claims = claim_report["claims"]
 
-    assert claim_report["schema"] == "htm.mcp.claims/1"
+    assert claim_report["schema"] == "cds.mcp.claims/1"
     assert set(claim_report["class_vocabulary"]) == {
         "observed", "matched", "inferred", "unknown"
     }

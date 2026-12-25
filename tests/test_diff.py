@@ -46,7 +46,7 @@ def test_diff_detects_added_and_removed_findings(water_twin, knowledge, tmp_path
 
 
 def test_diff_detects_severity_change(water_twin, knowledge, tmp_path):
-    old = {"report_schema": "hack-the-mirror.v0.2",
+    old = {"report_schema": "cyber-defense-skills.v0.2",
            "generated_at": "t1", "findings": [
                {"id": "P-NET-002", "title": "x", "severity": "critical"}],
            "executive_summary": {}}
@@ -72,5 +72,5 @@ def test_diff_rejects_different_twins(water_twin, knowledge, tmp_path):
 def test_load_assessment_rejects_non_assessment_json(tmp_path):
     bad = tmp_path / "bad.json"
     bad.write_text(json.dumps({"hello": "world"}))
-    with pytest.raises(ValueError, match="not a HACK THE MIRROR assessment"):
+    with pytest.raises(ValueError, match="not a Cyber Defense Skills assessment"):
         load_assessment(bad)

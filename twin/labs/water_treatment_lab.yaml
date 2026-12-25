@@ -1,7 +1,7 @@
 # Example digital twin: water treatment plant (SIMULATION ONLY)
 #
 # This file models a *fictional* water treatment facility as a digital twin
-# for testing HACK-THE-MIRROR. It deliberately contains insecure postures
+# for testing CYBER-DEFENSE-SKILLS. It deliberately contains insecure postures
 # so that the engine can demonstrate findings, attack paths, chains and
 # detection gaps. None of these assets exist on any real network.
 meta:

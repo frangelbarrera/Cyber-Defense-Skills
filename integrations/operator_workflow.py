@@ -188,7 +188,7 @@ class OperatorWorkflow:
                     "question": f"¿Autorizas comprobar TCP {target}:{port} sin enviar payloads?",
                 })
         data = {
-            "schema": "htm.operator-workflow/1", "workflow_id": workflow_id,
+            "schema": "cds.operator-workflow/1", "workflow_id": workflow_id,
             "created_at": int(time.time()), "scope_digest": scope_digest,
             "scope_view": view, "candidates": candidates, "questions": questions,
             "decisions": {}, "consumed": [],

@@ -1,6 +1,6 @@
 """Canonical universal asset model core.
 
-A small, domain-neutral core every HACK-THE-MIRROR consumer can reuse:
+A small, domain-neutral core every CYBER-DEFENSE-SKILLS consumer can reuse:
 
 - one closed kind taxonomy (physical / logical / component assets),
 - identity fields that are always explicit about being declared, unknown or
@@ -9,7 +9,7 @@ A small, domain-neutral core every HACK-THE-MIRROR consumer can reuse:
   cloud resource ids, ...),
 - bounded, versioned domain profiles (see ``engine/assets/profiles.py``),
 - explicit relationship records instead of arbitrary strings,
-- a deterministic interchange document ``htm.universal-assets/1`` with a
+- a deterministic interchange document ``cds.universal-assets/1`` with a
   stable content fingerprint.
 
 Design rules inherited from the existing architecture (ADR in
@@ -54,8 +54,8 @@ from engine.assets.profiles import (
 )
 
 #: Interchange document discriminator. One integer major version, following
-#: the repository's ``htm.<domain>/<major>`` schema-tag convention.
-UNIVERSAL_SCHEMA_TAG = "htm.universal-assets/1"
+#: the repository's ``cds.<domain>/<major>`` schema-tag convention.
+UNIVERSAL_SCHEMA_TAG = "cds.universal-assets/1"
 
 #: Placeholder strings that mean "declared but not actually known". Same
 #: vocabulary as the evidence ingestor and the applicability matcher; the

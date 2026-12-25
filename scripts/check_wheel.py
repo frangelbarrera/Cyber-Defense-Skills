@@ -358,16 +358,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--wheel-dir", type=Path,
-                       help="directory holding hack_the_mirror-*.whl")
+                       help="directory holding cyber_defense_skills-*.whl")
     group.add_argument("--wheel", type=Path, help="wheel file to check")
     args = parser.parse_args(argv)
 
     if args.wheel:
         wheel = args.wheel
     else:
-        candidates = sorted(args.wheel_dir.glob("hack_the_mirror-*.whl"))
+        candidates = sorted(args.wheel_dir.glob("cyber_defense_skills-*.whl"))
         if not candidates:
-            print("ERROR: no hack_the_mirror-*.whl in --wheel-dir",
+            print("ERROR: no cyber_defense_skills-*.whl in --wheel-dir",
                   file=sys.stderr)
             return 2
         wheel = candidates[0]

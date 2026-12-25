@@ -43,9 +43,9 @@ The repository is not starting from zero on process context. The simulation-twin
 
 That model can represent parts of a **site-specific simulation twin** when the operator supplies the corresponding facts. It does not make the CISA examples into observations.
 
-The evidence-ingestion contract `htm.asset-inventory/1` is narrower. Its interpreted asset fields are identity/evidence fields (asset ID, vendor, product/model, hardware/software/firmware version, zone, IP, protocols and related metadata). It does not interpret the twin's `type`, `role`, `process_function`, `criticality`, `depends_on` or communication-pathway concepts as typed inventory claims. Unrecognized per-asset fields are preserved as bounded extra fields and produce a data-quality finding; they do not enter the matcher as semantic asset attributes.
+The evidence-ingestion contract `cds.asset-inventory/1` is narrower. Its interpreted asset fields are identity/evidence fields (asset ID, vendor, product/model, hardware/software/firmware version, zone, IP, protocols and related metadata). It does not interpret the twin's `type`, `role`, `process_function`, `criticality`, `depends_on` or communication-pathway concepts as typed inventory claims. Unrecognized per-asset fields are preserved as bounded extra fields and produce a data-quality finding; they do not enter the matcher as semantic asset attributes.
 
-Therefore, CISA taxonomy can inform twin authoring and future inventory-schema design, but it cannot currently be ingested as typed, provenance-linked site observations through `htm.asset-inventory/1`.
+Therefore, CISA taxonomy can inform twin authoring and future inventory-schema design, but it cannot currently be ingested as typed, provenance-linked site observations through `cds.asset-inventory/1`.
 
 ## 4. Safe mapping guidance
 
@@ -78,7 +78,7 @@ A future, separately scoped engineering task should evaluate a versioned extensi
 3. Contextual criticality with rationale and impact dimensions; no automatic inheritance from the CISA example tables.
 4. Explicit asset-to-asset functional dependencies, distinct from network communication paths.
 5. Network paths/conduits with evidenced endpoints, medium/protocol and collection provenance.
-6. Backward compatibility for `htm.asset-inventory/1`; unsupported or ambiguous values must remain unknown rather than being coerced to an existing type.
+6. Backward compatibility for `cds.asset-inventory/1`; unsupported or ambiguous values must remain unknown rather than being coerced to an existing type.
 
 Acceptance tests should prove that sector taxonomy does not create an asset observation, a protocol mention does not create a deployed protocol claim, composite process systems are not silently collapsed into one endpoint, and missing identity/dependency evidence remains unknown.
 

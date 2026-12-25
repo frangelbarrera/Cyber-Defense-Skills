@@ -1,6 +1,6 @@
 # Standards Mapping
 
-How HACK THE MIRROR concepts map to the standards it
+How Cyber Defense Skills concepts map to the standards it
 references. This mapping drives the "Standards" lines in findings and the
 recommendations sections.
 

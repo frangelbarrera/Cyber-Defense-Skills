@@ -22,7 +22,7 @@ def _target(path: Path | str | None) -> Path:
 
 def _start_background_sync() -> None:
     global _REFRESH_STARTED
-    if os.environ.get("HTM_INTEL_AUTO_SYNC") != "1":
+    if os.environ.get("CDS_INTEL_AUTO_SYNC") != "1":
         return
     with _REFRESH_LOCK:
         if _REFRESH_STARTED:
@@ -51,7 +51,7 @@ def _stale_result(*, allow_auto_sync: bool = True) -> dict[str, Any]:
     """Typed stale result; background sync ONLY when explicitly allowed.
 
     MAS passes ``allow_auto_sync=False`` so a read-only consumer can never
-    spawn the writer thread, even if HTM_INTEL_AUTO_SYNC=1 (phase 3, A2).
+    spawn the writer thread, even if CDS_INTEL_AUTO_SYNC=1 (phase 3, A2).
     """
     if allow_auto_sync:
         _start_background_sync()

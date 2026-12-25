@@ -63,7 +63,7 @@ _CONNECTORS: tuple[dict[str, Any], ...] = (
 def list_connector_capabilities() -> dict[str, Any]:
     """Return a bounded, non-authorizing view of connector maturity."""
     return {
-        "schema": "htm.connector-capabilities/1",
+        "schema": "cds.connector-capabilities/1",
         "authorization": "descriptive_only",
         "interactive_rule": (
             "Any physical or live connector must first create per-target questions "

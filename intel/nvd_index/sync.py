@@ -230,7 +230,7 @@ def _build_transport(limits: SyncLimits) -> Any:
 
 def _api_headers() -> dict[str, str]:
     headers = {
-        "User-Agent": "hack-the-mirror-intel/1",
+        "User-Agent": "cyber-defense-skills-intel/1",
         "Accept": "application/vnd.github+json",
     }
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")

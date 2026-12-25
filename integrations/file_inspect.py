@@ -250,7 +250,7 @@ def _request_reputation(
     try:
         request = urllib.request.Request(  # noqa: S310 - scheme is limited to HTTP(S), host is scoped and destination-pinned, and redirects are disabled
             request_url, method="GET",
-            headers={"User-Agent": "hack-the-mirror-read-only-operator-mcp", "Accept": "application/json"},
+            headers={"User-Agent": "cyber-defense-skills-read-only-operator-mcp", "Accept": "application/json"},
         )
         opener = _build_pinned_opener(scope, host, port)
         with opener.open(request, timeout=min(scope.max_seconds, 300)) as response:  # noqa: S310

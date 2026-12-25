@@ -7,8 +7,8 @@ of `fkie-cad/nvd-json-data-feeds`, with CISA KEV and FIRST EPSS metadata joined
 when identifiers match. The feed files and database are never
 stored in Git, local runtime directories or removed research archives.
 
-The database lives at `var/intel/nvd.sqlite` by default. Set `HTM_INTEL_DB`
-to use another location, or `HACK_THE_MIRROR_ROOT` when embedding the
+The database lives at `var/intel/nvd.sqlite` by default. Set `CDS_INTEL_DB`
+to use another location, or `CYBER_DEFENSE_SKILLS_ROOT` when embedding the
 repository in a larger workspace. SQLite uses WAL mode and an FTS5 index on
 CVE identifiers and English descriptions. Sync is idempotent and preserves the
 last good database when a download fails: data is built in `nvd.sqlite.tmp` and
@@ -28,7 +28,7 @@ The query path never downloads data. If the database is absent, lookup and
 search return the typed `INDEX_MISSING` error and the exact refresh command.
 If the database is older than 36 hours, they return `INDEX_STALE` with the
 same command. Optional background refresh is disabled by default; setting
-`HTM_INTEL_AUTO_SYNC=1` permits the first query in a process to start a
+`CDS_INTEL_AUTO_SYNC=1` permits the first query in a process to start a
 background sync when the index is stale.
 
 The status operation only reads metadata and reports `built_at`, `cve_count`,
@@ -58,7 +58,7 @@ being committed.
 ## MCP intelligence capability discovery
 
 The read-only MCP tool \`list_intelligence_capabilities\` returns the dynamic
-\`htm.intelligence-capability-registry/1\` view of the loaded knowledge base,
+\`cds.intelligence-capability-registry/1\` view of the loaded knowledge base,
 specialized local indexes and NVD source state.
 
 It distinguishes:

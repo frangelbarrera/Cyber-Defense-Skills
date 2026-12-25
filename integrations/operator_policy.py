@@ -49,7 +49,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-POLICY_SCHEMA = "htm.operator-scope-policy/1"
+POLICY_SCHEMA = "cds.operator-scope-policy/1"
 POLICY_DIR = "var/policy"
 POLICY_FILENAME = "operator-scope.json"
 _MAX_POLICY_BYTES = 64 * 1024
@@ -324,8 +324,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--workspace", type=Path,
-        default=Path(os.environ.get("HTM_MCP_WORKSPACE", Path.cwd())),
-        help="workspace root (default: $HTM_MCP_WORKSPACE or the current directory)",
+        default=Path(os.environ.get("CDS_MCP_WORKSPACE", Path.cwd())),
+        help="workspace root (default: $CDS_MCP_WORKSPACE or the current directory)",
     )
     sub = parser.add_subparsers(dest="command", required=True)
     set_parser = sub.add_parser("set", help="validate and write the policy from a JSON file")

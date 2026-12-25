@@ -7,7 +7,7 @@ Reads:
   research/cti/evidence_ledger.jsonl
   research/cti/corroboration_matrix.yaml
 Writes:
-  $HACK_THE_MIRROR_ROOT/download/ANDROMEDA_EVOLUTION_RESEARCH.xlsx
+  $CYBER_DEFENSE_SKILLS_ROOT/download/ANDROMEDA_EVOLUTION_RESEARCH.xlsx
 """
 from __future__ import annotations
 
@@ -174,7 +174,7 @@ def domains_str(s):
 
 wb = Workbook()
 wb.remove(wb.active)
-wb.properties.creator = "HACK THE MIRROR contributors"
+wb.properties.creator = "Cyber Defense Skills contributors"
 
 # ============ Sheet 1: Executive Dashboard ============
 lic_counts: dict[str, int] = {}

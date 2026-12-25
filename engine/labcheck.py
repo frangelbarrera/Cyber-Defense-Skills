@@ -313,7 +313,7 @@ def render_lab_check_markdown(report: LabCheckReport, twin_name: str) -> str:
     """Render the lab-check verdict as a Markdown document."""
     lines: list[str] = []
     lines += [
-        "# HACK THE MIRROR - Detection validation (lab vs twin)",
+        "# Cyber Defense Skills - Detection validation (lab vs twin)",
         "",
         "> **SIMULATION-ONLY.** This compares a lab ground-truth JSONL log against the",
         "> twin's predicted detections. The checker opens no network connections; it",

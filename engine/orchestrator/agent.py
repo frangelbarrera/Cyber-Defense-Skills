@@ -159,7 +159,7 @@ class Orchestrator:
                     status = LLMStatus(
                         mode="llm",
                         status="context_invalid",
-                        model=os.environ.get("HTM_LLM_MODEL", ""),
+                        model=os.environ.get("CDS_LLM_MODEL", ""),
                         detail=("Declared technology context did not resolve against the "
                                 "local catalog; external request blocked and deterministic "
                                 "order kept."),

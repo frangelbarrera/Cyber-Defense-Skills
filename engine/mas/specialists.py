@@ -32,7 +32,7 @@ def _claim_id(task_id: str, index: int) -> str:
 
 def _ref_seq(refs: tuple[EvidenceRef, ...]) -> EvidenceRef | None:
     for ref in refs:
-        if ref.ref_type == "htm.evidence" and ref.seq is not None:
+        if ref.ref_type == "cds.evidence" and ref.seq is not None:
             return ref
     return None
 
@@ -70,15 +70,15 @@ def intelligence_specialist(
         cve_id = str(assessment.get("cve_id", ""))
         confidence = assessment.get("confidence")
         refs: list[EvidenceRef] = []
-        kb_ref = EvidenceRef(ref_type="htm.kb", id=cve_id.lower())
+        kb_ref = EvidenceRef(ref_type="cds.kb", id=cve_id.lower())
         refs.append(kb_ref)
         if asset_id:
             refs.append(
-                EvidenceRef(ref_type="htm.twin", id=asset_id, sha256=twin_sha256)
+                EvidenceRef(ref_type="cds.twin", id=asset_id, sha256=twin_sha256)
             )
         corroboration = snapshot.intel_lookup(ctx, cve_id)
         if corroboration.get("error") is None:
-            refs.append(EvidenceRef(ref_type="htm.intel", id=cve_id.lower()))
+            refs.append(EvidenceRef(ref_type="cds.intel", id=cve_id.lower()))
         elif corroboration.get("error") == "NOT_FOUND":
             # The claim stays (curated path); the adversary reviews corroboration.
             errors.append(f"intel index lacks {cve_id}")
@@ -172,7 +172,7 @@ def evidence_specialist(
                         confidence="high",
                         evidence_refs=(
                             EvidenceRef(
-                                ref_type="htm.evidence",
+                                ref_type="cds.evidence",
                                 id=evidence_ref.id,
                                 seq=evidence_ref.seq,
                                 sha256=evidence_ref.sha256,
@@ -249,15 +249,15 @@ def platforms_specialist(
                     confidence="medium",
                     evidence_refs=(
                         EvidenceRef(
-                            ref_type="htm.twin", id=asset_id, sha256=twin_sha256
+                            ref_type="cds.twin", id=asset_id, sha256=twin_sha256
                         ),
-                        EvidenceRef(ref_type="htm.kb", id=f"domain-{domain_id}"),
+                        EvidenceRef(ref_type="cds.kb", id=f"domain-{domain_id}"),
                     ),
                 )
             )
     scope = set(task.scope_asset_ids)
     # Engine findings (phase 3): REAL, already-computed Orchestrator findings
-    # represented with verifiable htm.finding refs. They are engine analysis
+    # represented with verifiable cds.finding refs. They are engine analysis
     # output — matched, never "observed telemetry" — and are NOT duplicated
     # into the deterministic report (the engine already owns that section).
     index = len(claims)
@@ -284,7 +284,7 @@ def platforms_specialist(
                     confidence="high",
                     evidence_refs=(
                         EvidenceRef(
-                            ref_type="htm.finding",
+                            ref_type="cds.finding",
                             id=str(finding.get("finding_id")),
                             sha256=str(finding.get("sha256")),
                         ),
@@ -293,7 +293,7 @@ def platforms_specialist(
                 )
             )
     # Protocol posture (phase 3): real _protocol_posture() records with
-    # verifiable htm.posture refs; matched engine analysis, not telemetry.
+    # verifiable cds.posture refs; matched engine analysis, not telemetry.
     index = len(claims)
     if snapshot.protocol_posture_provided:
         for record in snapshot.protocol_posture_snapshot(ctx):
@@ -317,7 +317,7 @@ def platforms_specialist(
                     confidence="high",
                     evidence_refs=(
                         EvidenceRef(
-                            ref_type="htm.posture",
+                            ref_type="cds.posture",
                             id=str(record.get("protocol_id")),
                             sha256=str(record.get("sha256")),
                         ),

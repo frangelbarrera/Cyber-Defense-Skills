@@ -1,10 +1,10 @@
-# Product mission and scope — HACK THE MIRROR
+# Product mission and scope — Cyber Defense Skills
 
 This charter separates the product direction from what the repository can execute today. It is not a certification statement or authorization to test a system.
 
 ## Mission
 
-HACK THE MIRROR is intended to become an extensible defensive assessment platform for systems and networks that the operator is authorized to inspect. Its intended scope is technology-agnostic: enterprise IT, cloud services, endpoints, mobile devices, software dependencies, connected devices, industrial systems, vehicles, drones and other digital equipment.
+Cyber Defense Skills is intended to become an extensible defensive assessment platform for systems and networks that the operator is authorized to inspect. Its intended scope is technology-agnostic: enterprise IT, cloud services, endpoints, mobile devices, software dependencies, connected devices, industrial systems, vehicles, drones and other digital equipment.
 
 The platform should combine authorized active inspection with offline evidence review. Depending on the implemented adapter and evidence available, assessment modules may identify vulnerability exposure, insecure configuration, malware indicators, information exposure and process anomalies. A domain appearing in this mission does not mean the repository currently has a working adapter or validated coverage for it.
 

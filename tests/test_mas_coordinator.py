@@ -149,7 +149,7 @@ def test_high_objection_blocks_complete():
                 asset_ids=("WS-01",),
                 epistemic_status="observed",
                 confidence="medium",
-                evidence_refs=(EvidenceRef(ref_type="htm.twin", id="WS-01", sha256=_SHA),),
+                evidence_refs=(EvidenceRef(ref_type="cds.twin", id="WS-01", sha256=_SHA),),
             )
             return SpecialistResult(
                 task_id=result.task_id,
@@ -326,9 +326,9 @@ def test_mas_does_not_open_network_sockets(monkeypatch):
 
 def test_auto_sync_env_preserved_by_coordinator(monkeypatch):
     """2.3: MAS never mutates the process environment (phase-2 contract)."""
-    monkeypatch.setenv("HTM_INTEL_AUTO_SYNC", "1")
+    monkeypatch.setenv("CDS_INTEL_AUTO_SYNC", "1")
     MASCoordinator(_inputs()).run()
-    assert os.environ.get("HTM_INTEL_AUTO_SYNC") == "1"
+    assert os.environ.get("CDS_INTEL_AUTO_SYNC") == "1"
 
 
 # -------------------------------------------------------- determinism/json
@@ -725,7 +725,7 @@ def test_engine_finding_becomes_matched_claim_with_verifiable_ref():
         claim
         for outcome in evaluation.outcomes
         for claim in (outcome.get("result") or {}).get("claims", [])
-        if any(ref["ref_type"] == "htm.finding" for ref in claim["evidence_refs"])
+        if any(ref["ref_type"] == "cds.finding" for ref in claim["evidence_refs"])
     ]
     assert len(finding_claims) == 1
     claim = finding_claims[0]
@@ -741,7 +741,7 @@ def test_finding_out_of_scope_is_not_claimed():
     coordinator = MASCoordinator(_inputs(findings=[_finding_payload(assets=("OTHER-9",))]))
     evaluation = coordinator.run()
     assert not any(
-        ref["ref_type"] == "htm.finding"
+        ref["ref_type"] == "cds.finding"
         for outcome in evaluation.outcomes
         for claim in (outcome.get("result") or {}).get("claims", [])
         for ref in claim["evidence_refs"]
@@ -755,7 +755,7 @@ def test_protocol_posture_becomes_claim_with_verifiable_ref():
         claim
         for outcome in evaluation.outcomes
         for claim in (outcome.get("result") or {}).get("claims", [])
-        if any(ref["ref_type"] == "htm.posture" for ref in claim["evidence_refs"])
+        if any(ref["ref_type"] == "cds.posture" for ref in claim["evidence_refs"])
     ]
     assert len(posture_claims) == 1
     claim = posture_claims[0]
@@ -770,7 +770,7 @@ def test_findings_absent_is_valid_empty_not_fabricated():
     evaluation = coordinator.run()
     assert evaluation.specialist_coverage["platforms"]["disposition"] == "completed"
     assert not any(
-        ref["ref_type"] in {"htm.finding", "htm.posture"}
+        ref["ref_type"] in {"cds.finding", "cds.posture"}
         for outcome in evaluation.outcomes
         for claim in (outcome.get("result") or {}).get("claims", [])
         for ref in claim["evidence_refs"]
@@ -791,7 +791,7 @@ def test_engine_synthesis_never_produces_observed_claims():
 
 
 def test_findings_refs_fail_closed_without_hash():
-    """htm.finding/htm.posture REQUIRE sha256 (fail-closed validation)."""
+    """cds.finding/cds.posture REQUIRE sha256 (fail-closed validation)."""
     import pytest
 
     from engine.mas.contracts import parse_specialist_result
@@ -802,7 +802,7 @@ def test_findings_refs_fail_closed_without_hash():
     result = json.loads(json.dumps(result))  # deep copy
     for claim in result["claims"]:
         for ref in claim["evidence_refs"]:
-            if ref["ref_type"] == "htm.finding":
+            if ref["ref_type"] == "cds.finding":
                 ref.pop("sha256")
     payload["result"] = result
     with pytest.raises(ValueError, match="sha256"):
@@ -810,8 +810,8 @@ def test_findings_refs_fail_closed_without_hash():
 
 
 def test_telemetry_stays_separate_from_findings_and_posture():
-    """Closure: telemetry claims (htm.evidence) belong ONLY to the evidence
-    specialist; engine-finding/posture claims (htm.finding/htm.posture) belong
+    """Closure: telemetry claims (cds.evidence) belong ONLY to the evidence
+    specialist; engine-finding/posture claims (cds.finding/cds.posture) belong
     ONLY to platforms. No specialist ever speaks in the other's name."""
     import tests.conftest as conftest
     from twin.adapters.yaml_loader import load_twin
@@ -844,12 +844,12 @@ def test_telemetry_stays_separate_from_findings_and_posture():
         specialist = outcome["specialist_id"]
         for claim in (outcome.get("result") or {}).get("claims", []):
             ref_types = {ref["ref_type"] for ref in claim["evidence_refs"]}
-            if "htm.evidence" in ref_types:
+            if "cds.evidence" in ref_types:
                 seen_kinds.add("telemetry")
                 assert specialist == "evidence", (
                     "telemetry claims must come from the evidence specialist"
                 )
-            if ref_types & {"htm.finding", "htm.posture"}:
+            if ref_types & {"cds.finding", "cds.posture"}:
                 seen_kinds.add("engine")
                 assert specialist == "platforms", (
                     "finding/posture claims must come from the platforms "

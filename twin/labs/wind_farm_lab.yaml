@@ -1,6 +1,6 @@
 # Example digital twin: wind farm SCADA (SIMULATION ONLY)
 #
-# Fictional onshore wind-farm digital twin for testing HACK-THE-MIRROR.
+# Fictional onshore wind-farm digital twin for testing CYBER-DEFENSE-SKILLS.
 # Models an operations center speaking IEC 61400-25 (IEC 61850-8-1 MMS mapping)
 # to turbine controllers via a farm SCADA gateway, with OPC UA aggregation and
 # a turbine safety chain (pitch/brake). IEC 61400-25 defines five mapping

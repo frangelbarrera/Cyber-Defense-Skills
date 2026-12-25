@@ -420,15 +420,15 @@ def _g1_read_json_string_list(environment_name):
 
 def load_llm_redaction_policy():
     """Load bounded operator rules; strings are literals, never user regexes."""
-    values = _g1_read_json_string_list("HTM_LLM_SENSITIVE_VALUES_JSON")
-    raw_domains = _g1_read_json_string_list("HTM_LLM_SENSITIVE_DNS_SUFFIXES_JSON")
+    values = _g1_read_json_string_list("CDS_LLM_SENSITIVE_VALUES_JSON")
+    raw_domains = _g1_read_json_string_list("CDS_LLM_SENSITIVE_DNS_SUFFIXES_JSON")
     domains = []
     for raw_domain in raw_domains:
         domain = raw_domain.strip().lower().rstrip(".")
         if (len(domain) > 253 or "." not in domain
                 or any(not _G1_DOMAIN_LABEL.fullmatch(label) for label in domain.split("."))):
             raise LLMPrivacyConfigurationError(
-                "HTM_LLM_SENSITIVE_DNS_SUFFIXES_JSON contains an invalid DNS suffix"
+                "CDS_LLM_SENSITIVE_DNS_SUFFIXES_JSON contains an invalid DNS suffix"
             )
         try:
             ipaddress.ip_address(domain)
@@ -436,7 +436,7 @@ def load_llm_redaction_policy():
             pass
         else:
             raise LLMPrivacyConfigurationError(
-                "HTM_LLM_SENSITIVE_DNS_SUFFIXES_JSON entries must be DNS suffixes, not IP literals"
+                "CDS_LLM_SENSITIVE_DNS_SUFFIXES_JSON entries must be DNS suffixes, not IP literals"
             )
         domains.append(domain)
     return LLMRedactionPolicy(values, tuple(domains))

@@ -32,7 +32,7 @@ PRIVATE_KEY_NAME = "operator-key.pem"
 PUBLIC_KEY_NAME = "operator-key.pub"
 APPROVAL_DIR_NAME = "approvals"
 CONSUMED_NAME = "consumed"
-SCHEMA = "htm.operator-authorization/1"
+SCHEMA = "cds.operator-authorization/1"
 _MAX_APPROVAL_BYTES = 32 * 1024
 _MAX_LIFETIME_SECONDS = 900
 
@@ -287,7 +287,7 @@ def verify_and_consume(root: Path, approval_id: str, expected_payload: dict[str,
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Manage local signed operator approvals")
-    parser.add_argument("--workspace", type=Path, default=Path(os.environ.get("HTM_MCP_WORKSPACE", Path.cwd())))
+    parser.add_argument("--workspace", type=Path, default=Path(os.environ.get("CDS_MCP_WORKSPACE", Path.cwd())))
     sub = parser.add_subparsers(dest="command", required=True)
     init_parser = sub.add_parser("init", help="generate an encrypted local Ed25519 authorization key")
     init_parser.add_argument("--passphrase", default=None, help=argparse.SUPPRESS)

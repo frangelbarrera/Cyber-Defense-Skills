@@ -2,7 +2,7 @@
 
 Releases are made from the public source repository:
 
-<https://github.com/frangelbarrera/HACK-THE-MIRROR>
+<https://github.com/frangelbarrera/CYBER-DEFENSE-SKILLS>
 
 The current project is Alpha. A beta release must not be announced until the exact source tree, package contents, installation path and safety boundary have been reviewed.
 

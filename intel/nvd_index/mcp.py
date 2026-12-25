@@ -62,9 +62,9 @@ def create_server():
         from mcp.server.fastmcp import FastMCP
     except ImportError as exc:
         raise RuntimeError(
-            "MCP support is optional; install with: pip install 'hack-the-mirror[mcp]'"
+            "MCP support is optional; install with: pip install 'cyber-defense-skills[mcp]'"
         ) from exc
-    return register_cve_tools(FastMCP("HACK-THE-MIRROR public CVE metadata"))
+    return register_cve_tools(FastMCP("CYBER-DEFENSE-SKILLS public CVE metadata"))
 
 
 def main() -> int:

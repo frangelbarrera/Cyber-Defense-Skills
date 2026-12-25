@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This document defines the next implementation stages for HACK THE MIRROR without turning the MCP into an autonomous offensive or operational-control system. The project must remain defensive, operator-controlled, auditable and fail-closed.
+This document defines the next implementation stages for Cyber Defense Skills without turning the MCP into an autonomous offensive or operational-control system. The project must remain defensive, operator-controlled, auditable and fail-closed.
 
 The current repository has real offline analysis, bounded read-only queries and TCP-connect discovery. The connector catalog is descriptive. This plan describes how to add reviewed read-only adapters and, separately, how a future remediation system could be designed without enabling silent changes.
 

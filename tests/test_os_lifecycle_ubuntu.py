@@ -218,7 +218,7 @@ def test_status_uses_the_shared_vocabulary_and_matches_derivation(record_id: str
     assert record["lifecycle_policy"] == "fixed_lifecycle"
     assert record["lifecycle_status_at_review"] in LIFECYCLE_STATES
     assert record["reviewed_at"] == REVIEW_DATE == _catalog()["reviewed_at"]
-    assert _catalog()["schema_version"] == "htm.os-lifecycle/1"
+    assert _catalog()["schema_version"] == "cds.os-lifecycle/1"
     assert lifecycle_status_at(record, REVIEW_DATE) == record["lifecycle_status_at_review"]
     # Canonical publishes month-level boundaries only (the 24.04 release notes name
     # one day-level standard boundary that this batch deliberately does not
@@ -440,7 +440,7 @@ def test_ubuntu_coverage_batch_is_bounded_and_lists_exactly_its_records():
     coverage = _coverage()
     record_ids = {record["id"] for record in _records()}
     assert len(record_ids) == 4
-    assert coverage["schema_version"] == "htm.os-lifecycle-coverage/1"
+    assert coverage["schema_version"] == "cds.os-lifecycle-coverage/1"
     assert coverage["record_file"] == UBUNTU_CATALOG.name
     assert coverage["reviewed_at"] == REVIEW_DATE == _catalog()["reviewed_at"]
     assert coverage["exhaustive_claim"] is False

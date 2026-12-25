@@ -1,11 +1,11 @@
 # Offline MCP inventory, snapshots and drift comparison
 
-HACK-THE-MIRROR's workspace MCP server can inspect an operator-supplied MCP inventory document without connecting to the declared MCP server or invoking any discovered tool. These tools analyze metadata only; they do not determine whether a server is trustworthy or safe.
+CYBER-DEFENSE-SKILLS's workspace MCP server can inspect an operator-supplied MCP inventory document without connecting to the declared MCP server or invoking any discovered tool. These tools analyze metadata only; they do not determine whether a server is trustworthy or safe.
 
 ## Registered tools
 
 - `list_mcp_inventory` reads a bounded JSON inventory beneath the configured workspace and returns one page from a selected collection (`servers`, `tools`, `prompts`, `resources`, `dependencies`, or `permissions`). The default page is 25 entries; the maximum is 100.
-- `create_mcp_snapshot` returns a canonical `htm.mcp-snapshot/1` document from an inventory. It does not write files.
+- `create_mcp_snapshot` returns a canonical `cds.mcp-snapshot/1` document from an inventory. It does not write files.
 - `get_mcp_snapshot` reads and verifies a snapshot file beneath the workspace.
 - `diff_mcp_snapshots` compares a current snapshot with an optional baseline. A missing baseline returns `UNKNOWN`; invalid input returns `INCOMPLETE`.
 
@@ -13,11 +13,11 @@ All file paths are constrained to regular files beneath the workspace root, and 
 
 ## Inventory contract
 
-The canonical contract is [`htm.mcp-inventory/1`](../schemas/htm.mcp-inventory-1.schema.json). An input document has this general shape:
+The canonical contract is [`cds.mcp-inventory/1`](../schemas/cds.mcp-inventory-1.schema.json). An input document has this general shape:
 
 ```json
 {
-  "schema": "htm.mcp-inventory/1",
+  "schema": "cds.mcp-inventory/1",
   "source_label": "local-review",
   "generated_at": "2026-12-06T15:00:00Z",
   "servers": [
@@ -43,9 +43,9 @@ The parser rejects duplicate JSON keys, non-finite numbers, unknown contract fie
 
 ## Snapshot and diff semantics
 
-The snapshot contract is [`htm.mcp-snapshot/1`](../schemas/htm.mcp-snapshot-1.schema.json). It carries canonicalized records, the inventory reference, a canonicalization version, a content fingerprint and an explicit integrity statement. A snapshot is rejected if its embedded records are not canonical or its fingerprints do not match.
+The snapshot contract is [`cds.mcp-snapshot/1`](../schemas/cds.mcp-snapshot-1.schema.json). It carries canonicalized records, the inventory reference, a canonicalization version, a content fingerprint and an explicit integrity statement. A snapshot is rejected if its embedded records are not canonical or its fingerprints do not match.
 
-The diff contract is [`htm.mcp-diff/1`](../schemas/htm.mcp-diff-1.schema.json). Each change has a stable identifier, a SHA-256 evidence reference, before/after digests where applicable, a field path, a conservative risk class and status `UNKNOWN`. Changes indicate metadata drift, not malicious intent. A no-change comparison is not a safety verdict. Missing baselines and invalid/corrupt snapshots never produce `SAFE`.
+The diff contract is [`cds.mcp-diff/1`](../schemas/cds.mcp-diff-1.schema.json). Each change has a stable identifier, a SHA-256 evidence reference, before/after digests where applicable, a field path, a conservative risk class and status `UNKNOWN`. Changes indicate metadata drift, not malicious intent. A no-change comparison is not a safety verdict. Missing baselines and invalid/corrupt snapshots never produce `SAFE`.
 
 A diff calls out changes to tool descriptions and schemas, declared permissions/scopes, endpoint references, transports, dependencies and other normalized metadata. Records are compared by stable IDs, and output order is deterministic.
 

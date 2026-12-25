@@ -41,7 +41,7 @@ from typing import Any
 
 from engine.redaction import redact_structure, redact_text
 
-SCOPE_SCHEMA = "htm.operator-scope/1"
+SCOPE_SCHEMA = "cds.operator-scope/1"
 SCOPED_MODES = ("offline", "passive", "read-only")
 _MODE_RANK = {"offline": 0, "passive": 1, "read-only": 2}
 _OT_DOMAINS = frozenset({

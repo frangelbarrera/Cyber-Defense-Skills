@@ -32,10 +32,10 @@ from pathlib import Path
 from typing import Any
 
 CYCLONEDX_SPEC_VERSION = "1.5"
-GENERATOR_NAME = "hack-the-mirror-sbom-generator"
+GENERATOR_NAME = "cyber-defense-skills-sbom-generator"
 GENERATOR_VERSION = "1.0.0"
-ROOT_DISTRIBUTION = "hack-the-mirror"
-_SERIAL_NAMESPACE_CONTEXT = "https://hack-the-mirror.invalid/sbom/"
+ROOT_DISTRIBUTION = "cyber-defense-skills"
+_SERIAL_NAMESPACE_CONTEXT = "https://cyber-defense-skills.invalid/sbom/"
 
 
 def _canonical(name: str) -> str:

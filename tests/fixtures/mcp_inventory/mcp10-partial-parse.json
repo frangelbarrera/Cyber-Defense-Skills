@@ -18,7 +18,7 @@
     ],
     "prompts": [],
     "resources": [],
-    "schema": "htm.mcp-inventory/1",
+    "schema": "cds.mcp-inventory/1",
     "servers": [
       {
         "auth_scopes": [
@@ -57,7 +57,7 @@
     ]
   },
   "contains_executable_content": false,
-  "current_inventory_text": "{\"schema\":\"htm.mcp-inventory/1\",\"servers\":[{\"server_id\":\"fixture-server-1\"",
+  "current_inventory_text": "{\"schema\":\"cds.mcp-inventory/1\",\"servers\":[{\"server_id\":\"fixture-server-1\"",
   "execution_authority": false,
   "expected": {
     "change_count": 0,
@@ -66,12 +66,12 @@
       "The current inventory fixture could not be parsed; no security conclusion is available."
     ],
     "parse_error": "inventory is not valid bounded JSON: JSONDecodeError",
-    "schema": "htm.mcp-diff/1",
+    "schema": "cds.mcp-diff/1",
     "status": "INCOMPLETE"
   },
   "fixture_id": "mcp10-partial-parse",
   "network_access": false,
   "safety": "Synthetic metadata only; no real server, credentials, or target data.",
   "scenario": "partial_parse",
-  "schema": "htm.mcp-inventory-fixture/1"
+  "schema": "cds.mcp-inventory-fixture/1"
 }

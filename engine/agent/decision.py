@@ -33,11 +33,11 @@ class LLMBranchSelector:
     """Pick only from preapproved candidates; fall back to the first YAML match."""
     def __init__(self, timeout: int = 15, audit_path: str | Path | None = None) -> None:
         self.timeout = timeout
-        self.audit_path = audit_path or os.environ.get("HTM_LLM_TRANSFER_AUDIT_PATH", "")
+        self.audit_path = audit_path or os.environ.get("CDS_LLM_TRANSFER_AUDIT_PATH", "")
         self.last_transfer_audit: dict[str, Any] = {}
-        self.base_url = (os.environ.get("HTM_AGENT_LLM_BASE_URL") or os.environ.get("HTM_LLM_BASE_URL", "")).rstrip("/")
-        self.api_key = (os.environ.get("HTM_AGENT_LLM_API_KEY") or os.environ.get("HTM_LLM_API_KEY", ""))
-        self.model = (os.environ.get("HTM_AGENT_LLM_MODEL") or os.environ.get("HTM_LLM_MODEL", ""))
+        self.base_url = (os.environ.get("CDS_AGENT_LLM_BASE_URL") or os.environ.get("CDS_LLM_BASE_URL", "")).rstrip("/")
+        self.api_key = (os.environ.get("CDS_AGENT_LLM_API_KEY") or os.environ.get("CDS_LLM_API_KEY", ""))
+        self.model = (os.environ.get("CDS_AGENT_LLM_MODEL") or os.environ.get("CDS_LLM_MODEL", ""))
         self.status = "ready" if self.base_url and self.api_key and self.model else "not_configured"
         self.detail = "Optional LLM ranks only transitions whose conditions matched; deterministic fallback is default."
 

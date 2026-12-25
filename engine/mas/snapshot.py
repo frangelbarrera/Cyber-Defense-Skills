@@ -203,7 +203,7 @@ class IntelLocalIndex:
     OPERATION (``intel_sync_status`` does not sync), so a stale lookup returns
     the typed ``INDEX_STALE`` result without ever reaching the auto-sync
     trigger inside ``intel.nvd_index.search``. Existing interfaces that rely
-    on ``HTM_INTEL_AUTO_SYNC`` keep their behavior untouched.
+    on ``CDS_INTEL_AUTO_SYNC`` keep their behavior untouched.
     """
 
     def __init__(self, index_path: str | Path | None) -> None:
@@ -363,8 +363,8 @@ class EnvironmentSnapshot:
         _require(ctx, "read_evidence")
         selected: dict[int, Any] = {}
         for ref in refs:
-            if ref.ref_type != "htm.evidence":
-                raise ValueError(f"snapshot: ref {ref.id!r} is not an htm.evidence ref")
+            if ref.ref_type != "cds.evidence":
+                raise ValueError(f"snapshot: ref {ref.id!r} is not an cds.evidence ref")
             if ref.seq is None or ref.seq not in self._evidence_records:
                 raise ValueError(f"snapshot: unresolvable evidence ref {ref.id!r}#{ref.seq}")
             selected[ref.seq] = self._evidence_records[ref.seq]

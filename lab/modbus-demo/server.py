@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Minimal Modbus/TCP demo server for DETECTION VALIDATION ONLY.
 
-HACK-THE-MIRROR lab component. This container emulates a small Modbus/TCP
+CYBER-DEFENSE-SKILLS lab component. This container emulates a small Modbus/TCP
 slave (like an OpenPLC runtime) so you can validate YOUR OWN sensors (IDS,
 protocol loggers, flow monitors) against realistic OT traffic IN AN ISOLATED
 LAB. It implements just enough of the protocol to be a detection target:

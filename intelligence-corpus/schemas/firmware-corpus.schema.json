@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hack-the-mirror.local/intelligence-corpus/schemas/firmware-corpus.schema.json",
+  "$id": "https://cyber-defense-skills.local/intelligence-corpus/schemas/firmware-corpus.schema.json",
   "title": "Centaurus Firmware Corpus Reference",
   "type": "object",
   "additionalProperties": false,

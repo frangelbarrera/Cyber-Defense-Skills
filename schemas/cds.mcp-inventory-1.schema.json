@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:hack-the-mirror:schema:htm.mcp-inventory:1",
-  "title": "HACK-THE-MIRROR MCP Inventory v1",
+  "$id": "urn:cyber-defense-skills:schema:cds.mcp-inventory:1",
+  "title": "CYBER-DEFENSE-SKILLS MCP Inventory v1",
   "description": "Normalized offline MCP metadata. Endpoint references are one-way SHA-256 references, not connection targets or proof of authenticity.",
   "type": "object",
   "required": ["schema", "source_label", "generated_at", "servers", "tools", "prompts", "resources", "dependencies", "permissions", "limitations"],
   "properties": {
-    "schema": {"const": "htm.mcp-inventory/1"},
+    "schema": {"const": "cds.mcp-inventory/1"},
     "source_label": {"type": "string", "minLength": 1, "maxLength": 256},
     "generated_at": {"type": "string", "format": "date-time"},
     "servers": {"type": "array", "minItems": 1, "maxItems": 10000, "items": {"$ref": "#/$defs/server"}},

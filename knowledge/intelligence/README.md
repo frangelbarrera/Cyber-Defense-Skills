@@ -43,4 +43,4 @@ Importers read operator-supplied local snapshots. They do not fetch remote conte
 
 ## Execution boundary
 
-Current scenario actions remain constrained by registered typed read-only handlers. Catalogued command templates are reference material only. HACK-THE-MIRROR does not provide production active testing, a general model-to-shell bridge or authority to expand the action surface.
+Current scenario actions remain constrained by registered typed read-only handlers. Catalogued command templates are reference material only. CYBER-DEFENSE-SKILLS does not provide production active testing, a general model-to-shell bridge or authority to expand the action surface.

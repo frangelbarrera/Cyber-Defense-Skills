@@ -97,7 +97,7 @@ def cache_dir() -> Path:
 
 def _request_bytes(url: str, *, nvd: bool = False) -> bytes:
     """Fetch one pinned-https intel URL through the shared SafeTransport."""
-    headers = {"User-Agent": "hack-the-mirror-mcp/0.1"}
+    headers = {"User-Agent": "cyber-defense-skills-mcp/0.1"}
     if nvd:
         api_key = os.environ.get("NVD_API_KEY")
         if api_key:

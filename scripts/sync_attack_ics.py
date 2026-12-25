@@ -33,7 +33,7 @@ def bundle_url(version: str) -> str:
 
 
 def fetch_bundle(version: str, timeout: int = _TIMEOUT) -> bytes:
-    request = Request(bundle_url(version), headers={"User-Agent": "hack-the-mirror-knowledge-review/1.0"})  # noqa: S310 - hardcoded MITRE ATT&CK STIX URL (https://raw.githubusercontent.com/mitre-attack/...)
+    request = Request(bundle_url(version), headers={"User-Agent": "cyber-defense-skills-knowledge-review/1.0"})  # noqa: S310 - hardcoded MITRE ATT&CK STIX URL (https://raw.githubusercontent.com/mitre-attack/...)
     with urlopen(request, timeout=timeout) as response:  # noqa: S310 - same hardcoded MITRE URL; bounded read with _MAX_BYTES guard
         if getattr(response, "status", 200) != 200:
             raise RuntimeError(f"MITRE STIX download returned HTTP {response.status}")

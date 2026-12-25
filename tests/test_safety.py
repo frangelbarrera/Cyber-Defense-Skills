@@ -66,7 +66,7 @@ def test_twin_binding_enforced(minimal_twin):
 
 
 def test_kill_switch_env(minimal_twin, monkeypatch):
-    monkeypatch.setenv("HTM_KILL", "1")
+    monkeypatch.setenv("CDS_KILL", "1")
     gate = SafetyGate(minimal_twin)
     with pytest.raises(KillSwitchTriggered):
         gate.validate(ALLOWED, target_twin_id=minimal_twin.meta.id)

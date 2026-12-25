@@ -410,11 +410,11 @@ def main() -> int:
         SOURCE_ID: {
             "source_id": SOURCE_ID,
             "name": "Andromeda Evolution research workspace",
-            "publisher": {"publisher_id": "HACK-THE-MIRROR-REPO", "name": "HACK THE MIRROR repository"},
+            "publisher": {"publisher_id": "CYBER-DEFENSE-SKILLS-REPO", "name": "Cyber Defense Skills repository"},
             "source_type": "research",
             "domain_scopes": ["cross_domain"],
             "authority": "research",
-            "homepage": "https://hack-the-mirror.invalid/HACK-THE-MIRROR",
+            "homepage": "https://cyber-defense-skills.invalid/CYBER-DEFENSE-SKILLS",
             "access_method": "git",
             "license": {
                 "spdx_id": None,

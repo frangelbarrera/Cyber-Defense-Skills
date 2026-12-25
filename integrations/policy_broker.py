@@ -21,9 +21,9 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator
 
-POLICY_SCHEMA = "htm.policy-broker/1"
-ACTIVE_SCHEMA = "htm.policy-broker-active/1"
-APPROVAL_SCHEMA = "htm.external-approval/1"
+POLICY_SCHEMA = "cds.policy-broker/1"
+ACTIVE_SCHEMA = "cds.policy-broker-active/1"
+APPROVAL_SCHEMA = "cds.external-approval/1"
 POLICY_ROOT = Path("var/policy-broker")
 MAX_POLICY_BYTES = 128 * 1024
 MAX_REQUEST_BYTES = 16 * 1024
@@ -416,7 +416,7 @@ def _decision(
         if approval_id else None
     )
     return redact_structure({
-        "schema": "htm.logical-gateway-decision/1",
+        "schema": "cds.logical-gateway-decision/1",
         "decision": result,
         "policy_permits": result == "allow",
         "execution_authority": False,

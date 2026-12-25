@@ -217,7 +217,7 @@ def test_mcp_cold_path_emits_observed_matched_and_unknown_claims():
 
     report = workspace.run_read_only_assessment(TWIN)
     claim_report = report["claim_report"]
-    assert claim_report["schema"] == "htm.mcp.claims/1"
+    assert claim_report["schema"] == "cds.mcp.claims/1"
     assert set(claim_report["class_vocabulary"]) == {
         "observed", "matched", "inferred", "unknown",
     }
@@ -291,7 +291,7 @@ def test_mcp_plant_cell_a_report_preserves_all_four_claimed_story_elements():
     claim_report = report["claim_report"]
     claims = claim_report["claims"]
 
-    assert claim_report["schema"] == "htm.mcp.claims/1"
+    assert claim_report["schema"] == "cds.mcp.claims/1"
     assert not claim_report["truncated"]
     assert report["assessment_scope"]["simulation"] is True
     assert report["assessment_scope"]["network_connections"] is False
@@ -527,7 +527,7 @@ def test_mcp_ingest_evidence_file_supports_v2_typed_inventory():
     assert result["format"] == "asset-inventory-json"
     assert result["provenance"]["workspace_relative_path"] == V2_INVENTORY_FIXTURE
     assert result["parser"]["version"] == 2
-    assert result["limits"]["inventory_schema"] == "htm.asset-inventory/2"
+    assert result["limits"]["inventory_schema"] == "cds.asset-inventory/2"
     path_claim = next(
         claim for claim in result["claims"]["observed"]
         if claim.get("field") == "communication_path"
@@ -539,7 +539,7 @@ def test_mcp_ingest_evidence_file_supports_v2_typed_inventory():
 
 def test_mcp_claim_reports_validate_against_shared_versioned_schema():
     jsonschema = pytest.importorskip("jsonschema")
-    schema_path = ROOT / "schemas" / "htm.mcp-claims-1.schema.json"
+    schema_path = ROOT / "schemas" / "cds.mcp-claims-1.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     jsonschema.Draft202012Validator.check_schema(schema)
     validator = jsonschema.Draft202012Validator(
@@ -566,7 +566,7 @@ def test_mcp_claim_reports_validate_against_shared_versioned_schema():
             key=lambda error: (list(error.absolute_path), error.message),
         )
         assert not errors, (
-            f"{name} claim report does not match htm.mcp.claims/1: "
+            f"{name} claim report does not match cds.mcp.claims/1: "
             + "; ".join(
                 f"{list(error.absolute_path)}: {error.message}"
                 for error in errors[:12]
@@ -576,7 +576,7 @@ def test_mcp_claim_reports_validate_against_shared_versioned_schema():
 
 def test_intelligence_capability_registry_separates_loaded_catalogs_from_reference_indexes():
     registry = Workspace(ROOT).list_intelligence_capabilities()
-    assert registry["schema"] == "htm.intelligence-capability-registry/1"
+    assert registry["schema"] == "cds.intelligence-capability-registry/1"
     assert registry["authority"] == "descriptive_only_not_an_authorization"
 
     catalogs = {entry["catalog"]: entry for entry in registry["catalogs"]}
@@ -639,12 +639,12 @@ def test_capability_registries_validate_against_versioned_schemas():
     registry_schemas = (
         (
             workspace.list_evidence_capabilities(),
-            ROOT / "schemas" / "htm.evidence-capability-registry-1.schema.json",
+            ROOT / "schemas" / "cds.evidence-capability-registry-1.schema.json",
             "evidence capability registry",
         ),
         (
             workspace.list_intelligence_capabilities(),
-            ROOT / "schemas" / "htm.intelligence-capability-registry-1.schema.json",
+            ROOT / "schemas" / "cds.intelligence-capability-registry-1.schema.json",
             "intelligence capability registry",
         ),
     )
@@ -704,7 +704,7 @@ def test_intelligence_capability_registry_is_available_as_read_only_mcp_tool():
 
 def test_evidence_capability_registry_is_descriptive_and_matches_registered_formats():
     registry = Workspace(ROOT).list_evidence_capabilities()
-    assert registry["schema"] == "htm.evidence-capability-registry/1"
+    assert registry["schema"] == "cds.evidence-capability-registry/1"
     assert registry["authority"] == "descriptive_only_not_an_authorization"
     by_format = {entry["format"]: entry for entry in registry["capabilities"]}
 
@@ -1082,10 +1082,10 @@ def test_mcp_evidence_report_propagates_source_incompleteness_and_avoids_partial
         "provenance": {
             "sha256": "a" * 64,
             "size_bytes": 2,
-            "parser": {"id": "htm.evidence-ingest", "version": 2},
+            "parser": {"id": "cds.evidence-ingest", "version": 2},
             "declared": {},
         },
-        "limits": {"inventory_schema": "htm.asset-inventory/2"},
+        "limits": {"inventory_schema": "cds.asset-inventory/2"},
         "claims": {
             "observed": [
                 {
@@ -1197,7 +1197,7 @@ def test_mcp_ingest_evidence_file_requires_knowledge_in_workspace(tmp_path):
     root = tmp_path / "workspace"
     root.mkdir()
     (root / "inventory.json").write_text(
-        json.dumps({"schema": "htm.asset-inventory/1", "assets": [{"asset_id": "A-1"}]}),
+        json.dumps({"schema": "cds.asset-inventory/1", "assets": [{"asset_id": "A-1"}]}),
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="knowledge directory not found"):
@@ -1237,7 +1237,7 @@ def test_mcp_ingest_output_stays_within_budget_with_large_extra_fields(tmp_path)
     shutil.copytree(ROOT / "knowledge", root / "knowledge")
     nested = {"blob": "X" * 900_000, "rows": [["y" * 900] * 900]}
     (root / "inventory.json").write_text(json.dumps({
-        "schema": "htm.asset-inventory/1",
+        "schema": "cds.asset-inventory/1",
         "assets": [
             {"asset_id": "A-1", "vendor": "Siemens", "product": "P",
              "last_export": nested},
@@ -1347,7 +1347,7 @@ def test_mcp_assessment_reports_calm_and_abnormal_process_behavior_series():
     assert all(item["evidence_origin"] == "operator_supplied_file" for item in observed_series)
     assert all(
         item["provenance"]["source_path"] == PROCESS_SIGNALS_FIXTURE
-        and item["provenance"]["parser"] == "htm.process-signals/1"
+        and item["provenance"]["parser"] == "cds.process-signals/1"
         for item in observed_series
     )
     assert len(process_results) == 2
@@ -1376,7 +1376,7 @@ def test_mcp_assessment_reports_calm_and_abnormal_process_behavior_series():
 
 def test_process_signal_file_must_stay_inside_workspace(tmp_path):
     outside = tmp_path / "outside.json"
-    outside.write_text('{"schema":"htm.process-signals/1","series":[]}', encoding="utf-8")
+    outside.write_text('{"schema":"cds.process-signals/1","series":[]}', encoding="utf-8")
     root = tmp_path / "workspace"
     root.mkdir()
     workspace = Workspace(root)
@@ -1392,9 +1392,9 @@ def test_process_signal_file_rejects_wrong_schema_and_duplicate_keys(tmp_path):
     path = root / "bad.json"
     workspace = Workspace(root)
     path.write_text('{"schema":"wrong","series":[]}', encoding="utf-8")
-    with pytest.raises(ValueError, match="schema must be htm.process-signals/1"):
+    with pytest.raises(ValueError, match="schema must be cds.process-signals/1"):
         workspace._load_process_signal_file("bad.json", object(), object())
-    path.write_text('{"schema":"htm.process-signals/1","schema":"wrong","series":[]}', encoding="utf-8")
+    path.write_text('{"schema":"cds.process-signals/1","schema":"wrong","series":[]}', encoding="utf-8")
     with pytest.raises(ValueError, match="duplicate JSON object key"):
         workspace._load_process_signal_file("bad.json", object(), object())
 

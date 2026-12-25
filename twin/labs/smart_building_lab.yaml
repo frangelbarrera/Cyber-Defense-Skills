@@ -1,6 +1,6 @@
 # Example digital twin: smart building / BMS (SIMULATION ONLY)
 #
-# Fictional commercial-building digital twin for testing HACK-THE-MIRROR.
+# Fictional commercial-building digital twin for testing CYBER-DEFENSE-SKILLS.
 # Models a Building Management System (BMS) server aggregating OPC UA from
 # field controllers, with Modbus/TCP for HVAC, KNXnet/IP for lighting, and an
 # IP-tunneled LonWorks field controller. The building-automation protocols

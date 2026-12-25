@@ -1,4 +1,4 @@
-"""HACK-THE-MIRROR simulation engine.
+"""CYBER-DEFENSE-SKILLS simulation engine.
 
 Simulation-only OT attack reasoning. The engine has no network egress
 capability during execution (see engine.execution.net_guard) and refuses to

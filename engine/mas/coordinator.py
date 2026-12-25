@@ -216,7 +216,7 @@ class MASCoordinator:
 
     def _twin_ref(self, asset_id: str) -> EvidenceRef:
         return EvidenceRef(
-            ref_type="htm.twin", id=asset_id, sha256=self.inputs.twin_sha256
+            ref_type="cds.twin", id=asset_id, sha256=self.inputs.twin_sha256
         )
 
     def _evidence_refs(
@@ -227,7 +227,7 @@ class MASCoordinator:
             record_hash = str(self.inputs.evidence_records[seq].get("hash", ""))
             refs.append(
                 EvidenceRef(
-                    ref_type="htm.evidence",
+                    ref_type="cds.evidence",
                     id=f"record-{seq}",
                     seq=seq,
                     sha256=record_hash,
@@ -287,7 +287,7 @@ class MASCoordinator:
             versioned = assets_with_versions(self.snapshot)
             twin_refs = tuple(self._twin_ref(asset_id) for asset_id in versioned)
             intel_refs = tuple(
-                EvidenceRef(ref_type="htm.intel", id=str(item.get("cve_id", "")).lower())
+                EvidenceRef(ref_type="cds.intel", id=str(item.get("cve_id", "")).lower())
                 for item in (self.inputs.cve_assessments or ())
                 if item.get("cve_id")
             )
@@ -591,7 +591,7 @@ class MASCoordinator:
         """Deterministic pre-flight estimate of the task's context size."""
         total = len(task.request.objective)
         for ref in task.request.evidence_refs:
-            if ref.ref_type == "htm.evidence" and ref.seq is not None:
+            if ref.ref_type == "cds.evidence" and ref.seq is not None:
                 record = self.inputs.evidence_records.get(ref.seq)
                 if record is not None:
                     total += len(canonical_bytes(dict(record)))

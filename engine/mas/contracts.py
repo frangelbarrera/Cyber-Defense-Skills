@@ -97,10 +97,10 @@ OBJECTION_RESOLUTION_STATES: frozenset[str] = frozenset(
 )
 
 REF_TYPES: frozenset[str] = frozenset(
-    {"htm.evidence", "htm.twin", "htm.kb", "htm.intel", "htm.finding", "htm.posture"}
+    {"cds.evidence", "cds.twin", "cds.kb", "cds.intel", "cds.finding", "cds.posture"}
 )
 REF_TYPES_REQUIRE_HASH: frozenset[str] = frozenset(
-    {"htm.evidence", "htm.twin", "htm.finding", "htm.posture"}
+    {"cds.evidence", "cds.twin", "cds.finding", "cds.posture"}
 )
 
 _TASK_ID_RE = re.compile(r"^MAS-T-[0-9]{1,32}$")

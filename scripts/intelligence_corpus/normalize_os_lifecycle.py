@@ -266,7 +266,7 @@ def main():
         cov=read_yaml(cp)
         records=y.get('records')
         covered=cov.get('covered_records')
-        if y.get('schema_version')!='htm.os-lifecycle/1' or cov.get('schema_version')!='htm.os-lifecycle-coverage/1' or cov.get('exhaustive_claim') is not False:
+        if y.get('schema_version')!='cds.os-lifecycle/1' or cov.get('schema_version')!='cds.os-lifecycle-coverage/1' or cov.get('exhaustive_claim') is not False:
             raise ValueError(f'Invalid lifecycle metadata: {nid}')
         if not isinstance(records,list) or not isinstance(covered,list) or y.get('reviewed_at')!=cov.get('reviewed_at') or cov.get('record_file')!=Path(rel).name:
             raise ValueError(f'Lifecycle coverage metadata mismatch: {nid}')

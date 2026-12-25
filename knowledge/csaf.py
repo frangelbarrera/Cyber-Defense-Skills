@@ -15,7 +15,7 @@ from typing import Any
 
 CSAF_VERSION = "2.0"
 IMPORT_SCHEMA_VERSION = 1
-IMPORT_FORMAT = "hack-the-mirror-csaf-import"
+IMPORT_FORMAT = "cyber-defense-skills-csaf-import"
 CSAF_MAX_SOURCE_BYTES = 10 * 1024 * 1024
 # OASIS CSAF 2.0 FAQ documents a maximum of 25 nested product-tree branches.
 CSAF_MAX_BRANCH_DEPTH = 25

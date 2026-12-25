@@ -31,7 +31,7 @@ from typing import Any
 from engine.execution.securefs import open_regular_file_append
 from engine.redaction import redact_structure, redact_text
 
-AUDIT_SCHEMA = "htm.operator-audit/1"
+AUDIT_SCHEMA = "cds.operator-audit/1"
 AUDIT_DIR = "var/audit"
 AUDIT_FILENAME = "mcp-operator-audit.jsonl"
 _MAX_TAIL_WINDOW_BYTES = 128 * 1024

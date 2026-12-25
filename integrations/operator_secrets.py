@@ -46,7 +46,7 @@ try:  # pragma: no cover - exercised only when cryptography is absent
 except ImportError:  # pragma: no cover
     _CRYPTO_AVAILABLE = False
 
-SECRET_STORE_SCHEMA = "htm.secret-store/1"  # noqa: S105 - schema identifier, never credential material
+SECRET_STORE_SCHEMA = "cds.secret-store/1"  # noqa: S105 - schema identifier, never credential material
 SECRET_STORE_DIR = "var/secrets"  # noqa: S105 - fixed local storage directory, never credential material
 SECRET_STORE_FILENAME = "credentials.enc"  # noqa: S105 - fixed encrypted filename, never credential material
 KDF_ALGORITHM = "pbkdf2-hmac-sha256"
@@ -171,7 +171,7 @@ class SecretStore:
                 "CLI: python -m integrations.operator_secrets unlock",
             )
         passphrase = getpass.getpass(
-            "HACK THE MIRROR credential store passphrase: "
+            "Cyber Defense Skills credential store passphrase: "
         )
         self.unlock_with_passphrase(passphrase)
 
@@ -354,8 +354,8 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901 - CLI dispatch kee
     )
     parser.add_argument(
         "--workspace", type=Path,
-        default=Path(os.environ.get("HTM_MCP_WORKSPACE", Path.cwd())),
-        help="workspace root (default: $HTM_MCP_WORKSPACE or the current directory)",
+        default=Path(os.environ.get("CDS_MCP_WORKSPACE", Path.cwd())),
+        help="workspace root (default: $CDS_MCP_WORKSPACE or the current directory)",
     )
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("init", help="create a fresh credential store")

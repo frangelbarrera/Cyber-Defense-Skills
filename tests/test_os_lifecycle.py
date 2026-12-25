@@ -450,7 +450,7 @@ def test_gate_rejects_an_unregistered_lifecycle_batch_file(tmp_path):
     registry entry must fail the gate instead of silently bypassing it."""
     root = _write_real_tree(tmp_path)
     stray = root / "knowledge" / "os_lifecycle" / "MS-EXAMPLE-OS.v1.yaml"
-    stray.write_text("schema_version: htm.os-lifecycle/1\n", encoding="utf-8")
+    stray.write_text("schema_version: cds.os-lifecycle/1\n", encoding="utf-8")
     codes = {code for _level, code, _message in validate_os_lifecycle(root)}
     assert "OS_LIFECYCLE_UNREGISTERED_BATCH" in codes
 

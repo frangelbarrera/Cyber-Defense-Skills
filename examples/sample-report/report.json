@@ -1,11 +1,11 @@
 {
-  "report_schema": "hack-the-mirror.v0.3",
+  "report_schema": "cyber-defense-skills.v0.3",
   "tool": {
-    "name": "hack-the-mirror",
+    "name": "cyber-defense-skills",
     "version": "0.3.0"
   },
-  "generated_at": "2026-11-30T01:54:37.967024+00:00",
-  "started_at": "2026-11-30T01:54:37.951487+00:00",
+  "generated_at": "2026-12-25T14:23:49.226991+00:00",
+  "started_at": "2026-12-25T14:23:49.204768+00:00",
   "planner": "heuristic",
   "ai_disclosure": {
     "mode": "deterministic",
@@ -41,7 +41,7 @@
       }
     },
     "simulation_only": true,
-    "limitations": "HACK-THE-MIRROR operates exclusively on the declared simulation twin. Results are statements about the MODEL, not about any physical system. Severity reflects the simulation posture only. Techniques are simulated at the model level: state effects are applied to the twin's runtime state and fully reverted (and verified) at run end. No packets are generated, no exploits are executed, no state persists after the run."
+    "limitations": "CYBER-DEFENSE-SKILLS operates exclusively on the declared simulation twin. Results are statements about the MODEL, not about any physical system. Severity reflects the simulation posture only. Techniques are simulated at the model level: state effects are applied to the twin's runtime state and fully reverted (and verified) at run end. No packets are generated, no exploits are executed, no state persists after the run."
   },
   "executive_summary": {
     "findings_by_severity": {
@@ -3648,7 +3648,7 @@
   ],
   "audit": {
     "log_file": "audit-log.jsonl",
-    "head_hash": "3691e1dbb5d257fe2bc236f0eb52df4d5d0106bdfd083903cf6a5493be2ee434",
+    "head_hash": "18dc914b15babed683626289053250fba5f7aa1bca738130b4b4979b8e819a9c",
     "chain_verified": true,
     "plan_phases": {
       "inventory": 1,
@@ -3667,13 +3667,13 @@
     "report_attestation_event": "report_written"
   },
   "assessment_manifest": {
-    "schema": "hack-the-mirror.assessment-manifest",
+    "schema": "cyber-defense-skills.assessment-manifest",
     "schema_version": 1,
-    "generated_at": "2026-11-30T01:54:37Z",
+    "generated_at": "2026-12-25T14:23:49Z",
     "engine": {
-      "name": "hack-the-mirror",
+      "name": "cyber-defense-skills",
       "version": "0.3.0",
-      "python_version": "3.12.16",
+      "python_version": "3.12.3",
       "git_commit": null
     },
     "execution": {
@@ -3687,15 +3687,15 @@
       {
         "role": "simulation_twin",
         "file_name": "water_treatment_lab.yaml",
-        "size_bytes": 6082,
-        "sha256": "bbb14d49e4d897c3bbadb9d2dfd4a2c5429ba738d051b2f6e7306ed2fec7e599"
+        "size_bytes": 6087,
+        "sha256": "5599f5935eb83f4822efc44874af07be0f23b2e9c125498b0e89eed70bdc9ecc"
       }
     ],
-    "manifest_sha256": "d190a584678b1fc0c2b4c36df0299433c3fe7285385e5d069c00ec19a396678d"
+    "manifest_sha256": "91e02d11a082e26907d8e97bf2e73896454bb1809a9ec279b8b06ebada8fb52d"
   },
   "assessment_report_integrity": {
     "algorithm": "sha256",
     "canonicalization": "json-utf8-sorted-keys-compact-v1",
-    "sha256": "619e12695376b6d055921909a5299bbe9c1611bfc644a7ed8e30923e847e9f70"
+    "sha256": "4b3d6c5df9e882679cf95782a8ec6c0667da9dc7abd7974a9f0790e61aaff10a"
   }
 }

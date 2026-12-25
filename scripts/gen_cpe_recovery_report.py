@@ -158,7 +158,7 @@ normal.font.size = Pt(11)
 for lvl in (1, 2, 3):
     st = doc.styles[f"Heading {lvl}"]
     st.font.color.rgb = NAVY
-doc.core_properties.author = "HACK THE MIRROR contributors (Andromeda Evolution research)"
+doc.core_properties.author = "Cyber Defense Skills contributors (Andromeda Evolution research)"
 doc.core_properties.title = "Cross-Provider CSAF CPE-Recovery Report"
 
 def H(text, level=1):

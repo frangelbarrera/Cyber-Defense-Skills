@@ -94,9 +94,9 @@ def test_assets_projection_is_scoped_and_frozen():
 def test_evidence_records_unresolvable_ref_rejected():
     snapshot = _snapshot()
     ctx = _ctx("read_evidence")
-    good = EvidenceRef(ref_type="htm.evidence", id="record-0", seq=0, sha256="b" * 64)
+    good = EvidenceRef(ref_type="cds.evidence", id="record-0", seq=0, sha256="b" * 64)
     assert set(snapshot.evidence_records(ctx, (good,))) == {0}
-    bad = EvidenceRef(ref_type="htm.evidence", id="record-9", seq=9, sha256="b" * 64)
+    bad = EvidenceRef(ref_type="cds.evidence", id="record-9", seq=9, sha256="b" * 64)
     with pytest.raises(ValueError, match="unresolvable"):
         snapshot.evidence_records(ctx, (bad,))
 
@@ -104,8 +104,8 @@ def test_evidence_records_unresolvable_ref_rejected():
 def test_evidence_records_non_evidence_ref_rejected():
     snapshot = _snapshot()
     ctx = _ctx("read_evidence")
-    twin_ref = EvidenceRef(ref_type="htm.twin", id="WS-01", sha256="b" * 64)
-    with pytest.raises(ValueError, match="not an htm.evidence"):
+    twin_ref = EvidenceRef(ref_type="cds.twin", id="WS-01", sha256="b" * 64)
+    with pytest.raises(ValueError, match="not an cds.evidence"):
         snapshot.evidence_records(ctx, (twin_ref,))
 
 
@@ -167,11 +167,11 @@ def test_chain_reader_rejects_tampered_payload(tmp_path):
 
 # ------------------------------------------------------------------ intel
 def test_intel_env_preserved_and_no_sync_threads(monkeypatch):
-    """2.3: MAS never mutates HTM_INTEL_AUTO_SYNC and never spawns sync threads."""
+    """2.3: MAS never mutates CDS_INTEL_AUTO_SYNC and never spawns sync threads."""
     import os
     import threading
 
-    monkeypatch.setenv("HTM_INTEL_AUTO_SYNC", "1")
+    monkeypatch.setenv("CDS_INTEL_AUTO_SYNC", "1")
     threads_before = threading.active_count()
     index = IntelLocalIndex(None)
     assert index.missing
@@ -192,7 +192,7 @@ def test_intel_env_preserved_and_no_sync_threads(monkeypatch):
 
     )
     assert index2.lookup("CVE-2024-0001") == {"error": None}
-    assert os.environ.get("HTM_INTEL_AUTO_SYNC") == "1"  # EXACT original value
+    assert os.environ.get("CDS_INTEL_AUTO_SYNC") == "1"  # EXACT original value
     assert threading.active_count() == threads_before  # no sync thread spawned
 
 
@@ -204,7 +204,7 @@ def test_intel_missing_index_typed_error(tmp_path):
 
 def test_intel_local_lookup_uses_pinned_path_only(monkeypatch, tmp_path):
     """MAS intel access must call the LOCAL function with the pinned path."""
-    monkeypatch.delenv("HTM_INTEL_AUTO_SYNC", raising=False)
+    monkeypatch.delenv("CDS_INTEL_AUTO_SYNC", raising=False)
     calls: list[tuple[str, object]] = []
 
     import intel.nvd_index.search as search
@@ -279,7 +279,7 @@ def test_snapshot_inputs_immune_to_post_construction_mutation():
     assert dict(snapshot.assets(ctx, ("WS-01",))) == before_assets
     assert tuple(snapshot._detection_rules) == before_rules
     assert snapshot.evidence_records(ctx, (EvidenceRef(
-        ref_type="htm.evidence", id="record-0", seq=0, sha256="b" * 64),
+        ref_type="cds.evidence", id="record-0", seq=0, sha256="b" * 64),
     ))[0]["payload"]["event"] == "alert"
 
 
@@ -292,14 +292,14 @@ def test_intel_race_initially_fresh_then_stale_spawns_no_thread(monkeypatch, tmp
     """P1 (phase 3, A2): the OUTER freshness check passes but the INNER check
     inside _lookup_cve_local finds the index stale. With allow_auto_sync=False
     the typed INDEX_STALE result is returned and NO sync thread starts, even
-    with HTM_INTEL_AUTO_SYNC=1."""
+    with CDS_INTEL_AUTO_SYNC=1."""
     import contextlib
     import os
     import threading
 
     import intel.nvd_index.search as search
 
-    monkeypatch.setenv("HTM_INTEL_AUTO_SYNC", "1")
+    monkeypatch.setenv("CDS_INTEL_AUTO_SYNC", "1")
     fake_index = tmp_path / "index.sqlite"
     fake_index.write_bytes(b"")  # exists; never opened for real
     index = IntelLocalIndex(None)
@@ -327,7 +327,7 @@ def test_intel_race_initially_fresh_then_stale_spawns_no_thread(monkeypatch, tmp
     result = index.lookup("CVE-2024-0001")
     assert result["error"] == "INDEX_STALE"
     assert sync_calls == []  # MAS path never allowed the auto-sync
-    assert os.environ.get("HTM_INTEL_AUTO_SYNC") == "1"  # env preserved
+    assert os.environ.get("CDS_INTEL_AUTO_SYNC") == "1"  # env preserved
     assert threading.active_count() == threads_before  # no thread spawned
 
     # The HISTORICAL non-MAS path keeps its behavior: auto-sync allowed.

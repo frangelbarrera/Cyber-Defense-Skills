@@ -405,7 +405,7 @@ def test_unenforced_cgroup_document_is_rejected_by_analysis_schema(tmp_path, tsh
         sandbox_address_space_limit_bytes=pcap_sandbox.MAX_PARSER_ADDRESS_SPACE_BYTES,
         sandbox_cpu_limit_seconds=pcap_sandbox.MAX_PARSER_CPU_SECONDS,
         sandbox_wall_limit_seconds=pcap_sandbox.MAX_PARSER_WALL_SECONDS,
-        fields_version="htm.pcap.fields/1",
+        fields_version="cds.pcap.fields/1",
         packets=packets,
         packets_emitted=len(packets),
         packet_limit=30,
@@ -424,7 +424,7 @@ def test_unenforced_cgroup_document_is_rejected_by_analysis_schema(tmp_path, tsh
     )
     document = analysis.to_document()
     schema = json.loads(
-        (REPO_ROOT / "schemas" / "htm.pcap-analysis-1.schema.json").read_text(encoding="utf-8")
+        (REPO_ROOT / "schemas" / "cds.pcap-analysis-1.schema.json").read_text(encoding="utf-8")
     )
     errors = list(jsonschema.Draft202012Validator(schema).iter_errors(document))
     assert any(

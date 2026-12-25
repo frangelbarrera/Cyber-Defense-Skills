@@ -15,7 +15,7 @@ still covers the original bytes.
 
 | Format id | Input | Parser |
 |---|---|---|
-| `asset-inventory-json` | One JSON object tagged `htm.asset-inventory/1` or `htm.asset-inventory/2` | this module |
+| `asset-inventory-json` | One JSON object tagged `cds.asset-inventory/1` or `cds.asset-inventory/2` | this module |
 | `suricata-eve` | Suricata EVE JSONL export | reused unchanged from `engine/agent/telemetry.py` |
 | `zeek-json` | Zeek JSONL export | reused unchanged from `engine/agent/telemetry.py` |
 | `syslog-text` | RFC 3164 / RFC 5424-style syslog text export | `engine/ingest/text_evidence.py` |
@@ -56,11 +56,11 @@ the same telemetry normalizer (including its explicit alias table, e.g.
 `modbus` → `modbus-tcp`); labels it does not recognize are preserved
 verbatim in an observed claim and reported as a data-quality finding.
 
-## Inventory input contract (`htm.asset-inventory/1`)
+## Inventory input contract (`cds.asset-inventory/1`)
 
 ```json
 {
-  "schema": "htm.asset-inventory/1",
+  "schema": "cds.asset-inventory/1",
   "generated_at": "2026-11-04T09:30:00-05:00",
   "collection": {"method": "cmdb-export", "source_system": "…", "collected_at": "…"},
   "assets": [
@@ -86,7 +86,7 @@ verbatim in an observed claim and reported as a data-quality finding.
 - `confidence` is an optional per-asset self-declaration (`high`, `medium`,
   `low`) and is preserved only when declared.
 
-## V2 typed inventory contract (`htm.asset-inventory/2`)
+## V2 typed inventory contract (`cds.asset-inventory/2`)
 
 V2 is accepted by the same `asset-inventory-json` format id. V1 files retain
 their existing parsing and claim construction path; the parser implementation
@@ -136,7 +136,7 @@ V2 uses the existing input, analysis, intermediate-claim, paging and 128 KiB
 MCP output budgets. The existing MCP ingestion tool accepts V2 through the
 same path; it remains read-only and does not populate a simulation twin.
 Combined MCP report projection of V2 process/topology claims is provided
-by this PR through the `htm.mcp.claims/1` envelope; the limitations below
+by this PR through the `cds.mcp.claims/1` envelope; the limitations below
 still apply.
 
 ## Extra-field bounding
@@ -206,7 +206,7 @@ usable, otherwise `firmware`; nothing else is inferred.
 - `source_file` (file name only; MCP adds `workspace_relative_path`),
 - `sha256` and `size_bytes` computed over the **single bounded acquisition**
   of the file (see below; symbolic links are rejected),
-- `parser` id `htm.evidence-ingest` and version `2`,
+- `parser` id `cds.evidence-ingest` and version `2`,
 - `declared` provenance **preserved verbatim from the file when present and
   `null` when absent**: `generated_at` (with derived `has_timezone` /
   `parseable` markers), `collection.method`, `collection.source_system`,
@@ -435,7 +435,7 @@ V2), Suricata EVE and Zeek JSONL exports, four operator-exported text
 formats, and offline Nmap XML. V2 typed claims are available
 through the ingestion library and existing read-only MCP ingestion tool.
 Combined report-level projection of V2 process/topology claims is included
-in this PR through the `htm.mcp.claims/1` envelope. It does **not** yet
+in this PR through the `cds.mcp.claims/1` envelope. It does **not** yet
 provide, and no phase checkbox
 may be ticked on the strength of this implementation alone:
 
@@ -462,8 +462,8 @@ bytes, it does not prove source authenticity.
 
 ## Common claim report contract
 
-Combined MCP reports use the versioned envelope `htm.mcp.claims/1`,
-validated by [`schemas/htm.mcp-claims-1.schema.json`](../schemas/htm.mcp-claims-1.schema.json).
+Combined MCP reports use the versioned envelope `cds.mcp.claims/1`,
+validated by [`schemas/cds.mcp-claims-1.schema.json`](../schemas/cds.mcp-claims-1.schema.json).
 The same envelope is used for deterministic simulation-twin assessments and
 combined operator-evidence assessments.
 
@@ -484,7 +484,7 @@ remain covered by deterministic code and regression tests.
 ## Evidence adapter capability registry
 
 The ingestion module exposes a descriptive registry with schema
-`htm.evidence-capability-registry/1`. The registry is available through the
+`cds.evidence-capability-registry/1`. The registry is available through the
 read-only MCP tool `list_evidence_capabilities` and the Python API
 `engine.ingest.list_evidence_capabilities()`.
 
@@ -497,14 +497,14 @@ Current implemented formats:
 
 | Format | Input | Parser | Boundary |
 |---|---|---|---|
-| `asset-inventory-json` | Operator-supplied UTF-8 JSON, V1 and V2 schemas | `htm.evidence-ingest` v2 | Reads a local inventory declaration; does not discover assets |
-| `suricata-eve` | Operator-supplied Suricata EVE JSONL | `htm.evidence-ingest` v2 | Parses an exported event file; does not start or control Suricata |
-| `zeek-json` | Operator-supplied Zeek JSONL | `htm.evidence-ingest` v2 | Parses exported records; does not start or control Zeek |
-| `syslog-text` | Operator-supplied RFC-style syslog text | `htm.evidence-ingest` v2 | Reviews exported text; does not connect to a log service |
-| `windows-evtx-json` | Operator-converted Windows event JSON/JSONL | `htm.evidence-ingest` v2 | No native EVTX parser |
-| `database-dump-sql` | Operator-supplied SQL schema/grant dump | `htm.evidence-ingest` v2 | Statement-level review; does not execute SQL |
-| `database-select-export` | Saved read-only SELECT output in CSV/JSON/JSONL | `htm.evidence-ingest` v2 | Reads saved output; does not execute queries |
-| `nmap-xml` | Operator-supplied Nmap XML | `htm.evidence-ingest` v2 | Imports prior scan output; does not run Nmap or verify current target state |
+| `asset-inventory-json` | Operator-supplied UTF-8 JSON, V1 and V2 schemas | `cds.evidence-ingest` v2 | Reads a local inventory declaration; does not discover assets |
+| `suricata-eve` | Operator-supplied Suricata EVE JSONL | `cds.evidence-ingest` v2 | Parses an exported event file; does not start or control Suricata |
+| `zeek-json` | Operator-supplied Zeek JSONL | `cds.evidence-ingest` v2 | Parses exported records; does not start or control Zeek |
+| `syslog-text` | Operator-supplied RFC-style syslog text | `cds.evidence-ingest` v2 | Reviews exported text; does not connect to a log service |
+| `windows-evtx-json` | Operator-converted Windows event JSON/JSONL | `cds.evidence-ingest` v2 | No native EVTX parser |
+| `database-dump-sql` | Operator-supplied SQL schema/grant dump | `cds.evidence-ingest` v2 | Statement-level review; does not execute SQL |
+| `database-select-export` | Saved read-only SELECT output in CSV/JSON/JSONL | `cds.evidence-ingest` v2 | Reads saved output; does not execute queries |
+| `nmap-xml` | Operator-supplied Nmap XML | `cds.evidence-ingest` v2 | Imports prior scan output; does not run Nmap or verify current target state |
 
 All implemented adapters are offline-only and declare no network access,
 target interaction, target writes or product-state writes. They preserve

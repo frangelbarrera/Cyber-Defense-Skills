@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS intel_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL
 
 
 def db_path() -> Path:
-    return Path(os.environ.get("HTM_INTEL_DB", str(DEFAULT_DB))).expanduser()
+    return Path(os.environ.get("CDS_INTEL_DB", str(DEFAULT_DB))).expanduser()
 
 
 def connect(path: Path | str | None = None, *, read_only: bool = False) -> sqlite3.Connection:

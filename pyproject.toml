@@ -3,13 +3,13 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hack-the-mirror"
+name = "cyber-defense-skills"
 version = "0.3.0"
-description = "Extensible, operator-controlled defensive assessment platform for authorized systems; bounded live reads and TCP discovery, offline evidence, curated intelligence; no exploitation or autonomous action"
+description = "Extensible, operator-controlled defensive assessment platform with bounded live operations, offline evidence, curated intelligence and MCP integration; no exploitation or autonomous action"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "HACK-THE-MIRROR contributors" }]
+authors = [{ name = "CYBER-DEFENSE-SKILLS contributors" }]
 keywords = ["security-assessment", "network-discovery", "vulnerability-management", "endpoint-security", "cloud-security", "OT", "ICS", "digital-twin", "offline-evidence", "MCP", "security"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -39,16 +39,16 @@ secrets = ["cryptography==51.0.1"]
 mysql = ["mysql-connector-python==26.10.0"]
 
 [project.scripts]
-hack-the-mirror = "ui.cli:main"
-htm = "ui.cli:main"
-hack-the-mirror-authorize = "integrations.operator_authorization:main"
-hack-the-mirror-policy = "integrations.policy_broker:main"
-hack-the-mirror-assess = "scripts.run_read_only_assessment:main"
-hack-the-mirror-import-csaf = "scripts.import_csaf:main"
-hack-the-mirror-inspect-csaf-store = "scripts.inspect_csaf_store:main"
-hack-the-mirror-verify-assessment = "scripts.verify_assessment_manifest:main"
-hack-the-mirror-ot-mcp = "integrations.mcp_server:main"
-hack-the-mirror-mcp = "integrations.mcp_server:main"
+cyber-defense-skills = "ui.cli:main"
+cds = "ui.cli:main"
+cyber-defense-skills-authorize = "integrations.operator_authorization:main"
+cyber-defense-skills-policy = "integrations.policy_broker:main"
+cyber-defense-skills-assess = "scripts.run_read_only_assessment:main"
+cyber-defense-skills-import-csaf = "scripts.import_csaf:main"
+cyber-defense-skills-inspect-csaf-store = "scripts.inspect_csaf_store:main"
+cyber-defense-skills-verify-assessment = "scripts.verify_assessment_manifest:main"
+cyber-defense-skills-ot-mcp = "integrations.mcp_server:main"
+cyber-defense-skills-mcp = "integrations.mcp_server:main"
 
 [tool.setuptools]
 packages = [
@@ -68,11 +68,13 @@ packages = [
     "engine.assets",
     "engine.reporting",
     "engine.mcp_inventory",
+    "engine.operations",
     "ui",
     "integrations",
     "intel",
     "intel.nvd_index",
     "intel.connectors",
+    "skills",
 ]
 
 [tool.pytest.ini_options]
@@ -120,9 +122,10 @@ show_missing = true
 [tool.setuptools.package-data]
 knowledge = ["**/*.yaml", "**/*.yml", "**/*.md"]
 twin = ["labs/*.yaml"]
+skills = ["defense-skills/**/*.md"]
 
 # The corpus schemas live outside an importable Python package because the
 # normalizer scripts address them by repository-relative path. Keep them in
 # both the sdist and installed wheel for offline validation and provenance.
 [tool.setuptools.data-files]
-"share/hack-the-mirror/intelligence-corpus/schemas" = ["intelligence-corpus/schemas/*.json"]
+"share/cyber-defense-skills/intelligence-corpus/schemas" = ["intelligence-corpus/schemas/*.json"]

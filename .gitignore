@@ -33,7 +33,7 @@ Thumbs.db
 .gh-credentials
 
 # Sandbox recovery — stale duplicates / scratch / backups (never commit)
-hack-the-mirror/
+cyber-defense-skills/
 tmp-clones/
 research_block3_backup_*.tar.gz
 quarantine/

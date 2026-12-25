@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:hack-the-mirror:schema:htm.intelligence-capability-registry:1",
-  "title": "HACK-THE-MIRROR Intelligence Capability Registry v1",
+  "$id": "urn:cyber-defense-skills:schema:cds.intelligence-capability-registry:1",
+  "title": "CYBER-DEFENSE-SKILLS Intelligence Capability Registry v1",
   "description": "Descriptive runtime view of loaded local knowledge catalogs, specialized indexes and NVD source status. It does not perform remote queries or synchronization.",
   "type": "object",
   "required": ["schema", "authority", "catalogs", "specialized_indexes"],
   "properties": {
-    "schema": {"const": "htm.intelligence-capability-registry/1"},
+    "schema": {"const": "cds.intelligence-capability-registry/1"},
     "authority": {"const": "descriptive_only_not_an_authorization"},
     "catalogs": {
       "type": "array",

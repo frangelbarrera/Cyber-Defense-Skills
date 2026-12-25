@@ -26,8 +26,8 @@ the first matched branch. The endpoint receives lab metadata, so external
 LLM use is an explicit data transfer. It is off by default.
 
 ```bash
-hack-the-mirror scenario validate knowledge/scenarios/modbus-observation.yaml
-hack-the-mirror scenario run knowledge/scenarios/modbus-observation.yaml \
+cyber-defense-skills scenario validate knowledge/scenarios/modbus-observation.yaml
+cyber-defense-skills scenario run knowledge/scenarios/modbus-observation.yaml \
   --twin twin/labs/modbus_docker_lab.yaml --telemetry-jsonl lab-log.jsonl \
   --report-dir out/scenario
 ```

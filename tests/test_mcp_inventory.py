@@ -22,7 +22,7 @@ from integrations.mcp_server import Workspace
 
 def inventory(**overrides):
     value = {
-        "schema": "htm.mcp-inventory/1",
+        "schema": "cds.mcp-inventory/1",
         "source_label": "synthetic-fixture",
         "generated_at": "2026-12-06T15:00:00Z",
         "servers": [{
@@ -207,12 +207,12 @@ def test_registered_tools_are_workspace_confined_and_operate_on_local_files(tmp_
     assert listed["count"] == 1
     assert listed["status"] == "UNKNOWN"
     assert "canary-secret" not in json.dumps(listed)
-    assert fake_server.tools["list_mcp_inventory"]("inventory.json", offset=-1)["schema"] == "htm.mcp-inventory/1"
+    assert fake_server.tools["list_mcp_inventory"]("inventory.json", offset=-1)["schema"] == "cds.mcp-inventory/1"
     assert fake_server.tools["list_mcp_inventory"]("inventory.json", limit=101)["status"] == "INCOMPLETE"
 
     created = fake_server.tools["create_mcp_snapshot"]("inventory.json")
-    assert created["schema"] == "htm.mcp-snapshot/1"
-    assert fake_server.tools["create_mcp_snapshot"]("../missing.json")["schema"] == "htm.mcp-snapshot/1"
+    assert created["schema"] == "cds.mcp-snapshot/1"
+    assert fake_server.tools["create_mcp_snapshot"]("../missing.json")["schema"] == "cds.mcp-snapshot/1"
     write_json(root / "snapshot.json", created)
     fetched = fake_server.tools["get_mcp_snapshot"]("snapshot.json")
     assert fetched["fingerprint"] == created["fingerprint"]
@@ -251,9 +251,9 @@ def test_inventory_schemas_are_valid_json_schema_documents():
     root = Path(__file__).resolve().parents[1] / "schemas"
     schemas = {}
     for filename in (
-        "htm.mcp-inventory-1.schema.json",
-        "htm.mcp-snapshot-1.schema.json",
-        "htm.mcp-diff-1.schema.json",
+        "cds.mcp-inventory-1.schema.json",
+        "cds.mcp-snapshot-1.schema.json",
+        "cds.mcp-diff-1.schema.json",
     ):
         schema = json.loads((root / filename).read_text(encoding="utf-8"))
         jsonschema.Draft202012Validator.check_schema(schema)

@@ -169,5 +169,5 @@ def test_sample_report_matches_current_engine_output(tmp_path):
         committed = _normalize_report_text(name, (sample / name).read_text(encoding="utf-8"))
         assert fresh == committed, (
             f"examples/sample-report/{name} drifted from current engine output; "
-            "regenerate it (hack-the-mirror assess twin/labs/water_treatment_lab.yaml --report-dir)"
+            "regenerate it (cyber-defense-skills assess twin/labs/water_treatment_lab.yaml --report-dir)"
         )

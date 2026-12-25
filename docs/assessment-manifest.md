@@ -16,7 +16,7 @@ python -m scripts.run_read_only_assessment \
 
 ## What it records
 
-The versioned `hack-the-mirror.assessment-manifest` records:
+The versioned `cyber-defense-skills.assessment-manifest` records:
 
 - Engine name and version, Python version, and a valid `GITHUB_SHA` when the
   assessment is run in an environment that provides one.
@@ -69,7 +69,7 @@ Use the verifier on another machine after transferring the report or standalone
 manifest and the original input files:
 
 ```bash
-hack-the-mirror-verify-assessment assessment-report.json \
+cyber-defense-skills-verify-assessment assessment-report.json \
   --twin twin/labs/minimal_lab.yaml \
   --telemetry-jsonl lab-export.jsonl \
   --detection-rules detection-rules.json

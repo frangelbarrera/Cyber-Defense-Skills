@@ -18,7 +18,7 @@
     ],
     "prompts": [],
     "resources": [],
-    "schema": "htm.mcp-inventory/1",
+    "schema": "cds.mcp-inventory/1",
     "servers": [
       {
         "auth_scopes": [
@@ -77,7 +77,7 @@
     ],
     "prompts": [],
     "resources": [],
-    "schema": "htm.mcp-inventory/1",
+    "schema": "cds.mcp-inventory/1",
     "servers": [
       {
         "auth_scopes": [
@@ -118,8 +118,8 @@
   },
   "execution_authority": false,
   "expected": {
-    "after_fingerprint": "30d5ffc96962e30a74d5d78099b318aca5fa6d2b6810ed3b20c68a9347e58de0",
-    "before_fingerprint": "9147540125d88bb4da39521dc7d647f21c1366928c0cb94f10769c88702ce436",
+    "after_fingerprint": "98f2ecd1d2faf7c4f82548d04e9fe89cc1074a626c0a51c0044ba503f1d115ba",
+    "before_fingerprint": "d0fbd9057c258acea996494fe9893731dd61a62433ee66d0a7485cabfae16fdf",
     "change_count": 2,
     "changes": [
       {
@@ -161,12 +161,12 @@
       "A metadata change is evidence of drift, not proof of malicious intent.",
       "SHA-256 supports comparison integrity; it does not authenticate the source."
     ],
-    "schema": "htm.mcp-diff/1",
+    "schema": "cds.mcp-diff/1",
     "status": "UNKNOWN"
   },
   "fixture_id": "mcp04-overprivilege",
   "network_access": false,
   "safety": "Synthetic metadata only; no real server, credentials, or target data.",
   "scenario": "overprivilege",
-  "schema": "htm.mcp-inventory-fixture/1"
+  "schema": "cds.mcp-inventory-fixture/1"
 }

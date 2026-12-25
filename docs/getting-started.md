@@ -96,16 +96,16 @@ The MCP connector exposes `list_knowledge_records` and `get_knowledge_record` fo
 Run these commands from the repository root with the virtual environment active:
 
 ```bash
-hack-the-mirror safety-check
-hack-the-mirror labs list
-hack-the-mirror twin validate twin/labs/minimal_lab.yaml
-hack-the-mirror twin validate twin/labs/water_treatment_lab.yaml
-hack-the-mirror knowledge
+cyber-defense-skills safety-check
+cyber-defense-skills labs list
+cyber-defense-skills twin validate twin/labs/minimal_lab.yaml
+cyber-defense-skills twin validate twin/labs/water_treatment_lab.yaml
+cyber-defense-skills knowledge
 ```
 
-The package installs `hack-the-mirror` and its short alias `htm`; both invoke the same CLI.
+The package installs `cyber-defense-skills` and its short alias `htm`; both invoke the same CLI.
 
-If the `hack-the-mirror` executable is not on PATH, use the module entry point instead:
+If the `cyber-defense-skills` executable is not on PATH, use the module entry point instead:
 
 ```bash
 python -m ui.cli safety-check
@@ -120,7 +120,7 @@ The safety self-test checks the configured action allowlist and the best-effort 
 Start with the water-treatment example. It is a fictional model containing intentionally insecure configurations so the report has material to inspect:
 
 ```bash
-hack-the-mirror assess twin/labs/water_treatment_lab.yaml --report-dir out/water-treatment
+cyber-defense-skills assess twin/labs/water_treatment_lab.yaml --report-dir out/water-treatment
 ```
 
 The assessment writes report artifacts under `out/water-treatment/`. The console output identifies the report paths and summarizes findings, state reversion and audit verification. Inspect the Markdown report first; use the JSON report for automation and downstream analysis.
@@ -144,8 +144,8 @@ Other included twins:
 To inspect a twin without running an assessment:
 
 ```bash
-hack-the-mirror labs show twin/labs/water_treatment_lab.yaml --full
-hack-the-mirror twin show twin/labs/power_substation_lab.yaml
+cyber-defense-skills labs show twin/labs/water_treatment_lab.yaml --full
+cyber-defense-skills twin show twin/labs/power_substation_lab.yaml
 ```
 
 ## 5. Produce a reproducible offline baseline report
@@ -166,7 +166,7 @@ This flow runs registered read-only scenario actions against the in-memory twin.
 Verify the report and the original twin bytes:
 
 ```bash
-hack-the-mirror-verify-assessment \
+cyber-defense-skills-verify-assessment \
   out/baseline/assessment-report.json \
   --twin twin/labs/minimal_lab.yaml
 ```
@@ -180,9 +180,9 @@ See [Assessment manifest and offline verification](assessment-manifest.md) for t
 The included Modbus observation scenario demonstrates conditional branching. Its only registered actions are `observe` and `check`:
 
 ```bash
-hack-the-mirror scenario validate knowledge/scenarios/modbus-observation.yaml
+cyber-defense-skills scenario validate knowledge/scenarios/modbus-observation.yaml
 
-hack-the-mirror scenario run knowledge/scenarios/modbus-observation.yaml \
+cyber-defense-skills scenario run knowledge/scenarios/modbus-observation.yaml \
   --twin twin/labs/minimal_lab.yaml \
   --report-dir out/scenario
 ```
@@ -228,13 +228,13 @@ After generating lab traffic with your local test client, export the service's J
 docker compose logs --no-log-prefix modbus-slave > lab-log.jsonl
 ```
 
-Healthcheck probes appear in the log as `connect`/`disconnect` records from `127.0.0.1` tagged with `"healthcheck": true`; `hack-the-mirror lab-check` counts them separately and they never trigger the connection-flood pattern. See the [Modbus Docker lab operator guide](../lab/README.md) for the full topology contract.
+Healthcheck probes appear in the log as `connect`/`disconnect` records from `127.0.0.1` tagged with `"healthcheck": true`; `cyber-defense-skills lab-check` counts them separately and they never trigger the connection-flood pattern. See the [Modbus Docker lab operator guide](../lab/README.md) for the full topology contract.
 
 From the repository root, analyze the exported file against the matching twin:
 
 ```bash
 cd ..
-hack-the-mirror lab-check lab/lab-log.jsonl \
+cyber-defense-skills lab-check lab/lab-log.jsonl \
   --twin twin/labs/modbus_docker_lab.yaml \
   --markdown out/modbus-lab-check.md
 ```
@@ -266,7 +266,7 @@ The CI workflow additionally builds a wheel, checks packaged knowledge/lab files
 
 | Symptom | Action |
 |---|---|
-| `hack-the-mirror: command not found` / command not recognized | Confirm the virtual environment is active; use `python -m ui.cli ...` as a fallback |
+| `cyber-defense-skills: command not found` / command not recognized | Confirm the virtual environment is active; use `python -m ui.cli ...` as a fallback |
 | Python version rejected | Use Python 3.10+; for the CI-equivalent environment choose 3.10, 3.11 or 3.12 on Ubuntu 24.04 |
 | `knowledge directory not found` | Run commands from the repository root or pass the supported `--knowledge-dir` option to commands that expose it |
 | Twin validation fails | Confirm the manifest is the checked-in example and still declares `simulation: true`; do not remove the simulation requirement |

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hack-the-mirror.local/schemas/intelligence/source-catalog.schema.json",
+  "$id": "https://cyber-defense-skills.local/schemas/intelligence/source-catalog.schema.json",
   "title": "Andromeda Source Catalog",
   "type": "object",
   "additionalProperties": false,

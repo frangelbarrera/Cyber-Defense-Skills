@@ -26,7 +26,7 @@ def test_open_tcp_endpoint_becomes_observation_not_vulnerability():
         {"host": "192.0.2.10", "port": 443, "state": "open"},
     ]))
 
-    assert report["schema"] == "htm.security-assessment/1"
+    assert report["schema"] == "cds.security-assessment/1"
     assert report["status"] == "observations_available"
     assert len(report["findings"]) == 1
     finding = report["findings"][0]
@@ -102,7 +102,7 @@ def test_assessment_plugin_ids_must_be_unique():
 def test_capability_registry_separates_live_support_from_missing_engines():
     result = list_assessment_capabilities()
 
-    assert result["schema"] == "htm.assessment-capabilities/1"
+    assert result["schema"] == "cds.assessment-capabilities/1"
     assert [item["plugin_id"] for item in result["implemented"]] == ["network.tcp-exposure"]
     assert "general-host-vulnerability-scanning" in result["not_implemented"]
     assert "malware-detection-engine" in result["not_implemented"]

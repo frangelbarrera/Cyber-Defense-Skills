@@ -6,7 +6,7 @@ Every action the orchestrator performs must:
    extension at runtime).
 2. Target the *bound simulation twin* (twin binding - an action can never be
    retargeted at anything else).
-3. Pass the kill-switch check (env ``HTM_KILL`` or a ``KILL_SWITCH`` file
+3. Pass the kill-switch check (env ``CDS_KILL`` or a ``KILL_SWITCH`` file
    in the working directory aborts immediately, mid-run too).
 4. Respect rate limits (per-second and per-run caps).
 
@@ -25,7 +25,7 @@ from typing import Callable
 
 from twin.models import DigitalTwin
 
-KILL_ENV_VARS = ("HTM_KILL",)
+KILL_ENV_VARS = ("CDS_KILL",)
 KILL_FILE_NAMES = ("KILL_SWITCH", ".killswitch")
 
 

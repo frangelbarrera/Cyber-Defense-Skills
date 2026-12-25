@@ -366,7 +366,7 @@ def test_wrong_product_identity_does_not_match_any_record(repo_kb, tmp_path):
     [
         ("{ not json", "not valid JSON"),
         ([{"asset_id": "A-1"}], "must be a single JSON object"),
-        ({"schema": "htm.asset-inventory/2", "assets": [{"asset_id": "A-1"}]}, "schema must be"),
+        ({"schema": "cds.asset-inventory/2", "assets": [{"asset_id": "A-1"}]}, "schema must be"),
         ({"schema": INVENTORY_SCHEMA_TAG, "assets": []}, "non-empty assets list"),
         ({"schema": INVENTORY_SCHEMA_TAG}, "non-empty assets list"),
         ({"schema": INVENTORY_SCHEMA_TAG, "assets": [{"asset_id": "A-1"}], "extra": True},
@@ -421,7 +421,7 @@ def test_asset_count_limit_is_enforced(repo_kb, tmp_path):
 
 def test_non_utf8_inventory_is_rejected(repo_kb, tmp_path):
     path = tmp_path / "latin.json"
-    path.write_bytes(b'{"schema": "htm.asset-inventory/1", "assets": []} \xff')
+    path.write_bytes(b'{"schema": "cds.asset-inventory/1", "assets": []} \xff')
     with pytest.raises(ValueError, match="UTF-8"):
         ingest_inventory_file(path, repo_kb)
 
@@ -1414,13 +1414,13 @@ def _v2_document():
 @pytest.mark.parametrize(
     "payload",
     [
-        '{"schema":"htm.asset-inventory/2","schema":"htm.asset-inventory/2","assets":[]}',
-        '{"schema":"htm.asset-inventory/2","assets":[{"asset_id":"A-1","asset_id":"A-1","field_provenance":{"asset_id":{"basis":"operator_declared","source_ref":"fixture"}}}]}',
-        '{"schema":"htm.asset-inventory/2","assets":[{"asset_id":"A-1","field_provenance":{"asset_id":{"basis":"operator_declared","basis":"source_documented","source_ref":"fixture"}}}]}',
-        '{"schema":"htm.asset-inventory/2","assets":[{"asset_id":"A-1","field_provenance":{"asset_id":{"basis":"operator_declared","source_ref":"fixture"}}}],"communication_paths":[{"path_id":"P-1","path_id":"P-1","source_asset_id":"A-1","destination_asset_id":"A-1","direction":"bidirectional","field_provenance":{"path_id":{"basis":"operator_declared","source_ref":"path.id"},"source_asset_id":{"basis":"operator_declared","source_ref":"path.source"},"destination_asset_id":{"basis":"operator_declared","source_ref":"path.destination"},"direction":{"basis":"operator_declared","source_ref":"path.direction"}}}]}',
-        '{"schema":"htm.asset-inventory/2","assets":[{"asset_id":"A-1","process_function":{"process_area":"x","process_area":"y","function":"f","description":"d","basis":"modeled"},"field_provenance":{"asset_id":{"basis":"operator_declared","source_ref":"fixture"},"process_function":{"basis":"operator_declared","source_ref":"fixture"}}}]}',
-        '{"schema":"htm.asset-inventory/2","assets":[{"asset_id":"A-1","criticality":{"level":"high","level":"critical","basis":"modeled","rationale":"r","consequence_of_loss":"c"},"field_provenance":{"asset_id":{"basis":"operator_declared","source_ref":"fixture"},"criticality":{"basis":"operator_declared","source_ref":"fixture"}}}]}',
-        '{"schema":"htm.asset-inventory/1","assets":[{"asset_id":"A-1","asset_id":"A-2"}]}',
+        '{"schema":"cds.asset-inventory/2","schema":"cds.asset-inventory/2","assets":[]}',
+        '{"schema":"cds.asset-inventory/2","assets":[{"asset_id":"A-1","asset_id":"A-1","field_provenance":{"asset_id":{"basis":"operator_declared","source_ref":"fixture"}}}]}',
+        '{"schema":"cds.asset-inventory/2","assets":[{"asset_id":"A-1","field_provenance":{"asset_id":{"basis":"operator_declared","basis":"source_documented","source_ref":"fixture"}}}]}',
+        '{"schema":"cds.asset-inventory/2","assets":[{"asset_id":"A-1","field_provenance":{"asset_id":{"basis":"operator_declared","source_ref":"fixture"}}}],"communication_paths":[{"path_id":"P-1","path_id":"P-1","source_asset_id":"A-1","destination_asset_id":"A-1","direction":"bidirectional","field_provenance":{"path_id":{"basis":"operator_declared","source_ref":"path.id"},"source_asset_id":{"basis":"operator_declared","source_ref":"path.source"},"destination_asset_id":{"basis":"operator_declared","source_ref":"path.destination"},"direction":{"basis":"operator_declared","source_ref":"path.direction"}}}]}',
+        '{"schema":"cds.asset-inventory/2","assets":[{"asset_id":"A-1","process_function":{"process_area":"x","process_area":"y","function":"f","description":"d","basis":"modeled"},"field_provenance":{"asset_id":{"basis":"operator_declared","source_ref":"fixture"},"process_function":{"basis":"operator_declared","source_ref":"fixture"}}}]}',
+        '{"schema":"cds.asset-inventory/2","assets":[{"asset_id":"A-1","criticality":{"level":"high","level":"critical","basis":"modeled","rationale":"r","consequence_of_loss":"c"},"field_provenance":{"asset_id":{"basis":"operator_declared","source_ref":"fixture"},"criticality":{"basis":"operator_declared","source_ref":"fixture"}}}]}',
+        '{"schema":"cds.asset-inventory/1","assets":[{"asset_id":"A-1","asset_id":"A-2"}]}',
     ],
 )
 def test_inventory_rejects_duplicate_json_object_keys(repo_kb, tmp_path, payload):
@@ -1456,7 +1456,7 @@ def test_v2_rejects_inventory_metadata_outside_schema_contract(
         field = target.split(".", 1)[1]
         document.setdefault("collection", {})[field] = value
 
-    schema_path = ROOT / "schemas" / "htm.asset-inventory-2.schema.json"
+    schema_path = ROOT / "schemas" / "cds.asset-inventory-2.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     validator = jsonschema.Draft202012Validator(
         schema, format_checker=jsonschema.FormatChecker()
@@ -1484,7 +1484,7 @@ def test_v2_field_provenance_timestamp_matches_schema_datetime_format(
     document = _v2_document()
     document["assets"][0]["field_provenance"]["vendor"]["collected_at"] = timestamp
 
-    schema_path = ROOT / "schemas" / "htm.asset-inventory-2.schema.json"
+    schema_path = ROOT / "schemas" / "cds.asset-inventory-2.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     validator = jsonschema.Draft202012Validator(
         schema, format_checker=jsonschema.FormatChecker()
@@ -1538,7 +1538,7 @@ def test_v2_fixture_ingests_typed_declarations_and_path_claims(repo_kb):
 
 def test_v2_schema_validates_the_committed_design_fixture():
     jsonschema = pytest.importorskip("jsonschema")
-    schema_path = ROOT / "schemas" / "htm.asset-inventory-2.schema.json"
+    schema_path = ROOT / "schemas" / "cds.asset-inventory-2.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     document = _v2_document()
     jsonschema.Draft202012Validator.check_schema(schema)
@@ -1882,7 +1882,7 @@ def test_multiple_nonnormalizable_labels_get_unique_inferred_claim_ids(repo_kb, 
     """One asset declaring several non-normalizable protocol labels must get
     one uniquely identified inferred claim per finding, never shared ids."""
     inventory = {
-        "schema": "htm.asset-inventory/1",
+        "schema": "cds.asset-inventory/1",
         "assets": [
             {
                 "asset_id": "A-1",

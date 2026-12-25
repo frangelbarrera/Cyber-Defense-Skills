@@ -2,7 +2,7 @@
 
 This is the VERTICAL-1 demo path. It runs one water/Modbus
 plant cell end to end from **operator evidence files** through the existing
-`engine/ingest` pipeline into a single `htm.mcp.claims/1` claim report — the
+`engine/ingest` pipeline into a single `cds.mcp.claims/1` claim report — the
 same report contract as the twin-based assessment, but driven entirely by
 supplied evidence instead of a hand-written twin manifest.
 
@@ -60,7 +60,7 @@ With the optional MCP extra, the same path is exposed as the read-only
 
 ```bash
 python -m pip install -e ".[mcp]"
-hack-the-mirror-ot-mcp --workspace .
+cyber-defense-skills-ot-mcp --workspace .
 ```
 
 ## What the report shows

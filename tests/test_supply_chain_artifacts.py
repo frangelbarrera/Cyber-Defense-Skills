@@ -84,7 +84,7 @@ def _load_sbom_module():
 
 def _root_distribution_installed() -> bool:
     try:
-        metadata.version("hack-the-mirror")
+        metadata.version("cyber-defense-skills")
     except metadata.PackageNotFoundError:
         return False
     return True
@@ -111,7 +111,7 @@ def workflow_path(request) -> Path:
 
 @pytest.mark.skipif(
     not _root_distribution_installed(),
-    reason="the hack-the-mirror distribution must be installed (CI does: pip install -e '.')",
+    reason="the cyber-defense-skills distribution must be installed (CI does: pip install -e '.')",
 )
 def test_sbom_is_valid_cyclonedx_and_deterministic(sbom_module, tmp_path):
     first, second = tmp_path / "sbom-1.json", tmp_path / "sbom-2.json"
@@ -126,13 +126,13 @@ def test_sbom_is_valid_cyclonedx_and_deterministic(sbom_module, tmp_path):
     # Determinism forbids wall-clock inputs anywhere in the document.
     assert "timestamp" not in sbom["metadata"]
     root = sbom["metadata"]["component"]
-    assert root["name"] == "hack-the-mirror"
-    assert root["purl"].startswith("pkg:pypi/hack-the-mirror@")
+    assert root["name"] == "cyber-defense-skills"
+    assert root["purl"].startswith("pkg:pypi/cyber-defense-skills@")
 
 
 @pytest.mark.skipif(
     not _root_distribution_installed(),
-    reason="the hack-the-mirror distribution must be installed (CI does: pip install -e '.')",
+    reason="the cyber-defense-skills distribution must be installed (CI does: pip install -e '.')",
 )
 def test_sbom_covers_declared_dependencies(sbom_module):
     sbom = sbom_module.build_sbom()
@@ -141,7 +141,7 @@ def test_sbom_covers_declared_dependencies(sbom_module):
     graph = {edge["ref"]: set(edge["dependsOn"]) for edge in sbom["dependencies"]}
     declared = {
         _canonical(re.split(r"[;<=>!~\[ (]", requirement, maxsplit=1)[0])
-        for requirement in (metadata.requires("hack-the-mirror") or [])
+        for requirement in (metadata.requires("cyber-defense-skills") or [])
     }
     # Extras such as MCP are optional: the SBOM describes this interpreter's
     # installed environment, not every optional dependency declared in metadata.
@@ -162,7 +162,7 @@ def test_sbom_covers_declared_dependencies(sbom_module):
 
 @pytest.mark.skipif(
     not _root_distribution_installed(),
-    reason="the hack-the-mirror distribution must be installed (CI does: pip install -e '.')",
+    reason="the cyber-defense-skills distribution must be installed (CI does: pip install -e '.')",
 )
 def test_sbom_components_are_sorted_with_purls(sbom_module):
     sbom = sbom_module.build_sbom()
@@ -204,7 +204,7 @@ def test_wheel_is_byte_reproducible_with_source_date_epoch(tmp_path):
             check=True, cwd=source, env=env,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         )
-        wheel = next(iter(wheel_dir.glob("hack_the_mirror-*.whl")))
+        wheel = next(iter(wheel_dir.glob("cyber_defense_skills-*.whl")))
         hashes.append(hashlib.sha256(wheel.read_bytes()).hexdigest())
     assert hashes[0] == hashes[1]
 
@@ -229,7 +229,7 @@ def test_wheel_ships_every_declared_package(tmp_path):
 
     A declared-but-missing package (``engine.ingest`` at the original
     report) means every console script living in it (any
-    ``hack-the-mirror-*`` entry point) dies with
+    ``cyber-defense-skills-*`` entry point) dies with
     ``ModuleNotFoundError`` on an installed wheel while the editable install
     used by every dev/CI path happily imports it from the tree. The check is
     derived from the declaration instead of a hand-maintained list so a new
@@ -246,7 +246,7 @@ def test_wheel_ships_every_declared_package(tmp_path):
         check=True, cwd=source, env=env,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
     )
-    wheel = next(iter(wheel_dir.glob("hack_the_mirror-*.whl")))
+    wheel = next(iter(wheel_dir.glob("cyber_defense_skills-*.whl")))
     names = set(zipfile.ZipFile(wheel).namelist())
 
     missing = []
@@ -292,10 +292,10 @@ def _build_tree_copy(tmp_path: Path) -> Path:
 def test_check_wheel_fails_closed_on_missing_declared_module(tmp_path):
     """A wheel that omits any declared module must make the checker fail
     closed with the file named, not pass on a hand-maintained sample."""
-    wheel = tmp_path / "hack_the_mirror-0.0.0-py3-none-any.whl"
+    wheel = tmp_path / "cyber_defense_skills-0.0.0-py3-none-any.whl"
     with zipfile.ZipFile(wheel, "w") as zf:
         zf.writestr("engine/__init__.py", "")
-        zf.writestr("hack_the_mirror-0.0.0.dist-info/METADATA", "")
+        zf.writestr("cyber_defense_skills-0.0.0.dist-info/METADATA", "")
     proc = subprocess.run(  # noqa: S603  controlled subprocess.run([venv_py/python, '-m', pip/build, ...]) in the supply-chain reproducibility tests; no shell, argv is fixed by the test
         [sys.executable, "-m", "scripts.check_wheel", "--wheel", str(wheel)],
         cwd=REPO_ROOT, capture_output=True, text=True,
@@ -461,8 +461,8 @@ def test_missing_dependencies_requires_exactly_one_metadata_file(tmp_path, metad
 @pytest.mark.parametrize(
     "wheel_name, metadata_path, message",
     [
-        ("hack_the_mirror-0.3.0-py3-none-any.whl", "nested/hack_the_mirror-0.3.0.dist-info/METADATA", "top level"),
-        ("other-0.3.0-py3-none-any.whl", "hack_the_mirror-0.3.0.dist-info/METADATA", "does not match"),
+        ("cyber_defense_skills-0.3.0-py3-none-any.whl", "nested/cyber_defense_skills-0.3.0.dist-info/METADATA", "top level"),
+        ("other-0.3.0-py3-none-any.whl", "cyber_defense_skills-0.3.0.dist-info/METADATA", "does not match"),
     ],
 )
 def test_wheel_metadata_must_be_root_level_and_match_filename(
@@ -477,16 +477,16 @@ def test_wheel_metadata_must_be_root_level_and_match_filename(
 
 def test_wheel_metadata_requires_wheel_and_record_files(tmp_path):
     checker = _load_wheel_checker()
-    wheel = tmp_path / "hack_the_mirror-0.3.0-py3-none-any.whl"
-    metadata = "hack_the_mirror-0.3.0.dist-info/METADATA"
+    wheel = tmp_path / "cyber_defense_skills-0.3.0-py3-none-any.whl"
+    metadata = "cyber_defense_skills-0.3.0.dist-info/METADATA"
     with pytest.raises(ValueError, match="required dist-info files"):
         checker._wheel_metadata_path(wheel, [metadata])
 
 
 def test_wheel_metadata_accepts_optional_build_tag(tmp_path):
     checker = _load_wheel_checker()
-    wheel = tmp_path / "hack_the_mirror-0.3.0-1local_build-py3-none-any.whl"
-    dist_info = "hack_the_mirror-0.3.0.dist-info"
+    wheel = tmp_path / "cyber_defense_skills-0.3.0-1local_build-py3-none-any.whl"
+    dist_info = "cyber_defense_skills-0.3.0.dist-info"
     names = [f"{dist_info}/{member}" for member in ("METADATA", "WHEEL", "RECORD")]
     assert checker._wheel_metadata_path(wheel, names) == f"{dist_info}/METADATA"
 
@@ -494,10 +494,10 @@ def test_wheel_metadata_accepts_optional_build_tag(tmp_path):
 @pytest.mark.parametrize(
     "wheel_name, metadata_name, message",
     [
-        ("hack_the_mirror-0.3.0-local-py3-none-any.whl", "hack_the_mirror-0.3.0.dist-info/METADATA", "build tag"),
-        ("hack_the_mirror-0.3.0-1local-py3-none-any.whl", "hack_the_mirror-0.2.9.dist-info/METADATA", "does not match"),
-        ("hack_the_mirror-0.3.0-py3$-none-any.whl", "hack_the_mirror-0.3.0.dist-info/METADATA", "tags are invalid"),
-        ("hack_the_mirror-0.3$-py3-none-any.whl", "hack_the_mirror-0.3$.dist-info/METADATA", "version component is invalid"),
+        ("cyber_defense_skills-0.3.0-local-py3-none-any.whl", "cyber_defense_skills-0.3.0.dist-info/METADATA", "build tag"),
+        ("cyber_defense_skills-0.3.0-1local-py3-none-any.whl", "cyber_defense_skills-0.2.9.dist-info/METADATA", "does not match"),
+        ("cyber_defense_skills-0.3.0-py3$-none-any.whl", "cyber_defense_skills-0.3.0.dist-info/METADATA", "tags are invalid"),
+        ("cyber_defense_skills-0.3$-py3-none-any.whl", "cyber_defense_skills-0.3$.dist-info/METADATA", "version component is invalid"),
     ],
 )
 def test_wheel_metadata_rejects_invalid_build_tag_or_mismatched_version(
@@ -620,7 +620,7 @@ def test_built_wheel_passes_derived_check_and_installs(tmp_path):
         check=True, cwd=source, env=env,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
     )
-    wheel = next(iter(wheel_dir.glob("hack_the_mirror-*.whl")))
+    wheel = next(iter(wheel_dir.glob("cyber_defense_skills-*.whl")))
 
     # (1) derived completeness + dependency-metadata gate, exactly the
     # ci.yml command
@@ -700,11 +700,11 @@ def test_built_wheel_passes_derived_check_and_installs(tmp_path):
     # The primary console script must run offline from the installed wheel's
     # own package data (this also proves the twin lab data ships correctly).
     proc = subprocess.run(  # noqa: S603  controlled subprocess.run([venv_py/python, '-m', pip/build, ...]) in the supply-chain reproducibility tests; no shell, argv is fixed by the test
-        [str(venv_dir / "bin" / "hack-the-mirror"), "labs", "list"],
+        [str(venv_dir / "bin" / "cyber-defense-skills"), "labs", "list"],
         cwd=tmp_path, capture_output=True, text=True, env=smoke_env,
     )
     assert proc.returncode == 0, (
-        f"console script 'hack-the-mirror labs list' failed in the clean venv:\n"
+        f"console script 'cyber-defense-skills labs list' failed in the clean venv:\n"
         f"{proc.stdout}\n{proc.stderr}"
     )
     assert "water_treatment_lab" in proc.stdout
@@ -724,7 +724,7 @@ def test_check_wheel_fails_closed_on_missing_declared_dependency(tmp_path):
         check=True, cwd=source, env=env,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
     )
-    wheel = next(iter(wheel_dir.glob("hack_the_mirror-*.whl")))
+    wheel = next(iter(wheel_dir.glob("cyber_defense_skills-*.whl")))
     tampered = tmp_path / wheel.name
     with zipfile.ZipFile(wheel) as src:
         members = {item.filename: src.read(item.filename) for item in src.infolist()}

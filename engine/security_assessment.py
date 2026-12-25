@@ -9,8 +9,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Protocol, cast
 
-ASSESSMENT_SCHEMA = "htm.security-assessment/1"
-CAPABILITIES_SCHEMA = "htm.assessment-capabilities/1"
+ASSESSMENT_SCHEMA = "cds.security-assessment/1"
+CAPABILITIES_SCHEMA = "cds.assessment-capabilities/1"
 _MAX_ENDPOINTS = 16_384
 
 

@@ -13,7 +13,7 @@ from typing import Any, Iterable, Mapping
 
 from engine import __version__ as ENGINE_VERSION
 
-_MANIFEST_SCHEMA = "hack-the-mirror.assessment-manifest"
+_MANIFEST_SCHEMA = "cyber-defense-skills.assessment-manifest"
 _MANIFEST_SCHEMA_VERSION = 1
 _HASH_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 _COMMIT_PATTERN = re.compile(r"^[0-9a-f]{7,64}$")
@@ -105,7 +105,7 @@ def build_assessment_manifest(
         "schema_version": _MANIFEST_SCHEMA_VERSION,
         "generated_at": timestamp.isoformat().replace("+00:00", "Z"),
         "engine": {
-            "name": "hack-the-mirror",
+            "name": "cyber-defense-skills",
             "version": ENGINE_VERSION,
             "python_version": platform.python_version(),
             "git_commit": commit,

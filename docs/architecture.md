@@ -46,7 +46,7 @@ configured endpoint; deterministic mode is the default.
 `net_guard.py` is best-effort process-level socket patching, not a sandbox or
 hard OS boundary. Native extensions, subprocesses and other processes are
 outside its guarantee. Enforce isolation with OS/container/VM/network controls.
-`hack-the-mirror lab-check` compares JSONL ground truth to predicted sensor coverage; it
+`cyber-defense-skills lab-check` compares JSONL ground truth to predicted sensor coverage; it
 does not ingest IDS/SIEM alerts and cannot prove an alert fired.
 
 ## Trust boundaries
@@ -76,7 +76,7 @@ collection after local policy, exact scope, explicit target approval and the
 single-use signed workflow have passed. It does not send application payloads or
 read banners. `engine/security_assessment.py` consumes the returned endpoint
 results through a deterministic plugin interface and emits the
-`htm.security-assessment/1` report attached to the MCP discovery response.
+`cds.security-assessment/1` report attached to the MCP discovery response.
 
 The only registered assessment plugin is `network.tcp-exposure`. A successful
 connect becomes an informational reachability observation, not a vulnerability

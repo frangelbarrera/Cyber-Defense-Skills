@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:hack-the-mirror:schema:htm.universal-assets:1",
-  "title": "HACK-THE-MIRROR universal asset interchange document v1",
+  "$id": "urn:cyber-defense-skills:schema:cds.universal-assets:1",
+  "title": "CYBER-DEFENSE-SKILLS universal asset interchange document v1",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "assets"],
   "properties": {
-    "schema": {"const": "htm.universal-assets/1"},
+    "schema": {"const": "cds.universal-assets/1"},
     "source_label": {"type": "string", "minLength": 1, "maxLength": 256},
     "generated_at": {"type": "string"},
     "assets": {
@@ -163,7 +163,7 @@
           }
         }
       },
-      "$comment": "Schema validates structure; the parser (engine/assets/core.py) additionally enforces uid consistency, kind_source agreement, placeholder semantics, identifier structural formats (CPE/purl/MAC), duplicate-record rejection, relationship endpoint resolution and DAG-cycle rejection, exactly like the V2 inventory schema/parser split documented in htm.asset-inventory-2.schema.json."
+      "$comment": "Schema validates structure; the parser (engine/assets/core.py) additionally enforces uid consistency, kind_source agreement, placeholder semantics, identifier structural formats (CPE/purl/MAC), duplicate-record rejection, relationship endpoint resolution and DAG-cycle rejection, exactly like the V2 inventory schema/parser split documented in cds.asset-inventory-2.schema.json."
     }
   }
 }

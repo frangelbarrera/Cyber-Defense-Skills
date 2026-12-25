@@ -1,6 +1,6 @@
 """Build the structured assessment document (JSON-serializable dict).
 
-Schema: ``hack-the-mirror.v0.3`` - superset of what the Markdown report
+Schema: ``cyber-defense-skills.v0.3`` - superset of what the Markdown report
 shows, including per-sensor detection outcomes, state deltas, attack chains,
 vuln merges and the AI (LLM) disclosure block.
 """
@@ -23,7 +23,7 @@ IMPACT_ORDER = (
 )
 
 LIMITATIONS = (
-    "HACK-THE-MIRROR operates exclusively on the declared simulation twin. Results are "
+    "CYBER-DEFENSE-SKILLS operates exclusively on the declared simulation twin. Results are "
     "statements about the MODEL, not about any physical system. Severity reflects the "
     "simulation posture only. Techniques are simulated at the model level: state effects "
     "are applied to the twin's runtime state and fully reverted (and verified) at run end. "
@@ -38,8 +38,8 @@ def build_assessment(ctx: AssessmentContext, tool_version: str) -> dict[str, Any
     purple = _purple_team(ctx)
 
     assessment: dict[str, Any] = {
-        "report_schema": "hack-the-mirror.v0.3",
-        "tool": {"name": "hack-the-mirror", "version": tool_version},
+        "report_schema": "cyber-defense-skills.v0.3",
+        "tool": {"name": "cyber-defense-skills", "version": tool_version},
         "generated_at": ctx.finished_at,
         "started_at": ctx.started_at,
         "planner": ctx.planner_name,
@@ -126,7 +126,7 @@ def _ai_disclosure(ctx: AssessmentContext) -> dict[str, Any]:
             "used unchanged. Nothing was sent to any provider."
         ),
         "not_configured": (
-            "An LLM planner was REQUESTED but not configured (missing HTM_LLM_* "
+            "An LLM planner was REQUESTED but not configured (missing CDS_LLM_* "
             "environment variables). The deterministic plan was used. This is disclosed "
             "rather than silently ignored."
         ),

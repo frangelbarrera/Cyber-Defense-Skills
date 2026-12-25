@@ -1,4 +1,4 @@
-schema_version: htm.os-lifecycle/1
+schema_version: cds.os-lifecycle/1
 reviewed_at: '2026-11-07'
 records:
 - id: CANONICAL-UBUNTU-22-04-LTS-DESKTOP

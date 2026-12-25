@@ -4,7 +4,7 @@ These tests exercise the runner's delegated cgroup v2 enforcement against the
 real kernel: control-file read-back, memory exhaustion with a kernel OOM kill,
 task-limit rejection, ``cgroup.kill`` cleanup and per-invocation isolation.
 They require a genuinely delegated cgroup v2 subtree configured through
-``HTM_PCAP_CGROUP_ROOT`` (the delegated root must expose ``memory`` and ``pids``
+``CDS_PCAP_CGROUP_ROOT`` (the delegated root must expose ``memory`` and ``pids``
 in ``cgroup.controllers``/``cgroup.subtree_control`` and permit mkdir/rmdir of
 child cgroups). Nothing here enables controllers or touches the host cgroup
 policy.
