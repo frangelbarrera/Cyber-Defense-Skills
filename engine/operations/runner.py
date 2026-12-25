@@ -42,7 +42,7 @@ Executor = Callable[[Sequence[str], float, int], ProcessResult]
 
 def _default_executor(argv: Sequence[str], timeout: float, output_limit: int) -> ProcessResult:
     try:
-        completed = subprocess.run(
+        completed = subprocess.run(  # noqa: S603 - caller-built argv executed without shell; bounded by timeout/output limits
             list(argv),
             stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,

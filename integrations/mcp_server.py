@@ -34,11 +34,11 @@ from engine.ingest.evidence import (
     list_evidence_capabilities as _list_evidence_capabilities,
 )
 from engine.kb import KnowledgeBase
-from engine.process_behavior import evaluate_process_behavior
 from engine.operations.indicators import analyze_hash as _analyze_hash
 from engine.operations.indicators import analyze_url as _analyze_url
 from engine.operations.runner import OperationError as LiveOperationError
 from engine.operations.runner import run_reviewed_local_operation
+from engine.process_behavior import evaluate_process_behavior
 from engine.redaction import redact_structure
 from engine.security_assessment import assess_tcp_discovery as _assess_tcp_discovery
 from engine.security_assessment import list_assessment_capabilities as _list_assessment_capabilities
@@ -87,12 +87,14 @@ from integrations.live_read import http_head as _live_http_head
 from integrations.live_read import (
     read_path as _live_read_path,
 )
-from integrations.live_tool_catalog import (
-    list_live_tool_catalog as _list_live_tool_catalog,
-    plan_live_operation as _plan_live_operation,
-)
 from integrations.live_read import (
     sql_read as _live_sql_read,
+)
+from integrations.live_tool_catalog import (
+    list_live_tool_catalog as _list_live_tool_catalog,
+)
+from integrations.live_tool_catalog import (
+    plan_live_operation as _plan_live_operation,
 )
 from integrations.operator_audit import OperatorAuditLog
 from integrations.operator_authorization import (
