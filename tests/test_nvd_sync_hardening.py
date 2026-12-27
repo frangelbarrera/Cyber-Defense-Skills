@@ -23,9 +23,9 @@ from intel.nvd_index import sync as sync_module
 from intel.nvd_index.sync import (
     FeedValidationError,
     SyncLimits,
+    _api_headers,
     _decompress_gzip_bounded,
     _decompress_xz_bounded,
-    _api_headers,
     _fetch_feed,
     _validate_feed_url,
     _verify_digest,

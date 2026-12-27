@@ -46,9 +46,9 @@ from pathlib import Path
 from typing import Any, Iterator
 from urllib.parse import unquote, urljoin, urlsplit
 
+from intel.common import EPSS_URL, KEV_URL
 from intel.connectors.contract import RATE_LIMITED
 from intel.connectors.transport import TransportError
-from intel.common import EPSS_URL, KEV_URL
 
 from .db import connect, ensure_schema, get_meta, rebuild_fts, set_meta, update_counts, upsert_records
 from .db import db_path as configured_db_path
