@@ -338,7 +338,17 @@ class SafeTransport:
                     f"{policy.host} answered {status}; redirects are never followed "
                     f"(reported destination: {location or 'unknown'})",
                     location=location)
-            if status in (403, 429):
+            rate_limited = (
+                status == 429
+                or (
+                    status == 403
+                    and (
+                        _header(response, "X-RateLimit-Remaining") == "0"
+                        or _header(response, "Retry-After") is not None
+                    )
+                )
+            )
+            if rate_limited:
                 raise TransportError(
                     RATE_LIMITED,
                     f"provider rate limit reached (HTTP {status}); retry later",
