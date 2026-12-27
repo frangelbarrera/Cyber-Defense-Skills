@@ -337,7 +337,7 @@ class WorkflowEngine:
 
     @staticmethod
     def _audit(record: WorkflowRecord, event: str, node_id: str | None = None) -> None:
-        item = {"event": event, "at": time.time()}
+        item: dict[str, Any] = {"event": event, "at": time.time()}
         if node_id is not None:
             item["node_id"] = node_id
         record.audit.append(item)

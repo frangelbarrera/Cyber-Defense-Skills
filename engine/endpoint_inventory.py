@@ -115,7 +115,7 @@ def _validate_endpoint(value: Any, index: int) -> dict[str, Any]:
     if unknown:
         raise EndpointInventoryError(f"{context} has unknown or dangerous fields: {', '.join(unknown)}")
     endpoint_id = _text(value.get("endpoint_id"), f"{context}.endpoint_id", required=True, limit=128)
-    result = {"endpoint_id": endpoint_id}
+    result: dict[str, Any] = {"endpoint_id": endpoint_id}
     for field in ("hostname", "platform", "platform_version", "status", "source_ref", "collected_at"):
         if field in value:
             result[field] = _text(value[field], f"{context}.{field}", required=field in {"hostname", "platform"})
