@@ -1,6 +1,6 @@
 # Secure connectors, verifiable authorization and remediation plan
 
-**Status:** design phase for future connectors and remediation; Android has a limited reviewed ADB read-only implementation. No write-capable remediation is implemented by this plan.
+**Status:** Phase A is largely implemented and Phase C has partial reviewed read-only coverage (endpoint contract, Android, bounded TCP and VirusTotal hash lookup). Phase B remains partial; iOS, LAN/Wi-Fi readers, drone live telemetry, OT/ICS protocol readers and the endpoint collector remain pending. Phase D is proposal-only: no write-capable remediation is implemented.
 
 ## Purpose
 
@@ -36,7 +36,7 @@ Every live or device operation must pass all of these independent layers:
 
 A signed approval proves possession of the local authorization key and integrity of the approved payload. It does not prove human identity, ownership of a target or that a device is safe to contact. Those remain operator and deployment responsibilities.
 
-## Phase A — verified authorization foundation
+## Phase A — verified authorization foundation (largely implemented; hardening pending)
 
 Implement before enabling new live connectors:
 
@@ -59,7 +59,7 @@ Implement before enabling new live connectors:
 
 The first version should protect newly added adapters and any future write operation. Existing read-only tools should not silently gain a weaker or stronger contract without an explicit compatibility decision and updated documentation.
 
-## Phase B — connector adapter contract
+## Phase B — connector adapter contract (partial; common interface pending)
 
 Add one common adapter interface with fixed operation names and no command strings:
 
@@ -83,7 +83,7 @@ Each adapter must declare:
 
 Adapters must return “not available” or “not implemented” rather than pretending that a catalog entry provides access.
 
-## Phase C — implement read-only connectors in this order
+## Phase C — implement read-only connectors in this order (mixed implemented/planned)
 
 ### 1. Endpoint inventory adapter
 
@@ -133,7 +133,7 @@ Start with telemetry and event-log exports. A live read-only MAVLink/PX4/ArduPil
 
 Start offline and in a lab. Any protocol reader must be passive or explicitly read-only, protocol-specific, bounded and safety-profiled. No writes to registers, coils, tags, controllers or process state. Nuclear and safety-critical deployments should default to offline evidence and require an external safety review before any active operation.
 
-## Phase D — remediation design only, before implementation
+## Phase D — remediation design only, before implementation (proposal-only)
 
 No remediation tool should be added until the following contract is implemented and independently tested.
 
@@ -209,4 +209,4 @@ Before a public simultaneous release:
 
 ## Current decision
 
-Proceed next with Phase A authorization foundation and the adapter contract, then implement one read-only connector at a time with fixtures and security tests. Keep remediation in proposal/design mode until the complete two-confirmation state machine and rollback gates exist.
+Treat the authorization foundation as largely complete but continue its MCP status, cross-adapter and clean-install hardening. Proceed next with the common adapter contract and executable capability matrix, then implement one read-only connector at a time with fixtures and security tests. Expand defensive knowledge and framework mappings separately from operational capability. Keep remediation in proposal/design mode until signed proposal and confirmation records, durable atomic transitions, dry-run, rollback or explicit refusal, postcondition verification and failure-injection gates exist. Do not publish or upload a release merely because a catalog entry or skill document exists.

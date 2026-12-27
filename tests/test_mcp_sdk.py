@@ -77,6 +77,14 @@ def test_mcp_connector_registers_expected_platform_cve_and_registry_tools(tmp_pa
         "analyze_hash_indicator",
         "analyze_url_indicator",
         "execute_live_operation",
+        "lookup_virustotal_hash",
+        "validate_endpoint_inventory",
+        "load_endpoint_inventory",
+        "plan_defensive_workflow",
+        "run_defensive_workflow",
+        "control_defensive_workflow",
+        "create_remediation_proposal",
+        "transition_remediation_proposal",
         "list_security_assessment_capabilities",
         "inspect_connector_export",
         "collect_local_endpoint_facts",
@@ -281,3 +289,23 @@ def test_mcp_run_evidence_assessment_tool_schema_is_bounded_and_read_only(tmp_pa
     assert properties["flow_format"]["enum"] == ["suricata-eve", "zeek-json"]
     assert properties["detail"]["enum"] == ["summary", "full"]
     assert tool.inputSchema.get("required") == ["inventory_path"]
+
+
+def test_new_defensive_tools_have_no_arbitrary_execution_inputs(tmp_path):
+    from integrations.mcp_server import Workspace, create_server
+
+    server = create_server(Workspace(tmp_path))
+    tools = {tool.name: tool for tool in asyncio.run(server.list_tools())}
+    forbidden = {"shell", "argv", "command", "exec", "executable", "subprocess", "credential"}
+    for name in (
+        "lookup_virustotal_hash", "validate_endpoint_inventory", "load_endpoint_inventory",
+        "plan_defensive_workflow", "run_defensive_workflow", "control_defensive_workflow",
+        "create_remediation_proposal", "transition_remediation_proposal",
+    ):
+        assert not forbidden.intersection(tools[name].inputSchema["properties"])
+    assert set(tools["lookup_virustotal_hash"].inputSchema["properties"]) == {
+        "scope", "target", "approval_id"
+    }
+    assert tools["control_defensive_workflow"].inputSchema["properties"]["action"]["enum"] == [
+        "pause", "cancel", "checkpoint"
+    ]

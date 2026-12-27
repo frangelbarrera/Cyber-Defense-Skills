@@ -224,8 +224,8 @@ def _reputation_lookup(
     if source_entry is None:
         return _reputation_result(
             "unknown", False,
-            "no hash-reputation source is registered in knowledge/intelligence/sources.yaml; "
-            "external hash reputation lookup is NOT IMPLEMENTED in this change and no sample was uploaded anywhere",
+            "no compatible hash-reputation source is registered in knowledge/intelligence/sources.yaml; "
+            "no request was made and no sample was uploaded anywhere",
             started,
         )
     endpoint = _reputation_endpoint(scope, source_entry, started)

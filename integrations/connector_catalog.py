@@ -57,6 +57,14 @@ _CONNECTORS: tuple[dict[str, Any], ...] = (
         "planned": ["software-inventory", "security-log", "endpoint-health", "sbom"],
         "prohibited": ["remote-shell", "persistence", "configuration-write"],
     },
+    {
+        "id": "threat-intelligence",
+        "name": "Hash-only threat intelligence",
+        "transport": ["https-api"],
+        "implemented": ["virustotal-hash-lookup"],
+        "planned": [],
+        "prohibited": ["sample-upload", "file-download", "arbitrary-url-fetch"],
+    },
 )
 
 
