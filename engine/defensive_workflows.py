@@ -13,7 +13,7 @@ import threading
 import time
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from enum import StrEnum
+from enum import Enum
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -37,7 +37,7 @@ class WorkflowStateError(WorkflowError):
     """An operation is invalid for the current workflow state."""
 
 
-class WorkflowStatus(StrEnum):
+class WorkflowStatus(str, Enum):
     PLANNED = "planned"
     RUNNING = "running"
     PAUSED = "paused"
@@ -86,44 +86,64 @@ class WorkflowDefinition:
         if document.get("schema_version") != SCHEMA_VERSION:
             raise WorkflowValidationError(f"unsupported schema_version: {document.get('schema_version')!r}")
         workflow_id = document.get("workflow_id")
-        raw_nodes = document.get("nodes")
         if not isinstance(workflow_id, str) or not workflow_id or len(workflow_id) > 128:
             raise WorkflowValidationError("workflow_id must be a non-empty string of at most 128 characters")
-        if not isinstance(raw_nodes, list) or not raw_nodes or len(raw_nodes) > MAX_NODES:
-            raise WorkflowValidationError(f"nodes must contain 1..{MAX_NODES} items")
-        budget_data = document.get("budget", {})
-        if not isinstance(budget_data, Mapping):
-            raise WorkflowValidationError("budget must be an object")
-        budget = WorkflowBudget(**{key: budget_data[key] for key in ("max_steps", "max_input_bytes", "max_output_bytes") if key in budget_data})
-        nodes: list[WorkflowNode] = []
-        seen: set[str] = set()
-        for raw in raw_nodes:
-            if not isinstance(raw, Mapping):
-                raise WorkflowValidationError("each node must be an object")
-            _reject_forbidden(raw)
-            node_id, adapter = raw.get("id"), raw.get("adapter")
-            deps = raw.get("depends_on", [])
-            parameters = raw.get("parameters", {})
-            if not isinstance(node_id, str) or not node_id or len(node_id) > 128 or node_id in seen:
-                raise WorkflowValidationError("node ids must be unique non-empty strings")
-            if not isinstance(adapter, str) or not adapter or len(adapter) > 128:
-                raise WorkflowValidationError(f"invalid adapter for node {node_id!r}")
-            if not isinstance(deps, list) or any(not isinstance(dep, str) for dep in deps):
-                raise WorkflowValidationError(f"depends_on for {node_id!r} must be a list of strings")
-            if not isinstance(parameters, Mapping):
-                raise WorkflowValidationError(f"parameters for {node_id!r} must be an object")
-            _reject_forbidden(parameters)
-            _bounded_json(parameters, budget.max_input_bytes)
-            seen.add(node_id)
-            nodes.append(WorkflowNode(node_id, adapter, tuple(deps), copy.deepcopy(dict(parameters))))
-        unknown = {dep for node in nodes for dep in node.depends_on} - seen
-        if unknown:
-            raise WorkflowValidationError(f"unknown dependencies: {sorted(unknown)}")
-        _assert_acyclic(nodes)
+        budget = _parse_workflow_budget(document.get("budget", {}))
+        nodes = _parse_workflow_nodes(document.get("nodes"), budget)
         return cls(workflow_id, tuple(nodes), budget)
 
     def to_mapping(self) -> dict[str, Any]:
         return {"schema_version": self.schema_version, "workflow_id": self.workflow_id, "budget": vars(self.budget), "nodes": [{"id": n.node_id, "adapter": n.adapter, "depends_on": list(n.depends_on), "parameters": copy.deepcopy(dict(n.parameters))} for n in self.nodes]}
+
+
+
+def _parse_workflow_budget(data: Any) -> WorkflowBudget:
+    if not isinstance(data, Mapping):
+        raise WorkflowValidationError("budget must be an object")
+    values = {
+        key: data[key]
+        for key in ("max_steps", "max_input_bytes", "max_output_bytes")
+        if key in data
+    }
+    return WorkflowBudget(**values)
+
+
+def _parse_workflow_node(
+    raw: Any, seen: set[str], max_input_bytes: int
+) -> WorkflowNode:
+    if not isinstance(raw, Mapping):
+        raise WorkflowValidationError("each node must be an object")
+    _reject_forbidden(raw)
+    node_id, adapter = raw.get("id"), raw.get("adapter")
+    deps = raw.get("depends_on", [])
+    parameters = raw.get("parameters", {})
+    if not isinstance(node_id, str) or not node_id or len(node_id) > 128 or node_id in seen:
+        raise WorkflowValidationError("node ids must be unique non-empty strings")
+    if not isinstance(adapter, str) or not adapter or len(adapter) > 128:
+        raise WorkflowValidationError(f"invalid adapter for node {node_id!r}")
+    if not isinstance(deps, list) or any(not isinstance(dep, str) for dep in deps):
+        raise WorkflowValidationError(f"depends_on for {node_id!r} must be a list of strings")
+    if not isinstance(parameters, Mapping):
+        raise WorkflowValidationError(f"parameters for {node_id!r} must be an object")
+    _reject_forbidden(parameters)
+    _bounded_json(parameters, max_input_bytes)
+    seen.add(node_id)
+    return WorkflowNode(node_id, adapter, tuple(deps), copy.deepcopy(dict(parameters)))
+
+
+def _parse_workflow_nodes(raw_nodes: Any, budget: WorkflowBudget) -> list[WorkflowNode]:
+    if not isinstance(raw_nodes, list) or not raw_nodes or len(raw_nodes) > MAX_NODES:
+        raise WorkflowValidationError(f"nodes must contain 1..{MAX_NODES} items")
+    seen: set[str] = set()
+    nodes = [
+        _parse_workflow_node(raw, seen, budget.max_input_bytes)
+        for raw in raw_nodes
+    ]
+    unknown = {dep for node in nodes for dep in node.depends_on} - seen
+    if unknown:
+        raise WorkflowValidationError(f"unknown dependencies: {sorted(unknown)}")
+    _assert_acyclic(nodes)
+    return nodes
 
 
 @dataclass

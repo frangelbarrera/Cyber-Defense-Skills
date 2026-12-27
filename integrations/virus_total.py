@@ -12,6 +12,7 @@ import re
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -20,6 +21,7 @@ from typing import Any, Callable, Mapping, Protocol
 _HASH_RE = re.compile(r"^(?:[0-9a-fA-F]{32}|[0-9a-fA-F]{40}|[0-9a-fA-F]{64})$")
 _DEFAULT_ENDPOINT = "https://www.virustotal.com/api/v3/files"
 _DEFAULT_API_KEY_ENV = "VIRUSTOTAL_API_KEY"
+_MAX_RESPONSE_BYTES = 128 * 1024
 
 
 class VirusTotalTransport(Protocol):
@@ -68,12 +70,21 @@ class _CacheEntry:
     result: VirusTotalResult
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Reject redirects so the API key can never cross an origin boundary."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 class _UrllibTransport:
     """Small default GET transport; no upload-capable method is exposed."""
 
     def get(self, url: str, *, headers: Mapping[str, str], timeout: float) -> Any:
         request = urllib.request.Request(url, headers=dict(headers), method="GET")
-        return urllib.request.urlopen(request, timeout=timeout)  # noqa: S310 - fixed HTTPS endpoint
+        opener = urllib.request.build_opener(_NoRedirectHandler())
+        # The caller validates a fixed HTTPS VirusTotal origin and redirects are disabled.
+        return opener.open(request, timeout=timeout)  # noqa: S310 - fixed HTTPS origin; redirects rejected
 
 
 class VirusTotalHashConnector:
@@ -91,10 +102,11 @@ class VirusTotalHashConnector:
         clock: Callable[[], float] = time.monotonic,
         now: Callable[[], datetime] | None = None,
     ) -> None:
-        if not endpoint.startswith("https://"):
-            raise ValueError("VirusTotal endpoint must use HTTPS")
+        self._validate_endpoint(endpoint)
         if timeout_seconds <= 0 or min_request_interval_seconds < 0 or cache_ttl_seconds < 0:
             raise ValueError("timeout, rate interval, and TTL must be non-negative (timeout positive)")
+        if not isinstance(api_key_env, str) or not api_key_env.strip():
+            raise ValueError("api_key_env must be non-empty text")
         self._api_key_env = api_key_env
         self._endpoint = endpoint.rstrip("/")
         self._transport = transport or _UrllibTransport()
@@ -107,12 +119,50 @@ class VirusTotalHashConnector:
         self._cache: dict[str, _CacheEntry] = {}
         self._lock = threading.Lock()
 
+    @staticmethod
+    def _validate_endpoint(endpoint: str) -> None:
+        if not isinstance(endpoint, str):
+            raise ValueError("VirusTotal endpoint must be the official HTTPS API URL")
+        try:
+            parsed = urllib.parse.urlsplit(endpoint)
+            port = parsed.port
+        except ValueError:
+            raise ValueError("VirusTotal endpoint is invalid") from None
+        if (
+            parsed.scheme != "https"
+            or parsed.hostname != "www.virustotal.com"
+            or port not in (None, 443)
+            or parsed.username
+            or parsed.password
+            or parsed.path.rstrip("/") != "/api/v3/files"
+            or parsed.query
+            or parsed.fragment
+        ):
+            raise ValueError("VirusTotal endpoint must use the official HTTPS API origin and path")
+
     def lookup_hash(self, file_hash: str) -> VirusTotalResult:
         """Look up one MD5, SHA-1, or SHA-256; inputs are never uploaded."""
         normalized = _normalize_hash(file_hash)
         if normalized is None:
             return _error_result(str(file_hash), "invalid_hash")
         algorithm = {32: "md5", 40: "sha1", 64: "sha256"}[len(normalized)]
+        api_key = os.environ.get(self._api_key_env, "").strip()
+        if not api_key:
+            return _error_result(normalized, "credential_required", algorithm=algorithm)
+
+        cached_or_limited = self._cached_result_or_reserve(normalized, algorithm)
+        if cached_or_limited is not None:
+            return cached_or_limited
+
+        result = self._fetch_report(normalized, algorithm, api_key)
+        if result.error is None and self._ttl > 0:
+            with self._lock:
+                self._cache[normalized] = _CacheEntry(self._clock() + self._ttl, result)
+        return result
+
+    def _cached_result_or_reserve(
+        self, normalized: str, algorithm: str
+    ) -> VirusTotalResult | None:
         now_mono = self._clock()
         with self._lock:
             cached = self._cache.get(normalized)
@@ -121,33 +171,37 @@ class VirusTotalHashConnector:
             if cached is not None:
                 del self._cache[normalized]
             if self._last_request is not None:
-                wait = self._interval - (now_mono - self._last_request)
-                if wait > 0:
+                if self._interval - (now_mono - self._last_request) > 0:
                     return _error_result(normalized, "local_rate_limited", algorithm=algorithm)
             self._last_request = now_mono
+        return None
 
-        api_key = os.environ.get(self._api_key_env, "").strip()
-        if not api_key:
-            return _error_result(normalized, "credential_required", algorithm=algorithm)
-        url = f"{self._endpoint}/{normalized}"
+    def _fetch_report(self, digest: str, algorithm: str, api_key: str) -> VirusTotalResult:
+        url = f"{self._endpoint}/{digest}"
         try:
             response = self._transport.get(
-                url, headers={"x-apikey": api_key, "accept": "application/json"},
-                timeout=self._timeout)
+                url,
+                headers={"x-apikey": api_key, "accept": "application/json"},
+                timeout=self._timeout,
+            )
+            try:
+                body = response.read(_MAX_RESPONSE_BYTES + 1)
+            finally:
+                close = getattr(response, "close", None)
+                if callable(close):
+                    close()
+            if len(body) > _MAX_RESPONSE_BYTES:
+                return _error_result(digest, "response_too_large", algorithm=algorithm)
             status_code = int(getattr(response, "status", 200))
-            body = response.read()
             if status_code == 404:
-                result = _error_result(normalized, "not_found", algorithm=algorithm)
-            elif status_code < 200 or status_code >= 300:
-                result = _error_result(normalized, "provider_http_error", algorithm=algorithm)
-            else:
-                result = self._parse(normalized, algorithm, body, url)
-        except (TimeoutError, urllib.error.URLError, OSError, ValueError, TypeError, json.JSONDecodeError):
-            result = _error_result(normalized, "provider_unavailable", algorithm=algorithm)
-        if result.error is None and self._ttl > 0:
-            with self._lock:
-                self._cache[normalized] = _CacheEntry(self._clock() + self._ttl, result)
-        return result
+                return _error_result(digest, "not_found", algorithm=algorithm)
+            if status_code < 200 or status_code >= 300:
+                return _error_result(digest, _http_error_name(status_code), algorithm=algorithm)
+            return self._parse(digest, algorithm, body, url)
+        except urllib.error.HTTPError as exc:
+            return _error_result(digest, _http_error_name(exc.code), algorithm=algorithm)
+        except (TimeoutError, urllib.error.URLError, OSError, ValueError, TypeError):
+            return _error_result(digest, "provider_unavailable", algorithm=algorithm)
 
     def _parse(self, digest: str, algorithm: str, body: bytes, url: str) -> VirusTotalResult:
         try:
@@ -157,8 +211,8 @@ class VirusTotalHashConnector:
             stats_raw = attrs["last_analysis_stats"]
             if str(data["id"]).lower() != digest or not isinstance(stats_raw, dict):
                 raise ValueError("incoherent response")
-            stats = {str(k): int(v) for k, v in stats_raw.items()}
-            if any(v < 0 for v in stats.values()):
+            stats = {str(key): int(value) for key, value in stats_raw.items()}
+            if any(value < 0 for value in stats.values()):
                 raise ValueError("negative analysis count")
         except (KeyError, TypeError, ValueError, json.JSONDecodeError):
             return _error_result(digest, "malformed_response", algorithm=algorithm)
@@ -173,9 +227,24 @@ class VirusTotalHashConnector:
             status = "unknown"
         retrieved = self._now().astimezone(timezone.utc).isoformat()
         return VirusTotalResult(
-            status=status, hash=digest, hash_algorithm=algorithm, source="VirusTotal",
-            retrieved_at=retrieved, stats=stats,
-            provenance={"url": url, "operation": "hash_lookup", "read_only": "true"})
+            status=status,
+            hash=digest,
+            hash_algorithm=algorithm,
+            source="VirusTotal",
+            retrieved_at=retrieved,
+            stats=stats,
+            provenance={"url": url, "operation": "hash_lookup", "read_only": "true"},
+        )
+
+
+def _http_error_name(status_code: int) -> str:
+    if status_code == 404:
+        return "not_found"
+    if status_code in (401, 403):
+        return "provider_auth_failed"
+    if status_code == 429:
+        return "provider_rate_limited"
+    return "provider_http_error"
 
 
 def lookup_virus_total_hash(file_hash: str, **kwargs: Any) -> dict[str, Any]:
@@ -193,12 +262,24 @@ def _normalize_hash(value: str) -> str | None:
 def _error_result(value: str, error: str, *, algorithm: str = "unknown") -> VirusTotalResult:
     normalized = value.strip().lower() if error != "invalid_hash" and isinstance(value, str) else ""
     return VirusTotalResult(
-        status="unknown", hash=normalized, hash_algorithm=algorithm, source="VirusTotal",
-        retrieved_at=datetime.now(timezone.utc).isoformat(), error=error)
+        status="unknown",
+        hash=normalized,
+        hash_algorithm=algorithm,
+        source="VirusTotal",
+        retrieved_at=datetime.now(timezone.utc).isoformat(),
+        error=error,
+    )
 
 
 def _copy_result(result: VirusTotalResult, *, cached: bool) -> VirusTotalResult:
     return VirusTotalResult(
-        status=result.status, hash=result.hash, hash_algorithm=result.hash_algorithm,
-        source=result.source, retrieved_at=result.retrieved_at, cached=cached,
-        error=result.error, stats=result.stats, provenance=result.provenance)
+        status=result.status,
+        hash=result.hash,
+        hash_algorithm=result.hash_algorithm,
+        source=result.source,
+        retrieved_at=result.retrieved_at,
+        cached=cached,
+        error=result.error,
+        stats=result.stats,
+        provenance=result.provenance,
+    )

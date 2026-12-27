@@ -13,7 +13,7 @@ import json
 import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from enum import StrEnum
+from enum import Enum
 from typing import Any, Mapping
 
 CONTRACT_VERSION = "cds.remediation-proposal/1"
@@ -35,7 +35,7 @@ class ProposalStateError(ProposalError):
     """The requested transition is invalid or has already been consumed."""
 
 
-class ProposalState(StrEnum):
+class ProposalState(str, Enum):
     PROPOSED = "proposed"
     REVIEWED = "reviewed"
     CONFIRMATION_1_PENDING = "confirmation_1_pending"

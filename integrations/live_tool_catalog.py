@@ -77,10 +77,10 @@ _TOOLS: tuple[LiveTool, ...] = (
     ),
     LiveTool(
         "virustotal-hash", "VirusTotal Hash Lookup", "malware-triage",
-        "Look up an existing hash through an operator-approved external source.",
-        "browser-or-api", "planned-adapter", (), False, True, False, False,
+        "Read one existing file hash from the official VirusTotal v3 API after operator approval.",
+        "https-api", "scope-and-authorization", (), True, True, False, False,
         ("sha256", "md5", "sha1"),
-        ("Requires a configured browser/API connector and exact hash approval; no file upload.",),
+        ("Requires HTTPS connectivity and a runtime API key; exact signed approval is required; no file upload.",),
     ),
     LiveTool(
         "nmap-safe-profile", "Nmap Safe Discovery Profile", "network-exposure",

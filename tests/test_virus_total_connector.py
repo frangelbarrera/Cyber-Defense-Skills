@@ -1,8 +1,16 @@
 from __future__ import annotations
 
+import io
 import json
+import urllib.error
+import urllib.request
 
-from integrations.virus_total import VirusTotalHashConnector, lookup_virus_total_hash
+from integrations.live_tool_catalog import plan_live_operation
+from integrations.virus_total import (
+    VirusTotalHashConnector,
+    _NoRedirectHandler,
+    lookup_virus_total_hash,
+)
 
 
 class FakeResponse:
@@ -10,8 +18,8 @@ class FakeResponse:
         self.status = status
         self._body = json.dumps(payload).encode()
 
-    def read(self) -> bytes:
-        return self._body
+    def read(self, size: int = -1) -> bytes:
+        return self._body if size < 0 else self._body[:size]
 
 
 class FakeTransport:
@@ -56,7 +64,7 @@ def test_invalid_hash_never_calls_transport(monkeypatch) -> None:
     transport = FakeTransport(FakeResponse(200, payload("a" * 64)))
     monkeypatch.setenv("VT_TEST_KEY", "secret")
     connector = VirusTotalHashConnector(api_key_env="VT_TEST_KEY", transport=transport)
-    result = connector.lookup_hash("/tmp/sample.exe")
+    result = connector.lookup_hash("not-a-hash")
     assert result.status == "unknown"
     assert result.error == "invalid_hash"
     assert result.hash == ""
@@ -102,3 +110,69 @@ def test_public_function_returns_json_safe_envelope(monkeypatch) -> None:
     result = lookup_virus_total_hash("e" * 64, min_request_interval_seconds=0)
     assert result["status"] == "unknown"
     assert result["error"] == "credential_required"
+
+
+
+def test_redirects_are_rejected_before_credentials_can_cross_origins() -> None:
+    handler = _NoRedirectHandler()
+    request = urllib.request.Request("https://www.virustotal.com/api/v3/files/" + "a" * 64)
+    assert handler.redirect_request(
+        request, None, 302, "Found", {}, "https://attacker.example/collect"
+    ) is None
+
+
+def test_non_official_endpoint_is_rejected() -> None:
+    import pytest
+
+    with pytest.raises(ValueError, match="official HTTPS API"):
+        VirusTotalHashConnector(endpoint="https://attacker.example/api/v3/files")
+
+
+def test_http_errors_are_classified_without_losing_provider_status(monkeypatch) -> None:
+    class ErrorTransport:
+        def __init__(self, status_code: int) -> None:
+            self.status_code = status_code
+
+        def get(self, url: str, *, headers: dict[str, str], timeout: float):
+            raise urllib.error.HTTPError(
+                url, self.status_code, "provider error", {}, io.BytesIO(b"ignored")
+            )
+
+    monkeypatch.setenv("VIRUSTOTAL_API_KEY", "secret")
+    cases = {
+        404: "not_found",
+        401: "provider_auth_failed",
+        429: "provider_rate_limited",
+        503: "provider_http_error",
+    }
+    for status_code, expected_error in cases.items():
+        connector = VirusTotalHashConnector(
+            transport=ErrorTransport(status_code),
+            min_request_interval_seconds=0,
+        )
+        result = connector.lookup_hash("f" * 64)
+        assert result.status == "unknown"
+        assert result.error == expected_error
+
+
+def test_oversized_provider_response_is_rejected(monkeypatch) -> None:
+    monkeypatch.setenv("VIRUSTOTAL_API_KEY", "secret")
+    connector = VirusTotalHashConnector(
+        transport=FakeTransport(FakeResponse(200, {"extra": "x" * (129 * 1024)})),
+        min_request_interval_seconds=0,
+    )
+    result = connector.lookup_hash("1" * 64)
+    assert result.status == "unknown"
+    assert result.error == "response_too_large"
+
+
+def test_virustotal_is_plannable_as_an_implemented_hash_only_connector() -> None:
+    plan = plan_live_operation(
+        "virustotal-hash",
+        scope={"scope_id": "lab-read-only"},
+        target={"hash": "a" * 64},
+    )
+    assert plan["status"] == "approval_required"
+    assert plan["uploads_data"] is False
+    assert plan["mutates_target"] is False
+    assert plan["authorization_payload"]["adapter"] == "virustotal-hash"

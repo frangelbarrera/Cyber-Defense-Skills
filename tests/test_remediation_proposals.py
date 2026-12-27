@@ -1,6 +1,6 @@
-from datetime import datetime, timedelta, timezone
-
 import pytest
+
+from datetime import datetime, timedelta, timezone
 
 from engine.remediation_proposals import (
     CONTRACT_VERSION,
