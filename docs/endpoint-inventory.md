@@ -6,8 +6,10 @@ El objeto `provenance` conserva el tipo y etiqueta de la fuente, el colector, la
 
 Las claves están cerradas. Los registros solo permiten identidad y estado (`endpoint_id`, `hostname`, `platform`, versión, direcciones, estado y referencias textuales). Campos como `command`, `exec`, `shell`, `ssh`, credenciales, secretos, payloads y escrituras no son aceptados; cualquier clave no declarada se rechaza antes de normalizar. No se conserva un `metadata` arbitrario que pudiera esconder instrucciones peligrosas.
 
-## Integración posterior con MCP
+## Integración MCP
 
-Una futura integración puede registrar una herramienta de lectura que reciba una ruta relativa ya confinada al workspace, llame exclusivamente a `load_endpoint_inventory_file`, y devuelva el documento normalizado más su digest. Debe reutilizar el control de auditoría del workspace, mapear `EndpointInventoryError` a un resultado `INCOMPLETE`/error estructurado y conservar el `provenance` en la respuesta. No debe conectarse a los endpoints, ejecutar sus campos, convertir direcciones en destinos de red ni modificar `integrations/mcp_server.py` para hacer disponible este contrato por defecto sin una revisión separada.
+El servidor expone `validate_endpoint_inventory` y `load_endpoint_inventory` como herramientas offline. Sus respuestas usan el envelope `cds.endpoint-inventory-result/1`: el documento normalizado completo vive en `inventory`, mientras que la ruta relativa y el estado de ejecución viven fuera del documento en `source`, `execution` y `network_access`. Esta separación preserva exactamente el digest canónico; el código de transporte no muta `provenance` ni añade campos a la raíz del contrato. Las llamadas quedan registradas mediante la auditoría del workspace.
+
+Las herramientas no conectan a los endpoints, no ejecutan sus campos, no convierten direcciones en destinos de red y no confieren autorización para recopilar datos.
 
 Fixture offline: `tests/fixtures/endpoint_inventory_read_only.json`. La cobertura está en `tests/test_endpoint_inventory.py`.

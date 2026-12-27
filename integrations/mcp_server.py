@@ -84,24 +84,18 @@ from integrations.endpoint_adapter import collect_local_endpoint_facts as _colle
 from integrations.file_inspect import inspect_file as _inspect_file_payload
 from integrations.live_read import (
     LiveReadError,
-)
-from integrations.live_read import _dsn_endpoint as _live_dsn_endpoint
-from integrations.live_read import _sql_guard as _live_sql_guard
-from integrations.live_read import (
+    _dsn_endpoint as _live_dsn_endpoint,
+    _sql_guard as _live_sql_guard,
     http_get as _live_http_get,
-)
-from integrations.live_read import http_head as _live_http_head
-from integrations.live_read import (
+    http_head as _live_http_head,
     read_path as _live_read_path,
+    sql_read as _live_sql_read,
 )
 from integrations.live_tool_catalog import (
     list_live_tool_catalog as _list_live_tool_catalog,
     plan_live_operation as _plan_live_operation,
 )
-from integrations.virus_total import VirusTotalHashConnector
-from integrations.live_read import (
-    sql_read as _live_sql_read,
-)
+
 from integrations.operator_audit import OperatorAuditLog
 from integrations.operator_authorization import (
     AuthorizationError,
@@ -126,6 +120,7 @@ from integrations.operator_scope import (
 from integrations.operator_secrets import SecretStore, SecretStoreError
 from integrations.operator_workflow import OperatorWorkflow, WorkflowError
 from integrations.skill_catalog import load_skill_catalog
+from integrations.virus_total import VirusTotalHashConnector
 from twin.adapters.yaml_loader import load_twin
 
 _MAX_OUTPUT_BYTES = 128 * 1024
@@ -2021,6 +2016,39 @@ def _build_evidence_assessment_claim_report(
         "claims": claims,
     }
 
+
+def _apply_mcp_proposal_transition(
+    machine: ProposalMachine, action: str, details: dict[str, Any]
+) -> None:
+    """Apply only non-authoritative proposal bookkeeping exposed by MCP."""
+    transitions = {
+        "review": lambda: machine.review(details.get("reviewer_ref", "")),
+        "request_confirmation_1": machine.request_confirmation_1,
+        "request_confirmation_2": machine.request_confirmation_2,
+        "cancel": lambda: machine.cancel(details.get("reason", "cancelled by operator")),
+        "expire": machine.expire,
+    }
+    transition = transitions.get(action)
+    if transition is None:
+        raise ProposalError("unsupported MCP proposal transition; attestations are external")
+    transition()
+
+
+def _control_defensive_workflow(
+    engine: WorkflowEngine, workflow_id: str, action: str
+) -> dict[str, Any]:
+    if action == "pause":
+        engine.pause(workflow_id)
+        return {"workflow_id": workflow_id, "status": "pause_requested"}
+    if action == "cancel":
+        engine.cancel(workflow_id)
+        return {"workflow_id": workflow_id, "status": "cancel_requested"}
+    if action == "checkpoint":
+        record = engine.checkpoint(workflow_id)
+        return record.snapshot() if record else {"workflow_id": workflow_id, "status": "not_found"}
+    raise ValueError("action must be pause, cancel, or checkpoint")
+
+
 class Workspace:
     """Resolve all user-supplied files beneath one explicit workspace root."""
 
@@ -2029,6 +2057,7 @@ class Workspace:
         self._tool_audit_log: OperatorAuditLog | None = None
         self._operator_secret_store: SecretStore | None = None
         self._operator_workflow = OperatorWorkflow(self.root)
+        self._virustotal_connector = VirusTotalHashConnector()
         # Only pure local adapters are exposed to declarative workflows.
         self._defensive_workflow = WorkflowEngine({
             "endpoint-inventory.validate": lambda _ctx, parameters: normalize_endpoint_inventory(
@@ -3235,7 +3264,7 @@ class Workspace:
                 "target": normalized_target,
             }
             _verify_and_consume_authorization(self.root, approval_id, expected)
-            result = VirusTotalHashConnector().lookup_hash(normalized_target["hash"]).as_dict()
+            result = self._virustotal_connector.lookup_hash(normalized_target["hash"]).as_dict()
             result["execution"] = "performed_read_only"
             self.record_tool_audit(tool, scope=parsed_scope, counters={"uploads": 0, "read_only": True})
             return self._bounded(result)
@@ -3245,62 +3274,117 @@ class Workspace:
             return _operator_error_envelope(code, str(exc), getattr(exc, "details", {}))
 
     def validate_endpoint_inventory(self, inventory: Any) -> dict[str, Any]:
-        """Validate inline inventory data without network or execution."""
+        """Validate inline inventory data and preserve its canonical digest."""
         try:
-            result = normalize_endpoint_inventory(inventory)
-            result.update({"execution": "not_performed", "network_access": False})
+            normalized = normalize_endpoint_inventory(inventory)
+            result = {
+                "schema": "cds.endpoint-inventory-result/1",
+                "inventory": normalized,
+                "source": {"kind": "inline"},
+                "execution": "not_performed",
+                "network_access": False,
+            }
+            self.record_tool_audit(
+                "validate_endpoint_inventory",
+                counters={"endpoint_count": len(normalized["endpoints"]), "network_access": False},
+            )
             return self._bounded(result)
         except EndpointInventoryError as exc:
+            self.record_tool_audit(
+                "validate_endpoint_inventory", outcome="error", error_code="ENDPOINT_INVENTORY_INVALID",
+            )
             return _operator_error_envelope("ENDPOINT_INVENTORY_INVALID", str(exc))
 
     def load_endpoint_inventory(self, inventory_path: str) -> dict[str, Any]:
-        """Load one workspace-confined endpoint inventory file read-only."""
+        """Load a workspace-confined inventory without mutating its signed digest."""
         try:
             path = self.resolve_file(inventory_path, label="inventory_path")
-            result = load_endpoint_inventory_file(path)
-            result["provenance"] = {
-                **result["provenance"],
-                "workspace_relative_path": path.relative_to(self.root).as_posix(),
+            normalized = load_endpoint_inventory_file(path)
+            result = {
+                "schema": "cds.endpoint-inventory-result/1",
+                "inventory": normalized,
+                "source": {
+                    "kind": "workspace_file",
+                    "workspace_relative_path": path.relative_to(self.root).as_posix(),
+                },
+                "execution": "not_performed",
+                "network_access": False,
             }
-            result.update({"execution": "not_performed", "network_access": False})
+            self.record_tool_audit(
+                "load_endpoint_inventory",
+                counters={
+                    "endpoint_count": len(normalized["endpoints"]),
+                    "network_access": False,
+                    "source_kind": "workspace_file",
+                },
+            )
             return self._bounded(result)
         except (EndpointInventoryError, ValueError) as exc:
+            self.record_tool_audit(
+                "load_endpoint_inventory", outcome="error", error_code="ENDPOINT_INVENTORY_INVALID",
+            )
             return _operator_error_envelope("ENDPOINT_INVENTORY_INVALID", str(exc)[:300])
 
     def plan_defensive_workflow(self, workflow: dict[str, Any]) -> dict[str, Any]:
         """Validate a bounded DAG and return its canonical plan only."""
         try:
             definition = self._defensive_workflow.plan(workflow)
-            return self._bounded({
+            result = {
                 "schema": "cds.defensive-workflow-plan/1",
-                "status": "planned", "workflow": definition.to_mapping(),
-                "execution": "not_performed", "network_access": False,
-            })
+                "status": "planned",
+                "workflow": definition.to_mapping(),
+                "execution": "not_performed",
+                "network_access": False,
+            }
+            self.record_tool_audit(
+                "plan_defensive_workflow", counters={"node_count": len(definition.nodes)},
+            )
+            return self._bounded(result)
         except WorkflowValidationError as exc:
+            self.record_tool_audit(
+                "plan_defensive_workflow", outcome="error", error_code="DEFENSIVE_WORKFLOW_INVALID",
+            )
             return _operator_error_envelope("DEFENSIVE_WORKFLOW_INVALID", str(exc))
 
     def run_defensive_workflow(self, workflow: dict[str, Any], resume: bool = True) -> dict[str, Any]:
         try:
             record = self._defensive_workflow.run(workflow, resume=resume)
-            return self._bounded({"schema": "cds.defensive-workflow-result/1", **record.snapshot(), "network_access": False})
+            failed = record.status.value == "failed"
+            self.record_tool_audit(
+                "run_defensive_workflow",
+                outcome="error" if failed else "ok",
+                error_code="DEFENSIVE_WORKFLOW_FAILED" if failed else None,
+                counters={"workflow_id": record.workflow_id[:128], "status": record.status.value},
+            )
+            return self._bounded({
+                "schema": "cds.defensive-workflow-result/1",
+                **record.snapshot(),
+                "network_access": False,
+            })
         except Exception as exc:
+            self.record_tool_audit(
+                "run_defensive_workflow", outcome="error", error_code="DEFENSIVE_WORKFLOW_FAILED",
+            )
             return _operator_error_envelope("DEFENSIVE_WORKFLOW_FAILED", str(exc)[:300])
 
-    def control_defensive_workflow(self, workflow_id: str, action: Literal["pause", "cancel", "checkpoint"]) -> dict[str, Any]:
+    def control_defensive_workflow(
+        self, workflow_id: str, action: Literal["pause", "cancel", "checkpoint"]
+    ) -> dict[str, Any]:
         try:
             if not isinstance(workflow_id, str) or not workflow_id.strip():
                 raise ValueError("workflow_id must be non-empty text")
-            if action == "pause":
-                self._defensive_workflow.pause(workflow_id)
-                result = {"workflow_id": workflow_id, "status": "pause_requested"}
-            elif action == "cancel":
-                self._defensive_workflow.cancel(workflow_id)
-                result = {"workflow_id": workflow_id, "status": "cancel_requested"}
-            else:
-                record = self._defensive_workflow.checkpoint(workflow_id)
-                result = record.snapshot() if record else {"workflow_id": workflow_id, "status": "not_found"}
+            result = _control_defensive_workflow(self._defensive_workflow, workflow_id, action)
+            self.record_tool_audit(
+                "control_defensive_workflow",
+                counters={"workflow_id": workflow_id[:128], "action": action},
+            )
             return self._bounded({"schema": "cds.defensive-workflow-control/1", **result})
-        except Exception as exc:
+        except (ValueError, WorkflowValidationError) as exc:
+            self.record_tool_audit(
+                "control_defensive_workflow",
+                outcome="error",
+                error_code="DEFENSIVE_WORKFLOW_CONTROL_FAILED",
+            )
             return _operator_error_envelope("DEFENSIVE_WORKFLOW_CONTROL_FAILED", str(exc)[:300])
 
     def create_remediation_proposal(self, proposal: dict[str, Any]) -> dict[str, Any]:
@@ -3310,42 +3394,54 @@ class Workspace:
                 raise ProposalError("proposal_id already exists")
             machine = ProposalMachine(parsed)
             self._remediation_proposals[parsed.proposal_id] = machine
-            return self._bounded({"schema": "cds.remediation-proposal-result/1", **machine.record.snapshot(), "execution": "not_performed"})
+            self.record_tool_audit(
+                "create_remediation_proposal",
+                counters={"proposal_id": parsed.proposal_id, "proposal_hash": parsed.proposal_hash},
+            )
+            return self._bounded({
+                "schema": "cds.remediation-proposal-result/1",
+                **machine.record.snapshot(),
+                "execution": "not_performed",
+            })
         except ProposalError as exc:
+            self.record_tool_audit(
+                "create_remediation_proposal", outcome="error", error_code="REMEDIATION_PROPOSAL_INVALID",
+            )
             return _operator_error_envelope("REMEDIATION_PROPOSAL_INVALID", str(exc))
 
-    def transition_remediation_proposal(self, proposal_id: str, action: str, details: dict[str, Any] | None = None) -> dict[str, Any]:
+    def transition_remediation_proposal(
+        self,
+        proposal_id: str,
+        action: Literal[
+            "review", "request_confirmation_1", "request_confirmation_2", "cancel", "expire"
+        ],
+        details: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
         try:
             machine = self._remediation_proposals.get(proposal_id)
             if machine is None:
                 raise ProposalError("proposal_id not found")
-            details = details or {}
-            if action == "review":
-                machine.review(details.get("reviewer_ref", ""))
-            elif action == "request_confirmation_1":
-                machine.request_confirmation_1()
-            elif action == "record_confirmation_1":
-                machine.record_confirmation_1(details.get("confirmation_id", ""), details.get("actor_ref", ""))
-            elif action == "request_confirmation_2":
-                machine.request_confirmation_2()
-            elif action == "record_confirmation_2":
-                machine.record_confirmation_2(details.get("confirmation_id", ""), details.get("actor_ref", ""))
-            elif action == "begin_execution":
-                machine.begin_execution()
-            elif action == "verify":
-                machine.verify()
-            elif action == "fail":
-                machine.fail(details.get("reason", ""))
-            elif action == "rollback":
-                machine.rollback(details.get("reason", ""))
-            elif action == "cancel":
-                machine.cancel(details.get("reason", "cancelled by operator"))
-            elif action == "expire":
-                machine.expire()
-            else:
-                raise ProposalError("unsupported proposal transition")
-            return self._bounded({"schema": "cds.remediation-proposal-result/1", **machine.record.snapshot(), "execution": "not_performed"})
+            _apply_mcp_proposal_transition(machine, action, details or {})
+            self.record_tool_audit(
+                "transition_remediation_proposal",
+                counters={
+                    "proposal_id": proposal_id[:128],
+                    "action": action,
+                    "state": machine.state.value,
+                    "execution": "not_performed",
+                },
+            )
+            return self._bounded({
+                "schema": "cds.remediation-proposal-result/1",
+                **machine.record.snapshot(),
+                "execution": "not_performed",
+            })
         except ProposalError as exc:
+            self.record_tool_audit(
+                "transition_remediation_proposal",
+                outcome="error",
+                error_code="REMEDIATION_PROPOSAL_TRANSITION_FAILED",
+            )
             return _operator_error_envelope("REMEDIATION_PROPOSAL_TRANSITION_FAILED", str(exc))
 
     def analyze_hash_indicator(
@@ -4273,9 +4369,13 @@ def create_server(workspace: Workspace):
 
     @server.tool()
     def transition_remediation_proposal(
-        proposal_id: str, action: str, details: dict[str, Any] | None = None
+        proposal_id: str,
+        action: Literal[
+            "review", "request_confirmation_1", "request_confirmation_2", "cancel", "expire"
+        ],
+        details: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Advance a proposal-only state machine with redacted audit evidence."""
+        """Record proposal metadata; no MCP action attests or executes approval."""
         return workspace.transition_remediation_proposal(proposal_id, action, details)
 
     @server.tool()

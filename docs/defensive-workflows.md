@@ -12,7 +12,7 @@ Los adapters reciben únicamente `AdapterContext` y un mapping de parámetros. P
 
 Las transiciones son `planned -> running -> paused|cancelled|completed|failed`; un workflow pausado puede reanudarse con `run(..., resume=True)`, saltando nodos ya completados. `cancel()` y `pause()` solicitan una transición cooperativa. Después de cada nodo, el motor guarda un checkpoint con nodos completados, resultados acotados, pasos, error y un máximo de 512 eventos de auditoría. No se persisten adapters, parámetros secretos ni objetos Python.
 
-`MemoryStateStore` es el default para integración embebida y tests. `JsonStateStore(path)` persiste solo esos snapshots acotados en JSON; la aplicación integradora debe proteger el archivo y definir su retención.
+`MemoryStateStore` es el default para integración embebida y tests. `JsonStateStore(path)` persiste solo esos snapshots acotados en JSON; la aplicación integradora debe proteger el archivo y definir su retención. La instancia MCP incluida en este PR usa el almacén en memoria: reiniciar el proceso descarta checkpoints y resultados. No debe interpretarse como persistencia durable ni utilizarse como registro de auditoría de larga duración.
 
 ## API mínima
 

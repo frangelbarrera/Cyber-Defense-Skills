@@ -7,7 +7,9 @@
 - La única operación expuesta es `GET /api/v3/files/{hash}`. No existe método de upload y el conector nunca lee ni transmite archivos.
 - La API key se obtiene en cada lookup desde `VIRUSTOTAL_API_KEY` (o el nombre configurable `api_key_env`). No se incluye en resultados, caché, provenance ni mensajes de error. No se asume que la credencial esté disponible.
 - El timeout y el intervalo mínimo de solicitudes son locales y configurables. El rate limiter falla cerrado con `local_rate_limited`; no duerme ni genera una ráfaga fuera del límite.
-- La caché es exclusivamente en memoria, TTL configurable, indexada por el hash normalizado y sin secretos. Solo cachea respuestas válidas.
+- El transporte solo acepta el origen HTTPS oficial `www.virustotal.com`, rechaza redirecciones y limita el cuerpo de respuesta a 128 KiB. No se reenvía la API key a otros orígenes.
+- Los errores HTTP 401/403, 404 y 429 se distinguen sin devolver cuerpos del proveedor ni detalles sensibles.
+- La caché y el rate limiter son exclusivamente en memoria. La integración MCP conserva una instancia por workspace para que el TTL y el intervalo se apliquen entre llamadas de la misma sesión; se reinician con el proceso.
 - Los fallos de credencial, red, HTTP, formato y rate limit devuelven `status: unknown`. Una combinación contradictoria de contadores `malicious`/`harmless` también es `unknown`; no se infiere limpieza por ausencia de detecciones.
 - Cada respuesta válida incluye `provenance` con URL, operación, timestamp y marca read-only. El hash es un indicador solicitado por el operador, no evidencia de que un archivo local haya sido enviado.
 

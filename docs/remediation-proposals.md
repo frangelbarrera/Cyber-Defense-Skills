@@ -20,13 +20,13 @@ Las salidas controladas son `failed`, `rolled_back`, `expired` y `cancelled`. `a
 
 ## Doble confirmación fuera del modelo
 
-`record_confirmation_1` y `record_confirmation_2` solo registran referencias acotadas (`confirmation_id` y `actor_ref`). La autenticación, autorización, separación de funciones y validación de identidad deben ocurrir en un sistema externo antes de invocar estos métodos. El segundo actor debe ser diferente del primero. Cada `confirmation_id` se consume una sola vez y un replay es rechazado.
+`record_confirmation_1` y `record_confirmation_2` son primitivas internas para integradores que ya hayan validado atestaciones externas. Solo registran referencias (`confirmation_id` y `actor_ref`); no autentican a las personas, no verifican una firma ni convierten esas referencias en autoridad. El segundo actor debe ser distinto y el identificador de confirmación no puede reutilizarse.
 
-El modelo no representa una firma criptográfica ni convierte un `actor_ref` en autoridad. Los registros deben enlazarse con la evidencia externa mediante un identificador no secreto y auditable.
+La superficie MCP de este PR **no expone** las transiciones de registro de confirmación ni `begin_execution`, `verify`, `fail` o `rollback`. Solo permite crear la propuesta, registrar una referencia de revisión, solicitar las fases de confirmación y cancelar/expirar. Por tanto, una llamada MCP no puede fabricar el estado `approved_once` ni declarar que una remediación fue ejecutada. Un integrador externo solo puede usar las primitivas internas después de validar una atestación verificable vinculada al hash de la propuesta, el policy digest, la identidad/rol y la vigencia de la aprobación.
 
 ## Auditoría y redacción
 
-Cada transición conserva `proposal_id`, `proposal_hash`, evento y detalles. Las claves y valores que parezcan contener `password`, `secret`, `token`, `api_key`, `credential` o `private_key` se sustituyen por `[REDACTED]`. No se guardan tokens de aprobación. La auditoría en memoria de este módulo es un registro de estado; un integrador puede persistir el `snapshot()` usando su almacenamiento append-only existente.
+Cada transición conserva `proposal_id`, `proposal_hash`, evento y detalles. Las claves y valores que parezcan contener `password`, `secret`, `token`, `api_key`, `credential` o `private_key` se sustituyen por `[REDACTED]`. No se guardan tokens de aprobación. La auditoría en memoria de este módulo es un registro de estado; un integrador puede persistir el `snapshot()` usando su almacenamiento append-only existente. La implementación MCP mantiene las propuestas únicamente en memoria del proceso: un reinicio descarta el estado. No debe usarse como libro de aprobaciones, evidencia durable ni fuente de verdad para un cambio real.
 
 ## Uso seguro
 

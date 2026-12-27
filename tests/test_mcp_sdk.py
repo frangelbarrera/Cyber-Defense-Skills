@@ -291,6 +291,85 @@ def test_mcp_run_evidence_assessment_tool_schema_is_bounded_and_read_only(tmp_pa
     assert tool.inputSchema.get("required") == ["inventory_path"]
 
 
+def test_endpoint_inventory_mcp_result_preserves_canonical_digest(tmp_path):
+    import json
+
+    from engine.endpoint_inventory import inventory_digest, normalize_endpoint_inventory
+    from integrations.mcp_server import Workspace
+
+    fixture = ROOT / "tests" / "fixtures" / "endpoint_inventory_read_only.json"
+    raw = json.loads(fixture.read_text(encoding="utf-8"))
+    workspace = Workspace(tmp_path)
+    validation = workspace.validate_endpoint_inventory(raw)
+    assert validation["schema"] == "cds.endpoint-inventory-result/1"
+    assert validation["inventory"]["digest"]["sha256"] == inventory_digest(validation["inventory"])
+    assert normalize_endpoint_inventory(validation["inventory"])["digest"] == validation["inventory"]["digest"]
+
+    target = tmp_path / "inventory.json"
+    target.write_text(json.dumps(raw), encoding="utf-8")
+    loaded = workspace.load_endpoint_inventory("inventory.json")
+    assert loaded["source"]["workspace_relative_path"] == "inventory.json"
+    assert loaded["inventory"]["digest"]["sha256"] == inventory_digest(loaded["inventory"])
+    assert "workspace_relative_path" not in loaded["inventory"]["provenance"]
+
+
+def test_new_mcp_read_tools_are_audited(tmp_path, monkeypatch):
+    import json
+
+    from integrations.mcp_server import Workspace
+
+    workspace = Workspace(tmp_path)
+    calls = []
+    monkeypatch.setattr(
+        workspace, "record_tool_audit",
+        lambda tool, **kwargs: calls.append((tool, kwargs)),
+    )
+    fixture = ROOT / "tests" / "fixtures" / "endpoint_inventory_read_only.json"
+    raw = json.loads(fixture.read_text(encoding="utf-8"))
+    workspace.validate_endpoint_inventory(raw)
+    inventory_path = tmp_path / "inventory.json"
+    inventory_path.write_text(json.dumps(raw), encoding="utf-8")
+    workspace.load_endpoint_inventory("inventory.json")
+    assert [entry[0] for entry in calls] == [
+        "validate_endpoint_inventory", "load_endpoint_inventory"
+    ]
+
+
+def test_mcp_remediation_surface_cannot_forge_approvals_or_execution(tmp_path):
+    from datetime import datetime, timedelta, timezone
+
+    from integrations.mcp_server import Workspace
+
+    workspace = Workspace(tmp_path)
+    proposal = {
+        "contract": "cds.remediation-proposal/1",
+        "proposal_id": "mcp-proposal",
+        "action": {"kind": "illustrative"},
+        "preconditions": ["scope was reviewed"],
+        "postconditions": ["operator verifies outcome"],
+        "rollback": {"kind": "manual-review-only"},
+        "expires_at": (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat(),
+    }
+    created = workspace.create_remediation_proposal(proposal)
+    assert created["state"] == "proposed"
+    reviewed = workspace.transition_remediation_proposal(
+        "mcp-proposal", "review", {"reviewer_ref": "review-ref"}
+    )
+    assert reviewed["state"] == "reviewed"
+    pending = workspace.transition_remediation_proposal("mcp-proposal", "request_confirmation_1")
+    assert pending["state"] == "confirmation_1_pending"
+    forged = workspace.transition_remediation_proposal(
+        "mcp-proposal", "record_confirmation_1",
+        {"confirmation_id": "fake", "actor_ref": "operator"},
+    )
+    assert "error" in forged
+    assert forged["error"]["code"] == "REMEDIATION_PROPOSAL_TRANSITION_FAILED"
+    assert workspace.transition_remediation_proposal(
+        "mcp-proposal", "begin_execution"
+    )["error"]["code"] == "REMEDIATION_PROPOSAL_TRANSITION_FAILED"
+
+
+
 def test_new_defensive_tools_have_no_arbitrary_execution_inputs(tmp_path):
     from integrations.mcp_server import Workspace, create_server
 
@@ -308,4 +387,7 @@ def test_new_defensive_tools_have_no_arbitrary_execution_inputs(tmp_path):
     }
     assert tools["control_defensive_workflow"].inputSchema["properties"]["action"]["enum"] == [
         "pause", "cancel", "checkpoint"
+    ]
+    assert tools["transition_remediation_proposal"].inputSchema["properties"]["action"]["enum"] == [
+        "review", "request_confirmation_1", "request_confirmation_2", "cancel", "expire"
     ]
