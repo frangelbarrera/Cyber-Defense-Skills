@@ -30,7 +30,6 @@ from engine.endpoint_inventory import (
     load_endpoint_inventory_file,
     normalize_endpoint_inventory,
 )
-from engine.remediation_proposals import ProposalError, ProposalMachine, RemediationProposal
 from engine.execution.net_guard import network_guard
 from engine.execution.safety import SafetyGate
 from engine.ingest.evidence import (
@@ -41,40 +40,31 @@ from engine.ingest.evidence import (
     list_evidence_capabilities as _list_evidence_capabilities,
 )
 from engine.kb import KnowledgeBase
-from engine.process_behavior import evaluate_process_behavior
 from engine.operations.indicators import analyze_hash as _analyze_hash
 from engine.operations.indicators import analyze_url as _analyze_url
 from engine.operations.runner import OperationError as LiveOperationError
 from engine.operations.runner import run_reviewed_local_operation
+from engine.process_behavior import evaluate_process_behavior
 from engine.redaction import redact_structure
+from engine.remediation_proposals import (
+    ProposalError,
+    ProposalMachine,
+    RemediationProposal,
+)
 from engine.security_assessment import assess_tcp_discovery as _assess_tcp_discovery
 from engine.security_assessment import list_assessment_capabilities as _list_assessment_capabilities
 from engine.strict_yaml import load_yaml_text
 from integrations.android_adapter import (
     AndroidAdapterError,
-)
-from integrations.android_adapter import (
     adb_available as _android_adb_available,
-)
-from integrations.android_adapter import (
     authorization_parameters_digest as _android_parameters_digest,
-)
-from integrations.android_adapter import (
     collect_android_facts as _collect_android_facts,
-)
-from integrations.android_adapter import (
     scope_binding_digest as _android_scope_digest,
-)
-from integrations.android_adapter import (
     validate_android_request as _validate_android_request,
 )
 from integrations.connector_adapters import (
     ConnectorAdapterError,
-)
-from integrations.connector_adapters import (
     connector_contracts as _connector_contracts,
-)
-from integrations.connector_adapters import (
     inspect_connector_export as _inspect_connector_export,
 )
 from integrations.connector_catalog import list_connector_capabilities as _list_connector_capabilities
@@ -95,15 +85,10 @@ from integrations.live_tool_catalog import (
     list_live_tool_catalog as _list_live_tool_catalog,
     plan_live_operation as _plan_live_operation,
 )
-
 from integrations.operator_audit import OperatorAuditLog
 from integrations.operator_authorization import (
     AuthorizationError,
-)
-from integrations.operator_authorization import (
     payload_digest as _authorization_payload_digest,
-)
-from integrations.operator_authorization import (
     verify_and_consume as _verify_and_consume_authorization,
 )
 from integrations.operator_policy import load_policy as _load_operator_policy_document
