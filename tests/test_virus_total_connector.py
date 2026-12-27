@@ -1,14 +1,14 @@
 from __future__ import annotations
 
+import http.client
 import io
 import json
 import urllib.error
-import urllib.request
 
 from integrations.live_tool_catalog import plan_live_operation
 from integrations.virus_total import (
     VirusTotalHashConnector,
-    _NoRedirectHandler,
+    _UrllibTransport,
     lookup_virus_total_hash,
 )
 
@@ -113,12 +113,45 @@ def test_public_function_returns_json_safe_envelope(monkeypatch) -> None:
 
 
 
-def test_redirects_are_rejected_before_credentials_can_cross_origins() -> None:
-    handler = _NoRedirectHandler()
-    request = urllib.request.Request("https://www.virustotal.com/api/v3/files/" + "a" * 64)
-    assert handler.redirect_request(
-        request, None, 302, "Found", {}, "https://attacker.example/collect"
-    ) is None
+def test_transport_does_not_follow_provider_redirects(monkeypatch) -> None:
+    requests = []
+    connection_closed = []
+
+    class Response:
+        status = 302
+
+        def read(self, size=-1):
+            return b""
+
+        def close(self):
+            return None
+
+    class FakeHTTPSConnection:
+        def __init__(self, host: str, timeout: float) -> None:
+            assert host == "www.virustotal.com"
+            assert timeout == 5.0
+
+        def request(self, method: str, path: str, *, headers: dict[str, str]) -> None:
+            requests.append((method, path, headers))
+
+        def getresponse(self):
+            return Response()
+
+        def close(self) -> None:
+            connection_closed.append(True)
+
+    monkeypatch.setattr(http.client, "HTTPSConnection", FakeHTTPSConnection)
+    response = _UrllibTransport().get(
+        "https://www.virustotal.com/api/v3/files/" + "a" * 64,
+        headers={"x-apikey": "do-not-forward"},
+        timeout=5.0,
+    )
+    assert response.status == 302
+    assert requests == [
+        ("GET", "/api/v3/files/" + "a" * 64, {"x-apikey": "do-not-forward"})
+    ]
+    response.close()
+    assert connection_closed == [True]
 
 
 def test_non_official_endpoint_is_rejected() -> None:

@@ -6,6 +6,7 @@ environment and is never included in cached values, records, or errors.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -70,21 +71,46 @@ class _CacheEntry:
     result: VirusTotalResult
 
 
-class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
-    """Reject redirects so the API key can never cross an origin boundary."""
+class _HTTPClientResponse:
+    """Tie the bounded HTTP response lifetime to its HTTPS connection."""
 
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
+    def __init__(self, response: Any, connection: http.client.HTTPSConnection) -> None:
+        self._response = response
+        self._connection = connection
+        self.status = int(response.status)
+
+    def read(self, size: int = -1) -> bytes:
+        return self._response.read(size)
+
+    def close(self) -> None:
+        try:
+            self._response.close()
+        finally:
+            self._connection.close()
 
 
 class _UrllibTransport:
-    """Small default GET transport; no upload-capable method is exposed."""
+    """Single-request HTTPS transport; http.client never follows redirects."""
 
     def get(self, url: str, *, headers: Mapping[str, str], timeout: float) -> Any:
-        request = urllib.request.Request(url, headers=dict(headers), method="GET")
-        opener = urllib.request.build_opener(_NoRedirectHandler())
-        # The caller validates a fixed HTTPS VirusTotal origin and redirects are disabled.
-        return opener.open(request, timeout=timeout)  # noqa: S310 - fixed HTTPS origin; redirects rejected
+        parsed = urllib.parse.urlsplit(url)
+        if (
+            parsed.scheme != "https"
+            or parsed.hostname != "www.virustotal.com"
+            or parsed.port not in (None, 443)
+            or parsed.query
+            or parsed.fragment
+            or parsed.username
+            or parsed.password
+        ):
+            raise ValueError("VirusTotal transport accepts only the official HTTPS API origin")
+        connection = http.client.HTTPSConnection("www.virustotal.com", timeout=timeout)
+        try:
+            connection.request("GET", parsed.path, headers=dict(headers))
+            return _HTTPClientResponse(connection.getresponse(), connection)
+        except Exception:
+            connection.close()
+            raise
 
 
 class VirusTotalHashConnector:
