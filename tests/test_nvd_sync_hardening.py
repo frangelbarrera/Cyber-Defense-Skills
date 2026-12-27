@@ -17,12 +17,13 @@ from pathlib import Path
 
 import pytest
 
-from intel.connectors.contract import DESTINATION_CHANGED
+from intel.connectors.contract import DESTINATION_CHANGED, RATE_LIMITED
 from intel.connectors.transport import TransportError
 from intel.nvd_index import sync as sync_module
 from intel.nvd_index.sync import (
     FeedValidationError,
     SyncLimits,
+    _api_headers,
     _decompress_gzip_bounded,
     _decompress_xz_bounded,
     _fetch_feed,
@@ -52,6 +53,37 @@ class FakeTransport:
         if url not in self.routes:
             raise AssertionError(f"unexpected URL in offline test: {url}")
         return SimpleNamespace(body=self.routes[url])
+
+
+
+def test_release_manifest_auth_uses_github_token_not_nvd_api_key(monkeypatch):
+    monkeypatch.setenv("GITHUB_TOKEN", "github-token")
+    monkeypatch.setenv("GH_TOKEN", "fallback-token")
+    monkeypatch.setenv("NVD_API_KEY", "nvd-only-key")
+
+    headers = _api_headers()
+
+    assert headers["Authorization"] == "Bearer github-token"
+    assert headers["Accept"] == "application/vnd.github+json"
+    assert "nvd-only-key" not in str(headers)
+
+
+def test_sync_cli_returns_retryable_status_only_for_transient_transport_failures(
+    monkeypatch, capsys,
+):
+    def raise_rate_limit(**kwargs):
+        raise TransportError(RATE_LIMITED, "provider rate limit reached (HTTP 403)", status=403)
+
+    monkeypatch.setattr(sync_module, "sync", raise_rate_limit)
+    assert sync_module.main([]) == 75
+    assert "[RATE_LIMITED]" in capsys.readouterr().err
+
+    def raise_digest_error(**kwargs):
+        raise FeedValidationError("digest mismatch; refusing to publish")
+
+    monkeypatch.setattr(sync_module, "sync", raise_digest_error)
+    assert sync_module.main([]) == 1
+    assert "non-retryable" in capsys.readouterr().err
 
 
 def test_sync_transport_accepts_epss_vendor_binary_content_type():

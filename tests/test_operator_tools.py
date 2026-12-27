@@ -646,7 +646,9 @@ def test_inspect_file_hashes_type_and_unknown_reputation(tmp_path):
     _install_policy(tmp_path)
     allowed = workspace.operator_inspect_file(_scope(), "sample.bin", allow_reputation_lookup=True)
     assert allowed["reputation"]["status"] == "unknown"
-    assert "NOT IMPLEMENTED" in allowed["reputation"]["reason"]
+    assert "no compatible hash-reputation source is registered" in allowed["reputation"]["reason"]
+    assert "no request was made" in allowed["reputation"]["reason"]
+    assert "no sample was uploaded" in allowed["reputation"]["reason"]
 
 
 def test_reputation_lookup_requires_signed_exact_approval(tmp_path, monkeypatch):

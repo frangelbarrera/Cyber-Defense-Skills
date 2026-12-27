@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added the reviewed read-only VirusTotal hash adapter with exact signed approval, runtime `VIRUSTOTAL_API_KEY` resolution, bounded HTTPS access, caching and no-upload behavior.
+- Added the strict `cds.endpoint-inventory/1` contract, canonical digest/provenance validation, MCP load/validate tools, bounded defensive DAG workflows and proposal-only remediation state machine.
+- Added MCP SDK coverage for the new tools, explicit forbidden execution-key checks, the expanded blue-team skill catalog, npm launcher packaging, and release packaging for CDS schemas.
 - Serialized final policy and kill-switch revalidation with replay-ledger consumption; added process-crash recovery and concurrent state-change tests for the local simulation.
 - Added a separate local enforcement simulation with an atomic, bounded replay ledger for verified external approvals; it never executes or forwards operations and is not wired into MCP handlers.
 - Added an offline, versioned policy broker and metadata-only logical gateway with deny-by-default decisions, external approval verification, sensitive-data redaction, and a local kill switch; it does not execute or forward operations.

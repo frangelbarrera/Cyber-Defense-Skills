@@ -1,0 +1,29 @@
+{
+  "schema": "cds.endpoint-inventory/1",
+  "generated_at": "2026-12-26T14:00:00Z",
+  "provenance": {
+    "source_type": "operator_export",
+    "source_label": "offline-lab-endpoints",
+    "collector": "fixture-generator",
+    "collected_at": "2026-12-26T13:59:00Z",
+    "input_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "endpoints": [
+    {
+      "endpoint_id": "ep-workstation-01",
+      "hostname": "eng-ws-01",
+      "platform": "ExampleOS",
+      "platform_version": "1.2.3",
+      "addresses": ["192.0.2.10"],
+      "status": "active",
+      "source_ref": "cmdb-record-001"
+    },
+    {
+      "endpoint_id": "ep-controller-01",
+      "hostname": "controller-01",
+      "platform": "ExampleRT",
+      "status": "unknown",
+      "addresses": ["192.0.2.20"]
+    }
+  ]
+}

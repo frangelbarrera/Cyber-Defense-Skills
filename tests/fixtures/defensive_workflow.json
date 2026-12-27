@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "asset-triage",
+  "budget": {"max_steps": 4, "max_input_bytes": 4096, "max_output_bytes": 4096},
+  "nodes": [
+    {"id": "inventory", "adapter": "inventory.read", "parameters": {"scope": "lab"}},
+    {"id": "summarize", "adapter": "finding.summarize", "depends_on": ["inventory"], "parameters": {"severity": "high"}}
+  ]
+}

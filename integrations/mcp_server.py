@@ -24,6 +24,12 @@ from engine.agent.planner import plan_read_only_assessment
 from engine.agent.runtime import ScenarioRunner
 from engine.agent.scenario import ScenarioError, load_scenario
 from engine.cve_intelligence import assess_cve_intelligence
+from engine.defensive_workflows import WorkflowEngine, WorkflowValidationError
+from engine.endpoint_inventory import (
+    EndpointInventoryError,
+    load_endpoint_inventory_file,
+    normalize_endpoint_inventory,
+)
 from engine.execution.net_guard import network_guard
 from engine.execution.safety import SafetyGate
 from engine.ingest.evidence import (
@@ -34,14 +40,27 @@ from engine.ingest.evidence import (
     list_evidence_capabilities as _list_evidence_capabilities,
 )
 from engine.kb import KnowledgeBase
-from engine.operations.indicators import analyze_hash as _analyze_hash
-from engine.operations.indicators import analyze_url as _analyze_url
+from engine.operations.indicators import (
+    analyze_hash as _analyze_hash,
+)
+from engine.operations.indicators import (
+    analyze_url as _analyze_url,
+)
 from engine.operations.runner import OperationError as LiveOperationError
 from engine.operations.runner import run_reviewed_local_operation
 from engine.process_behavior import evaluate_process_behavior
 from engine.redaction import redact_structure
-from engine.security_assessment import assess_tcp_discovery as _assess_tcp_discovery
-from engine.security_assessment import list_assessment_capabilities as _list_assessment_capabilities
+from engine.remediation_proposals import (
+    ProposalError,
+    ProposalMachine,
+    RemediationProposal,
+)
+from engine.security_assessment import (
+    assess_tcp_discovery as _assess_tcp_discovery,
+)
+from engine.security_assessment import (
+    list_assessment_capabilities as _list_assessment_capabilities,
+)
 from engine.strict_yaml import load_yaml_text
 from integrations.android_adapter import (
     AndroidAdapterError,
@@ -71,19 +90,29 @@ from integrations.connector_adapters import (
     inspect_connector_export as _inspect_connector_export,
 )
 from integrations.connector_catalog import list_connector_capabilities as _list_connector_capabilities
-from integrations.discovery import DiscoveryError
-from integrations.discovery import discover_endpoints as _discover_endpoints
+from integrations.discovery import (
+    DiscoveryError,
+)
+from integrations.discovery import (
+    discover_endpoints as _discover_endpoints,
+)
 from integrations.endpoint_adapter import collect_local_endpoint_facts as _collect_local_endpoint_facts
 from integrations.file_inspect import inspect_file as _inspect_file_payload
 from integrations.live_read import (
     LiveReadError,
 )
-from integrations.live_read import _dsn_endpoint as _live_dsn_endpoint
-from integrations.live_read import _sql_guard as _live_sql_guard
+from integrations.live_read import (
+    _dsn_endpoint as _live_dsn_endpoint,
+)
+from integrations.live_read import (
+    _sql_guard as _live_sql_guard,
+)
 from integrations.live_read import (
     http_get as _live_http_get,
 )
-from integrations.live_read import http_head as _live_http_head
+from integrations.live_read import (
+    http_head as _live_http_head,
+)
 from integrations.live_read import (
     read_path as _live_read_path,
 )
@@ -120,6 +149,7 @@ from integrations.operator_scope import (
 from integrations.operator_secrets import SecretStore, SecretStoreError
 from integrations.operator_workflow import OperatorWorkflow, WorkflowError
 from integrations.skill_catalog import load_skill_catalog
+from integrations.virus_total import VirusTotalHashConnector
 from twin.adapters.yaml_loader import load_twin
 
 _MAX_OUTPUT_BYTES = 128 * 1024
@@ -2015,6 +2045,39 @@ def _build_evidence_assessment_claim_report(
         "claims": claims,
     }
 
+
+def _apply_mcp_proposal_transition(
+    machine: ProposalMachine, action: str, details: dict[str, Any]
+) -> None:
+    """Apply only non-authoritative proposal bookkeeping exposed by MCP."""
+    transitions = {
+        "review": lambda: machine.review(details.get("reviewer_ref", "")),
+        "request_confirmation_1": machine.request_confirmation_1,
+        "request_confirmation_2": machine.request_confirmation_2,
+        "cancel": lambda: machine.cancel(details.get("reason", "cancelled by operator")),
+        "expire": machine.expire,
+    }
+    transition = transitions.get(action)
+    if transition is None:
+        raise ProposalError("unsupported MCP proposal transition; attestations are external")
+    transition()
+
+
+def _control_defensive_workflow(
+    engine: WorkflowEngine, workflow_id: str, action: str
+) -> dict[str, Any]:
+    if action == "pause":
+        engine.pause(workflow_id)
+        return {"workflow_id": workflow_id, "status": "pause_requested"}
+    if action == "cancel":
+        engine.cancel(workflow_id)
+        return {"workflow_id": workflow_id, "status": "cancel_requested"}
+    if action == "checkpoint":
+        record = engine.checkpoint(workflow_id)
+        return record.snapshot() if record else {"workflow_id": workflow_id, "status": "not_found"}
+    raise ValueError("action must be pause, cancel, or checkpoint")
+
+
 class Workspace:
     """Resolve all user-supplied files beneath one explicit workspace root."""
 
@@ -2023,6 +2086,19 @@ class Workspace:
         self._tool_audit_log: OperatorAuditLog | None = None
         self._operator_secret_store: SecretStore | None = None
         self._operator_workflow = OperatorWorkflow(self.root)
+        self._virustotal_connector = VirusTotalHashConnector()
+        # Only pure local adapters are exposed to declarative workflows.
+        self._defensive_workflow = WorkflowEngine({
+            "endpoint-inventory.validate": lambda _ctx, parameters: normalize_endpoint_inventory(
+                parameters.get("inventory", {})
+            ),
+            "observation.plan": lambda _ctx, parameters: {
+                "status": "planned",
+                "observation": parameters,
+                "execution": "not_performed",
+            },
+        })
+        self._remediation_proposals: dict[str, ProposalMachine] = {}
 
     def resolve_file(self, value: str, *, label: str) -> Path:
         return self._resolve_file_with_identity(value, label=label)[0]
@@ -3168,6 +3244,19 @@ class Workspace:
     ) -> dict[str, Any]:
         """Build an exact live-operation approval payload without executing it."""
         result = _plan_live_operation(tool_id, scope=scope, target=target)
+        if tool_id == "virustotal-hash" and result.get("status") == "approval_required":
+            policy = self._operator_policy()
+            if policy is None:
+                result = {
+                    "schema": "cds.live-operation-plan/1",
+                    "status": "blocked",
+                    "reason": "scope_policy_required",
+                    "execution": "not_performed",
+                }
+            else:
+                result["authorization_payload"]["policy_digest"] = _authorization_payload_digest(policy)
+                result["authorization_payload"]["scope_digest"] = _authorization_payload_digest(scope)
+                result["scope_digest"] = _authorization_payload_digest(scope)
         self.record_tool_audit(
             "plan_live_operation",
             counters={
@@ -3176,6 +3265,213 @@ class Workspace:
             },
         )
         return self._bounded(result)
+
+    def lookup_virustotal_hash(
+        self, scope: dict[str, Any], target: dict[str, Any], approval_id: str
+    ) -> dict[str, Any]:
+        """Perform one signed, read-only VirusTotal hash lookup; never upload."""
+        tool = "lookup_virustotal_hash"
+        parsed_scope: ScopeContract | None = None
+        try:
+            policy = self._operator_policy()
+            parsed_scope = self._parse_scope(scope, policy=policy)
+            if not isinstance(target, dict) or set(target) != {"hash"}:
+                raise ScopeError("VIRUSTOTAL_TARGET_INVALID", "target must contain only hash")
+            indicator = target["hash"]
+            if not isinstance(indicator, str) or not re.fullmatch(
+                r"(?i)(?:[0-9a-f]{32}|[0-9a-f]{40}|[0-9a-f]{64})", indicator.strip()
+            ):
+                raise ScopeError("VIRUSTOTAL_HASH_INVALID", "hash must be MD5, SHA-1 or SHA-256")
+            normalized_target = {"hash": indicator.strip().lower()}
+            if policy is None:
+                raise ScopeError("SCOPE_POLICY_REQUIRED", "VirusTotal lookup requires a local operator policy")
+            expected = {
+                "policy_digest": _authorization_payload_digest(policy),
+                "scope_digest": _authorization_payload_digest(scope),
+                "adapter": "virustotal-hash",
+                "operation": "execute_reviewed_adapter",
+                "target": normalized_target,
+            }
+            _verify_and_consume_authorization(self.root, approval_id, expected)
+            result = self._virustotal_connector.lookup_hash(normalized_target["hash"]).as_dict()
+            result["execution"] = "performed_read_only"
+            self.record_tool_audit(tool, scope=parsed_scope, counters={"uploads": 0, "read_only": True})
+            return self._bounded(result)
+        except (ScopeError, AuthorizationError, ValueError) as exc:
+            code = getattr(exc, "code", "VIRUSTOTAL_LOOKUP_FAILED")
+            self.record_tool_audit(tool, scope=parsed_scope, outcome="error", error_code=code)
+            return _operator_error_envelope(code, str(exc), getattr(exc, "details", {}))
+
+    def validate_endpoint_inventory(self, inventory: Any) -> dict[str, Any]:
+        """Validate inline inventory data and preserve its canonical digest."""
+        try:
+            normalized = normalize_endpoint_inventory(inventory)
+            result = {
+                "schema": "cds.endpoint-inventory-result/1",
+                "inventory": normalized,
+                "source": {"kind": "inline"},
+                "execution": "not_performed",
+                "network_access": False,
+            }
+            self.record_tool_audit(
+                "validate_endpoint_inventory",
+                counters={"endpoint_count": len(normalized["endpoints"]), "network_access": False},
+            )
+            return self._bounded(result)
+        except EndpointInventoryError as exc:
+            self.record_tool_audit(
+                "validate_endpoint_inventory", outcome="error", error_code="ENDPOINT_INVENTORY_INVALID",
+            )
+            return _operator_error_envelope("ENDPOINT_INVENTORY_INVALID", str(exc))
+
+    def load_endpoint_inventory(self, inventory_path: str) -> dict[str, Any]:
+        """Load a workspace-confined inventory without mutating its signed digest."""
+        try:
+            path = self.resolve_file(inventory_path, label="inventory_path")
+            normalized = load_endpoint_inventory_file(path)
+            result = {
+                "schema": "cds.endpoint-inventory-result/1",
+                "inventory": normalized,
+                "source": {
+                    "kind": "workspace_file",
+                    "workspace_relative_path": path.relative_to(self.root).as_posix(),
+                },
+                "execution": "not_performed",
+                "network_access": False,
+            }
+            self.record_tool_audit(
+                "load_endpoint_inventory",
+                counters={
+                    "endpoint_count": len(normalized["endpoints"]),
+                    "network_access": False,
+                    "source_kind": "workspace_file",
+                },
+            )
+            return self._bounded(result)
+        except (EndpointInventoryError, ValueError) as exc:
+            self.record_tool_audit(
+                "load_endpoint_inventory", outcome="error", error_code="ENDPOINT_INVENTORY_INVALID",
+            )
+            return _operator_error_envelope("ENDPOINT_INVENTORY_INVALID", str(exc)[:300])
+
+    def plan_defensive_workflow(self, workflow: dict[str, Any]) -> dict[str, Any]:
+        """Validate a bounded DAG and return its canonical plan only."""
+        try:
+            definition = self._defensive_workflow.plan(workflow)
+            result = {
+                "schema": "cds.defensive-workflow-plan/1",
+                "status": "planned",
+                "workflow": definition.to_mapping(),
+                "execution": "not_performed",
+                "network_access": False,
+            }
+            self.record_tool_audit(
+                "plan_defensive_workflow", counters={"node_count": len(definition.nodes)},
+            )
+            return self._bounded(result)
+        except WorkflowValidationError as exc:
+            self.record_tool_audit(
+                "plan_defensive_workflow", outcome="error", error_code="DEFENSIVE_WORKFLOW_INVALID",
+            )
+            return _operator_error_envelope("DEFENSIVE_WORKFLOW_INVALID", str(exc))
+
+    def run_defensive_workflow(self, workflow: dict[str, Any], resume: bool = True) -> dict[str, Any]:
+        try:
+            record = self._defensive_workflow.run(workflow, resume=resume)
+            failed = record.status.value == "failed"
+            self.record_tool_audit(
+                "run_defensive_workflow",
+                outcome="error" if failed else "ok",
+                error_code="DEFENSIVE_WORKFLOW_FAILED" if failed else None,
+                counters={"workflow_id": record.workflow_id[:128], "status": record.status.value},
+            )
+            return self._bounded({
+                "schema": "cds.defensive-workflow-result/1",
+                **record.snapshot(),
+                "network_access": False,
+            })
+        except Exception as exc:
+            self.record_tool_audit(
+                "run_defensive_workflow", outcome="error", error_code="DEFENSIVE_WORKFLOW_FAILED",
+            )
+            return _operator_error_envelope("DEFENSIVE_WORKFLOW_FAILED", str(exc)[:300])
+
+    def control_defensive_workflow(
+        self, workflow_id: str, action: Literal["pause", "cancel", "checkpoint"]
+    ) -> dict[str, Any]:
+        try:
+            if not isinstance(workflow_id, str) or not workflow_id.strip():
+                raise ValueError("workflow_id must be non-empty text")
+            result = _control_defensive_workflow(self._defensive_workflow, workflow_id, action)
+            self.record_tool_audit(
+                "control_defensive_workflow",
+                counters={"workflow_id": workflow_id[:128], "action": action},
+            )
+            return self._bounded({"schema": "cds.defensive-workflow-control/1", **result})
+        except (ValueError, WorkflowValidationError) as exc:
+            self.record_tool_audit(
+                "control_defensive_workflow",
+                outcome="error",
+                error_code="DEFENSIVE_WORKFLOW_CONTROL_FAILED",
+            )
+            return _operator_error_envelope("DEFENSIVE_WORKFLOW_CONTROL_FAILED", str(exc)[:300])
+
+    def create_remediation_proposal(self, proposal: dict[str, Any]) -> dict[str, Any]:
+        try:
+            parsed = RemediationProposal.from_mapping(proposal)
+            if parsed.proposal_id in self._remediation_proposals:
+                raise ProposalError("proposal_id already exists")
+            machine = ProposalMachine(parsed)
+            self._remediation_proposals[parsed.proposal_id] = machine
+            self.record_tool_audit(
+                "create_remediation_proposal",
+                counters={"proposal_id": parsed.proposal_id, "proposal_hash": parsed.proposal_hash},
+            )
+            return self._bounded({
+                "schema": "cds.remediation-proposal-result/1",
+                **machine.record.snapshot(),
+                "execution": "not_performed",
+            })
+        except ProposalError as exc:
+            self.record_tool_audit(
+                "create_remediation_proposal", outcome="error", error_code="REMEDIATION_PROPOSAL_INVALID",
+            )
+            return _operator_error_envelope("REMEDIATION_PROPOSAL_INVALID", str(exc))
+
+    def transition_remediation_proposal(
+        self,
+        proposal_id: str,
+        action: Literal[
+            "review", "request_confirmation_1", "request_confirmation_2", "cancel", "expire"
+        ],
+        details: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        try:
+            machine = self._remediation_proposals.get(proposal_id)
+            if machine is None:
+                raise ProposalError("proposal_id not found")
+            _apply_mcp_proposal_transition(machine, action, details or {})
+            self.record_tool_audit(
+                "transition_remediation_proposal",
+                counters={
+                    "proposal_id": proposal_id[:128],
+                    "action": action,
+                    "state": machine.state.value,
+                    "execution": "not_performed",
+                },
+            )
+            return self._bounded({
+                "schema": "cds.remediation-proposal-result/1",
+                **machine.record.snapshot(),
+                "execution": "not_performed",
+            })
+        except ProposalError as exc:
+            self.record_tool_audit(
+                "transition_remediation_proposal",
+                outcome="error",
+                error_code="REMEDIATION_PROPOSAL_TRANSITION_FAILED",
+            )
+            return _operator_error_envelope("REMEDIATION_PROPOSAL_TRANSITION_FAILED", str(exc))
 
     def analyze_hash_indicator(
         self, indicator: str, algorithms: list[str] | None = None
@@ -3209,6 +3505,8 @@ class Workspace:
             return _operator_error_envelope(
                 "LIVE_OPERATION_INPUT_INVALID", "scope and target must be objects"
             )
+        if tool_id == "virustotal-hash":
+            return self.lookup_virustotal_hash(scope, target, approval_id)
         expected = {
             "policy_digest": hashlib.sha256(repr(scope).encode("utf-8")).hexdigest(),
             "scope_digest": hashlib.sha256(repr(scope).encode("utf-8")).hexdigest(),
@@ -4058,6 +4356,56 @@ def create_server(workspace: Workspace):
     ) -> dict[str, Any]:
         """Execute one fixed local read-only adapter with an exact signed approval."""
         return workspace.execute_live_operation(tool_id, scope, target, approval_id)
+
+    @server.tool()
+    def lookup_virustotal_hash(
+        scope: dict[str, Any], target: dict[str, Any], approval_id: str
+    ) -> dict[str, Any]:
+        """Look up one MD5/SHA-1/SHA-256 in VirusTotal; signed, read-only, no upload."""
+        return workspace.lookup_virustotal_hash(scope, target, approval_id)
+
+    @server.tool()
+    def validate_endpoint_inventory(inventory: dict[str, Any]) -> dict[str, Any]:
+        """Validate an endpoint inventory contract offline; never connect or execute."""
+        return workspace.validate_endpoint_inventory(inventory)
+
+    @server.tool()
+    def load_endpoint_inventory(inventory_path: str) -> dict[str, Any]:
+        """Load and validate one workspace-local endpoint inventory file read-only."""
+        return workspace.load_endpoint_inventory(inventory_path)
+
+    @server.tool()
+    def plan_defensive_workflow(workflow: dict[str, Any]) -> dict[str, Any]:
+        """Validate an acyclic defensive workflow using only allowlisted adapters."""
+        return workspace.plan_defensive_workflow(workflow)
+
+    @server.tool()
+    def run_defensive_workflow(workflow: dict[str, Any], resume: bool = True) -> dict[str, Any]:
+        """Run a bounded workflow through reviewed local adapters only."""
+        return workspace.run_defensive_workflow(workflow, resume)
+
+    @server.tool()
+    def control_defensive_workflow(
+        workflow_id: str, action: Literal["pause", "cancel", "checkpoint"]
+    ) -> dict[str, Any]:
+        """Pause, cancel or inspect a defensive workflow; controls are cooperative."""
+        return workspace.control_defensive_workflow(workflow_id, action)
+
+    @server.tool()
+    def create_remediation_proposal(proposal: dict[str, Any]) -> dict[str, Any]:
+        """Create a declarative remediation proposal; no change is executed."""
+        return workspace.create_remediation_proposal(proposal)
+
+    @server.tool()
+    def transition_remediation_proposal(
+        proposal_id: str,
+        action: Literal[
+            "review", "request_confirmation_1", "request_confirmation_2", "cancel", "expire"
+        ],
+        details: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Record proposal metadata; no MCP action attests or executes approval."""
+        return workspace.transition_remediation_proposal(proposal_id, action, details)
 
     @server.tool()
     def list_security_assessment_capabilities() -> dict[str, Any]:

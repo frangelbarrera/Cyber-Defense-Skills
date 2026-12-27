@@ -7,7 +7,7 @@ def test_live_catalog_is_descriptive_and_bounded() -> None:
     assert result["schema"] == "cds.live-tool-catalog/1"
     assert result["execution"] == "not_performed"
     assert any(item["id"] == "virustotal-hash" for item in result["tools"])
-    assert all(item["implemented"] is False for item in result["tools"] if item["id"] == "virustotal-hash")
+    assert all(item["implemented"] is True for item in result["tools"] if item["id"] == "virustotal-hash")
 
 
 def test_reviewed_tool_creates_exact_approval_plan() -> None:
@@ -30,6 +30,19 @@ def test_unimplemented_provider_cannot_be_planned_for_execution() -> None:
     assert result["status"] == "blocked"
     assert result["execution"] == "not_performed"
 
+
+
+def test_virustotal_hash_requires_approval_and_remains_read_only() -> None:
+    result = plan_live_operation(
+        "virustotal-hash",
+        scope={"scope_id": "test", "mode": "read-only"},
+        target={"hash": "a" * 64},
+    )
+    assert result["status"] == "approval_required"
+    assert result["authorization_payload"]["adapter"] == "virustotal-hash"
+    assert result["uploads_data"] is False
+    assert result["mutates_target"] is False
+    assert result["execution"] == "not_performed"
 
 def test_hash_analysis_never_claims_benign_without_source() -> None:
     result = analyze_hash("a" * 64)

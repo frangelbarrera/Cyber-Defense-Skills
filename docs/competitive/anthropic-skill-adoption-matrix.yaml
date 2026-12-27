@@ -1,0 +1,179 @@
+schema: cds.anthropic-skill-adoption/1
+project: Cyber Defense Skills
+source:
+  repository: https://github.com/mukul975/Anthropic-Cybersecurity-Skills
+  declared_license: Apache-2.0
+  review_date: '2026-12-27'
+  declared_scale: '818 structured skills, 34 domains, 6 framework mappings'
+  acquisition_policy: 'No bulk copying. Reuse only after file-level license and notice review; prefer independent defensive rewrites and primary references.'
+compatibility:
+  destination_license: MIT
+  apache2_policy: 'Apache-2.0 material may be compatible only when attribution, copyright, license and NOTICE obligations are preserved for the specific reused files.'
+  external_content_policy: 'A repository-level license is not proof that every embedded third-party work has identical rights.'
+  prohibited_imports:
+    - offensive exploitation instructions or payloads
+    - C2 construction or operation
+    - phishing delivery or credential capture
+    - credential guessing, spraying or brute force
+    - persistence, lateral movement or evasion playbooks
+    - destructive actions or production writes
+
+statuses:
+  - id: adopt_defensive_knowledge
+    meaning: 'Implement as independently authored blue-team knowledge with references; no live capability implied.'
+  - id: convert_to_blue_team_skill
+    meaning: 'Transform dual-use material into prevention, hardening, detection, response or offline validation.'
+  - id: reference_only
+    meaning: 'Keep an external link or framework citation; do not copy content or execute procedures.'
+  - id: exclude
+    meaning: 'Do not import; incompatible with defensive-only boundary.'
+  - id: license_review
+    meaning: 'No reuse until exact files, notices and third-party terms are reviewed.'
+
+domains:
+  - id: framework-crosswalks
+    status: adopt_defensive_knowledge
+    priority: P0
+    scope: 'ATT&CK Enterprise/Mobile/ICS, NIST CSF 2.0, D3FEND, ATLAS, AI RMF and F3 mappings'
+    deliverable: 'Own versioned mappings/index with source URLs, version/date and testable references.'
+    live_capability: false
+    license_action: 'Use framework terms and citations; review any copied mapping tables.'
+  - id: skill-metadata-and-indexing
+    status: convert_to_blue_team_skill
+    priority: P0
+    scope: 'agentskills.io-style frontmatter, index.json, domain tags, capability status and validation tooling'
+    deliverable: 'CDS-native schema and validator; compatible design, independently implemented.'
+    live_capability: false
+    license_action: 'Do not copy implementation; inspect license if code is considered.'
+  - id: endpoint-and-host-hardening
+    status: adopt_defensive_knowledge
+    priority: P0
+    scope: 'Baseline configuration, patch posture, service exposure, logging and evidence collection'
+    deliverable: 'Offline/read-only skills plus endpoint-inventory contract and bounded collector.'
+    live_capability: partial
+    license_action: 'Rewrite from primary vendor/framework sources.'
+  - id: cloud-security-posture
+    status: adopt_defensive_knowledge
+    priority: P1
+    scope: 'Cloud inventory, IAM posture, storage/network exposure and evidence review'
+    deliverable: 'Provider-neutral read-only checks with explicit connector and data-boundary contracts.'
+    live_capability: false
+    license_action: 'Reference provider documentation; no copied provider secrets or exploit steps.'
+  - id: identity-and-access
+    status: adopt_defensive_knowledge
+    priority: P1
+    scope: 'Access review, MFA, privileged access, service identities and lifecycle governance'
+    deliverable: 'Read-only review skills and evidence schemas; no account changes.'
+    live_capability: false
+    license_action: 'Rewrite and cite authoritative sources.'
+  - id: web-and-api-defense
+    status: adopt_defensive_knowledge
+    priority: P1
+    scope: 'Secure configuration, authentication/session review, API inventory, logging and abuse controls'
+    deliverable: 'Defensive checklist, offline evidence parser and safe bounded validation.'
+    live_capability: partial
+    license_action: 'Exclude exploit payloads; use OWASP/vendor references.'
+  - id: detection-engineering
+    status: adopt_defensive_knowledge
+    priority: P0
+    scope: 'Sigma-style detections, telemetry quality, ATT&CK defensive coverage and alert validation'
+    deliverable: 'Offline rule guidance, fixtures and detection benchmark expansion.'
+    live_capability: partial
+    license_action: 'Review rule provenance and embedded third-party terms.'
+  - id: dfir-and-forensics
+    status: adopt_defensive_knowledge
+    priority: P0
+    scope: 'Evidence handling, triage, timelines, memory/disk forensics guidance and chain of custody'
+    deliverable: 'Offline-only skills and provenance schemas; no arbitrary acquisition commands.'
+    live_capability: partial
+    license_action: 'Use original guidance and cite tool licenses.'
+  - id: malware-triage
+    status: convert_to_blue_team_skill
+    priority: P0
+    scope: 'Hash/type identification, safe static triage, sandbox evidence interpretation and response'
+    deliverable: 'Extend file inspection and hash-only reputation; no execution, rendering or sample upload.'
+    live_capability: partial
+    license_action: 'Exclude malware payloads and weaponization content.'
+  - id: software-supply-chain
+    status: adopt_defensive_knowledge
+    priority: P0
+    scope: 'SBOM, dependency posture, SCA interpretation, provenance and release integrity'
+    deliverable: 'Offline SBOM/SCA readers, advisory normalization and package release gates.'
+    live_capability: partial
+    license_action: 'Use SPDX/CycloneDX terms and retain tool notices.'
+  - id: secret-and-leakage-review
+    status: adopt_defensive_knowledge
+    priority: P1
+    scope: 'Offline secret detection, redaction, exposure triage and notification guidance'
+    deliverable: 'No-network scanner over operator-selected files with bounded output.'
+    live_capability: false
+    license_action: 'No credential retrieval or validation against services.'
+  - id: ai-ml-security
+    status: adopt_defensive_knowledge
+    priority: P1
+    scope: 'AI RMF, model/data governance, prompt injection defense, model supply chain and evaluation'
+    deliverable: 'Defensive guidance, evaluation fixtures and governance evidence.'
+    live_capability: false
+    license_action: 'Exclude jailbreak/payload recipes except high-level defensive test metadata.'
+  - id: fraud-and-abuse-defense
+    status: adopt_defensive_knowledge
+    priority: P1
+    scope: 'Abuse signals, account protection, transaction review and case evidence'
+    deliverable: 'Read-only analytics guidance with privacy and minimization controls.'
+    live_capability: false
+    license_action: 'Exclude evasion, fraud execution and targeting instructions.'
+  - id: mobile-security
+    status: adopt_defensive_knowledge
+    priority: P1
+    scope: 'Android/iOS posture, app manifests, diagnostics and export review'
+    deliverable: 'Expand existing Android read-only and begin iOS offline parsers.'
+    live_capability: partial
+    license_action: 'No jailbreak, unlock bypass, extraction or device writes.'
+  - id: iot-camera-and-edge
+    status: adopt_defensive_knowledge
+    priority: P1
+    scope: 'Inventory, firmware lifecycle, defaults, exposure and evidence for cameras/IoT'
+    deliverable: 'Passive/read-only catalog and offline evidence skills.'
+    live_capability: false
+    license_action: 'Exclude takeover, password guessing and exploit instructions.'
+  - id: drone-and-uav
+    status: adopt_defensive_knowledge
+    priority: P2
+    scope: 'Telemetry, event logs, firmware metadata and safety posture'
+    deliverable: 'Fixed-message read-only MAVLink/PX4/ArduPilot design and export parser.'
+    live_capability: partial
+    license_action: 'Exclude arming, mission manipulation and flight-control actions.'
+  - id: ot-ics
+    status: adopt_defensive_knowledge
+    priority: P0
+    scope: 'Passive asset/protocol intelligence, IEC 62443 posture, safety evidence and lab analysis'
+    deliverable: 'Protocol-specific read-only/offline knowledge and fixtures.'
+    live_capability: partial
+    license_action: 'Exclude register writes, fuzzing, disruption and control commands.'
+  - id: offensive-red-team-and-c2
+    status: exclude
+    priority: P0
+    scope: 'C2, exploitation, payloads, persistence, evasion and lateral movement'
+    deliverable: 'None; at most map defensive detections at a high level.'
+    live_capability: false
+    license_action: 'Do not copy or operationalize.'
+  - id: phishing-and-credential-attack
+    status: exclude
+    priority: P0
+    scope: 'Phishing delivery, credential capture, guessing, spraying and bypass'
+    deliverable: 'Only prevention, awareness, detection and response guidance authored independently.'
+    live_capability: false
+    license_action: 'Do not copy operational procedures or templates.'
+  - id: copied-source-files-or-code
+    status: license_review
+    priority: P0
+    scope: 'Any direct file, code, skill text, mapping table, image or bundled dependency'
+    deliverable: 'File-level review record, attribution, NOTICE handling and compatibility decision.'
+    live_capability: false
+    license_action: 'No incorporation before review.'
+
+implementation_rules:
+  - 'Skills marked as knowledge do not grant MCP access or imply a connector exists.'
+  - 'Every operational adapter must have a fixed allowlist, local policy, exact scope, approval, audit, provenance, budgets and cancellation.'
+  - 'All unknown, unavailable and planned states must remain explicit in catalogs and README.'
+  - 'No PyPI/npm release or remote repository upload is part of this matrix.'

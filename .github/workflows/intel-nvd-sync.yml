@@ -39,17 +39,14 @@ jobs:
           PIP_CONSTRAINT: requirements-ci.txt
         run: python -m pip install --disable-pip-version-check -e .
       - name: Build local NVD index
-        # The NVD provider rate-limits unauthenticated clients per source IP
-        # (HTTP 403/429); on shared GitHub-hosted runner IPs this is a
-        # transient condition, not a code failure. The transport layer
-        # deliberately does not retry rate limits in-process ("retry later"
-        # at a larger scale), so the workflow absorbs them here with a
-        # bounded exponential backoff and fails honestly after exhausting
-        # the attempts. NVD_API_KEY is optional: when the repo secret is
-        # configured the provider limits rise substantially; when absent
-        # the empty value is ignored by the client (falsy check).
+        # The release manifest is hosted on api.github.com. Authenticate that
+        # request explicitly; NVD_API_KEY is for the NVD API and does not raise
+        # GitHub API limits. The synchronizer exits 75 only for transient
+        # transport failures (rate limits, timeouts and retryable 5xx).
+        # Validation, digest and policy failures are permanent and are not
+        # retried.
         env:
-          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set +e
           attempt=1
@@ -62,12 +59,16 @@ jobs:
               echo "NVD index sync succeeded on attempt ${attempt}/${max_attempts}."
               exit 0
             fi
-            echo "NVD index sync attempt ${attempt}/${max_attempts} exited ${status}."
-            if [ "${attempt}" -ge "${max_attempts}" ]; then
-              echo "NVD index sync failed after ${max_attempts} attempts." >&2
+            if [ "${status}" -ne 75 ]; then
+              echo "NVD index sync stopped on non-retryable exit ${status}." >&2
               exit "${status}"
             fi
-            echo "Provider rate limits are transient; retrying in ${delay_seconds}s."
+            echo "NVD index sync transient failure on attempt ${attempt}/${max_attempts}."
+            if [ "${attempt}" -ge "${max_attempts}" ]; then
+              echo "NVD index sync exhausted ${max_attempts} transient attempts." >&2
+              exit "${status}"
+            fi
+            echo "Retrying transient provider failure in ${delay_seconds}s."
             sleep "${delay_seconds}"
             delay_seconds=$((delay_seconds * 2))
             attempt=$((attempt + 1))

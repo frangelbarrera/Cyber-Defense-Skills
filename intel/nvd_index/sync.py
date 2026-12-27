@@ -47,6 +47,8 @@ from typing import Any, Iterator
 from urllib.parse import unquote, urljoin, urlsplit
 
 from intel.common import EPSS_URL, KEV_URL
+from intel.connectors.contract import RATE_LIMITED
+from intel.connectors.transport import TransportError
 
 from .db import connect, ensure_schema, get_meta, rebuild_fts, set_meta, update_counts, upsert_records
 from .db import db_path as configured_db_path
@@ -652,8 +654,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     try:
         result = sync(years=args.years, full=args.full, limits=limits)
+    except TransportError as exc:
+        print(f"NVD index sync failed [{exc.code}]: {exc}", file=sys.stderr)
+        if exc.retryable or exc.code == RATE_LIMITED:
+            return 75  # EX_TEMPFAIL: workflow may retry bounded transient failures
+        return 1
     except Exception as exc:
-        print(f"NVD index sync failed: {exc}", file=sys.stderr)
+        print(f"NVD index sync failed (non-retryable): {exc}", file=sys.stderr)
         return 1
     print(json.dumps(result, sort_keys=True))
     return 0

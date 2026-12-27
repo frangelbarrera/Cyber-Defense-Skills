@@ -226,13 +226,28 @@ def test_allowlisted_redirect_responses_do_not_open_circuit_breaker() -> None:
 
 
 def test_provider_rate_limit_statuses_map_to_rate_limited() -> None:
-    for status in (403, 429):
-        harness = _harness().queue(FakeResponse(status, {}, b""))
+    cases = (
+        (403, {"X-RateLimit-Remaining": "0"}),
+        (429, {}),
+    )
+    for status, headers in cases:
+        harness = _harness().queue(FakeResponse(status, headers, b""))
         with pytest.raises(TransportError) as excinfo:
             harness.transport.request("GET", BASE)
         assert excinfo.value.code == RATE_LIMITED
         assert excinfo.value.status == status
         assert excinfo.value.retryable is False
+
+
+def test_forbidden_without_rate_limit_signal_is_not_retried() -> None:
+    harness = _harness().queue(FakeResponse(
+        403, {"X-RateLimit-Remaining": "42"}, b'{"message":"Resource not accessible"}'))
+    with pytest.raises(TransportError) as excinfo:
+        harness.transport.request("GET", BASE)
+    assert excinfo.value.code == PROVIDER_HTTP_ERROR
+    assert excinfo.value.status == 403
+    assert excinfo.value.retryable is False
+    assert len(harness.connections) == 1
 
 
 def test_http_error_is_typed_and_not_retried_for_client_statuses() -> None:

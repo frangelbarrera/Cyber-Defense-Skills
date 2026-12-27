@@ -4,17 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cyber-defense-skills"
-version = "0.3.0"
+version = "0.4.0"
 description = "Extensible, operator-controlled defensive assessment platform with bounded live operations, offline evidence, curated intelligence and MCP integration; no exploitation or autonomous action"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = { file = "LICENSE" }
 authors = [{ name = "CYBER-DEFENSE-SKILLS contributors" }]
 keywords = ["security-assessment", "network-discovery", "vulnerability-management", "endpoint-security", "cloud-security", "OT", "ICS", "digital-twin", "offline-evidence", "MCP", "security"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Information Technology",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -56,6 +55,15 @@ packages = [
     "twin.adapters",
     "twin.labs",
     "knowledge",
+    "knowledge.firmware_corpora",
+    "knowledge.intelligence",
+    "knowledge.intelligence.threats",
+    "knowledge.intelligence.vulnerabilities",
+    "knowledge.os_lifecycle",
+    "knowledge.playbooks",
+    "knowledge.protocols",
+    "knowledge.scenarios",
+    "knowledge.vulns",
     "scripts",
     "scripts.intelligence_corpus",
     "engine",
@@ -129,3 +137,4 @@ skills = ["defense-skills/**/*.md"]
 # both the sdist and installed wheel for offline validation and provenance.
 [tool.setuptools.data-files]
 "share/cyber-defense-skills/intelligence-corpus/schemas" = ["intelligence-corpus/schemas/*.json"]
+"share/cyber-defense-skills/schemas" = ["schemas/*.json", "schemas/intelligence/*.json"]

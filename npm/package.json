@@ -1,0 +1,41 @@
+{
+  "name": "cyber-defense-skills-launcher",
+  "version": "0.1.0",
+  "description": "Safe Node.js launcher for the Cyber Defense Skills Python MCP server",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/frangelbarrera/Cyber-Defense-Skills.git",
+    "directory": "npm"
+  },
+  "bugs": {
+    "url": "https://github.com/frangelbarrera/Cyber-Defense-Skills/issues"
+  },
+  "homepage": "https://github.com/frangelbarrera/Cyber-Defense-Skills",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "cyber-defense-skills-mcp-client": "bin/cyber-defense-skills-mcp-client.js",
+    "cds-mcp": "bin/cyber-defense-skills-mcp-client.js"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "pack:check": "npm pack --dry-run"
+  },
+  "keywords": [
+    "cybersecurity",
+    "mcp",
+    "defensive-security",
+    "python",
+    "launcher"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
