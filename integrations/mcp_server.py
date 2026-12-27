@@ -33,15 +33,15 @@ from engine.endpoint_inventory import (
 from engine.execution.net_guard import network_guard
 from engine.execution.safety import SafetyGate
 from engine.ingest.evidence import (
-    SUPPORTED_FORMATS,
     ingest_evidence_file,
-)
-from engine.ingest.evidence import (
     list_evidence_capabilities as _list_evidence_capabilities,
+    SUPPORTED_FORMATS,
 )
 from engine.kb import KnowledgeBase
-from engine.operations.indicators import analyze_hash as _analyze_hash
-from engine.operations.indicators import analyze_url as _analyze_url
+from engine.operations.indicators import (
+    analyze_hash as _analyze_hash,
+    analyze_url as _analyze_url,
+)
 from engine.operations.runner import OperationError as LiveOperationError
 from engine.operations.runner import run_reviewed_local_operation
 from engine.process_behavior import evaluate_process_behavior
@@ -51,12 +51,14 @@ from engine.remediation_proposals import (
     ProposalMachine,
     RemediationProposal,
 )
-from engine.security_assessment import assess_tcp_discovery as _assess_tcp_discovery
-from engine.security_assessment import list_assessment_capabilities as _list_assessment_capabilities
+from engine.security_assessment import (
+    assess_tcp_discovery as _assess_tcp_discovery,
+    list_assessment_capabilities as _list_assessment_capabilities,
+)
 from engine.strict_yaml import load_yaml_text
 from integrations.android_adapter import (
-    AndroidAdapterError,
     adb_available as _android_adb_available,
+    AndroidAdapterError,
     authorization_parameters_digest as _android_parameters_digest,
     collect_android_facts as _collect_android_facts,
     scope_binding_digest as _android_scope_digest,
@@ -68,8 +70,10 @@ from integrations.connector_adapters import (
     inspect_connector_export as _inspect_connector_export,
 )
 from integrations.connector_catalog import list_connector_capabilities as _list_connector_capabilities
-from integrations.discovery import DiscoveryError
-from integrations.discovery import discover_endpoints as _discover_endpoints
+from integrations.discovery import (
+    discover_endpoints as _discover_endpoints,
+    DiscoveryError,
+)
 from integrations.endpoint_adapter import collect_local_endpoint_facts as _collect_local_endpoint_facts
 from integrations.file_inspect import inspect_file as _inspect_file_payload
 from integrations.live_read import (
@@ -93,14 +97,12 @@ from integrations.operator_authorization import (
 )
 from integrations.operator_policy import load_policy as _load_operator_policy_document
 from integrations.operator_scope import (
-    ScopeContract,
-    ScopeError,
     ensure_active_check,
     ensure_active_discovery_approval,
     ensure_mode,
-)
-from integrations.operator_scope import (
     error_envelope as _operator_error_envelope,
+    ScopeContract,
+    ScopeError,
 )
 from integrations.operator_secrets import SecretStore, SecretStoreError
 from integrations.operator_workflow import OperatorWorkflow, WorkflowError

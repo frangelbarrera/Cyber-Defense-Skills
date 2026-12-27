@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+import datetime
 
 import pytest
 
@@ -12,7 +12,7 @@ from engine.remediation_proposals import (
 )
 
 
-UTC = timezone.utc
+UTC = datetime.timezone.utc
 
 
 def proposal(expires_in: int = 3600) -> RemediationProposal:
@@ -22,7 +22,7 @@ def proposal(expires_in: int = 3600) -> RemediationProposal:
         preconditions=("asset is identified", "operator scope is valid"),
         postconditions=("account is disabled", "event is observable"),
         rollback={"kind": "restore-account", "target": "asset-001"},
-        expires_at=datetime.now(UTC) + timedelta(seconds=expires_in),
+        expires_at=datetime.datetime.now(UTC) + datetime.timedelta(seconds=expires_in),
     )
 
 
@@ -109,5 +109,5 @@ def test_invalid_hash_and_missing_conditions_are_rejected() -> None:
             preconditions=(),
             postconditions=("observable",),
             rollback={},
-            expires_at=datetime.now(UTC) + timedelta(hours=1),
+            expires_at=datetime.datetime.now(UTC) + datetime.timedelta(hours=1),
         )
