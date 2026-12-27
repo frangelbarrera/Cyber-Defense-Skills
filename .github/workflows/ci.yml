@@ -114,11 +114,6 @@ jobs:
       # findings against quality/ruff-security-baseline.txt. The gate counts
       # matching lines so an existing baseline of debt can ratchet down but a
       # rise fails the build (see scripts.baseline_gate).
-      - name: Diagnostic Ruff import-order diff
-        run: >-
-          ruff check --select I --diff
-          integrations/mcp_server.py
-          tests/test_remediation_proposals.py || true
       - name: Ruff S/I/C90 baseline gate
         run: >-
           python -m scripts.baseline_gate

@@ -11,7 +11,6 @@ from engine.remediation_proposals import (
     RemediationProposal,
 )
 
-
 UTC = datetime.timezone.utc
 
 
