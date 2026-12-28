@@ -1,0 +1,49 @@
+schema_version: 1
+reviewed_at: '2026-12-28'
+policy:
+  coverage_claim: bounded_mvp
+  exhaustive_global_coverage: false
+  applicability_requires_human_review: true
+jurisdictions:
+  - id: EU
+    name: European Union
+    level: regional
+    parent_id: null
+    official_languages: [all_eu_official_languages]
+    authorities: [national_supervisory_authorities, ENISA, national_CSIRTs]
+    notes: Directives require national-transposition analysis; regulations and national rules may coexist.
+  - id: ES
+    name: Spain
+    level: national
+    parent_id: EU
+    official_languages: [es]
+    authorities: [AEPD, INCIBE, CCN, national_CSIRT]
+    notes: National implementing measures and sector rules must be checked separately.
+  - id: US-FEDERAL
+    name: United States federal
+    level: federal
+    parent_id: null
+    official_languages: [en]
+    authorities: [CISA, sector_regulators, federal_agencies]
+    notes: No single universal cybersecurity code applies to every organization; sector, contract and state rules may also apply.
+  - id: US-CA
+    name: California
+    level: state
+    parent_id: US-FEDERAL
+    official_languages: [en]
+    authorities: [California_Privacy_Protection_Agency, California_Attorney_General]
+    notes: CCPA/CPRA applicability is fact-specific and depends on thresholds, exemptions and current regulations.
+  - id: BR
+    name: Brazil
+    level: national
+    parent_id: null
+    official_languages: [pt-BR]
+    authorities: [ANPD]
+    notes: LGPD obligations coexist with sector-specific rules and ANPD regulations.
+  - id: INTERNATIONAL
+    name: International instruments and cooperation
+    level: international
+    parent_id: null
+    official_languages: [instrument_specific]
+    authorities: [competent_authorities, central_authorities]
+    notes: Treaty participation, reservations and domestic implementation must be checked for the relevant state.

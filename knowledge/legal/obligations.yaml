@@ -1,0 +1,108 @@
+schema_version: 1
+reviewed_at: '2026-12-28'
+obligations:
+  - id: EU-GDPR-ART-32-SECURITY
+    title: Implement appropriate security of processing measures
+    instrument_ids: [EU-GDPR]
+    source_ids: [EURLEX-GDPR]
+    jurisdiction_ids: [EU]
+    provision: Article 32
+    trigger: processing_of_personal_data
+    subject_roles: [controller, processor]
+    action: implement_risk_appropriate_technical_and_organisational_measures
+    deadline: not_fixed_in_provision
+    evidence_examples: [risk_assessment, access_control_records, encryption_design, testing_records]
+    confidence: high
+    status: needs_fact_specific_review
+  - id: EU-GDPR-ART-33-BREACH
+    title: Notify the supervisory authority of a personal data breach
+    instrument_ids: [EU-GDPR]
+    source_ids: [EURLEX-GDPR]
+    jurisdiction_ids: [EU]
+    provision: Article 33(1)-(5)
+    trigger: personal_data_breach
+    subject_roles: [controller]
+    action: notify_competent_supervisory_authority_and_document_breach
+    deadline: where_feasible_within_72_hours_after_awareness
+    exceptions: [unlikely_to_result_in_risk_to_rights_and_freedoms]
+    evidence_examples: [incident_timeline, affected_data_assessment, notification_copy, remediation_log]
+    confidence: high
+    status: needs_fact_specific_review
+  - id: EU-NIS2-ART-20-MANAGEMENT
+    title: Management accountability and cybersecurity risk-management oversight
+    instrument_ids: [EU-NIS2]
+    source_ids: [EURLEX-NIS2]
+    jurisdiction_ids: [EU]
+    provision: Article 20
+    trigger: entity_is_in_scope_under_national_implementation
+    subject_roles: [management_body, essential_entity, important_entity]
+    action: approve_and_oversee_risk_management_measures_and_training
+    deadline: not_fixed_in_provision
+    evidence_examples: [approved_policy, training_records, risk_register, management_minutes]
+    confidence: high
+    status: needs_national_transposition_review
+  - id: EU-NIS2-ART-23-REPORTING
+    title: Report significant incidents through the applicable national channel
+    instrument_ids: [EU-NIS2]
+    source_ids: [EURLEX-NIS2]
+    jurisdiction_ids: [EU]
+    provision: Article 23
+    trigger: significant_incident_as_defined_by_applicable_rules
+    subject_roles: [essential_entity, important_entity]
+    action: submit_early_warning_incident_notification_and_follow_up_information
+    deadline: national_implementation_and_applicable_channel_control_timing
+    evidence_examples: [incident_classification, early_warning, notification, final_report, authority_acknowledgement]
+    confidence: medium
+    status: needs_national_transposition_review
+  - id: BR-LGPD-ART-46-SECURITY
+    title: Adopt technical and administrative security measures
+    instrument_ids: [BR-LGPD]
+    source_ids: [BRAZIL-LGPD, ANPD-BRAZIL]
+    jurisdiction_ids: [BR]
+    provision: Article 46
+    trigger: processing_of_personal_data
+    subject_roles: [controller, processor]
+    action: protect_personal_data_against_unauthorised_and_accidental_events
+    deadline: ongoing
+    evidence_examples: [security_policy, access_logs, encryption_design, incident_response_test]
+    confidence: high
+    status: needs_authority_guidance_review
+  - id: BR-LGPD-ART-48-INCIDENT
+    title: Communicate a security incident that may cause relevant risk or harm
+    instrument_ids: [BR-LGPD]
+    source_ids: [BRAZIL-LGPD, ANPD-BRAZIL]
+    jurisdiction_ids: [BR]
+    provision: Article 48
+    trigger: security_incident_with_potential_relevant_risk_or_harm
+    subject_roles: [controller]
+    action: communicate_to_authority_and_data_subjects_as_required
+    deadline: reasonable_time_as_defined_by_authority
+    evidence_examples: [risk_assessment, affected_data_scope, authority_communication, subject_communication]
+    confidence: high
+    status: needs_authority_guidance_review
+  - id: US-CA-CCPA-SCOPE
+    title: Determine whether a for-profit business is subject to CCPA thresholds and exemptions
+    instrument_ids: [US-CA-CCPA]
+    source_ids: [CALIFORNIA-CCPA-OAG]
+    jurisdiction_ids: [US-CA]
+    provision: Official OAG CCPA information page; statutory and regulatory provisions must be verified
+    trigger: doing_business_in_california
+    subject_roles: [for_profit_business]
+    action: collect_threshold_and_exemption_facts_before_applying_rights_or_notice_requirements
+    deadline: not_applicable
+    evidence_examples: [revenue_facts, resident_or_household_counts, data_sale_analysis, exemption_analysis]
+    confidence: medium
+    status: needs_statutory_and_regulatory_review
+  - id: COE-BUDAPEST-COOPERATION
+    title: Use treaty cooperation channels only after confirming party status and domestic procedure
+    instrument_ids: [COE-BUDAPEST]
+    source_ids: [COE-BUDAPEST, UNODC-SHERLOC]
+    jurisdiction_ids: [INTERNATIONAL]
+    provision: Convention and applicable protocol provisions
+    trigger: cross_border_cybercrime_or_electronic_evidence_request
+    subject_roles: [competent_authority, central_authority, authorised_investigator]
+    action: route_request_through_the_applicable_authorised_channel
+    deadline: case_and_procedure_specific
+    evidence_examples: [authority_identity, legal_basis, preservation_request, chain_of_custody]
+    confidence: medium
+    status: needs_case_specific_legal_review

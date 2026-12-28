@@ -1,0 +1,46 @@
+schema_version: 1
+reviewed_at: '2026-12-28'
+instruments:
+  - id: EU-GDPR
+    title: Regulation (EU) 2016/679 (General Data Protection Regulation)
+    kind: regulation
+    jurisdiction_ids: [EU]
+    source_ids: [EURLEX-GDPR]
+    status: in_force
+    effective_from: '2018-05-25'
+    topics: [personal_data, security_of_processing, breach_notification, accountability]
+    notes: Article-level applicability requires controller/processor role, territorial scope, processing facts and national context.
+  - id: EU-NIS2
+    title: Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union
+    kind: directive
+    jurisdiction_ids: [EU]
+    source_ids: [EURLEX-NIS2]
+    status: in_force
+    effective_from: '2023-01-16'
+    topics: [cybersecurity_risk_management, incident_reporting, essential_entities, important_entities]
+    notes: National transposition, entity size, sector and designation rules are required for a reliable applicability result.
+  - id: COE-BUDAPEST
+    title: Convention on Cybercrime (Budapest Convention, ETS No. 185)
+    kind: treaty
+    jurisdiction_ids: [INTERNATIONAL]
+    source_ids: [COE-BUDAPEST]
+    status: treaty_reference
+    topics: [cybercrime, electronic_evidence, international_cooperation]
+    notes: Party status and domestic implementing law must be checked; this record is not a domestic offence determination.
+  - id: BR-LGPD
+    title: Lei Geral de Proteção de Dados Pessoais (Lei No. 13.709/2018)
+    kind: law
+    jurisdiction_ids: [BR]
+    source_ids: [BRAZIL-LGPD, ANPD-BRAZIL]
+    status: in_force
+    effective_from: '2020-09-18'
+    topics: [personal_data, security_of_processing, incident_notification, accountability, cross_border_transfers]
+    notes: Authority regulations and current amendments must be reviewed before relying on a deadline or procedure.
+  - id: US-CA-CCPA
+    title: California Consumer Privacy Act, as amended by the CPRA
+    kind: state_privacy_law
+    jurisdiction_ids: [US-CA]
+    source_ids: [CALIFORNIA-CCPA-OAG]
+    status: in_force
+    topics: [consumer_privacy, notices, access, deletion, correction, sensitive_personal_information]
+    notes: The official OAG page is a bounded guidance source; the complete statutory and regulatory text is not reproduced here.

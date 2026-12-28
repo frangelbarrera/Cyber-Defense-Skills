@@ -13,8 +13,15 @@ taxonomy, checks its source and product-family references, and validates its
 parent graph and non-authorizing policy. The product-family records remain a
 reference catalog, not an asset-matching engine. `knowledge/scenarios/` is a
 separate declarative graph catalog. The condition DSL rejects malformed or
-unknown operators before any action executes. The CLI only registers
-`observe` and `check`; scenario YAML never executes Python, shell or URLs.
+unknown operators before any action executes. The CLI only registers `observe`
+and `check`; scenario YAML never executes Python, shell or URLs.
+
+`knowledge/legal/` is a separate declarative catalog for bounded legal and
+regulatory research. `knowledge.legal.load()` validates official-source metadata,
+jurisdictions, instruments, provision-linked obligations, deadlines and
+technical-evidence mappings. It performs no network access, does not decide
+legal applicability or compliance, and cannot authorize collection or
+notification. See [legal and regulatory knowledge](legal-compliance.md).
 
 ## Assessment flow
 

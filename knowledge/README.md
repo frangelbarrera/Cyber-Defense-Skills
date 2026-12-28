@@ -12,6 +12,9 @@ Declarative defensive knowledge: behavior descriptions, applicability conditions
 | `vulns/` | Vulnerability and lifecycle posture predicates |
 | `scenarios/` | Versioned conditional graphs for bounded read-only observations/checks |
 | `intelligence/` | Source registry, CVE/vendor advisory records, product/OS identity catalog, versioned technology-domain taxonomy, protocol/tool references and defensive threat summaries |
+| `legal/` | Bounded source-linked legal and regulatory knowledge for research and compliance support; not legal advice or automatic compliance determination |
+
+The `legal/` catalog is intentionally separate from the assessment `KnowledgeBase`. It validates jurisdiction, source, instrument, obligation, deadline, incident-reporting and technical-evidence mappings without making a legal applicability or compliance decision. See [legal and regulatory knowledge](../docs/legal-compliance.md).
 
 `intelligence/technology-domains.yaml` defines a source-linked hierarchy and
 cross-references the existing product-family IDs. Its policy is descriptive
@@ -32,9 +35,10 @@ against this catalog; they are not inferred from an asset's other fields.
 3. Predicates are schema-validated. Top-level preconditions are AND; `all_asset` requires one asset to satisfy the full conjunction; `any_of` expresses alternatives.
 4. Use only supported asset-query keys and the closed vocabulary for typed state effects.
 5. A product-family, port or protocol match is not proof of vulnerability. Exact vendor, model/catalog number and firmware/software version evidence is required; unknown version means unknown applicability.
-6. Preserve publisher-specific scores, dates and conflicting assessments. KEV membership can prioritize remediation; absence from KEV is not proof that exploitation has not occurred.
-7. `knowledge/intelligence/tools.yaml` is reference data, not execution authority. Tool and command descriptions remain inert unless a reviewed typed handler implements an allowed operation.
-8. Every knowledge batch must follow the [knowledge review process](../docs/knowledge-review-process.md). Run `python -m scripts.review_knowledge --format text`, `ruff check .`, `python -m ui.cli safety-check --no-color` and `pytest -q` before publication.
+6. Preserve publisher-specific scores, dates and conflicting assessments. KEV membership can prioritize remediation; absence from KEV is not proof that exploitation has not occurred. Catalog entries do not authorize testing or execution.
+7. Legal records must preserve jurisdiction, authority level, article/provision locator, effective status, source URL, confidence, caveats and review state. A technical mapping supports evidence only; it does not prove legal compliance.
+8. `knowledge/intelligence/tools.yaml` is reference data, not execution authority. Tool and command descriptions remain inert unless a reviewed typed handler implements an allowed operation.
+9. Every knowledge batch must follow the [knowledge review process](../docs/knowledge-review-process.md). Run `python -m scripts.review_knowledge --format text`, `ruff check .`, `python -m ui.cli safety-check --no-color` and `pytest -q` before publication.
 
 ## Offline intelligence import
 
