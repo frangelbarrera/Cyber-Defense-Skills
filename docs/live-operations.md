@@ -1,21 +1,21 @@
-# Operaciones live defensivas
+# Defensive live operations
 
-CYBER-DEFENSE-SKILLS incorpora una capa de operaciones live orientada a conectar una IA con herramientas de seguridad de forma controlada. El catálogo no convierte automáticamente cada programa instalado en una herramienta autorizada: cada operación tiene un identificador, transporte, modo de ejecución, límites, estado de implementación y requisitos de aprobación.
+CYBER-DEFENSE-SKILLS includes a live-operations layer designed to connect AI to security tools in a controlled manner. The catalog does not automatically turn every installed program into an authorized tool: each operation has an identifier, transport, execution mode, limits, implementation status, and approval requirements.
 
-## Catálogo y planificación
+## Catalog and planning
 
-El tool MCP `list_live_tool_catalog` enumera perfiles como TCP Connect, hechos del endpoint local, análisis de hash, VirusTotal, Nmap, ClamAV, Semgrep, Trivy y fuentes de inteligencia alojadas. También comprueba si un binario local está instalado usando `PATH`, sin ejecutarlo. Nmap, ClamAV, Semgrep y Trivy disponen ahora de adaptadores locales revisados y allowlisted; VirusTotal y la inteligencia alojada siguen requiriendo un conector externo.
+The MCP tool `list_live_tool_catalog` lists profiles such as TCP Connect, local endpoint facts, hash analysis, VirusTotal, Nmap, ClamAV, Semgrep, Trivy, and hosted intelligence sources. It also checks whether a local binary is installed by searching `PATH`, without executing it. Nmap, ClamAV, Semgrep, and Trivy now have reviewed, allowlisted local adapters; VirusTotal and hosted intelligence still require an external connector.
 
-`plan_live_operation` crea un digest de operación y devuelve un payload exacto para aprobación. No ejecuta comandos, no abre sockets, no resuelve DNS, no abre un navegador y no sube datos. Una operación bloqueada por falta de adaptador no puede convertirse en ejecución mediante instrucciones del modelo. `execute_live_operation` consume una autorización firmada de una sola vez antes de iniciar el adaptador y no acepta campos `command`, `shell`, `argv` ni ejecutables proporcionados por el cliente.
+`plan_live_operation` creates an operation digest and returns an exact approval payload. It does not execute commands, open sockets, resolve DNS, open a browser, or upload data. An operation blocked because an adapter is missing cannot be turned into an execution by model instructions. `execute_live_operation` consumes a single-use signed authorization before starting the adapter and does not accept client-supplied `command`, `shell`, `argv`, or executable fields.
 
-## Indicadores
+## Indicators
 
-`analyze_hash_indicator` valida y normaliza MD5, SHA-1, SHA-256, SHA-384 y SHA-512. Devuelve `unknown` cuando no se ha consultado una fuente; la ausencia de un resultado nunca se interpreta como benigno. El archivo asociado no se ejecuta ni se descarga.
+`analyze_hash_indicator` validates and normalizes MD5, SHA-1, SHA-256, SHA-384, and SHA-512. It returns `unknown` when no source has been queried; absence of a result is never interpreted as benign. The associated file is neither executed nor downloaded.
 
-`analyze_url_indicator` analiza la estructura de una URL HTTP/HTTPS, detecta userinfo, HTTP en claro, IP literal, IP privada/local y puertos no predeterminados. Es análisis parse-only: no hay DNS, HTTP, redirects ni descarga de contenido.
+`analyze_url_indicator` analyzes the structure of an HTTP/HTTPS URL and detects userinfo, cleartext HTTP, literal IP addresses, private/local IP addresses, and non-default ports. This is parse-only analysis: there is no DNS, HTTP, redirect following, or content download.
 
-## Frontera de ejecución
+## Execution boundary
 
-Las operaciones live implementadas siguen usando los controles existentes de scope, policy, aprobaciones firmadas, auditoría y workflow. TCP Connect y el perfil Nmap son las operaciones activas de red; Nmap usa `-Pn`, `-n`, `-sT`, `-sV`, `--version-light` y límites de reintentos/tiempo, por lo que requiere aprobación exacta por objetivo y puerto. ClamAV no ejecuta cuarentena ni eliminación; Semgrep no aplica autofix; Trivy no hace pulls de imágenes, usa credenciales ni modifica archivos. VirusTotal y proveedores alojados siguen catalogados como dependientes de conectores.
+Implemented live operations continue to use the existing scope, policy, signed-approval, audit, and workflow controls. TCP Connect and the Nmap profile are the active network operations; Nmap uses `-Pn`, `-n`, `-sT`, `-sV`, `--version-light`, and retry/time limits, so it requires exact approval per target and port. ClamAV does not run quarantine or deletion; Semgrep does not apply autofixes; Trivy does not pull images, use credentials, or modify files. VirusTotal and hosted providers remain cataloged as connector-dependent.
 
-La remediación automática, la instalación de firewalls, los parches, los cambios de configuración, el aislamiento de hosts, la subida de muestras, la detonación de malware y la ejecución de comandos arbitrarios no forman parte de este contrato. Los resultados son evidencia acotada y no veredictos de ausencia de vulnerabilidades. La siguiente fase es añadir preflight explícito por adaptador, cancelación cooperativa y conectores de reputación con TTL, provenance y conflictos entre fuentes.
+Automatic remediation, firewall installation, patching, configuration changes, host isolation, sample uploads, malware detonation, and arbitrary command execution are outside this contract. Results are bounded evidence, not verdicts that vulnerabilities are absent. The next phase is to add explicit per-adapter preflight, cooperative cancellation, and reputation connectors with TTL, provenance, and cross-source conflict handling.

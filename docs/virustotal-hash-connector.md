@@ -1,19 +1,19 @@
-# Conector defensivo VirusTotal para hashes
+# Defensive VirusTotal hash connector
 
-`integrations.virus_total.lookup_virus_total_hash` ofrece un lookup read-only contra el endpoint v3 de VirusTotal. Acepta únicamente un MD5, SHA-1 o SHA-256 hexadecimal normalizado (espacios exteriores y mayúsculas se normalizan). Rechaza rutas, bytes, nombres de archivo y cualquier otra entrada.
+`integrations.virus_total.lookup_virus_total_hash` provides a read-only lookup against the VirusTotal v3 endpoint. It accepts only a normalized hexadecimal MD5, SHA-1, or SHA-256 value (leading/trailing whitespace and uppercase characters are normalized). It rejects paths, bytes, file names, and all other input.
 
-## Seguridad y operación
+## Security and operation
 
-- La única operación expuesta es `GET /api/v3/files/{hash}`. No existe método de upload y el conector nunca lee ni transmite archivos.
-- La API key se obtiene en cada lookup desde `VIRUSTOTAL_API_KEY` (o el nombre configurable `api_key_env`). No se incluye en resultados, caché, provenance ni mensajes de error. No se asume que la credencial esté disponible.
-- El timeout y el intervalo mínimo de solicitudes son locales y configurables. El rate limiter falla cerrado con `local_rate_limited`; no duerme ni genera una ráfaga fuera del límite.
-- El transporte solo acepta el origen HTTPS oficial `www.virustotal.com`, rechaza redirecciones y limita el cuerpo de respuesta a 128 KiB. No se reenvía la API key a otros orígenes.
-- Los errores HTTP 401/403, 404 y 429 se distinguen sin devolver cuerpos del proveedor ni detalles sensibles.
-- La caché y el rate limiter son exclusivamente en memoria. La integración MCP conserva una instancia por workspace para que el TTL y el intervalo se apliquen entre llamadas de la misma sesión; se reinician con el proceso.
-- Los fallos de credencial, red, HTTP, formato y rate limit devuelven `status: unknown`. Una combinación contradictoria de contadores `malicious`/`harmless` también es `unknown`; no se infiere limpieza por ausencia de detecciones.
-- Cada respuesta válida incluye `provenance` con URL, operación, timestamp y marca read-only. El hash es un indicador solicitado por el operador, no evidencia de que un archivo local haya sido enviado.
+- The only exposed operation is `GET /api/v3/files/{hash}`. There is no upload method, and the connector never reads or transmits files.
+- The API key is obtained at each lookup from `VIRUSTOTAL_API_KEY` (or the configurable `api_key_env` name). It is not included in results, cache entries, provenance, or error messages. Credential availability is not assumed.
+- The timeout and minimum request interval are local and configurable. The rate limiter fails closed with `local_rate_limited`; it does not sleep or generate a burst beyond the limit.
+- The transport accepts only the official HTTPS origin `www.virustotal.com`, rejects redirects, and limits the response body to 128 KiB. The API key is never forwarded to other origins.
+- HTTP 401/403, 404, and 429 errors are distinguished without returning provider response bodies or sensitive details.
+- The cache and rate limiter are memory-only. The MCP integration keeps one instance per workspace so the TTL and interval apply across calls in the same session; they reset when the process restarts.
+- Credential, network, HTTP, format, and rate-limit failures return `status: unknown`. A contradictory combination of `malicious`/`harmless` counters is also `unknown`; cleanliness is not inferred from the absence of detections.
+- Every valid response includes `provenance` with the URL, operation, timestamp, and read-only marker. The hash is an operator-requested indicator, not evidence that a local file was sent.
 
-## Integración
+## Integration
 
 ```python
 from integrations.virus_total import lookup_virus_total_hash
@@ -21,4 +21,4 @@ from integrations.virus_total import lookup_virus_total_hash
 result = lookup_virus_total_hash("<sha256>", timeout_seconds=8, cache_ttl_seconds=300)
 ```
 
-La primera versión no promete disponibilidad live: requiere una API key válida de VirusTotal y conectividad HTTPS en el runtime donde se integre. Las pruebas del repositorio usan un transporte falso y no llaman a VirusTotal.
+The first version does not promise live availability: it requires a valid VirusTotal API key and HTTPS connectivity in the integrating runtime. Repository tests use a fake transport and do not call VirusTotal.

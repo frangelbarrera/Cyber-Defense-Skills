@@ -1,57 +1,57 @@
-# Estado de implementación y comparativa externa
+# Implementation status and external comparison
 
-**Fecha:** 2026-12-27
-**Proyecto:** Cyber Defense Skills
-**Estado:** diagnóstico técnico; no implica publicación ni subida remota.
+**Date:** 2026-12-27  
+**Project:** Cyber Defense Skills  
+**Status:** Technical assessment; this does not imply publication or a remote upload.
 
-## Resumen ejecutivo
+## Executive summary
 
-Cyber Defense Skills ya tiene una base funcional de blue team: MCP local, conocimiento YAML consultable, gemelos digitales, análisis de evidencia offline, descubrimiento TCP acotado, autorización Ed25519, auditoría, inventario de endpoints, workflows DAG defensivos, conector VirusTotal read-only y propuestas de remediación sin executor.
+Cyber Defense Skills already has a functional blue-team foundation: local MCP, queryable YAML knowledge, digital twins, offline evidence analysis, bounded TCP discovery, Ed25519 authorization, auditing, endpoint inventory, defensive DAG workflows, a read-only VirusTotal connector, and remediation proposals without an executor.
 
-El plan original todavía no está terminado. Lo implementado cubre una parte importante de las fases de seguridad y gobernanza, pero no equivale todavía a una plataforma universal con conectores live para todos los dominios, ni a un catálogo de conocimiento comparable en amplitud con las bibliotecas de skills más grandes.
+The original plan is not yet complete. The implemented work covers a substantial part of the security and governance phases, but it is not yet a universal platform with live connectors across every domain, nor a knowledge catalog comparable in breadth to the largest skills libraries.
 
-## Estado frente al roadmap original
+## Status against the original roadmap
 
-| Área | Estado actual | Pendiente principal |
+| Area | Current status | Main remaining work |
 |---|---|---|
-| Fase A: autorización verificada | Implementada en gran parte: CLI Ed25519, expiración, firma canónica, single-use, replay rejection, auditoría y tests | Exponer un estado MCP descriptivo de autorización/fingerprint; reforzar la documentación para que todos los adapters usen el mismo contrato; probar explícitamente Python 3.10–3.12 y extras en entornos limpios |
-| Fase B: contrato común de adapters | Parcial | Crear interfaz común `preflight/collect`, registro versionado, capability contract, budgets, cancelación, provenance y fixtures compartidos. El catálogo actual y el runner no sustituyen todavía un contrato común completo |
-| Endpoint inventory | Implementado como contrato offline `cds.endpoint-inventory/1`, con digest canónico, provenance, límites y tools MCP con envelope separado para preservar la integridad | Falta el agente local no-shell que produzca inventario firmado/hash-bound de OS, paquetes, servicios, referencias de logs/SBOM y versión del collector |
-| Android | Implementado de forma limitada y read-only para cuatro operaciones ADB | Inventario completo, análisis de malware, EDR/DLP y cobertura profunda siguen fuera del alcance |
-| iOS | No live; solo debe comenzar con exports offline | Backup/diagnostic export parser, modelo de pairing y cualquier transporte live revisado |
-| LAN/Wi-Fi | Parcial: TCP connect autorizado y exports offline | Lectores fijos de ARP/DHCP/router APIs; sin deauth, inyección ni guessing |
-| Drone/UAV | Exports y skill documental | Adapter live fixed-message para MAVLink/PX4/ArduPilot, inicialmente telemetry/event-log read-only |
-| OT/ICS | Gemelos, conocimiento, fixtures y análisis offline | Adapters protocol-specific passive/read-only, perfiles de seguridad y pruebas de laboratorio; ningún write |
-| VirusTotal | Implementado como hash lookup HTTPS read-only | Verificación operativa con secret configurado y tests de integración controlados; no subir muestras |
-| Remediación | Máquina proposal-only con hash y transiciones internas para integradores verificados. MCP solo expone creación, revisión referencial, solicitud de fases y cancelación/expiración; no puede registrar atestaciones ni alcanzar `approved_once` | Atestaciones criptográficas externas, persistencia durable, binding a policy digest, ventana de mantenimiento, failure injection y revisión independiente. Sigue prohibido implementar writes |
-| Release PyPI/npm | Candidata Python 0.4.0 construida y validada; launcher npm 0.1.0 probado pero no publicado | Ejecutar matriz limpia Python 3.10/3.11/3.12, extras opcionales, SBOM, checksums y publicación coordinada solo tras aprobación explícita |
+| Phase A: verified authorization | Largely implemented: Ed25519 CLI, expiration, canonical signing, single-use, replay rejection, auditing, and tests | Expose a descriptive MCP authorization/fingerprint status; strengthen documentation so all adapters use the same contract; explicitly test Python 3.10–3.12 and extras in clean environments |
+| Phase B: common adapter contract | Partial | Create a common `preflight/collect` interface, versioned registry, capability contract, budgets, cancellation, provenance, and shared fixtures. The current catalog and runner do not yet replace a complete common contract |
+| Endpoint inventory | Implemented as offline `cds.endpoint-inventory/1` contract, with canonical digest, provenance, limits, and MCP tools using a separate envelope to preserve integrity | A local non-shell collector is still needed to produce a signed/hash-bound inventory of OS, packages, services, log/SBOM references, and collector version |
+| Android | Implemented in a limited, read-only form for four ADB operations | Full inventory, malware analysis, EDR/DLP, and deeper coverage remain out of scope |
+| iOS | Not live; should begin with offline exports only | Backup/diagnostic export parser, pairing model, and any reviewed live transport |
+| LAN/Wi-Fi | Partial: authorized TCP connect and offline exports | Fixed ARP/DHCP/router API readers; no deauthentication, injection, or guessing |
+| Drone/UAV | Exports and documentation-only skill | Fixed-message live adapter for MAVLink/PX4/ArduPilot, initially read-only telemetry/event-log access |
+| OT/ICS | Twins, knowledge, fixtures, and offline analysis | Protocol-specific passive/read-only adapters, safety profiles, and lab tests; no writes |
+| VirusTotal | Implemented as read-only HTTPS hash lookup | Operational verification with a configured secret and controlled integration tests; no sample uploads |
+| Remediation | Proposal-only state machine with hash and internal transitions for verified integrators. MCP exposes only creation, reference-based review, phase requests, and cancellation/expiration; it cannot record attestations or reach `approved_once` | External cryptographic attestations, durable persistence, policy-digest binding, maintenance window, failure injection, and independent review. Writes remain prohibited |
+| PyPI/npm release | Python 0.4.0 candidate built and validated; npm 0.1.0 launcher tested but not published | Run the clean Python 3.10/3.11/3.12 matrix, optional extras, SBOM, checksums, and coordinated publication only after explicit approval |
 
-## Capacidades importantes que siguen faltando
+## Important capabilities still missing
 
-La documentación actual todavía reconoce que no existe un scanner general de vulnerabilidades de hosts, motor de malware, SCA/SBOM scanner operativo completo, leakage scanner, process-anomaly engine, ingestión PCAP/PCAPNG conectada, fingerprinting de servicios, comprobación general de configuración ni federación de threat intelligence. Las skills pueden describir procedimientos defensivos, pero no deben presentarse como adapters operativos hasta que exista implementación, pruebas, límites y autorización.
+Current documentation still acknowledges that there is no general host vulnerability scanner, malware engine, fully operational SCA/SBOM scanner, leakage scanner, process-anomaly engine, connected PCAP/PCAPNG ingestion, service fingerprinting, general configuration checker, or threat-intelligence federation. Skills may describe defensive procedures, but must not be presented as operational adapters until implementation, tests, limits, and authorization exist.
 
-También falta convertir el catálogo de capabilities en una matriz ejecutable única. Cada entrada debería declarar estado (`implemented`, `connector_required`, `planned`, `prohibited`), adapter/version, operaciones permitidas, entradas/salidas, safety class, límites, datos transmitidos, provenance, dependencia local, fixtures y tests. README, SECURITY.md, threat model, live catalog, skill catalog y capability registry deben generarse o validarse contra esa misma fuente para evitar contradicciones.
+The capability catalog also still needs to become a single executable matrix. Each entry should declare its status (`implemented`, `connector_required`, `planned`, `prohibited`), adapter/version, permitted operations, inputs/outputs, safety class, limits, transmitted data, provenance, local dependency, fixtures, and tests. The README, SECURITY.md, threat model, live catalog, skill catalog, and capability registry should be generated from or validated against that same source to prevent contradictions.
 
-## Comparativa con Anthropic Cybersecurity Skills
+## Comparison with Anthropic Cybersecurity Skills
 
-Fuente revisada: [mukul975/Anthropic-Cybersecurity-Skills](https://github.com/mukul975/Anthropic-Cybersecurity-Skills). El repositorio declara licencia Apache-2.0, estándar agentskills.io, `index.json`, mappings y una biblioteca de más de 800 skills en decenas de dominios. Su README declara mappings para MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, MITRE D3FEND, NIST AI RMF y MITRE F3.
+Reviewed source: [mukul975/Anthropic-Cybersecurity-Skills](https://github.com/mukul975/Anthropic-Cybersecurity-Skills). The repository declares an Apache-2.0 license, the agentskills.io standard, `index.json`, mappings, and a library of more than 800 skills across dozens of domains. Its README declares mappings for MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, MITRE D3FEND, NIST AI RMF, and MITRE F3.
 
-Su principal ventaja frente a Cyber Defense Skills es la amplitud y normalización del catálogo de conocimiento: frontmatter consistente, indexación, crosswalks de frameworks, dominios de cloud, identidad, forensics, application/API security, AI security, fraud defense, malware, detection y plataformas. Cyber Defense Skills tiene controles MCP, evidencia, provenance, autorización y límites live más específicos, pero una biblioteca de skills mucho más pequeña.
+Its main advantage over Cyber Defense Skills is the breadth and normalization of its knowledge catalog: consistent frontmatter, indexing, framework crosswalks, and domains covering cloud, identity, forensics, application/API security, AI security, fraud defense, malware, detection, and platforms. Cyber Defense Skills has more specific MCP controls, evidence handling, provenance, authorization, and live-operation limits, but a much smaller skills library.
 
-El repositorio externo también declara que incluye contenido ofensivo y dual-use, como C2, phishing y exploitation. Ese contenido no debe copiarse ni incorporarse directamente en Cyber Defense Skills. Solo son candidatos los procedimientos transformados a prevención, hardening, detección, threat hunting defensivo, respuesta, validación offline o evidencia read-only. No se deben importar payloads, instrucciones de explotación, credenciales, phishing operativo, lateral movement o C2.
+The external repository also declares that it includes offensive and dual-use content, such as C2, phishing, and exploitation. That content must not be copied or incorporated directly into Cyber Defense Skills. Only procedures transformed into prevention, hardening, detection, defensive threat hunting, response, offline validation, or read-only evidence are candidates. Payloads, exploitation instructions, credentials, operational phishing, lateral movement, and C2 must not be imported.
 
-La licencia Apache-2.0 puede ser compatible con un proyecto MIT, pero cualquier reutilización de archivos concretos debe conservar copyright, licencia y notices aplicables, documentar modificaciones y revisar si el archivo contiene material de terceros. La estrategia segura es implementar un esquema propio compatible y reescribir conocimiento defensivo con fuentes primarias, no copiar masivamente el repositorio externo.
+The Apache-2.0 license may be compatible with an MIT project, but any reuse of specific files must preserve applicable copyright, license, and notices, document modifications, and check whether the file contains third-party material. The safe strategy is to implement an original compatible schema and rewrite defensive knowledge using primary sources, not to copy the external repository wholesale.
 
-## Trabajo recomendado para cerrar la brecha de conocimiento
+## Recommended work to close the knowledge gap
 
-1. Crear un esquema de skill versionado propio compatible con agenteskills.io: `skill_id`, nombre, dominio, propósito, entradas, precondiciones, pasos defensivos, evidencia esperada, límites, outputs, unknowns, safety class, referencias y mappings.
-2. Crear `index.json` y `mappings/` propios para ATT&CK defensivo, NIST CSF, D3FEND, ATLAS, AI RMF, F3 y, cuando corresponda, IEC 62443, CIS Controls, ISO 27001, PCI DSS, HIPAA/HITECH y regulaciones locales. Los mappings deben ser referencias revisables, no autorización.
-3. Añadir por lotes skills blue-team en este orden: endpoint/host hardening, cloud posture, IAM, web/API defense, secure SDLC/SAST/SCA/SBOM, SIEM/EDR detection, incident response, digital forensics, malware triage, identity attack-path defense, AI/LLM security, privacy/data governance, fraud defense, mobile, IoT/cameras, drones y OT/ICS.
-4. Para cada lote, agregar frontmatter válido, referencias oficiales, tests de esquema, revisión de links, clasificación de contenido dual-use y un registro explícito de lo que sigue no implementado por el MCP.
-5. Conectar solo los procedimientos que tengan adapter revisado. El resto debe permanecer como conocimiento consultable y no anunciar capacidad live.
+1. Create an original versioned skill schema compatible with agentskills.io: `skill_id`, name, domain, purpose, inputs, preconditions, defensive steps, expected evidence, limits, outputs, unknowns, safety class, references, and mappings.
+2. Create original `index.json` and `mappings/` for defensive ATT&CK, NIST CSF, D3FEND, ATLAS, AI RMF, F3 and, where appropriate, IEC 62443, CIS Controls, ISO 27001, PCI DSS, HIPAA/HITECH, and local regulations. Mappings must be reviewable references, not authorization.
+3. Add blue-team skills in batches, in this order: endpoint/host hardening, cloud posture, IAM, web/API defense, secure SDLC/SAST/SCA/SBOM, SIEM/EDR detection, incident response, digital forensics, malware triage, identity attack-path defense, AI/LLM security, privacy/data governance, fraud defense, mobile, IoT/cameras, drones, and OT/ICS.
+4. For each batch, add valid frontmatter, official references, schema tests, link checks, dual-use content classification, and an explicit record of what is still not implemented by MCP.
+5. Connect only procedures that have a reviewed adapter. The rest must remain queryable knowledge and must not be advertised as live capability.
 
-## Próxima secuencia técnica
+## Next technical sequence
 
-La siguiente fase debería implementar el contrato común de adapters y la matriz ejecutable; después, el collector local de endpoint inventory no-shell; luego parsers offline iOS/LAN/drone/OT y un primer adapter live de bajo riesgo por dominio. En paralelo, debe comenzar la expansión de skills y mappings con contenido reescrito y fuentes verificables. La remediación permanece proposal-only.
+The next phase should implement the common adapter contract and executable matrix; then the local non-shell endpoint-inventory collector; then offline iOS/LAN/drone/OT parsers and a first low-risk live adapter per domain. In parallel, skills and mappings should be expanded using rewritten content and verifiable sources. Remediation remains proposal-only.
 
-No se debe publicar 0.4.0 ni el launcher npm hasta completar la matriz de release, actualizar changelog/SBOM/checksums, verificar todos los extras en entornos limpios y confirmar que la documentación no sobreafirma universalidad, autonomía o remediación.
+Do not publish 0.4.0 or the npm launcher until the release matrix is complete, changelog/SBOM/checksums are updated, all extras are verified in clean environments, and the documentation has been confirmed not to overstate universality, autonomy, or remediation.

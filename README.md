@@ -1,46 +1,46 @@
 # Cyber Defense Skills
 
-> Plataforma defensiva y controlada por operador para análisis de evidencia, inteligencia de vulnerabilidades, operaciones read-only acotadas e integración local mediante MCP.
+> Operator-controlled defensive platform for evidence analysis, vulnerability intelligence, bounded read-only operations, and local integration through MCP.
 
-Cyber Defense Skills conecta un catálogo de conocimiento defensivo y herramientas locales con clientes de IA compatibles con MCP, como ChatGPT, Claude, Gemini, DeepSeek u otros clientes que soporten el protocolo. La IA puede coordinar investigaciones y explicar resultados, pero nunca sustituye la política local, el alcance aprobado, la autorización criptográfica ni la responsabilidad del operador.
+Cyber Defense Skills connects a defensive knowledge catalog and local tools to MCP-compatible AI clients such as ChatGPT, Claude, Gemini, DeepSeek, and other clients that support the protocol. AI can coordinate investigations and explain results, but it never replaces local policy, approved scope, cryptographic authorization, or operator responsibility.
 
-**Versión local candidata:** `0.4.0`
-**Python:** 3.10–3.12
-**Licencia:** MIT
-**Estado:** Alpha; no implica cobertura universal ni remediación autónoma.
+**Local candidate version:** `0.4.0`  
+**Python:** 3.10–3.12  
+**License:** MIT  
+**Status:** Alpha; this does not imply universal coverage or autonomous remediation.
 
-## Capacidades disponibles
+## Available capabilities
 
-- **Inteligencia de vulnerabilidades:** consultas de metadatos CVE/NVD con enriquecimiento CISA KEV y FIRST EPSS, sin descargar el corpus completo por defecto.
-- **Descubrimiento de red acotado:** TCP connect contra IPs/CIDR y puertos incluidos en una política local, con alcance exacto, aprobación por objetivo, límites y auditoría. No envía payloads ni lee banners.
-- **Triage de archivos:** hashes SHA-256, SHA-1 y MD5, identificación limitada de tipo y reputación por hash cuando existe una fuente autorizada. El archivo nunca se ejecuta, renderiza, descarga ni sube.
-- **VirusTotal hash-only:** consulta HTTPS read-only con `VIRUSTOTAL_API_KEY`, política local y aprobación firmada de un solo uso. Solo transmite el digest; no permite uploads ni descarga de muestras.
-- **Evidencia offline:** inventarios, logs, exports de flujo, Nmap XML, datos de Windows convertidos a JSON, SQL exports, Suricata EVE, Zeek JSONL y otros formatos documentados.
-- **Inventario de endpoint:** validación offline del contrato `cds.endpoint-inventory/1`, digest canónico y provenance.
-- **Workflows defensivos:** DAGs acotados con adapters allowlisted, presupuestos, checkpoints, pausa y cancelación.
-- **Propuestas de remediación:** propuestas declarativas con precondiciones, postcondiciones, expiración, doble confirmación, rechazo de replay y auditoría. No existe executor de escritura.
-- **Skills especializadas:** vulnerabilidades, exposición de red, host evidence, malware triage, cloud, identidad, web/API, criptografía, SIEM/EDR, forensics, IoT/cámaras, drones y OT/ICS. Las skills documentales no implican que exista un conector live.
+- **Vulnerability intelligence:** CVE/NVD metadata queries enriched with CISA KEV and FIRST EPSS, without downloading the full corpus by default.
+- **Bounded network discovery:** TCP connect checks against IPs/CIDRs and ports included in local policy, with exact scope, per-target approval, limits, and auditing. It sends no payloads and reads no banners.
+- **File triage:** SHA-256, SHA-1, and MD5 hashes, limited file-type identification, and hash reputation when an authorized source is available. The file is never executed, rendered, downloaded, or uploaded.
+- **VirusTotal hash-only:** read-only HTTPS lookup using `VIRUSTOTAL_API_KEY`, local policy, and single-use signed approval. Only the digest is transmitted; uploads and sample downloads are not supported.
+- **Offline evidence:** inventories, logs, flow exports, Nmap XML, Windows data converted to JSON, SQL exports, Suricata EVE, Zeek JSONL, and other documented formats.
+- **Endpoint inventory:** offline validation of the `cds.endpoint-inventory/1` contract, canonical digest, and provenance.
+- **Defensive workflows:** bounded DAGs with allowlisted adapters, budgets, checkpoints, pause, and cancellation.
+- **Remediation proposals:** declarative proposals with preconditions, postconditions, expiration, dual confirmation, replay rejection, and auditing. No write executor is provided.
+- **Specialized skills:** vulnerabilities, network exposure, host evidence, malware triage, cloud, identity, web/API, cryptography, SIEM/EDR, forensics, IoT/cameras, drones, and OT/ICS. Documentation-only skills do not imply that a live connector exists.
 
-Consulta el [catálogo de capabilities](docs/coverage-matrix.md) y el [catálogo live](docs/live-operations.md) para distinguir `implemented`, `planned`, `unavailable` y `prohibited`.
+See the [capability catalog](docs/coverage-matrix.md) and [live catalog](docs/live-operations.md) to distinguish `implemented`, `planned`, `unavailable`, and `prohibited`.
 
-## Límites de seguridad
+## Security boundaries
 
-El proyecto es exclusivamente blue team. No explota vulnerabilidades, ejecuta malware, acepta shell arbitrario, adivina credenciales, hace brute force, phishing operativo, C2, persistencia, lateral movement, fuzzing de producción, inyección de tráfico, deauthentication, uploads de muestras ni escrituras silenciosas en dispositivos, controladores o servicios de producción.
+The project is blue-team only. It does not exploit vulnerabilities, execute malware, accept arbitrary shell commands, guess credentials, perform brute force, conduct operational phishing, C2, persistence, lateral movement, production fuzzing, traffic injection, deauthentication, sample uploads, or silent writes to production devices, controllers, or services.
 
-Toda operación live requiere política local, scope estructurado, operación allowlisted, aprobación interactiva y auditoría. Las aprobaciones Ed25519 demuestran integridad del payload y posesión de la clave local; no demuestran identidad legal, propiedad del objetivo ni autorización externa. La infraestructura de aislamiento del sistema operativo, VM, contenedor y red sigue siendo obligatoria.
+Every live operation requires local policy, structured scope, an allowlisted operation, interactive approval, and an audit record. Ed25519 approvals prove payload integrity and possession of the local key; they do not prove legal identity, ownership of the target, or external authorization. Operating-system, VM, container, and network isolation remain mandatory.
 
-OT/ICS, aviación, drones, vehículos, cámaras, medicina, energía, agua y otros entornos safety-critical permanecen por defecto en análisis offline, pasivo o read-only. La remediación seguirá en modo proposal-only hasta contar con registros firmados, persistencia atómica, dry-run, rollback o rechazo explícito, verificación postcondición, failure injection y revisión independiente por adapter.
+OT/ICS, aviation, drones, vehicles, cameras, medical systems, energy, water, and other safety-critical environments default to offline, passive, or read-only analysis. Automatic remediation, firewall installation, patching, configuration changes, host isolation, sample uploads, malware detonation, and arbitrary command execution are outside this contract. Results are bounded evidence, not verdicts that vulnerabilities are absent. The next phase is to add explicit per-adapter preflight, cooperative cancellation, and reputation connectors with TTL, provenance, and cross-source conflict handling.
 
-## Instalación
+## Installation
 
-Desde PyPI, cuando la versión esté publicada y verificada:
+From PyPI, once the version has been published and verified:
 
 ```bash
 python -m pip install "cyber-defense-skills[mcp]"
 cyber-defense-skills-mcp --workspace .
 ```
 
-Desde el checkout:
+From a checkout:
 
 ```bash
 git clone https://github.com/frangelbarrera/Cyber-Defense-Skills.git
@@ -52,7 +52,7 @@ pytest -q
 ruff check .
 ```
 
-Configuración MCP local por stdio:
+Local MCP configuration over stdio:
 
 ```json
 {
@@ -65,49 +65,49 @@ Configuración MCP local por stdio:
 }
 ```
 
-El paquete Python se llama `cyber-defense-skills`. El launcher Node.js se mantiene en `npm/` como `cyber-defense-skills-launcher`; requiere que el paquete Python esté instalado localmente y no se debe considerar publicado hasta verificar una release pública.
+The Python package is named `cyber-defense-skills`. The Node.js launcher is maintained in `npm/` as `cyber-defense-skills-launcher`; it requires the Python package to be installed locally and must not be considered published until a public release has been verified.
 
-## Cobertura y conocimiento
+## Coverage and knowledge
 
-El repositorio incluye conocimiento source-attributed sobre productos, vendors, protocolos, sistemas operativos, lifecycle, vulnerabilidades, técnicas ATT&CK for ICS, gemelos digitales y benchmarks sintéticos. También contiene contratos de evidencia, provenance, catálogos de fuentes y skills consultables para dominios defensivos.
+The repository includes source-attributed knowledge about products, vendors, protocols, operating systems, lifecycle, vulnerabilities, ATT&CK for ICS techniques, digital twins, and synthetic benchmarks. It also contains evidence contracts, provenance, source catalogs, and queryable skills for defensive domains.
 
-La cobertura se mide explícitamente. El proyecto no es todavía un scanner general de vulnerabilidades de hosts, un motor antivirus/EDR, un SCA completo, un leakage scanner, un process-anomaly engine ni un sistema PCAP live conectado. Las entradas `planned`, `unavailable` y `connector_required` no deben presentarse como capacidades operativas.
+Coverage is measured explicitly. The project is not yet a general host vulnerability scanner, antivirus/EDR engine, complete SCA system, leakage scanner, process-anomaly engine, connected PCAP/PCAPNG ingestion pipeline, service fingerprinting system, general configuration checker, or connected live PCAP system. Entries marked `planned`, `unavailable`, and `connector_required` must not be presented as operational capabilities.
 
-La expansión comparativa con repositorios externos se realiza mediante reescritura defensiva, referencias y mappings propios. No se copian automáticamente skills ofensivas, payloads, C2, phishing o explotación. Consulta la [matriz de adopción segura](docs/competitive/anthropic-skill-adoption-matrix.yaml) y el [informe comparativo](docs/roadmap/implementation-status-and-anthropic-comparison.md).
+Comparative expansion using external repositories is performed through defensive rewrites, references, and original mappings. Offensive skills, payloads, C2, phishing, and exploitation content are not copied automatically. See the [safe adoption matrix](docs/competitive/anthropic-skill-adoption-matrix.yaml) and the [comparative report](docs/roadmap/implementation-status-and-anthropic-comparison.md).
 
-### Snapshot de cobertura local
+### Local coverage snapshot
 
-Estas cifras describen archivos y registros presentes en este repositorio; no representan cobertura universal ni compatibilidad garantizada:
+These figures describe files and records present in this repository; they do not represent universal coverage or guaranteed compatibility:
 
-| Inventario | Cobertura actual |
+| Inventory | Current coverage |
 |---|---|
 | ATT&CK for ICS | **49 declarative technique records** |
-| Protocolos | **29 source-attributed protocol entries**; **35 dedicated protocol YAML profiles** |
-| Productos y vendors | **76 curated product-family records** across **51 known vendors/platform publishers** |
+| Protocols | **29 source-attributed protocol entries**; **35 dedicated protocol YAML profiles** |
+| Products and vendors | **76 curated product-family records** across **51 known vendors/platform publishers** |
 | Digital-twin examples | **9 simulation manifests** |
-| Benchmark de detección | **12 deterministic synthetic cases** |
+| Detection benchmark | **12 deterministic synthetic cases** |
 | Host / engineering platform intelligence | 64 bounded host/embedded-OS lifecycle records across 12 families |
 
-La [matriz de cobertura](docs/coverage-matrix.md) contiene los denominadores, fuentes, límites y evidencia de runtime de cada cifra.
+The [coverage matrix](docs/coverage-matrix.md) contains the denominators, sources, limits, and runtime evidence for each figure.
 
-## Documentación principal
+## Key documentation
 
 - [Getting started](docs/getting-started.md)
-- [Matriz de cobertura](docs/coverage-matrix.md)
-- [Operaciones live defensivas](docs/live-operations.md)
-- [Conectores seguros y plan de remediación](docs/roadmap/secure-connectors-and-remediation-plan.md)
-- [Contrato de endpoint inventory](docs/endpoint-inventory.md)
-- [Workflows defensivos](docs/defensive-workflows.md)
-- [Propuestas de remediación](docs/remediation-proposals.md)
-- [Conector VirusTotal hash-only](docs/virustotal-hash-connector.md)
-- [Skills blue team](docs/skills-expansion.md)
+- [Coverage matrix](docs/coverage-matrix.md)
+- [Defensive live operations](docs/live-operations.md)
+- [Secure connectors and remediation plan](docs/roadmap/secure-connectors-and-remediation-plan.md)
+- [Endpoint inventory contract](docs/endpoint-inventory.md)
+- [Defensive workflows](docs/defensive-workflows.md)
+- [Remediation proposals](docs/remediation-proposals.md)
+- [VirusTotal hash-only connector](docs/virustotal-hash-connector.md)
+- [Blue-team skills](docs/skills-expansion.md)
 - [Threat model](docs/threat-model.md)
 - [Supply-chain security](docs/supply-chain-security.md)
 - [Security policy](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
 
-## Validación y releases
+## Validation and releases
 
-Antes de una release se ejecutan la suite completa, Ruff, comprobaciones de wheel y sdist, instalación limpia, validación MCP, tests del launcher npm, matriz de extras, SBOM y checksums. La versión `0.4.0` local es candidata y no se publica automáticamente desde este PR.
+Before a release, the full test suite, Ruff, wheel and sdist checks, clean installation, MCP validation, npm launcher tests, extras matrix, SBOM, and checksums are run. The local `0.4.0` version is a candidate and is not published automatically from this PR.
 
-Las releases no deben afirmar universalidad, autonomía ofensiva ni remediación automática. El estado operativo debe coincidir con el capability registry, los catálogos, `SECURITY.md`, el threat model y la documentación.
+Releases must not claim universality, offensive autonomy, or automatic remediation. Operational status must match the capability registry, catalogs, `SECURITY.md`, threat model, and documentation.

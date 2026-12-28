@@ -44,7 +44,7 @@ python -m scripts.coverage_baseline --xml coverage.xml \
   --baseline quality/coverage-baseline.txt
 ```
 
-La invocación directa `python -m mypy` puede terminar con errores debido a deuda tipada existente; eso no implica por sí solo una regresión introducida por el cambio. El control de regresión de CI es el `baseline_gate`, que compara los hallazgos de la invocación exacta del workflow con `quality/mypy-baseline.txt`. No se deben elevar ni regenerar los baselines para ocultar un fallo.
+A direct `python -m mypy` invocation may finish with errors because of existing typing debt; that alone does not imply a regression introduced by a change. The CI regression control is `baseline_gate`, which compares findings from the exact workflow invocation against `quality/mypy-baseline.txt`. Baselines must not be raised or regenerated to hide a failure.
 
 Run the checks relevant to the change before submitting it. CI workflows provide the repository's configured automated checks; report any check that could not be run rather than implying it passed.
 
