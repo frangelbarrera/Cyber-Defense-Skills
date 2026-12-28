@@ -1319,15 +1319,15 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Cadence:** UNKNOWN as a contractual cadence or feed schedule. One official bulletin example is dated 2026-10-14; publication examples on different dates do not define periodicity.
 
-**Historial y revisiones:** Fichas individuales y artículos de años distintos aparecen en el portal. Política de retención, historial de revisiones, changelog/versiones previas y estabilidad de identificadores: UNKNOWN.
+**History and revisions:** Individual pages and articles from different years appear in the portal. Retention policy, revision history, changelog/previous versions, and identifier stability: UNKNOWN.
 
 **Límites, autenticación y paginación:** Portal informa que hay que iniciar sesión para mostrar más resultados de Knowledge Base; no se verificó el umbral ni si aplica a todos los JSA. Paginación, rate limits, autenticación RSS y límites del feed: UNKNOWN.
 
-**Identificadores, productos y versiones:** Las fichas pueden presentar CVE, CVSS, producto y versiones afectadas/corregidas; el boletín oficial de ejemplo refiere Juniper Cloud-Native Router y release 26.2. Esquema obligatorio y disponibilidad por advisory no verificados. JSA/fecha aparecen en títulos de algunos artículos; formato universal UNKNOWN.
+**Identifiers, products, and versions:** Pages may present CVE, CVSS, product, and affected/fixed versions; the official bulletin example refers to Juniper Cloud-Native Router and release 26.2. Required schema and per-advisory availability were not verified. JSA/date appear in some article titles; universal format: UNKNOWN.
 
-**Licencia y redistribución:** Conservador: contenido propiedad de Juniper o sus proveedores y sujeto a copyright. El aviso legal permite usar el sitio como recurso, pero prohíbe otros usos, incluida reproducción, modificación, distribución, transmisión y republicación. No tratar el software cliente ni sus licencias como licencia del contenido. Uso de metadatos mínimos de enlace/identificación: REVIEW_REQUIRED; obtener permiso/licencia para redistribución del contenido. Atribuir a Juniper Networks, Inc. y enlazar a la ficha original si se usa contenido permitido; atribución no sustituye permiso. No republicar, redistribuir, comercializar ni publicar texto/copia del contenido sin autorización expresa. Retener solo metadatos mínimos requiere revisión legal. Aviso legal no establece licencia abierta.
+**License and redistribution:** Conservative stance: content is owned by Juniper or its suppliers and subject to copyright. The legal notice allows use of the site as a resource but prohibits other uses, including reproduction, modification, distribution, transmission, and republication. Do not treat client software or its licenses as a content license. Use of minimal linking/identification metadata: REVIEW_REQUIRED; obtain permission/license for content redistribution. Attribute Juniper Networks, Inc. and link to the original page when using permitted content; attribution does not replace permission. Do not republish, redistribute, commercialize, or publish copied text/content without express authorization. Even retention of minimal metadata requires legal review. The legal notice does not establish an open license.
 
-**Valor y limitaciones:** Fuente primaria útil para avisos de vulnerabilidad de productos Juniper, identificadores CVE/CVSS, alcance por producto/versión y mitigaciones publicadas. Amplia familia de Security Advisories, no un dataset de vulnerabilidades genérico; incluye avisos y boletines de múltiples líneas. El portal mezcla Knowledge Base/TSB/JSA y puede exigir login para más resultados. Sin descarga completa/API/delta verificados; no presumir scraping ni cobertura exhaustiva. No ejecutar ni descargar PoCs; almacenar referencias de explotación solo como metadata.
+**Value and limitations:** Useful primary source for Juniper product vulnerability notices, CVE/CVSS identifiers, product/version scope, and published mitigations. Broad family of Security Advisories, not a generic vulnerability dataset; includes notices/bulletins across multiple product lines. Portal mixes Knowledge Base/TSB/JSA and may require login for more results. No full download/API/delta was verified; do not assume scraping or exhaustive coverage. Do not execute or download PoCs; retain exploitation references only as metadata.
 
 **Evidencia primaria revisada:**
 - <https://supportportal.juniper.net/s/knowledge>
@@ -1380,34 +1380,25 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **URL canónica:** <https://security.paloaltonetworks.com/>. **Documentación:** <https://security.paloaltonetworks.com/api>.
 
-**Endpoints verificados:**
-- <https://security.paloaltonetworks.com/> — portal con lista/filtros
-- <https://security.paloaltonetworks.com/json> — JSON estable documentado por el propio portal/API beta; observado como array JSON de advisories
-- <https://security.paloaltonetworks.com/CVE-2026-0300> — endpoint de ficha por identificador CVE verificado
-- <https://security.paloaltonetworks.com/api> — documentación de API (indica beta); endpoint/subrutas adicionales: UNKNOWN
-- <https://security.paloaltonetworks.com/rss> — anunciado como opción RSS desde el sitio, pero no se verificó formato/contenido de respuesta
+**Verified endpoints:** https://security.paloaltonetworks.com/ — portal with list/filters. https://security.paloaltonetworks.com/json — stable JSON documented by the portal/beta API; observed as a JSON advisory array. https://security.paloaltonetworks.com/CVE-2026-0300 — verified advisory page by CVE identifier. https://security.paloaltonetworks.com/api — API documentation (identified as beta); additional endpoints/subroutes: UNKNOWN. https://security.paloaltonetworks.com/rss — announced as an RSS option from the site, but response format/content was not verified.
 
-**Formatos y acceso:**
-- HTML público para índice y avisos individuales
-- JSON en /json, acceso público sin autenticación observada
-- API en /api anunciada como beta; cambios/deprecación posibles
-- RSS anunciado en portal; acceso y formato funcionales REVIEW_REQUIRED
+**Formats and access:** Public HTML for index and individual advisories. JSON at `/json`, public access without observed authentication. API at `/api` is announced as beta; changes/deprecation are possible. RSS is announced on the portal; working access/format is REVIEW_REQUIRED.
 
-**Descarga completa:** La URL /json respondió con un array de numerosos advisories y campos de contenido completos (incluye texto de problema/solución y listas extensas). Es una descarga agregada observable; completitud histórica/total y ausencia de truncamiento del servicio UNKNOWN.
+**Full download:** The `/json` URL returned an array containing numerous advisories and full content fields (including issue/solution text and extensive lists). It is an observable aggregated download; historical/total completeness and absence of service truncation are UNKNOWN.
 
-**Sincronización incremental:** UNKNOWN. No se documentan delta, cursor, filtros temporales ni mecanismo de sync en la documentación revisada. No inferir API o scraping; para diseño de actualización hace falta revisión explícita de mecanismo permitido.
+**Incremental synchronization:** UNKNOWN. The documentation does not specify deltas, cursors, time filters, or synchronization mechanisms. Do not infer an API or scraping; an explicit review of an allowed update mechanism is needed before designing synchronization.
 
-**Cadencia:** UNKNOWN/no se halló cadencia fija documentada. La colección observada contiene fechas date y updated por aviso; evidencia de actualización no equivale a garantía de frecuencia.
+**Cadence:** UNKNOWN/no fixed cadence was found. The observed collection contains `date` and `updated` dates per advisory; evidence of updates does not imply a frequency guarantee.
 
-**Historial y revisiones:** Cada objeto JSON observado tiene ID, date y updated; se desconoce si conserva revisiones previas o solo el estado vigente. Avisos individuales se pueden abrir mediante ID (CVE-… observado). Historial de revisiones y política de retención UNKNOWN.
+**History and revisions:** Each observed JSON object has ID, `date`, and `updated`; whether previous revisions are retained or only the current state is available is unknown. Individual advisories can be opened by ID (observed CVE-…). Revision history and retention policy: UNKNOWN.
 
-**Límites, autenticación y paginación:** /json accesible públicamente en lectura sin login observado. Límites de tasa, tamaño máximo, paginación, estabilidad del esquema, SLA y autenticación de API: UNKNOWN. La API está expresamente en beta y puede cambiar funcionalidad/salida o ser retirada; se señala /json como representación más estable.
+**Limits, authentication, and pagination:** `/json` was publicly accessible for read without observed login. Rate limits, maximum size, pagination, schema stability, SLA, and API authentication: UNKNOWN. The API is expressly beta and may change functionality/output or be withdrawn; `/json` is described as the more stable representation.
 
-**Identificadores, productos y versiones:** IDs observados: CVE-YYYY-NNNN y PAN-SA-YYYY-NNNN. JSON incluye severidad/CVSS, título, producto(s), versión(es), affected/fixed, date/updated, campos de descripción/solución y listas relacionadas; avisos HTML pueden incluir CPE y aplicabilidad. Productos variados de la cartera Palo Alto (p. ej., PAN-OS, Prisma Access, GlobalProtect, Cortex); no es un feed limitado a un solo producto.
+**Identifiers, products, and versions:** Observed IDs: CVE-YYYY-NNNN and PAN-SA-YYYY-NNNN. JSON includes severity/CVSS, title, product(s), version(s), affected/fixed, `date`/`updated`, description/solution fields, and related lists; HTML advisories may include CPE and applicability. Products span the Palo Alto portfolio (e.g. PAN-OS, Prisma Access, GlobalProtect, Cortex); this is not limited to one product.
 
-**Licencia y redistribución:** CONSERVADOR: los términos del sitio conceden licencia limitada, revocable, no transferible, para una copia/uso personal y no comercial interno, salvo acuerdo escrito separado; prohíben modificación o uso comercial, transferencia y reproducción/publicación/distribución sin permiso escrito previo. Los términos citan contenido del sitio en general; no se halló licencia independiente para el texto/datos de advisories. El software cliente y software descargable se rigen por términos propios/EULA, separados del contenido del aviso. No asumir permiso de redistribución, republicación, uso comercial, almacenamiento público ni atribución como sustituto de permiso. Obtener consentimiento escrito/validación legal de Palo Alto Networks antes de redistribuir/publicar o explotar comercialmente contenido; preservar avisos de copyright si uso autorizado. Derechos/condiciones específicas del feed/API REVIEW_REQUIRED.
+**License and redistribution:** CONSERVATIVE: site terms grant a limited, revocable, non-transferable license for one copy/personal, internal non-commercial use, absent a separate written agreement; they prohibit modification or commercial use, transfer, and reproduction/publication/distribution without prior written permission. The terms refer to site content generally; no separate license for advisory text/data was found. Client software/downloadable software has its own terms/EULA, separate from advisory content. Do not assume redistribution, republication, commercial use, public storage, or attribution in lieu of permission is allowed. Obtain written consent/legal validation from Palo Alto Networks before redistributing/publishing or commercially using content; retain copyright notices if use is authorized. Specific rights/conditions for the feed/API: REVIEW_REQUIRED.
 
-**Valor y limitaciones:** Fuente primaria para avisos del propio fabricante, severidad, impacto, productos/versiones afectadas y corregidas, mitigaciones y estado de explotación (metadata). Scope amplio de productos; el contenido puede cambiar y API beta. No descargar/ejecutar PoCs ni código: investigación restringida a metadata. No se verificó licencia de datos separada, historial completo, paginación ni cadencia.
+**Value and limitations:** Primary source for the manufacturer's own advisories, severity, impact, affected/fixed products/versions, mitigations, and exploitation status (metadata). Broad product scope; content may change and the API is beta. Do not download/execute PoCs or code: research is limited to metadata. A separate data license, complete history, pagination, and cadence were not verified.
 
 **Evidencia primaria revisada:**
 - <https://security.paloaltonetworks.com/>
@@ -1418,7 +1409,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 57. Check Point Security Advisories (vendor product/security advisories)
 
-**Editor/publicador:** Check Point Software Technologies Ltd.. **Dominio:** redes y telecom; ciberseguridad de productos Check Point. **Prioridad propuesta por la ficha:** high (relevancia directa del proveedor; automatización condicionada a permiso). **Confianza:** media: portal, campos visibles, términos y comunicación sobre RSS verificados en fuentes Check Point; detalles técnicos de CSV/API/sync y derechos de reutilización no verificados.
+**Source / publisher:** Check Point Software Technologies Ltd. **Domain:** networking and telecommunications; Check Point product cybersecurity. **Priority suggested by this profile:** high (direct vendor relevance; automation depends on permission). **Confidence:** medium: portal, visible fields, terms, and RSS communications were verified in Check Point sources; technical details of CSV/API/sync and reuse rights were not verified.
 
 **URL canónica:** <https://support.checkpoint.com/security-advisories>. **Documentación:** <https://support.checkpoint.com/security-advisories>.
 
@@ -1426,27 +1417,23 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://support.checkpoint.com/security-advisories> — landing page oficial; presenta tabla, búsqueda/filtros y Export to CSV en la interfaz; endpoint de backend/API UNKNOWN; export URL/método UNKNOWN.
 - <https://advisories.checkpoint.com/advisories/> — archivo oficial diferente, principalmente Threat Intelligence Vulnerability; no asumir que sea el mismo conjunto ni endpoint de Security Advisories.
 
-**Formatos y acceso:**
-- HTML de portal con filtros Severity, CVSS, Product y Published Date; tabla incluye Check Point Severity, Summary, CVSS, Published, Updated; acceso web verificado sin autenticación en la lectura realizada.
-- La interfaz del portal ofrece ‘Export to CSV’; archivo/descarga observado como función de UI, formato anunciado CSV; ruta, esquema/campos completos y descarga integral no verificados.
-- RSS de la plataforma SecureKnowledge nueva: no soportado según respuesta de empleado/moderador de comunidad oficial; no se encontró feed vigente específico para este portal.
-- No inferir ni utilizar API, scraping ni endpoints no documentados.
+**Formats and access:** Portal HTML with Severity, CVSS, Product, and Published Date filters; table includes Check Point Severity, Summary, CVSS, Published, Updated; web access was verified without authentication in the review. The portal interface offers “Export to CSV”; a CSV download was observed as a UI function, but its route, complete schema/fields, and full export behavior were not verified. RSS for the new SecureKnowledge platform: not supported according to a reply by an employee/moderator in the official community; no current RSS feed specific to this portal was found. Do not infer or use an undocumented API, scraping, or endpoints.
 
-**Descarga completa:** UNKNOWN. La UI muestra 161 advisories y paginación 1–10 con Previous/Next; existe Export to CSV en pantalla, pero no se comprobó si exporta todos los registros, solo resultados filtrados o página actual. No se validó descarga completa de la colección.
+**Full download:** UNKNOWN. The UI shows 161 advisories and pagination 1–10 with Previous/Next; Export to CSV is visible, but it was not checked whether it exports all records, only filtered results, or the current page. A complete collection download was not validated.
 
-**Sincronización incremental:** UNKNOWN/no verificado. La tabla expone fechas Published y Updated y filtros, pero no se documentan deltas, cursor, webhooks ni feed. El export CSV no prueba soporte de sincronización incremental.
+**Incremental synchronization:** UNKNOWN/not verified. The table exposes Published and Updated dates and filters, but deltas, cursor, webhooks, and feed are not documented. CSV export does not prove incremental synchronization support.
 
-**Cadencia:** UNKNOWN para cadencia de publicación de avisos. La página de suscripción independiente anuncia newsletter de IPS semanal y mensual, disponible para clientes Check Point, con confirmación por correo y baja; no equivale a cadencia del portal de advisories: https://advisories.checkpoint.com/security-advisories-subscription/
+**Cadence:** UNKNOWN for advisory publication. The separate subscription page announces a weekly and monthly IPS newsletter, available to Check Point customers, with email confirmation and unsubscribe; this is not the cadence of the advisories portal: https://advisories.checkpoint.com/security-advisories-subscription/
 
-**Historial y revisiones:** El portal expone Published y Updated; revisión histórica/versionado de contenido, changelog o snapshots: UNKNOWN. Una fecha Updated distinta puede indicar modificación, pero no se verificó historial de revisiones por aviso.
+**History and revisions:** The portal exposes Published and Updated; historical content versioning/revisions, changelog, or snapshots: UNKNOWN. A different Updated date may indicate a change, but advisory-level revision history was not verified.
 
-**Límites, autenticación y paginación:** La página inspeccionada declara 161 resultados y muestra 1–10 con Previous/Next (snapshot consultado durante revisión; cifras cambian). Filtros visibles por severidad, rango CVSS, producto y rango Published Date. La vista recuperada fue accesible sin login; política universal de acceso y posibles controles por sesión no verificados. Límites de tasa, máximo CSV, paginación técnica y autenticación para export/API: UNKNOWN.
+**Limits, authentication, and pagination:** The page inspected declares 161 results and shows 1–10 with Previous/Next (snapshot during review; counts change). Visible filters by severity, CVSS range, product, and Published Date range. The retrieved view was accessible without login; universal access policy and possible session controls were not verified. Rate limits, maximum CSV size, technical pagination, and authentication for export/API: UNKNOWN.
 
-**Identificadores, productos y versiones:** Los registros de ejemplo tienen CVE-YYYY-NNNNN, título/resumen, severidad Check Point, CVSS y fechas Published/Updated. Productos se ofrecen como filtro, pero lista completa y esquema/identificadores internos no verificados. Versiones afectadas/corregidas por producto: no verificadas como campos sistemáticos; consultar cada aviso individual. No se obtuvo una ficha de producto/versión específica en esta revisión.
+**Identifiers, products, and versions:** Example records have CVE-YYYY-NNNNN, title/summary, Check Point severity, CVSS, and Published/Updated dates. Products are offered as a filter, but the full list and internal schema/identifiers were not verified. Affected/fixed versions by product were not verified as systematic fields; consult each advisory. No product/version-specific advisory page was obtained in this review.
 
-**Licencia y redistribución:** Conservador: no redistribuir ni republicar el contenido. Los términos generales del sitio conceden uso informativo y no comercial limitado; reservan derechos de propiedad intelectual y prohíben reproducir por cualquier medio sin permiso escrito. No es una licencia abierta. El uso de software/herramientas cliente se rige por EULA aplicable y es distinto de la licencia del contenido. Confirmar alcance específico con Check Point; REVIEW_REQUIRED para cualquier reutilización de corpus/datos. Los términos prohíben herramientas automatizadas, scripts, robots, spiders o scrapers para acceder/minar/extraer sin consentimiento escrito previo; restringen uso comercial, modificación, espejo/frame y reproducción sin permiso previo. Atribución por sí sola no concede permiso. No se verificó autorización para redistribución comercial, publicación de copias/datasets ni uso automatizado: REVIEW_REQUIRED; solicitar permiso escrito antes de ingestión automatizada o republicación.
+**License and redistribution:** Conservative stance: do not redistribute or republish content. General site terms grant limited informational, non-commercial use; reserve intellectual-property rights and prohibit reproduction by any means without written permission. This is not an open license. Software/client-tool use is governed by the applicable EULA and is separate from content licensing. Confirm the specific scope with Check Point; REVIEW_REQUIRED for any corpus/data reuse. The terms prohibit automated tools, scripts, robots, spiders, or scrapers for accessing/mining/extracting without prior written consent; they restrict commercial use, modification, mirroring/framing, and reproduction without prior permission. Attribution alone does not grant permission. Authorization for commercial redistribution, publication of copies/datasets, or automated use was not verified: REVIEW_REQUIRED; request written permission before automated ingestion or republication.
 
-**Valor y limitaciones:** Fuente primaria relevante para vulnerabilidades que afectan productos Check Point, con CVE, severidad, CVSS, resumen y fechas, filtros y export anunciado. Mantener ficha limitada al portal Security Advisories, no mezclar con el archivo Threat Intelligence Vulnerability ni newsletter IPS. La prohibición expresa de extracción automatizada hace que integración automatizada quede bloqueada salvo consentimiento escrito; completitud CSV e historial UNKNOWN. No ejecutar/descargar PoC ni código; solo metadatos.
+**Value and limitations:** Primary source relevant to vulnerabilities affecting Check Point products, with CVE, severity, CVSS, summary, dates, filters, and announced export. Keep the profile limited to the Security Advisories portal; do not mix it with the Threat Intelligence Vulnerability archive or IPS newsletter. The express prohibition on automated extraction blocks automated integration absent written consent; CSV completeness and history are UNKNOWN. Do not execute/download PoCs or code; metadata only.
 
 **Evidencia primaria revisada:**
 - <https://support.checkpoint.com/security-advisories>
@@ -1500,7 +1487,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 59. Nokia Product Security Advisories (PSIRT)
 
-**Editor/publicador:** Nokia; Nokia Product Security Incident Response Team (PSIRT). **Dominio:** security advisories; networking and telecommunications products. **Prioridad propuesta por la ficha:** high. **Confianza:** alta para URL oficial, HTML y campos mostrados; baja/desconocida para descarga masiva, feed/API, límites y licencia de reutilización.
+**Source / publisher:** Nokia; Nokia Product Security Incident Response Team (PSIRT). **Domain:** security advisories; networking and telecommunications products. **Priority suggested by this profile:** high. **Confidence:** high for official URL, HTML, and displayed fields; low/unknown for bulk download, feed/API, limits, and reuse license.
 
 **URL canónica:** <https://www.nokia.com/we-are-nokia/security/product-security-advisory/>. **Documentación:** <https://www.nokia.com/we-are-nokia/security/products/>.
 
@@ -1508,26 +1495,23 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://www.nokia.com/we-are-nokia/security/product-security-advisory/> — listado oficial HTML
 - <https://www.nokia.com/we-are-nokia/security/product-security-advisory/cve-2025-9912/> — ejemplo de aviso HTML por CVE; patrón individual observado, no API documentada
 
-**Formatos y acceso:**
-- HTML público en navegador; listado con CVE, synopsis y fecha de publicación.
-- Avisos individuales HTML con descripción, CVSS, productos/versiones afectados, mitigación y referencias según el ejemplo abierto.
-- JSON, XML, CSV, STIX, RSS/feed oficial y API: UNKNOWN; no asumirlos.
+**Formats and access:** Public HTML in browser; listing with CVE, synopsis, and publication date. Individual HTML advisories with description, CVSS, affected products/versions, mitigation, and references according to the example opened. JSON, XML, CSV, STIX, official RSS/feed, and API: UNKNOWN; do not assume them.
 
-**Descarga completa:** No se encontró opción oficial documentada de exportación/descarga completa en la página consultada. Listado accesible por web; alcance total y disponibilidad de descarga masiva: UNKNOWN. No hacer scraping como sustituto sin permiso/documentación.
+**Full download:** No officially documented full export/download option was found on the page reviewed. Web listing is accessible; total scope and bulk-download availability: UNKNOWN. Do not scrape as a substitute without permission/documentation.
 
-**Sincronización incremental:** No se encontró interfaz oficial de deltas, cursor, filtros ni mecanismo de sincronización. UNKNOWN; no inferir API ni scraping. La página individual presenta fecha de publicación y última actualización.
+**Incremental synchronization:** No official delta, cursor, filters, or synchronization mechanism was found. UNKNOWN; do not infer an API or scraping. Individual pages show publication date and last update.
 
-**Cadencia:** Nokia indica que publica avisos en respuesta a divulgación responsable o eventos de atención pública significativa; señala que son actualizados regularmente. Intervalo/SLA/cadencia fija: UNKNOWN.
+**Cadence:** Nokia says it publishes notices in response to responsible disclosure or events of significant public attention; it says notices are updated regularly. Interval/SLA/fixed cadence: UNKNOWN.
 
-**Historial y revisiones:** Avisos individuales muestran Public disclosure y Last updated (ver CVE-2025-9912: ambas 27-05-2026). Historial de revisiones/versiones anteriores o changelog: UNKNOWN; la fecha visible no garantiza acceso a versiones previas.
+**History and revisions:** Individual notices show Public disclosure and Last updated (see CVE-2025-9912: both 2026-05-27). History of previous revisions/versions or changelog: UNKNOWN; the visible date does not guarantee access to prior versions.
 
-**Límites, autenticación y paginación:** Páginas consultadas son accesibles públicamente sin autenticación. Autenticación, rate limits, paginación, límites de consulta/descarga: UNKNOWN. No se observó documentación de dichos controles. El soporte de clientes afectados se tramita por Nokia Customer Support.
+**Limits, authentication, and pagination:** Consulted pages are publicly accessible without authentication. Authentication, rate limits, pagination, query/download limits: UNKNOWN. No documentation of such controls was observed. Support for affected customers is handled through Nokia Customer Support.
 
-**Identificadores, productos y versiones:** El listado vincula CVE, synopsis y fecha de publicación. Avisos detallados pueden especificar tipo, vector/puntuación CVSS, productos, versiones afectadas, plataformas y releases corregidas; por ejemplo CVE-2025-9912 indica Nokia SR Linux y versiones/release. La guía CVD dice que las asignaciones siguen reglas CNA de CVE.
+**Identifiers, products, and versions:** The listing links CVE, synopsis, and publication date. Detailed notices may specify type, vector/CVSS score, products, affected versions, platforms, and fixed releases; for example, CVE-2025-9912 specifies Nokia SR Linux and releases/versions. The CVD guide says assignments follow CVE CNA rules.
 
-**Licencia y redistribución:** Conservador: derechos/licencia de reutilización del CONTENIDO de avisos no verificados; tratar texto, tablas y metadatos editoriales como contenido protegido por derechos de Nokia y no asumir licencia abierta. El software cliente/herramientas de recolección, si se desarrollase, es un objeto de licencia separado; aquí no se propone ni descarga código. REVIEW_REQUIRED para reutilización más allá de enlaces y referencias mínimas. Atribuir a Nokia PSIRT y enlazar el aviso original; preferir conservar CVE, título, fecha y URL como metadatos breves, evitando copiar texto completo. Redistribución, republicación, uso comercial, indexación pública de contenido íntegro y licencia: REVIEW_REQUIRED; verificar Nokia Terms of Use/derechos o conseguir autorización antes de republicar. No se verificó permiso de redistribución.
+**License and redistribution:** Conservative stance: reuse license/rights for advisory CONTENT were not verified; treat text, tables, and editorial metadata as protected Nokia content and do not assume an open license. Client software/collection tools, if developed, are separate licensing objects; this profile proposes no such client and downloads no code. REVIEW_REQUIRED for reuse beyond links and minimal references. Attribute Nokia PSIRT and link the original advisory; prefer retaining CVE, title, date, and URL as brief metadata, avoiding full-text copying. Redistribution, republication, commercial use, public indexing of full content, and licensing: REVIEW_REQUIRED; verify Nokia Terms of Use/rights or obtain authorization before republishing. Redistribution permission was not verified.
 
-**Valor y limitaciones:** Fuente primaria del fabricante para vulnerabilidades que Nokia decide divulgar sobre múltiples productos de red/telecom. No es un inventario exhaustivo de vulnerabilidades, inventario de producto ni servicio de datos estructurados; Nokia define publicación según divulgación responsable/atención pública. Una ficha limita el alcance al portal agregado; avisos abarcan productos diversos y pueden tener campos distintos.
+**Value and limitations:** Primary vendor source for disclosed vulnerabilities affecting multiple Nokia networking/telecommunications products. It is not an exhaustive vulnerability inventory, product inventory, or structured data service; Nokia decides publication according to responsible disclosure/public attention. This profile is limited to the aggregated portal; advisories cover diverse products and may contain different fields.
 
 **Evidencia primaria revisada:**
 - <https://www.nokia.com/we-are-nokia/security/product-security-advisory/>
@@ -1537,37 +1521,29 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 60. Ericsson Security Bulletins and Notices
 
-**Editor/publicador:** Telefonaktiebolaget LM Ericsson (Ericsson PSIRT). **Dominio:** redes y telecomunicaciones; seguridad de productos Ericsson. **Prioridad propuesta por la ficha:** high. **Confianza:** medium: confirmado por páginas oficiales Ericsson para propósito, campos generales, publicación condicional y términos generales; descarga completa, estructura técnica y sincronización permanecen UNKNOWN.
+**Publisher:** Telefonaktiebolaget LM Ericsson (Ericsson PSIRT). **Domain:** networking and telecommunications; Ericsson product security. **Priority suggested by this profile:** high. **Confidence:** medium: official Ericsson pages confirm purpose, general fields, conditional publication, and general terms; full download, technical structure, and synchronization remain UNKNOWN.
 
 **URL canónica:** <https://www.ericsson.com/en/about-us/security/security-bulletins>. **Documentación:** <https://www.ericsson.com/en/about-us/security/psirt>.
 
-**Endpoints verificados:**
-- <https://www.ericsson.com/en/about-us/security/security-bulletins> — página pública oficial; publica tabla/lista de Product Security Bulletins and Notices.
-- <https://www.ericsson.com/en/about-us/security/ericsson-product-security-and-vulnerability-disclosure-policy> — política oficial de divulgación y contenido previsto del boletín.
-- <No se verificó ni se infiere una API, RSS, endpoint de datos separado o URL estable de descarga masiva.> — endpoint revisado; ver limitaciones en la ficha
-- <La extracción de la página pública no expuso los registros de la tabla ni enlaces individuales; enumeración de endpoints individuales: UNKNOWN.> — endpoint revisado; ver limitaciones en la ficha
-- <El acceso directo automatizado al dominio recibió HTTP 403/CAPTCHA en la comprobación independiente; la página pública es accesible mediante extracción web, pero la descarga automatizada completa no se pudo verificar.> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://www.ericsson.com/en/about-us/security/security-bulletins — official public page; publishes a table/list of Product Security Bulletins and Notices. https://www.ericsson.com/en/about-us/security/ericsson-product-security-and-vulnerability-disclosure-policy — official disclosure policy and intended bulletin content. No API, RSS, separate data endpoint, or stable bulk-download URL was verified or inferred. The public-page extraction did not expose table records or individual links; individual endpoints: UNKNOWN. Direct automated access to the domain received HTTP 403/CAPTCHA in an independent check; the public page is accessible via web extraction, but complete automated download could not be verified.
 
-**Formatos y acceso:**
-- Página HTML con tabla de boletines/notices según descripción visible de Ericsson.
-- Los boletines individuales se abren mediante enlaces de título, según la página; formatos de archivo/campos descargables adicionales: UNKNOWN.
-- Acceso público a la página sin autenticación aparente; acceso a documentos individuales/descarga completa sin autenticación: UNKNOWN.
+**Formats and access:** HTML page with a bulletin/notice table, according to Ericsson's visible description. Individual bulletins open through title links, according to the page; file formats/additional downloadable fields: UNKNOWN. Public access to the page without apparent authentication; access to individual documents/complete downloads without authentication: UNKNOWN.
 
-**Descarga completa:** UNKNOWN. No se halló documentación oficial de descarga completa, archivo comprimido, exportación o snapshot. No asumir que la tabla o documentos pueden descargarse de forma masiva.
+**Full download:** UNKNOWN. No official full download, compressed archive, export, or snapshot documentation was found. Do not assume the table or documents can be downloaded in bulk.
 
-**Sincronización incremental:** UNKNOWN. No se documentan delta, cursor, API, feed, fecha de modificación para sincronización ni mecanismo incremental. No inferir scraping.
+**Incremental synchronization:** UNKNOWN. No delta, cursor, API, feed, modification date for synchronization, or incremental mechanism is documented. Do not infer scraping.
 
-**Cadencia:** No se documenta una cadencia fija. La política indica publicación cuando la vulnerabilidad reportada está resuelta y hay solución disponible; cuando Ericsson asigna CVE, publicará el CVE y boletín público.
+**Cadence:** No fixed cadence is documented. The policy says publication occurs when the reported vulnerability is resolved and a solution is available; when Ericsson assigns a CVE, it will publish the CVE and a public bulletin.
 
-**Historial y revisiones:** La lista se describe como boletines/notices publicados, pero no se documenta retención histórica, versiones/revisiones de boletines, changelog ni política de reemplazo. Historial completo: UNKNOWN.
+**History and revisions:** The list is described as published bulletins/notices, but historical retention, bulletin versions/revisions, changelog, and replacement policy are not documented. Complete history: UNKNOWN.
 
-**Límites, autenticación y paginación:** Límites de consulta, autenticación, rate limits y paginación: UNKNOWN. La página declara una tabla/lista, pero no se verifica su paginación ni acceso completo automatizado. La descarga HTTP independiente fue bloqueada por CAPTCHA/403; no convertirlo en supuesto de política de acceso.
+**Limits, authentication, and pagination:** Query limits, authentication, rate limits, and pagination: UNKNOWN. The page declares a table/list, but its pagination and complete automated access were not verified. Independent HTTP download was blocked by CAPTCHA/403; do not turn this into an assumed access policy.
 
-**Identificadores, productos y versiones:** La política dice que los boletines incluyen breve descripción, evaluación de severidad CVSS, CVE y, si corresponde, productos/versiones afectados y guía de mitigación. Ericsson asigna CVE en el alcance descrito en su política. Esquema/identificador propio de boletín y obligatoriedad universal de campos: UNKNOWN.
+**Identifiers, products, and versions:** The policy says bulletins include a brief description, CVSS severity assessment, CVE, and, where applicable, affected products/versions and mitigation guidance. Ericsson assigns CVEs within the scope described in its policy. Bulletin-specific identifier/schema and universal field requirements: UNKNOWN.
 
-**Licencia y redistribución:** La página legal general autoriza ver, copiar, imprimir y distribuir documentos del servidor solo para uso personal, no comercial e informativo, con referencia a Ericsson, salvo aviso legal distinto. No se verificó licencia abierta ni permiso comercial; tratar el contenido como derechos reservados con reutilización limitada a esos términos. No confundir con licencias del software afectado o del cliente de ingesta. No redistribuir comercialmente ni publicar copias completas sin permiso/licencia explícita. La autorización general de Ericsson permite distribución únicamente en uso personal, no comercial e informativo y con atribución a Ericsson, salvo aviso específico diferente. Atribuir a Ericsson y enlazar el documento original; condiciones de redistribución de cada boletín: revisar aviso individual (UNKNOWN).
+**License and redistribution:** The general legal page authorizes viewing, copying, printing, and distributing documents from the server only for personal, non-commercial, informational use, with reference to Ericsson, unless a different legal notice applies. No open license or commercial permission was verified; treat content as reserved-rights with reuse limited to those terms. Do not confuse this with licenses for affected software or the ingestion client. Do not redistribute commercially or publish complete copies without explicit permission/license. Ericsson's general authorization permits distribution only for personal, non-commercial, informational use with attribution to Ericsson, unless a specific notice differs. Attribute Ericsson and link to the original document; review the individual notice for redistribution conditions (UNKNOWN).
 
-**Valor y limitaciones:** Fuente primaria de vulnerabilidades de productos y servicios Ericsson; relevante para redes/telecom. La política documenta CVE, CVSS, descripción, productos/versiones afectados cuando aplicable y remediación. Registro limitado a una página índice de boletines/notices; no equivale a todos los advisories de telecom ni a feeds CVE. No se verifican endpoint estructurado, cobertura exhaustiva, formatos de exportación, revisiones ni sincronización. No ejecutar ni descargar PoCs; referencias de explotación solo como metadata si aparecieran en boletines.
+**Value and limitations:** Primary source for vulnerabilities in Ericsson products and services; relevant to networking/telecommunications. The policy documents CVE, CVSS, description, affected products/versions when applicable, and remediation. This profile is limited to a bulletin-index page; it does not equal all telecommunications advisories or a CVE feed. No structured endpoint, exhaustive coverage, export formats, revisions, or synchronization was verified. Do not execute or download PoCs; exploitation references, if any, are metadata only.
 
 **Evidencia primaria revisada:**
 - <https://www.ericsson.com/en/about-us/security/security-bulletins>
@@ -1587,26 +1563,23 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://mikrotik.com/supportsec/cve-2024-54772 %28ejemplo de ficha individual oficial%29> — endpoint revisado; ver limitaciones en la ficha
 - <https://blog.mikrotik.com/rss/?cat=security> — UNKNOWN como feed utilizable: el intento de lectura no verificó respuesta RSS/XML diferenciada; no implementar basado en esta URL
 
-**Formatos y acceso:**
-- HTML público por HTTPS; página índice y páginas de advisories accesibles sin autenticación observada.
-- No se verificó API pública, JSON, exportación estructurada ni especificación de feed de advisories.
-- La lectura de páginas desde el navegador/extractor no acredita autorización para extracción automatizada a escala.
+**Formats and access:** Public HTML over HTTPS; the index and advisory pages were accessible without observed authentication. No public API, JSON, structured export, or advisory-feed specification was verified. Reading pages through a browser/extractor does not establish authorization for large-scale automated extraction.
 
-**Descarga completa:** UNKNOWN: no se encontró ni verificó descarga completa/exportación de advisories. La página índice permite acceder al contenido HTML expuesto, pero no es equivalente a un archivo íntegro descargable ni se verificó exhaustividad histórica.
+**Full download:** UNKNOWN: no complete advisory download/export was found or verified. The index page provides access to exposed HTML content, but it is not equivalent to a downloadable complete archive, and historical completeness was not verified.
 
-**Sincronización incremental:** UNKNOWN: sin mecanismo documentado de delta, cursor, fecha de modificación consultable ni endpoint de sincronización. No inferir scraping/polling como API.
+**Incremental synchronization:** UNKNOWN: no documented delta, cursor, queryable modification date, or synchronization endpoint. Do not infer scraping/polling as an API.
 
-**Cadencia:** No hay cadencia fija documentada verificada. Las fichas se publican/actualizan en fechas individuales; la propia ficha CVE-2024-54772 registra una actualización de contenido en 2026-10-06.
+**Cadence:** No verified fixed publication cadence is documented. Pages are published/updated on individual dates; the CVE-2024-54772 page records a content update on 2026-10-06.
 
-**Historial y revisiones:** La ficha CVE-2024-54772 muestra fecha inicial (2025-02-18) y nota de actualización fechada 2026-10-06. La página de septiembre 2026 declara explícitamente que fue actualizada el 2026-10-06, incorpora CVE y corrige versión de solución. No se verificó historial público completo de revisiones, changelog ni API de versiones.
+**History and revisions:** The CVE-2024-54772 page shows an initial date (2025-02-18) and an update note dated 2026-10-06. The September 2026 page explicitly says it was updated on 2026-10-06, adds a CVE, and corrects the solution version. Complete public revision history, changelog, and version API were not verified.
 
 **Límites, autenticación y paginación:** Acceso HTTP público sin login observado para páginas revisadas; límites de tasa, cuotas, paginación/API y disponibilidad contractual: UNKNOWN. El índice es extenso y el extractor truncó su respuesta, lo cual no demuestra límite del servidor. Sin crawling o scraping inferido.
 
-**Identificadores, productos y versiones:** Las fichas usan identificadores CVE cuando asignados y describen productos/servicios afectados, ramas RouterOS y versiones previas/corregidas (p. ej., CVE-2024-54772: RouterOS antes de 6.49.18 y 7.18). Algunos artículos generales no necesariamente identifican CVE; verificar cada aviso. No se encontró esquema estructurado común.
+**Identifiers, products, and versions:** Pages use CVE IDs when assigned and describe affected products/services, RouterOS branches, and earlier/fixed versions (e.g. CVE-2024-54772: RouterOS before 6.49.18 and 7.18). Some general articles may not identify a CVE; verify each notice. No common structured schema was found.
 
-**Licencia y redistribución:** REVIEW_REQUIRED para reutilización del CONTENIDO de advisories: no se verificó licencia abierta o permiso de redistribución de los textos. La página legal oficial recuperada es un EULA de SOFTWARE y términos de elegibilidad/exportación, no una licencia de contenido web; no extender sus términos al contenido editorial. Disposición conservadora: uso interno de metadatos mínimos y enlaces, sin copiar o republicar textos completos hasta revisión legal/permiso. Atribuir como MikroTik / SIA Mikrotīkls y enlazar la ficha original; no se verificó requisito oficial específico de atribución. Redistribución comercial, republicación, almacenamiento de texto íntegro o publicación derivada: REVIEW_REQUIRED; sin permiso expreso/licencia del contenido verificados, no autorizarlos por defecto. Considerar por separado restricciones de exportación que la página legal aplica a descargas de productos/archivos; no son licencia de advisories.
+**License and redistribution:** REVIEW_REQUIRED for reuse of advisory CONTENT: no open license or advisory-text redistribution permission was verified. The retrieved official legal page is a software EULA and terms about eligibility/export, not a content license for web text; do not extend its terms to editorial content. Conservative disposition: internal use of minimal metadata and links only, without copying or republishing full text until legal review/permission. Attribute MikroTik / SIA Mikrotīkls and link the original page; no specific official attribution requirement was verified. Commercial redistribution, republication, text storage, or publication of derivatives: REVIEW_REQUIRED; without express permission/content license, do not authorize by default. Consider export restrictions on product/file downloads separately; they are not an advisory license.
 
-**Valor y limitaciones:** Fuente primaria para vulnerabilidades de RouterOS: exposición, condiciones, mitigaciones, ramas/versiones afectadas y correcciones; ocasionalmente incluye identificador CVE e historial puntual. No es catálogo CVE universal, no garantiza campos normalizados ni cadencia, y no ofrece interfaz de sincronización verificada. Un registro debe limitarse a esta fuente; no mezclar con CISA/NVD u otras bases como si fueran componentes de MikroTik.
+**Value and limitations:** Primary source for RouterOS vulnerabilities: exposure, conditions, mitigations, affected branches/versions, and fixes; sometimes includes CVE and point-in-time history. It is not a universal CVE catalog, does not guarantee normalized fields or cadence, and offers no verified synchronization interface. Keep the record limited to this source; do not mix it with CISA/NVD or other databases as though they were MikroTik components.
 
 **Evidencia primaria revisada:**
 - <https://mikrotik.com/supportsec>
@@ -1617,7 +1590,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 62. Ubiquiti Security Advisory Bulletins
 
-**Editor/publicador:** Ubiquiti Inc. (UI-Team publica los boletines). **Dominio:** redes y telecomunicaciones; ciberseguridad de productos Ubiquiti. **Prioridad propuesta por la ficha:** high. **Confianza:** media: página oficial primaria examinada y campos concretos verificados; interfaz completa del índice, cobertura histórica, límites y derechos de redistribución no quedan establecidos.
+**Source / publisher:** Ubiquiti Inc. (UI-Team publishes the bulletins). **Domain:** networking and telecommunications; Ubiquiti product cybersecurity. **Priority suggested by this profile:** high. **Confidence:** medium: primary official page inspected and specific fields verified; full index interface, historical coverage, limits, and redistribution rights are not established.
 
 **URL canónica:** <https://community.ui.com/RELEASES>. **Documentación:** <https://help.ui.com/hc/en-us/sections/9189667713943-Advisory-Notices>.
 
@@ -1626,27 +1599,23 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://community.ui.com/releases/Security-Advisory-Bulletin-062-062/c29719c0-405e-4d4a-8f26-e343e99f931b> — boletín primario inspeccionado, Bulletin 062
 - <https://help.ui.com/hc/en-us/sections/9189667713943-Advisory-Notices> — la sección denominada Advisory Notices no enumera esos boletines de seguridad en el contenido extraído
 
-**Formatos y acceso:**
-- Páginas HTML públicas legibles sin autenticación observada; el bulletin 062 se extrajo como texto de la página de comunidad.
-- Campos observados en bulletin: número/título, fecha Published, Updated, Version, Revision, resumen, producto/versiones afectadas, mitigación, severidad/CVSS, CVE y enlaces de referencia.
-- Formato descargable estructurado, RSS/Atom, JSON, CSV, API documentada, endpoint de listado dedicado a advisories: UNKNOWN.
-- No se verificó descarga de archivo ni se descargó contenido ejecutable/PoC.
+**Formats and access:** Public HTML pages readable without observed authentication; Bulletin 062 was extracted as page text from the community site. Observed bulletin fields: number/title, Published date, Updated date, Version, Revision, summary, affected product/versions, mitigation, severity/CVSS, CVE, and reference links. Structured downloadable format, RSS/Atom, JSON, CSV, documented API, dedicated advisory-list endpoint: UNKNOWN. No file download was verified, and no executable content/PoC was downloaded.
 
-**Descarga completa:** UNKNOWN. Se verificó lectura completa de una página individual (Bulletin 062), no una exportación completa de la colección ni un mecanismo de descarga masiva.
+**Full download:** UNKNOWN. Complete reading of one individual page (Bulletin 062) was verified, not a complete collection export or bulk-download mechanism.
 
-**Sincronización incremental:** UNKNOWN. No se documentan ni verifican feed, API, cursor, delta, fechas de modificación consultables o mecanismo incremental; no inferir scraping como interfaz soportada.
+**Incremental synchronization:** UNKNOWN. No feed, API, cursor, delta, queryable modification dates, or incremental mechanism is documented or verified; do not infer scraping as a supported interface.
 
 **Cadencia:** UNKNOWN; el bulletin consultado muestra Published: 18 marzo 2026 y Updated: 21 marzo 2026. Estos ejemplos no establecen cadencia periódica.
 
-**Historial y revisiones:** El bulletin 062 declara Version/Revision 1.1 y Published/Updated; el cuerpo indica que se añadió una tercera vulnerabilidad. La página muestra sección Version history, pero no se verificó acceso exhaustivo ni mecanismo estable para revisar todas las revisiones. Retención/historial global: UNKNOWN.
+**History and revisions:** Bulletin 062 declares Version/Revision 1.1 and Published/Updated; the body says a third vulnerability was added. The page shows a Version history section, but exhaustive access or a stable mechanism to review all revisions was not verified. Global retention/history: UNKNOWN.
 
-**Límites, autenticación y paginación:** Autenticación: no observada para la página individual consultada; requisitos para consultar índices completos UNKNOWN. Paginación, límites de tasa, límites de descarga y parámetros de consulta: UNKNOWN. Releases puede incluir otras clases de publicaciones, por lo que no es un catálogo exclusivo de advisories.
+**Limits, authentication, and pagination:** Authentication was not observed for the individual page consulted; requirements for viewing complete indexes are UNKNOWN. Pagination, rate limits, download limits, and query parameters: UNKNOWN. Releases may include other types of posts, so this is not an advisory-only catalog.
 
-**Identificadores, productos y versiones:** Identificador visible: número secuencial del boletín (p. ej. 062) y UUID en URL. Observados CVE-2026-22557, CVE-2026-22558 y CVE-2026-22559; CVSS 3.1; productos y versiones afectadas/mitigadas nombrados en el bulletin 062 (UniFi Network Application, UniFi Express y UniFi Network Server). Cobertura completa de productos UNKNOWN.
+**Product and version identity:** Visible identifier: sequential bulletin number (e.g. 062) and UUID in the URL. CVE-2026-22557, CVE-2026-22558, and CVE-2026-22559 were observed; CVSS 3.1; affected/mitigated products and versions are named in Bulletin 062 (UniFi Network Application, UniFi Express, and UniFi Network Server). Full product coverage: UNKNOWN.
 
-**Licencia y redistribución:** Conservador: contenido copyright de Ubiquiti/licenciantes; los Términos declaran la propiedad intelectual de Services y Content de Ubiquiti/licenciantes y conceden solo licencia limitada de uso. No se verificó una licencia abierta específica para los boletines. No confundir la licencia del software/producto descrito con la licencia del texto del advisory. Los Términos revisados no acreditan permiso general para republicar o redistribuir boletines a terceros ni para uso comercial/publicación de copias. Atribuir a Ubiquiti y enlazar la fuente primaria; no republicar texto completo, imágenes ni marcas sin permiso/revisión legal. Los términos de User Submissions regulan aportes de usuarios y no convierten el contenido editorial de Ubiquiti en contenido abierto. REVIEW_REQUIRED antes de redistribución comercial, publicación de texto sustancial o republicación automatizada.
+**License and redistribution:** Conservative stance: content is copyrighted by Ubiquiti/licensors; the Terms state that Services and Content are the intellectual property of Ubiquiti/licensors and grant only a limited license for use. No specific open license for bulletins was verified. Do not confuse the license for described software/products with the license for advisory text. The reviewed Terms do not establish general permission to republish or redistribute bulletins to third parties or to commercially use/publish copies. Attribute Ubiquiti and link the primary source; do not republish full text, images, or marks without permission/legal review. User Submission terms govern user contributions and do not make Ubiquiti editorial content open. REVIEW_REQUIRED before commercial redistribution, publication of substantial text, or automated republication.
 
-**Valor y limitaciones:** Fuente primaria útil para aviso de vulnerabilidad, productos/versiones afectados, mitigaciones, CVE, CVSS y revisiones de boletines. Grupo amplio: se registra la colección de Security Advisory Bulletins en Releases, no otros avisos o todos los contenidos de comunidad. No hay API/feed/descarga completa/cadencia confirmados; la sección Help titulada Advisory Notices resulta distinta y no lista los boletines en el contenido inspeccionado. Solo metadata de explotación; no se buscaron ni descargaron PoCs.
+**Value and limitations:** Useful primary source for vulnerability bulletins, affected products/versions, mitigations, CVE, CVSS, and bulletin revisions. Broad group: the recorded collection is Security Advisory Bulletins in Releases, not other notices or all community content. No API/feed/full download/cadence is confirmed; the Help section titled Advisory Notices is separate and did not list the bulletins in inspected content. Exploitation metadata only; no PoCs were sought or downloaded.
 
 **Evidencia primaria revisada:**
 - <https://community.ui.com/releases/Security-Advisory-Bulletin-062-062/c29719c0-405e-4d4a-8f26-e343e99f931b>
@@ -1656,7 +1625,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 63. TP-Link networking security advisories
 
-**Editor/publicador:** TP-Link Systems Inc. / TP-Link (publisher attribution on reviewed official pages). **Dominio:** redes y telecomunicaciones. **Prioridad propuesta por la ficha:** medium. **Confianza:** media para existencia, contenido típico y restricciones de términos; baja para capacidades de sincronización, cobertura exhaustiva y cadencia (no documentadas). Revisión 2026-11-14.
+**Source / publisher:** TP-Link Systems Inc. / TP-Link (publisher attribution on reviewed official pages). **Domain:** networking and telecommunications. **Priority suggested by this profile:** medium. **Confidence:** medium for existence, typical content, and terms restrictions; low for synchronization capabilities, exhaustive coverage, and cadence (not documented). Reviewed 2026-11-14.
 
 **URL canónica:** <https://www.tp-link.com/us/product-security/security-advisory/>. **Documentación:** <https://www.tp-link.com/us/product-security/>.
 
@@ -1665,26 +1634,23 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://www.tp-link.com/us/support/faq/5253/> — ejemplo de ficha individual (FAQ 5253).
 - <https://www.tp-link.com/us/support/faq/5101/> — ejemplo adicional (FAQ 5101).
 
-**Formatos y acceso:**
-- Páginas HTML públicas; listados convierten a texto/tabla al extraer, fichas de advisory con contenido textual y enlaces a firmware.
-- Índice anuncia selección de 10/20/50 ítems por página; formato/exportación de datos estructurados y API oficial: UNKNOWN.
-- Sin autenticación observada para las páginas examinadas; autenticación/API de catálogo: UNKNOWN.
+**Formats and access:** Public HTML pages; listings are converted into text/tables during extraction, and advisory pages contain text and firmware links. The index advertises selection of 10/20/50 items per page; structured data export and official API: UNKNOWN. No authentication was observed for pages examined; catalog API/authentication: UNKNOWN.
 
 **Descarga completa:** UNKNOWN. No se encontró documentación oficial que ofrezca descarga completa/archivo del conjunto; índice web observado muestra 139 artículos y paginación, sin enlace de exportación confirmado.
 
-**Sincronización incremental:** UNKNOWN. No se documenta feed, delta, cursor ni mecanismo de cambios; no inferir API o scraping. Revisión manual de índice/fichas solamente, sujeta a términos.
+**Incremental synchronization:** UNKNOWN. No feed, delta, cursor, or change mechanism is documented; do not infer an API or scraping. Manual review of index/advisory pages only, subject to terms.
 
-**Cadencia:** UNKNOWN para publicación de advisories. La política describe acuse/respuesta inicial dentro de 5 días hábiles y remediación típicamente hasta 90 días o más; esos plazos de gestión no establecen una cadencia de actualización pública.
+**Cadence:** UNKNOWN for advisory publication. The policy describes an initial acknowledgement/response within five business days and remediation typically within 90 days or more; these handling timelines do not establish public update cadence.
 
-**Historial y revisiones:** La política dice que advisories pueden publicarse y CVE records publicarse/actualizarse cuando corresponda; las fichas examinadas dicen que están sujetas a cambio sin aviso. Historial/versionado o log de revisiones del catálogo: UNKNOWN.
+**History and revisions:** The policy says advisories and CVE records may be published/updated when applicable; examined pages say they may change without notice. Catalog history/versioning or revision log: UNKNOWN.
 
-**Límites, autenticación y paginación:** Índice observado informa 1–10 de 139; selector anuncia 10, 20 o 50 ítems/página y control ‘Go to page’. Límite técnico, paginación por endpoint, tasa y autenticación de cualquier interfaz subyacente: UNKNOWN. Términos oficiales prohíben crawling/scraping/spidering y copiar/almacenar porciones significativas; no automatizar sin permiso.
+**Limits, authentication, and pagination:** The observed index reports 1–10 of 139; selector advertises 10, 20, or 50 items/page and a “Go to page” control. Technical limits, endpoint pagination, rate limits, and authentication for any underlying interface: UNKNOWN. Official terms prohibit crawling/scraping/spidering and copying/storing substantial portions; do not automate without permission.
 
-**Identificadores, productos y versiones:** Ejemplo FAQ 5253: CVE-2026-8619, CVSS 4.0, modelos, hardware versions y fixed firmware versions; FAQ 5101: CVE-2026-3294, productos/modelos y versiones afectadas. Las fichas pueden enlazar descargas oficiales de firmware. Cobertura identificadora depende de cada aviso; campos globales/consistencia: UNKNOWN.
+**Identifiers, products, and versions:** Example FAQ 5253: CVE-2026-8619, CVSS 4.0, models, hardware versions, and fixed firmware versions; FAQ 5101: CVE-2026-3294, affected products/models and versions. Pages may link to official firmware downloads. Identifier coverage depends on each notice; global field consistency: UNKNOWN.
 
-**Licencia y redistribución:** Licencia conservadora: derechos reservados/REVIEW_REQUIRED para reutilizar contenido editorial. Términos oficiales de TP-Link limitan el uso al personal no comercial, prohíben otro uso público/comercial o incorporación a otras obras sin consentimiento previo por escrito y exigen licencia reseller/distribution para copiar o redistribuir. La licencia del software cliente/firmware es separada y no concede derechos sobre los textos de advisories; términos/licencia de cada firmware deben revisarse aparte. No asumir permiso de redistribución, republicación, uso comercial, almacenamiento de corpus o publicación de copias. Obtener autorización/licencia escrita de TP-Link para copiar/redistribuir; preservar avisos de copyright/proprietary si autorizado. Se permite como práctica conservadora enlazar a la ficha oficial y mantener metadata factual mínima propia, sujeto a revisión legal/ToS. Atribución requerida si se autoriza copia; forma específica: UNKNOWN.
+**License and redistribution:** Conservative license stance: reserved rights/REVIEW_REQUIRED for reuse of editorial content. Official TP-Link terms limit use to personal, non-commercial purposes, prohibit other public/commercial use or incorporation into other works without prior written consent, and require a reseller/distribution license to copy or redistribute. Client software/firmware licenses are separate and do not grant rights to advisory text; firmware terms/licenses must be reviewed separately. Do not assume permission for redistribution, republication, commercial use, corpus storage, or publication of copies. Obtain written TP-Link authorization/license to copy/redistribute; preserve copyright/proprietary notices if authorized. As a conservative practice, link the official advisory and retain minimal factual metadata of your own, subject to legal/ToS review. Attribution is required if copying is authorized; specific format: UNKNOWN.
 
-**Valor y limitaciones:** Fuente primaria de advisories de productos TP-Link, con CVE/CVSS, descripción, modelos, hardware/firmware afectados y correcciones en ejemplos. Es un índice web amplio (139 entradas observadas), no un feed documentado; historial, descarga masiva, API, esquema estable y cadencia no verificados. No representa por sí solo advisories de todos los componentes/marcas/regiones TP-Link; distinguir divisiones y páginas separadas, por ejemplo Omada Networks. Sin código/PoC descargado ni analizado.
+**Value and limitations:** Primary source of TP-Link product advisories, with CVE/CVSS, description, affected models, hardware/firmware versions, and fixes in examples. It is a broad web index (139 observed entries), not a documented feed; history, bulk download, API, stable schema, and cadence were not verified. It does not by itself represent advisories for all TP-Link divisions/brands/regions; distinguish divisions and separate pages, e.g. Omada Networks. No code/PoC was downloaded or analyzed.
 
 **Evidencia primaria revisada:**
 - <https://www.tp-link.com/us/product-security/security-advisory/>
@@ -1740,38 +1706,29 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 65. HPE Aruba Networking Security Advisories / HPE Security Bulletin Library
 
-**Editor/publicador:** Hewlett Packard Enterprise Development LP (HPE Product Security Response Team; Aruba Networking advisories). **Dominio:** redes y telecomunicaciones; seguridad de productos. **Prioridad propuesta por la ficha:** high. **Confianza:** medium-high en endpoints/contenido de ejemplo y política; baja en automatización, bulk, límites y licencia general
+**Source / publisher:** Hewlett Packard Enterprise Development LP (HPE Product Security Response Team; Aruba Networking advisories). **Domain:** networking and telecommunications; product security. **Priority suggested by this profile:** high. **Confidence:** medium-high for endpoints/example content and policy; low for automation, bulk access, limits, and general license.
 
 **URL canónica:** <https://www.arubanetworks.com/support-services/security-bulletins/>. **Documentación:** <https://arubanetworking.hpe.com/techdocs/AOS-CX/10.15/HTML/hardening/Content/Chp_hard-mgmt/advis.htm>.
 
-**Endpoints verificados:**
-- <https://www.arubanetworks.com/support-services/security-bulletins/> — HPE Security Bulletin Library, consulta/listado público HTML (2,784 resultados en la fecha de consulta; cifra dinámica).
-- <https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05133en_us&docLocale=en_US> — plantilla de presentación del aviso individual; extracción de texto accesible no devolvió cuerpo del aviso, acceso completo UNKNOWN.
-- <https://csaf.arubanetworking.hpe.com/2026/hpe_aruba_networking_-_hpesbnw05049.txt> — archivo TXT individual, contiene aviso firmado PGP; se verificó su contenido completo.
-- <https://www.arubanetworks.com/techdocs/sdwan/docs/advisories/> — archivo de advisories legacy Silver Peak; la página dice que los nuevos avisos desde 2022-05-01 están en la biblioteca HPE.
-- <https://www.arubanetworks.com/support-services/sirt> — política HPE PSRT y ubicación oficial del repositorio/archivo.
+**Verified endpoints:** https://www.arubanetworks.com/support-services/security-bulletins/ — HPE Security Bulletin Library, public HTML query/listing (2,784 results on the consultation date; dynamic count). https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05133en_us&docLocale=en_US — individual notice presentation template; the accessible text extraction did not return the advisory body, full access UNKNOWN. https://csaf.arubanetworking.hpe.com/2026/hpe_aruba_networking_-_hpesbnw05049.txt — individual TXT file containing a PGP-signed advisory; full content was verified. https://www.arubanetworks.com/techdocs/sdwan/docs/advisories/ — legacy Silver Peak advisory archive; page says new notices from 2022-05-01 are in the HPE library. https://www.arubanetworks.com/support-services/sirt — HPE PSRT policy and official repository/archive location.
 
-**Formatos y acceso:**
-- Listado web HTML consultable públicamente; campos expuestos en la página incluyen título, extracto, CVE-ID, CVSS, fecha de publicación, severidad y controles de categoría/idioma/severidad/fecha.
-- Aviso de ejemplo disponible como TXT plano con mensaje y firma PGP embebida; contiene secciones estructuradas en texto (ID, CVE, fecha, estado, severidad, revisión, productos, versiones, resolución e historial).
-- DocDisplay HPE identificado por docId es endpoint de aviso web; cuerpo completo para el ejemplo HPESBNW05133 no fue legible mediante el extractor: formato/descarga directa de ese ejemplar UNKNOWN.
-- No se verificó una exportación completa CSV/JSON/API ni feed agregable oficial en la documentación consultada.
+**Formats and access:** Publicly queryable HTML listing; page fields include title, excerpt, CVE-ID, CVSS, publication date, severity, and category/language/severity/date controls. Sample advisory available as plain TXT with message and embedded PGP signature; contains structured text sections (ID, CVE, date, status, severity, revision, products, versions, resolution, and history). HPE DocDisplay identified by `docId` is an individual notice web endpoint; the full body for example HPESBNW05133 was not readable through the extractor: format/direct download for that sample is UNKNOWN. No complete CSV/JSON/API export or official aggregate feed was verified in the documentation reviewed.
 
-**Descarga completa:** UNKNOWN para descarga masiva completa del catálogo o archivo. Se verificó lectura completa de un TXT individual firmado en csaf.arubanetworking.hpe.com; la biblioteca ofrece resultados web paginados visualmente (25 por página), pero no se verificó mecanismo oficial para descargar todos los avisos ni descarga de adjuntos/bulk.
+**Full download:** UNKNOWN for complete bulk download of the catalog/archive. Full reading of one signed individual TXT file on csaf.arubanetworking.hpe.com was verified; the library provides visually paginated web results (25 per page), but no official mechanism to download every notice or its attachments in bulk was verified.
 
-**Sincronización incremental:** UNKNOWN. No se documentó endpoint/feed de deltas, cursor, marcas de agua ni API. El listado incluye release date y permite búsquedas/filtrado visual; no asumir scraping ni sondeo automatizado como interfaz soportada.
+**Incremental synchronization:** UNKNOWN. No delta/feed endpoint, cursor, watermark, or API was documented. The listing includes release date and visual search/filtering; do not assume scraping or automated polling is a supported interface.
 
-**Cadencia:** Sin intervalo periódico documentado. HPE publica avisos cuando hay vulnerabilidades/resoluciones para clientes; política PSRT dice que los avisos se publican en HPE Support Center y que existe servicio público gratuito de email de notificación, best-effort. La guía AOS-CX remite al archivo y a Security Alerts mailing list. La página legacy Silver Peak fija migración de nuevos avisos desde 2022-05-01.
+**Cadence:** No periodic interval is documented. HPE publishes notices when vulnerabilities/resolutions are available to customers; the PSRT policy says notices are published in HPE Support Center and a free public, best-effort email notification service exists. The AOS-CX guide refers to the archive and Security Alerts mailing list. The legacy Silver Peak page sets migration of new notices from 2022-05-01.
 
-**Historial y revisiones:** Los avisos individuales pueden incluir Revision History; el ejemplar HPESBNW05049 tiene Revision 1 / 2026-MAY-12 / Initial release. La biblioteca indica que alberga últimos avisos y archivo de anteriores según la política PSRT. No se verificó si conserva todas las revisiones ni una API de historial; conservar ID/revision/fechas y validar avisos revisados.
+**History and revisions:** Individual notices may include Revision History; example HPESBNW05049 has Revision 1 / 2026-MAY-12 / Initial release. The library says it contains the latest notices and an archive of earlier ones under the PSRT policy. It was not verified whether all revisions are retained or a history API exists; retain ID/revision/dates and validate revised notices.
 
-**Límites, autenticación y paginación:** La biblioteca fue accesible sin login en navegador/extractor. Presenta resultados 1–25 y controles visuales por idioma, categoría, severidad y fecha; total observado 2,784, susceptible a cambios. No se verificaron límites de tasa, paginación por URL estable, requisitos de autenticación para todas las fichas o endpoint programático: UNKNOWN. Descarga de software de corrección puede requerir Support Portal/cuenta o derechos de cliente; el aviso enlaza el portal, pero eso es distinto del acceso al contenido del aviso.
+**Limits, authentication, and pagination:** The library was accessible without login in the browser/extractor. It shows results 1–25 and visual controls for language, category, severity, and date; observed total 2,784, subject to change. Rate limits, stable URL pagination, authentication requirements for all pages, and programmatic endpoints: UNKNOWN. Remediation-software downloads may require a Support Portal account or customer entitlements; the notice links to that portal, but this is separate from access to the notice itself.
 
-**Identificadores, productos y versiones:** Identificadores comprobados: Advisory ID HPESBNW05049, CVE-2026-23819..23823, referencias internas VULN-18/VULN-166/VULN-165/VULN-109/VULN-122, estado, severidad, fechas, revisión, CVSS, productos afectados/no afectados y versiones afectadas/corregidas/EoM. Los datos varían por aviso y suelen ser texto estructurado, no un esquema uniforme verificado.
+**Product and version identity:** Verified identifiers: Advisory ID HPESBNW05049, CVE-2026-23819..23823, internal references VULN-18/VULN-166/VULN-165/VULN-109/VULN-122, status, severity, dates, revision, CVSS, affected/unaffected products, affected/fixed versions, and EoM. Details vary by notice and are typically structured text, not a verified uniform schema.
 
-**Licencia y redistribución:** Conservador: contenido protegido; licencia general del catálogo UNKNOWN/REVIEW_REQUIRED. Un aviso Aruba/HPE individual consultado declara expresamente que puede redistribuirse libremente después de la fecha de publicación, siempre que la copia sea completa e inalterada e incluya todos los datos y versionado. No extender esta autorización a la biblioteca, imágenes, software, firmware, parches, marcas ni otros documentos. Requiere revisión legal antes de republicación comercial o redistribución masiva. Permitir como máximo redistribución del aviso individual cuya cláusula esté presente, tras publicación, en copia completa y sin modificaciones; preservar texto, atribución/copyright, versión/revisión, fechas y firma PGP. No se verificó autorización general para extracción de catálogo, republicación/hosting de la colección o uso comercial; REVIEW_REQUIRED para esos usos. No descargar ni redistribuir software/PoCs bajo este registro.
+**License and redistribution:** Conservative stance: protected content; general catalog license UNKNOWN/REVIEW_REQUIRED. One Aruba/HPE advisory reviewed expressly states it may be freely redistributed after its publication date, provided the copy is complete and unaltered and includes all data/versioning. Do not extend this authorization to the library, images, software, firmware, patches, trademarks, or other documents. Legal review is required before commercial republication or bulk redistribution. At most, allow redistribution of the individual advisory whose clause is present, after publication, as a complete unmodified copy; preserve text, attribution/copyright, version/revision, dates, and PGP signature. No general authorization for catalog extraction, collection hosting/republication, or commercial use was verified; REVIEW_REQUIRED for those uses. Do not download or redistribute software/PoCs under this record.
 
-**Valor y limitaciones:** Fuente primaria del fabricante de alto valor para divulgar vulnerabilidades, CVE, severidad/CVSS, alcance por producto/versión, mitigaciones y correcciones. Registro limitado a una ficha lógica para la biblioteca de avisos HPE Aruba; comprende componentes heterogéneos (biblioteca HPE compartida con productos HPE y avisos Aruba, avisos Aruba individuales, archivo Silver Peak anterior a 2022-05-01). No asumir que todo resultado del catálogo corresponde a Aruba. Sólo metadatos de explotación; no recolectar ni ejecutar PoCs/código. Sin interfaz automatizada, formato de exportación masiva, cadencia fija ni condiciones generales de reutilización comprobadas.
+**Value and limitations:** High-value primary manufacturer source for vulnerability disclosure, CVE, severity/CVSS, product/version scope, mitigations, and fixes. This record is limited to one logical HPE Aruba advisory-library profile; it spans heterogeneous components (shared HPE library with HPE products and Aruba notices, individual Aruba notices, and the Silver Peak archive before 2022-05-01). Do not assume every catalog result is Aruba-specific. Exploitation metadata only; do not collect or execute PoCs/code. No automated interface, bulk export format, fixed cadence, or general reuse terms were verified.
 
 **Evidencia primaria revisada:**
 - <https://www.arubanetworks.com/support-services/security-bulletins/>
@@ -1783,7 +1740,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 66. F5 Security Notifications / Security Advisories (MyF5 knowledge base)
 
-**Editor/publicador:** F5, Inc.. **Dominio:** redes e infraestructura; divulgación de vulnerabilidades de productos F5. **Prioridad propuesta por la ficha:** medium. **Confianza:** medium para contenido, baja para interfaz de ingesta y términos específicos de cada artículo
+**Source / publisher:** F5, Inc. **Domain:** networking and infrastructure; vulnerability disclosure for F5 products. **Priority suggested by this profile:** medium. **Confidence:** medium for content; low for ingestion interface and article-specific terms.
 
 **URL canónica:** <https://my.f5.com/manage/s/article/K12201527>. **Documentación:** <https://my.f5.com/manage/s/article/K12201527>.
 
@@ -1793,21 +1750,21 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - HTML páginas de artículos MyF5; enlaces a artículos detallados documentados en overview.
 - RSS histórico/custom feed descrito en K9957; endpoints/API actuales no verificados.
 
-**Descarga completa:** UNKNOWN: no se verificó exportación/descarga completa estructurada de avisos ni archivo completo descargable; overview HTML mantiene listado histórico visible por periodos.
+**Full download:** UNKNOWN: no structured complete export/download of advisories or downloadable complete archive was verified; the HTML overview maintains a historical listing by period.
 
-**Sincronización incremental:** UNKNOWN; APIs legacy RSS v1 y v2 retiradas el 2023-10-16 según snippet de búsqueda de K9957; RSS actual/custom feed requiere investigación manual; no inferir endpoint/scraping.
+**Incremental synchronization:** UNKNOWN; legacy RSS APIs v1/v2 were retired on 2023-10-16 according to the K9957 search snippet. Current RSS/custom feed requires manual research; do not infer endpoints/scraping.
 
 **Cadencia:** F5 publica notificaciones trimestrales y out-of-band/individuales; el calendario futuro no siempre está definido. La fuente enumera fechas pasadas y aconseja suscribirse a F5 Security Announcements. No implica garantía fija universal.
 
-**Historial y revisiones:** K12201527 lista avisos, fechas y K-IDs para 2022–2026; cada artículo puede actualizarse, pero historial/versionado de revisiones no documentado/verificado.
+**History and revisions:** K12201527 lists notices, dates, and K-IDs for 2022–2026; individual articles may be updated, but revision/version history is not documented/verified.
 
-**Límites, autenticación y paginación:** No hay API/endpoints confirmados. Acceso a páginas públicas probado por extracción; login, paginación, límites de solicitudes y filtros precisos: UNKNOWN. K9957 indica descontinuación de legacy RSS APIs v1/v2 desde 2023-10-16 (confirmado por snippet indexado; página dinámica no expuso texto al abrir). No implementar scraping ni API no documentada.
+**Limits, authentication, and pagination:** No confirmed API/endpoints. Public pages were accessible through extraction; login, pagination, request limits, and precise filters: UNKNOWN. K9957 indicates legacy RSS APIs v1/v2 were discontinued as of 2023-10-16 (confirmed by indexed snippet; dynamic page did not expose the text when opened). Do not implement scraping or undocumented APIs.
 
-**Identificadores, productos y versiones:** IDs de artículos K-prefixed; CVE cuando aplica. Los advisories describen productos F5, componentes afectados y versiones/arreglos en artículos individuales; esquema/normalización global desconocidos. Referencia además QSN/out-of-band; no es un feed de CVE genérico.
+**Product and version identity:** Article IDs use a K-prefixed format; CVE where applicable. Advisories describe F5 products, affected components, and affected/fixed versions in individual articles; global schema/normalization are unknown. References include QSN/out-of-band notices; this is not a generic CVE feed.
 
-**Licencia y redistribución:** Conservadora: REVIEW_REQUIRED para almacenar o reutilizar cuerpo de avisos. Términos web oficiales dan licencia limitada para uso informativo y prohíben reproducción, modificación, distribución, transmisión o republicación salvo permiso escrito; contenido pertenece a F5/proveedores. No asumir licencia abierta ni que publicar datos derivados o comerciales está permitido. No redistribuir ni republicar cuerpos/texto sin autorización escrita o revisión legal. Atribuir F5 y enlazar al artículo canónico; atribución no sustituye permiso. El software cliente/API y su licencia son distintos; no se verificó cliente/API oficial vigente ni licencia de contenido que habilite redistribución/comercial/publicación.
+**License and redistribution:** Conservative stance: REVIEW_REQUIRED for storing or reusing notice body content. Official web terms grant a limited license for informational use and prohibit reproduction, modification, distribution, transmission, or republication without written permission; content belongs to F5/suppliers. Do not assume an open license or permission for commercial/publication of derived data. Do not redistribute or republish article text without written authorization or legal review. Attribute F5 and link the canonical article; attribution does not replace permission. Client software/API licensing is separate; no current official client/API or data license enabling redistribution/commercial/publication was verified.
 
-**Valor y limitaciones:** Fuente primaria útil para divulgaciones F5, impacto, recomendaciones y correcciones; amplia gama de BIG-IP, NGINX y otros productos. Esta ficha cubre solo artículos de avisos/overview, no documentación de APIs de productos BIG-IP ni todo MyF5. Sin API actual confirmada, formato máquina, descarga completa, sincronización delta ni límites; revisar K9957 directamente antes de cualquier integración.
+**Value and limitations:** Useful primary source for F5 disclosures, impact, recommendations, and fixes; covers a broad range including BIG-IP, NGINX, and other products. This profile covers only advisory articles/overview, not BIG-IP product APIs or all MyF5. No confirmed current API, machine-readable format, full download, delta synchronization, or limits; review K9957 directly before any integration.
 
 **Evidencia primaria revisada:**
 - <https://my.f5.com/manage/s/article/K12201527>
