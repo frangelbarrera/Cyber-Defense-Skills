@@ -2231,7 +2231,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **License and redistribution:** REVIEW_REQUIRED for content reuse. The notice is Samsung editorial material; no open license or explicit permission for extraction, republication, or commercial reuse was verified. Do not confuse SmartThings client software/SDK licenses with rights to advisory text, editorial metadata, marks, or design. Treat content as reserved-rights unless authorization or a valid legal basis is confirmed; retain only minimal metadata and links pending legal review. Permission for redistribution, substantial-copy publication, or commercial use was not verified; Samsung review/permission is required. For conservative internal indexing, store identifiers, dates/versions/minimal summary and source URL; do not republish full text, screenshots, or marks/logos. Attribute “Samsung Mobile Security / Samsung Electronics” and link the source if cited, subject to legal review; attribution alone does not grant a license.
 
-**Valor y limitaciones:** Valor: avisos primarios de Samsung Mobile pueden aportar CVE/SVE, versión corregida y resumen de vulnerabilidad de la app SmartThings. Limitación material: fuente estrecha y orientada a Samsung Mobile; no acredita cobertura de ecosistema SmartThings, hubs, firmware IoT, integraciones ni todos los avisos Samsung. Evidencia confirmada solo para la categoría Android Applications Updates. No ejecutar ni descargar PoCs/código; las referencias de explotación se limitarán a metadatos de avisos.
+**Value and limitations:** Samsung Mobile primary advisories may provide CVE/SVE, fixed version, and vulnerability summary for the SmartThings app. Material limitation: narrow source focused on Samsung Mobile; it does not establish coverage of the SmartThings ecosystem, hubs, IoT firmware, integrations, or all Samsung notices. Evidence was confirmed only for the Android Applications Updates category. Do not execute or download PoCs/code; exploitation references are limited to advisory metadata.
 
 **Evidencia primaria revisada:**
 - <https://security.samsungmobile.com/>
@@ -2241,7 +2241,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 79. LG Product Security Advisories (LG PSRC)
 
-**Editor/publicador:** LG Electronics, LG Product Security Response Center (PSRC). **Dominio:** Electrónica de consumo LG — avisos de seguridad de productos y servicios. **Prioridad propuesta por la ficha:** medium — fuente primaria relevante para seguridad de productos LG; integración automática en espera de verificación funcional/legal y de formatos.. **Confianza:** medium respecto a identidad del publisher, finalidad y categorías; baja/UNKNOWN respecto a cobertura actual del contenido, descarga, estructura, historial, límites y derechos de reutilización.
+**Source / publisher:** LG Electronics, LG Product Security Response Center (PSRC). **Domain:** LG consumer electronics — product and service security notices. **Priority suggested by this profile:** medium — relevant primary source for LG product security; automated integration is pending functional/legal and format verification. **Confidence:** medium for publisher identity, purpose, and categories; low/UNKNOWN for current content coverage, download, structure, history, limits, and content-reuse rights.
 
 **URL canónica:** <https://lgsecurity.lge.com/>. **Documentación:** <https://www.lg.com/global/newsroom/news/statements/product-security-incident-response/>.
 
@@ -2253,26 +2253,23 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://lgsecurity.lge.com/bulletins/homeappliance> — boletines de electrodomésticos (ruta listada oficialmente)
 - <No se verificó endpoint descargable ni interfaz de API; no inferir URL o mecanismo de consulta.> — endpoint revisado; ver limitaciones en la ficha
 
-**Formatos y acceso:**
-- Acceso público vía páginas HTML web; navegador visual mostró cabecera y pie, pero contenido dinámico/tabla de avisos no se extrajo en la sesión de investigación.
-- Formatos de avisos/adjuntos: UNKNOWN; no se verificó JSON, CSV, XML, RSS, PDF ni feed.
-- La página institucional de 2016 describe avisos y actualizaciones sobre productos móviles y vulnerabilidades Android, pero no acredita el formato actual.
+**Formats and access:** Public access through HTML web pages; the browser view showed header/footer, but dynamic notice/table content was not extracted during the research session. Advisory/attachment formats: UNKNOWN; JSON, CSV, XML, RSS, PDF, and feeds were not verified. The 2016 institutional page describes notices and updates for mobile products and Android vulnerabilities, but does not establish the current format.
 
-**Descarga completa:** UNKNOWN. No se encontró ni verificó una descarga completa, exportación, archivo histórico descargable o índice de todos los avisos. No proponer scraping ni endpoint no documentado.
+**Full download:** UNKNOWN. No complete download, export, downloadable historical archive, or index of all notices was found or verified. Do not propose scraping or an undocumented endpoint.
 
-**Sincronización incremental:** UNKNOWN. No se documentan deltas, feed, cursor, marcas temporales de sincronización ni método de sincronización incremental; no inferir API/scraping.
+**Incremental synchronization:** UNKNOWN. No deltas, feed, cursor, synchronization timestamps, or incremental synchronization method are documented; do not infer an API/scraping.
 
 **Cadencia:** El aviso oficial institucional de 2016 dice que el sitio publicará regularmente boletines y actualizaciones para seguridad móvil. Las páginas de boletines actuales describen publicación periódica (texto indexado por buscador); intervalo/SLA exacto UNKNOWN.
 
-**Historial y revisiones:** UNKNOWN. El sitio actual y las páginas de categoría están públicamente direccionables, pero no se verificó historial archivado, versiones/revisiones de avisos, timestamps de modificación ni política de retención. Revisión de esta ficha: 2026-11-14.
+**History and revisions:** UNKNOWN. The current site and category pages are publicly addressable, but no archived history, advisory revisions/versions, modification timestamps, or retention policy were verified. Profile reviewed: 2026-11-14.
 
-**Límites, autenticación y paginación:** Las páginas oficiales enlazadas son públicamente accesibles sin que se solicitara autenticación para cargar el portal; la página muestra enlace Sign in, no se pudo determinar si alguna función depende de cuenta. Paginación, filtros, límites/rate limits y cobertura detrás de login: UNKNOWN; no se observó tabla de avisos en extracción/browser render. Categorías separadas: mobile, TV, ID Products, home appliance; su alcance no se debe combinar como un endpoint único asumido.
+**Limits, authentication, and pagination:** The linked official pages were publicly accessible without a sign-in prompt when the portal loaded; the page shows a Sign in link, but it was not possible to determine whether any function requires an account. Pagination, filters, limits/rate limits, and coverage behind login: UNKNOWN; no notice table appeared in the extraction/browser render. Categories are separate: mobile, TV, ID Products, home appliance; do not assume they form one endpoint.
 
-**Identificadores, productos y versiones:** UNKNOWN como esquema exhaustivo. La nota oficial de 2016 menciona vulnerabilidades Android ordenadas por severidad (críticas, altas, moderadas, bajas); no documenta aquí campos de identificador ni cobertura actual. CVE, fecha, producto/modelo, versión afectada/corregida y referencias deben verificarse individualmente por aviso; no se verificó formato consistente.
+**Identifiers, products, and versions:** UNKNOWN as an exhaustive schema. The official 2016 note mentions Android vulnerabilities grouped by severity (critical, high, moderate, low); it does not document identifier fields or current coverage here. CVE, date, product/model, affected/fixed version, and references must be verified individually per notice; no consistent format was verified.
 
-**Licencia y redistribución:** Conservador: REVIEW_REQUIRED. El pie del portal indica copyright © LG Electronics; no se localizó una licencia abierta explícita para el texto de avisos. No confundir licencia del contenido con licencias de software, firmware o herramientas cliente. Almacenamiento y uso internos mínimos para referencia/metadata sujetos a revisión legal; no reproducir texto completo sin permiso/licencia verificada. REVIEW_REQUIRED. Sin autorización expresa verificada para redistribución, republicación, uso comercial o publicación de copias/feeds de avisos. Mantener metadatos descriptivos y enlaces oficiales; solicitar autorización/licencia a LG antes de publicar texto completo o redistribuir contenido. Atribución recomendada: LG Electronics / LG Product Security Response Center, enlace al aviso original; atribución no sustituye permiso.
+**License and redistribution:** Conservative stance: REVIEW_REQUIRED. The portal footer indicates copyright © LG Electronics; no explicit open license for advisory text was found. Do not confuse content licensing with software, firmware, or client-tool licenses. Minimal internal storage/use for reference/metadata remains subject to legal review; do not reproduce full text without verified permission/license. No express authorization was verified for redistribution, republication, commercial use, or publishing notice copies/feeds. Retain descriptive metadata and official links; request authorization/license from LG before publishing full text or redistributing content. Recommended attribution: LG Electronics / LG Product Security Response Center, link to the original notice; attribution does not replace permission.
 
-**Valor y limitaciones:** Fuente primaria del PSRC para notificaciones de seguridad de varias líneas de producto/servicios LG. El registro se limita a una ficha de fuente agregada; rutas de categorías son componentes diferenciados, no endpoints de ingestión verificados. No hay evidencia verificada de descarga integral, delta, API, formatos, esquema de datos o histórico de revisiones; la extracción dinámica impidió examinar avisos concretos. Metadatos de explotación, si se capturan en el futuro, deben limitarse a referencias/identificadores y no incluir código/PoC.
+**Value and limitations:** Primary PSRC source for security notices across multiple LG product/service lines. This entry is limited to an aggregated source profile; category routes are distinct components, not verified ingestion endpoints. No verified evidence of full download, delta, API, formats, data schema, or notice revision history; dynamic extraction prevented inspection of specific advisories. Any future exploitation metadata should be limited to references/identifiers, without code/PoCs.
 
 **Evidencia primaria revisada:**
 - <https://lgsecurity.lge.com/>
@@ -2378,7 +2375,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Descarga completa:** UNKNOWN. No official bulk export or complete archive download was verified; individual browser-accessible HTML advisory pages are observed. The listing shows numbered page controls, but page count/loading behavior and exhaustive coverage were not fully verified.
 
-**Sincronización incremental:** UNKNOWN. No documented feed, cursor, stable update API, delta protocol, or change notification endpoint found. Detail pages include a Last Update field, but that does not establish an incremental synchronization mechanism.
+**Incremental synchronization:** UNKNOWN. No documented feed, cursor, stable update API, delta protocol, or change-notification endpoint was found. Detail pages include a Last Update field, but that does not establish an incremental synchronization mechanism.
 
 **Cadencia:** UNKNOWN for security advisories/notices. Xiaomi says it publishes security information regularly; no fixed bulletin schedule verified. Phone/IoT security update support pages are distinct and do not establish advisory cadence.
 
@@ -2403,7 +2400,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 83. TP-Link Kasa / Tapo security advisories
 
-**Editor/publicador:** TP-Link Corporation Limited. **Dominio:** IoT y hogar inteligente; seguridad de dispositivos TP-Link. **Prioridad propuesta por la ficha:** high. **Confianza:** media para existencia, contenido HTML público y ejemplos; baja para integridad histórica, automatización, formatos de exportación y derechos de reutilización.
+**Source / publisher:** TP-Link Corporation Limited. **Domain:** IoT and smart home; TP-Link device security. **Priority suggested by this profile:** high. **Confidence:** medium for existence, public HTML content, and examples; low for historical integrity, automation, export formats, and reuse rights.
 
 **URL canónica:** <https://www.tp-link.com/us/product-security/security-advisory/>. **Documentación:** <https://www.tp-link.com/baltic/product-security/>.
 
@@ -2412,26 +2409,23 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://www.tp-link.com/us/support/faq/5352/> — advisory Tapo C210 con CVE, versión HW/firmware afectada y corregida.
 - <https://www.tp-link.com/uy/support/faq/3722/> — declaración conjunta Tapo/Kasa con CVE e historial de revisiones.
 
-**Formatos y acceso:**
-- HTML público navegable, portal y páginas FAQ/advisory; sin autenticación aparente para páginas examinadas.
-- Formato de descarga/exportación estructurado (JSON, CSV, XML, RSS): UNKNOWN.
-- Acceso automatizado/API documentada: UNKNOWN; no inferir endpoint ni scraping.
+**Formats and access:** Public browsable HTML portal and FAQ/advisory pages; no apparent authentication for the pages examined. Structured download/export format (JSON, CSV, XML, RSS): UNKNOWN. Automated access/documented API: UNKNOWN; do not infer an endpoint or scraping.
 
 **Descarga completa:** UNKNOWN. Portal muestra paginación y 139 elementos; descarga completa o exportación documentada no verificada.
 
-**Sincronización incremental:** UNKNOWN. No se encontró documentación primaria de feed, cursor, delta, API ni mecanismo de sincronización incremental.
+**Incremental synchronization:** UNKNOWN. No primary documentation for a feed, cursor, delta, API, or incremental synchronization mechanism was found.
 
-**Cadencia:** Sin calendario fijo público verificado. Política dice que se emiten advisories bajo condiciones de severidad crítica/remediación disponible y casos de explotación activa o preocupación pública; las soluciones suelen tardar hasta 90 días, a veces más. Esto no establece cadencia de publicación de catálogo.
+**Cadence:** No fixed public schedule was verified. The policy says advisories are issued under conditions such as critical severity/available remediation, active exploitation, or public concern; solutions often take up to 90 days or more. This does not establish catalog publication cadence.
 
-**Historial y revisiones:** Algunas páginas incluyen Revision History, por ejemplo el aviso Tapo/Kasa registra publicación 2023-08-23 y actualizaciones 2023-09-12 y 2024-09-10. No está verificado un historial completo/global, changelog del portal ni retención/versionado uniforme.
+**History and revisions:** Some pages include Revision History; for example, the Tapo/Kasa notice records publication on 2023-08-23 and updates on 2023-09-12 and 2024-09-10. A complete/global history, portal changelog, or uniform retention/versioning was not verified.
 
-**Límites, autenticación y paginación:** Portal público; indica 1–10 de 139 y control de paginación. Límites técnicos, autenticación requerida para volumen, rate limits y número máximo de páginas: UNKNOWN. No se documentan endpoints de paginación en la página consultada.
+**Limits, authentication, and pagination:** The portal is public and showed 1–10 of 139 with pagination controls. Technical limits, authentication required for bulk access, rate limits, and maximum page count: UNKNOWN. The consulted page does not document pagination endpoints.
 
-**Identificadores, productos y versiones:** Avisos pueden incluir CVE, nombre/modelo de producto, versión de hardware, firmware afectado y versión corregida (ej. Tapo C210 V3.6, corregido V3.6_1.2.7 Build 260818). Cobertura incluye referencias explícitas a Tapo y Kasa; esquema uniforme/campos obligatorios: UNKNOWN. App y firmware pueden tratarse en el mismo advisory.
+**Identifiers, products, and versions:** Notices may include CVE, product/model name, hardware version, affected firmware, and fixed version (e.g. Tapo C210 V3.6, fixed in V3.6_1.2.7 Build 260818). Coverage includes explicit references to Tapo and Kasa; uniform schema/mandatory fields: UNKNOWN. App and firmware issues may appear in the same advisory.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. No se verificaron términos/licencia que concedan derechos de reutilización del texto de advisories. La política sobre producto/firmware y software cliente no equivale a licencia del contenido editorial de advisories. Tratar el contenido como protegido y conservar solo metadata factual hasta revisión legal. No asumir autorización para republicar o redistribuir advisory completo, descargar masivamente, usar comercialmente o publicar copias. Atribuir TP-Link y enlazar la página primaria; revisión legal necesaria para republicación, derivados sustanciales, redistribución comercial o publicación de texto íntegro. No ejecutar ni descargar PoCs/código.
+**License and redistribution:** REVIEW_REQUIRED. No terms/license granting reuse rights for advisory text were verified. The product/firmware and client-software policy is not a license for advisory editorial content. Treat content as protected and retain only factual metadata until legal review. Do not assume authorization to republish or redistribute a complete advisory, bulk download, commercially use, or publish copies. Attribute TP-Link and link the primary page; legal review is required for republication, substantial derivatives, commercial redistribution, or publication of full text. Do not execute or download PoCs/code.
 
-**Valor y limitaciones:** Fuente primaria útil para conocer vulnerabilidades reconocidas por fabricante, CVE, modelos/versiones afectados y mitigaciones. Grupo amplio con avisos Kasa/Tapo dentro de un portal TP-Link general: limitar esta ficha a advisories de productos Kasa/Tapo; otros productos quedan fuera. El portal dinámico no documenta interfaces de extracción ni exhaustividad histórica verificable.
+**Value and limitations:** Primary source useful for manufacturer-recognized vulnerabilities, CVEs, affected models/versions, and mitigations. Broad group containing Kasa/Tapo notices within a general TP-Link portal; limit this profile to Kasa/Tapo product advisories; other products are out of scope. The dynamic portal does not document extraction interfaces or verifiable historical completeness.
 
 **Evidencia primaria revisada:**
 - <https://www.tp-link.com/us/product-security/security-advisory/>
@@ -2441,35 +2435,29 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 84. DJI Security Response Center (DSRC) — programa de reporte de vulnerabilidades de productos DJI
 
-**Editor/publicador:** SZ DJI Technology Co., Ltd. (según términos oficiales). **Dominio:** Drones, hardware de consumo/empresa, aplicaciones y servicios DJI; alcance indicado por políticas DSRC. **Prioridad propuesta por la ficha:** Alta para conocer el canal oficial y las reglas de disclosure; baja/no aplicable como fuente automatizable de advisories públicos hasta que DJI documente un feed/dataset y derechos de reutilización.. **Confianza:** Alta en contenido de política y restricciones presentes en páginas oficiales consultadas; UNKNOWN en API, dataset, descarga completa, paginación, auth técnica, límites, cadencia de advisories públicos, licencia abierta e historial de revisiones.
+**Source / publisher:** SZ DJI Technology Co., Ltd. (according to official terms). **Domain:** drones, consumer/enterprise hardware, DJI applications and services; scope as stated by DSRC policies. **Priority suggested by this profile:** high for identifying the official reporting channel and disclosure rules; low/not applicable as an automatable public advisory source until DJI documents a feed/dataset and reuse rights. **Confidence:** high for policy content and restrictions present in the official pages consulted; UNKNOWN for API, dataset, full download, pagination, technical authentication, limits, public-advisory cadence, open license, and revision history.
 
 **URL canónica:** <https://security.dji.com/en>. **Documentación:** <https://security.dji.com/en/guidelines>.
 
-**Endpoints verificados:**
-- <https://security.dji.com/en> — portal público DSRC; indica recepción de reportes y enlaza política/proceso
-- <https://security.dji.com/en/guidelines> — política/guía oficial del programa
-- <https://security.dji.com/en/before-submit> — términos oficiales del programa
-- <mailto:bugbounty@dji.com> — canal de reporte publicado en la guía
+**Verified endpoints:** https://security.dji.com/en — public DSRC portal; indicates report intake and links to policy/process. https://security.dji.com/en/guidelines — official program policy/guidelines. https://security.dji.com/en/before-submit — official program terms. mailto:bugbounty@dji.com — reporting channel published in the guide.
 
-**Formatos y acceso:**
-- Páginas HTML públicas en inglés; también existe navegación localizada (formatos/locales adicionales: REVIEW_REQUIRED).
-- Reportes de vulnerabilidad enviados al portal tras aceptación de términos o al correo publicado; no son datos abiertos.
+**Formats and access:** Public English HTML pages; localized navigation also exists (additional formats/locales: REVIEW_REQUIRED). Vulnerability reports are submitted through the portal after terms are accepted or to the published email; they are not open data.
 
-**Descarga completa:** UNKNOWN para un conjunto descargable de avisos/advisories de vulnerabilidades de productos. El portal consultado ofrece canal para enviar reportes, no un dump público completo ni exportación documentada. No se infiere descarga automatizada.
+**Full download:** UNKNOWN for a downloadable collection of product vulnerability notices/advisories. The portal reviewed offers a reporting channel, not a complete public dump or documented export. Automated download is not inferred.
 
-**Sincronización incremental:** UNKNOWN / no documentado. No se verificó API, feed, deltas ni mecanismo de sincronización; no inferir scraping.
+**Incremental synchronization:** UNKNOWN / not documented. No API, feed, deltas, or synchronization method was verified; do not infer scraping.
 
-**Cadencia:** Sin cadencia fija documentada para publicaciones públicas de vulnerabilidades. La página External Product Security Officer indica iniciativas periódicas cuando surgen, anunciadas por correo a participantes invitados; esto no constituye cadencia de un feed.
+**Cadence:** No fixed cadence for public vulnerability publications is documented. The External Product Security Officer page describes periodic initiatives as they arise, announced by email to invited participants; this is not a feed cadence.
 
-**Historial y revisiones:** La guía/términos accesibles no exponen historial de revisiones ni changelog verificable. Anuncios históricos de recompensas son publicaciones editoriales separadas; ejemplo: agosto–noviembre de 2025 publicado el 12-12-2025. El programa se estableció en agosto de 2017 según ese anuncio.
+**History and revisions:** The accessible guide/terms do not expose revision history or a verifiable changelog. Historical bounty announcements are separate editorial posts; example: August–November 2025 published on 2025-12-12. The program was established in August 2017 according to that announcement.
 
-**Límites, autenticación y paginación:** No se publica documentación de API, autenticación de API, paginación, cuotas ni límites de descarga. El envío requiere aceptación de términos y puede requerir cuenta/portal; requisitos exactos de sesión y autenticación: REVIEW_REQUIRED. Reportes sujetos a evaluación y confidencialidad. No asumir acceso anónimo a datos internos.
+**Limits, authentication, and pagination:** No API documentation, API authentication, pagination, quotas, or download limits are published. Submission requires acceptance of terms and may require an account/portal; exact session/authentication requirements: REVIEW_REQUIRED. Reports are subject to evaluation and confidentiality. Do not assume anonymous access to internal data.
 
-**Identificadores, productos y versiones:** No hay esquema de registros públicos de advisories ni IDs/versiones de vulnerabilidad documentado. La política pide que los reportes identifiquen producto/modelo y versiones afectadas (p. ej. firmware, OS, componente), sin publicar un dataset consultable. El anuncio editorial usa identificador DBBP25-03. Alcance indicado incluye productos DJI activos en mantenimiento, dominios y aplicaciones enumerados en la guía; las listas cambian y hay diferencias entre guía y términos, verificar versión vigente.
+**Identifiers, products, and versions:** No public advisory-record schema or vulnerability IDs/versions are documented. The policy asks reports to identify product/model and affected versions (e.g. firmware, OS, component) but does not publish a queryable dataset. The editorial announcement uses identifier DBBP25-03. Declared scope includes DJI products under active maintenance and domains/apps listed in the guide; lists change and differ between guide and terms, so verify the current version.
 
-**Licencia y redistribución:** REVIEW_REQUIRED para reutilización del contenido. No se encontró licencia abierta que conceda derechos de extracción, republicación o uso comercial de los reportes/contenido. Términos del programa restringen copiar, modificar, publicar, distribuir o crear derivados del contenido protegido por DJI sin autorización; tratar reportes y material del sitio como propietario/confidencial hasta aclaración o permiso escrito. Esto es distinto a cualquier licencia de software cliente, que no se verificó ni aplica como licencia de contenido. No redistribuir reportes, detalles de vulnerabilidad ni contenido derivado sin autorización escrita. Guía exige confidencialidad y prohíbe divulgar detalles salvo autorización previa por escrito; si se autoriza, exige embargo de al menos 30 días desde remediación completa y redacción de datos sensibles. Términos restringen publicar/distribuir contenido DJI protegido sin autorización. Atribución bibliográfica recomendada: DJI / SZ DJI Technology Co., Ltd., título y URL oficial; la atribución no concede permiso de republicación. Uso comercial/publicación: REVIEW_REQUIRED, solicitar autorización escrita.
+**License and redistribution:** REVIEW_REQUIRED for reuse of content. No open license granting extraction, republication, or commercial use of reports/content was found. Program terms restrict copying, modifying, publishing, distributing, or creating derivative works from DJI-protected content without authorization; treat reports/site material as proprietary/confidential pending clarification or written permission. This is separate from any client-software license, which was not verified and does not apply as a content license. Do not redistribute reports, vulnerability details, or derivative content without written authorization. The guide requires confidentiality and prohibits disclosing details without prior written authorization; when authorized, it requires an embargo of at least 30 days after remediation is complete and redaction of sensitive data. Terms restrict publishing/distributing protected DJI content without authorization. Recommended bibliographic attribution: DJI / SZ DJI Technology Co., Ltd., title, and official URL; attribution does not grant republication permission. Commercial use/publication: REVIEW_REQUIRED; request written authorization.
 
-**Valor y limitaciones:** Fuente primaria de alta relevancia para reportar vulnerabilidades de drones/productos DJI, conocer alcance, requisitos y proceso. No es, según lo verificado, una fuente pública de inteligencia descargable: no ofrece formato de advisory, endpoint de API, feed, archivo completo o historial de revisiones verificables. No capturar ni redistribuir reportes privados; referencias externas de explotación solo como metadata si se catalogan aparte.
+**Value and limitations:** Highly relevant primary source for reporting vulnerabilities in DJI drones/products and understanding scope, requirements, and process. Based on what was verified, it is not a public downloadable intelligence source: it offers no advisory format, API endpoint, feed, complete archive, or verifiable revision history. Do not capture or redistribute private reports; external exploitation references are metadata only if cataloged separately.
 
 **Evidencia primaria revisada:**
 - <https://security.dji.com/en>
@@ -2519,32 +2507,29 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 86. Autel Robotics Data Security page (public advisory feed unverified)
 
-**Editor/publicador:** Autel Robotics (entidad editorial exacta para avisos: UNKNOWN). **Dominio:** autelrobotics.com. **Prioridad propuesta por la ficha:** low — la fuente no se verificó como catálogo/feed de advisories; revaluar si Autel publica un directorio o confirma canal/feed oficial.. **Confianza:** media para página oficial y restricciones generales de contenido; baja para caracterización de advisories porque no se encontró un catálogo verificable. Revisión 2026-11-14.
+**Source / publisher:** Autel Robotics (exact editorial entity for notices: UNKNOWN). **Domain:** autelrobotics.com. **Priority suggested by this profile:** low — the source was not verified as an advisory catalog/feed; reassess if Autel publishes a directory or confirms an official feed/channel. **Confidence:** medium for the official page and general content restrictions; low for advisory characterization because no verifiable catalog was found. Reviewed 2026-11-14.
 
 **URL canónica:** <https://www.autelrobotics.com/data-security/>. **Documentación:** <https://www.autelrobotics.com/data-security/>.
 
-**Endpoints verificados:**
-- <https://www.autelrobotics.com/data-security/> — página oficial de seguridad de datos; texto visible finaliza con encabezados ‘Vulnerability Submission Process’ y ‘Latest Announcements’ en una captura, pero no evidencia avisos descargables ni endpoint de advisories. En otra extracción fresca los encabezados no aparecen; consistencia/contenido dinámico UNKNOWN.
+**Verified endpoints:** https://www.autelrobotics.com/data-security/ — official data-security page; one capture showed headings “Vulnerability Submission Process” and “Latest Announcements” at the bottom, but no downloadable notices or advisory endpoint were evidenced. A fresh extraction did not show the headings; consistency/dynamic content: UNKNOWN.
 
-**Formatos y acceso:**
-- HTML público en la página indicada; respuesta extraída como página web. Formato de advisories y existencia de archivos/API: UNKNOWN.
-- No se verificó feed, JSON, RSS, CSV, página paginada ni portal dedicado.
+**Formats and access:** Public HTML at the stated page; response extracted as a web page. Advisory format and existence of files/API: UNKNOWN. No feed, JSON, RSS, CSV, paginated page, or dedicated portal was verified.
 
-**Descarga completa:** UNKNOWN; no existe enlace oficial verificable a colección/descarga de advisories. No se descargó código ni PoC.
+**Full download:** UNKNOWN; no official link to an advisory collection/download was verified. No code or PoC was downloaded.
 
-**Sincronización incremental:** UNKNOWN; no se identificó endpoint de deltas, feed, cursor, paginación o mecanismo de sincronización; no inferir scraping/API.
+**Incremental synchronization:** UNKNOWN; no delta endpoint, feed, cursor, pagination, or synchronization mechanism was identified; do not infer scraping/API.
 
 **Cadencia:** UNKNOWN; sin frecuencia documentada en las fuentes oficiales consultadas.
 
-**Historial y revisiones:** UNKNOWN para historial/revisiones de advisories. Página ‘Data Security’ describe prácticas generales y su extracción no mostró publicaciones de avisos ni historial. White paper oficial enlazado como noticia con fecha 2025-10-29 y actualización septiembre 2025, pero no es un advisory.
+**History and revisions:** UNKNOWN for advisory history/revisions. The Data Security page describes general practices, and its extraction did not show advisory publications or history. An official white paper was linked as a news item dated 2025-10-29 and updated September 2025, but it is not an advisory.
 
-**Límites, autenticación y paginación:** La página Data Security es accesible públicamente sin autenticación en consulta. Límites de acceso/uso, autenticación para advisories, rate limits y paginación: UNKNOWN; ningún endpoint de advisories verificado.
+**Limits, authentication, and pagination:** The Data Security page was publicly accessible without authentication in the query. Access/usage limits, authentication for advisories, rate limits, and pagination: UNKNOWN; no advisory endpoint was verified.
 
-**Identificadores, productos y versiones:** Página general refiere a app/firmware/logs, aeronave y control remoto; no se verificaron IDs de advisory, CVE, modelos afectados ni versiones corregidas publicados como avisos. UNKNOWN para identificadores y datos específicos de vulnerabilidad.
+**Identifiers, products, and versions:** The general page refers to app/firmware/logs, aircraft, and remote control; no advisory IDs, CVEs, affected models, or fixed versions published as notices were verified. Identifiers and vulnerability-specific data: UNKNOWN.
 
-**Licencia y redistribución:** Conservador: no asumir licencia abierta ni permiso de reutilización del contenido de avisos. Términos generales Autel declaran que el contenido del sitio pertenece a Autel/licenciantes/proveedores y prohíben copiar, reproducir, descargar o distribuir sin permiso previo expreso por escrito, salvo excepción expresamente indicada. Esos términos cubren contenido web en general; si hubiera avisos separados o licencia específica, REVIEW_REQUIRED. Software cliente separado: no es el objeto de esta ficha; licencia de software desconocida y no debe inferirse desde términos del contenido. Redistribución, republicación, uso comercial y publicación de copias: no autorizados por defecto bajo términos generales del sitio sin permiso escrito; REVIEW_REQUIRED para aplicación concreta a un eventual advisory. Atribución solicitada/no especificada: UNKNOWN; atribuir a Autel Robotics y URL fuente no sustituye permiso.
+**License and redistribution:** Conservative stance: do not assume an open license or reuse permission for notice content. Autel's general terms state that site content belongs to Autel/licensors/providers and prohibit copying, reproducing, downloading, or distributing without prior express written permission, except for expressly stated exceptions. These terms cover general web content; if separate advisories or a specific license exist, REVIEW_REQUIRED. Client software is a separate object; its license is unknown and must not be inferred from content terms. Redistribution, republication, commercial use, and publishing copies are not authorized by default under general site terms without written permission; REVIEW_REQUIRED for application to any future advisory. Attribution requested/not specified: UNKNOWN; attributing Autel Robotics and linking the source does not replace permission.
 
-**Valor y limitaciones:** Fuente primaria de Autel para declaraciones generales sobre seguridad/datos y posible canal de vulnerabilidades. No quedó verificada una colección de security advisories de drones, ni contenido de advisories o flujo de publicación; no tratar como feed de vulnerabilidades ni recolectar por scraping sin evidencia/permisión. Alcance de ficha limitado a página oficial Data Security y términos/contenido oficial relacionado; el white paper es componente contextual separado, no advisory.
+**Value and limitations:** Primary Autel source for general statements about security/data and a possible vulnerability-reporting channel. No collection of drone security advisories, advisory content, or publication workflow was verified; do not treat it as a vulnerability feed or collect by scraping without evidence/permission. This profile is limited to the official Data Security page and related official terms/content; the white paper is separate contextual material, not an advisory.
 
 **Evidencia primaria revisada:**
 - <https://www.autelrobotics.com/data-security/>
