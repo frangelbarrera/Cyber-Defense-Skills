@@ -1,0 +1,42 @@
+schema_version: 1
+reviewed_at: '2026-12-28'
+policy:
+  mapping_claim: supports_evidence_only
+  legal_compliance_proven_by_mapping: false
+mappings:
+  - id: MAP-EU-GDPR-ART32-EVIDENCE
+    obligation_ids: [EU-GDPR-ART-32-SECURITY]
+    technical_framework: NIST-CSF-2.0
+    controls: [GV.RM, PR.AA, PR.DS, DE.CM]
+    project_evidence: [asset_inventory, offline_telemetry, assessment_manifest, report_integrity]
+    notes: Technical evidence may support an assessment; legal sufficiency remains fact- and counsel-dependent.
+  - id: MAP-EU-GDPR-ART33-INCIDENT
+    obligation_ids: [EU-GDPR-ART-33-BREACH]
+    technical_framework: NIST-SP-800-61
+    controls: [incident_timeline, containment_record, notification_draft, evidence_preservation]
+    project_evidence: [offline_evidence, provenance, hashes, assessment_manifest]
+    notes: A technical incident record does not decide whether a personal-data breach or risk threshold exists.
+  - id: MAP-EU-NIS2-REPORTING
+    obligation_ids: [EU-NIS2-ART-23-REPORTING]
+    technical_framework: NIST-CSF-2.0
+    controls: [RS.MA, RS.CO, RC.RP]
+    project_evidence: [incident_timeline, telemetry_correlation, report_integrity]
+    notes: NIS2 scope, significance and national reporting channel require jurisdiction-specific review.
+  - id: MAP-BR-LGPD-SECURITY
+    obligation_ids: [BR-LGPD-ART-46-SECURITY]
+    technical_framework: ISO-27001
+    controls: [risk_assessment, access_control, logging, supplier_security]
+    project_evidence: [asset_inventory, policy_records, offline_evidence]
+    notes: Mapping is a planning aid and is not an ANPD certification or legal opinion.
+  - id: MAP-CCPA-NOTICES
+    obligation_ids: [US-CA-CCPA-SCOPE]
+    technical_framework: internal-control
+    controls: [data_inventory, data_subject_request_log, privacy_notice_register]
+    project_evidence: [asset_inventory, data_flow_documentation]
+    notes: CCPA applicability and exemptions require current legal and regulatory analysis.
+  - id: MAP-BUDAPEST-EVIDENCE
+    obligation_ids: [COE-BUDAPEST-COOPERATION]
+    technical_framework: digital-evidence-governance
+    controls: [chain_of_custody, source_authentication, authority_contact_register]
+    project_evidence: [assessment_manifest, hashes, audit_log]
+    notes: Hashes provide integrity checks only; they do not authenticate origin or prove truth.

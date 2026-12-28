@@ -1,0 +1,89 @@
+schema_version: 1
+reviewed_at: '2026-12-28'
+policy:
+  purpose: research_and_compliance_support
+  legal_advice: false
+  automatic_compliance_determination: false
+  preserve_official_text_links: true
+  copy_minimal_metadata_by_default: true
+sources:
+  - id: EURLEX-GDPR
+    organization: European Union
+    type: regulation
+    url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    jurisdiction: EU
+    authority_level: primary_official
+    language: en
+    status: in_force
+    notes: Official EUR-Lex text. Use the applicable official-language version and national guidance where relevant.
+    redistribution: link_and_metadata_preferred
+  - id: EURLEX-NIS2
+    organization: European Union
+    type: directive
+    url: https://eur-lex.europa.eu/eli/dir/2022/2555/oj
+    jurisdiction: EU
+    authority_level: primary_official
+    language: en
+    status: in_force
+    notes: Directive-level source; national transposition must be checked before assessing an entity.
+    redistribution: link_and_metadata_preferred
+  - id: COE-BUDAPEST
+    organization: Council of Europe
+    type: treaty
+    url: https://www.coe.int/en/web/cybercrime/the-budapest-convention
+    jurisdiction: international
+    authority_level: primary_official
+    language: en
+    status: treaty_reference
+    notes: Includes treaty, protocols, competent-authority material and party status. Treaty status is not the same as domestic implementation.
+    redistribution: link_and_metadata_preferred
+  - id: UNODC-SHERLOC
+    organization: United Nations Office on Drugs and Crime
+    type: legislation_and_case_law_database
+    url: https://sherloc.unodc.org/cld/en/st/home.html
+    jurisdiction: international
+    authority_level: official_database
+    language: en
+    status: reference_database
+    notes: Useful discovery and comparison source for legislation, case law, treaties and competent authorities; verify each record against the national primary source.
+    redistribution: terms_review_required
+  - id: ANPD-BRAZIL
+    organization: Autoridade Nacional de Proteção de Dados
+    type: supervisory_authority
+    url: https://www.gov.br/anpd/pt-br
+    jurisdiction: BR
+    authority_level: primary_authority
+    language: pt-BR
+    status: active_authority
+    notes: Official authority portal for Brazilian data-protection guidance, enforcement and publications; it is not a substitute for the law text.
+    redistribution: link_and_metadata_preferred
+  - id: BRAZIL-LGPD
+    organization: Presidência da República do Brasil
+    type: law
+    url: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+    jurisdiction: BR
+    authority_level: primary_official
+    language: pt-BR
+    status: in_force
+    notes: Official Planalto publication of Lei Geral de Proteção de Dados Pessoais. Confirm amendments and authority regulations before relying on a record.
+    redistribution: link_and_metadata_preferred
+  - id: CALIFORNIA-CCPA-OAG
+    organization: California Department of Justice, Office of the Attorney General
+    type: official_guidance
+    url: https://oag.ca.gov/privacy/ccpa
+    jurisdiction: US-CA
+    authority_level: primary_authority
+    language: en
+    status: active_guidance
+    notes: Official CCPA information page. It is guidance and consumer information, not the complete statutory or regulatory corpus.
+    redistribution: link_and_metadata_preferred
+  - id: CISA-INFO-SHARING
+    organization: Cybersecurity and Infrastructure Security Agency
+    type: cybersecurity_guidance
+    url: https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing
+    jurisdiction: US-FEDERAL
+    authority_level: official_guidance
+    language: en
+    status: active_guidance
+    notes: Information-sharing guidance and programs; do not treat it as a universal federal incident-reporting mandate.
+    redistribution: link_and_metadata_preferred

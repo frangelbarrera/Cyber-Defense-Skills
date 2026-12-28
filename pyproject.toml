@@ -55,6 +55,7 @@ packages = [
     "twin.adapters",
     "twin.labs",
     "knowledge",
+    "knowledge.legal",
     "knowledge.firmware_corpora",
     "knowledge.intelligence",
     "knowledge.intelligence.threats",
