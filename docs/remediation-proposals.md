@@ -1,14 +1,14 @@
-# Remediación defensiva proposal-only
+# Proposal-only defensive remediation
 
-`engine.remediation_proposals` implementa una máquina de estados offline para registrar una propuesta de remediación defensiva. No contiene executor, adaptadores, llamadas de red/MCP, subprocess, escritura de configuración ni otra primitiva que pueda cambiar un sistema. `begin_execution()` únicamente registra que un integrador externo comenzó una operación; la operación real queda fuera de este módulo.
+`engine.remediation_proposals` implements an offline state machine for recording a defensive remediation proposal. It contains no executor, adapters, network/MCP calls, subprocess use, configuration writes, or other primitive that could change a system. `begin_execution()` only records that an external integrator has started an operation; the actual operation is outside this module.
 
-## Contrato versionado
+## Versioned contract
 
-El contrato es `cds.remediation-proposal/1`. Una propuesta contiene `proposal_id`, `action`, `preconditions`, `postconditions`, `rollback` y `expires_at`. `action` y `rollback` son objetos declarativos; el módulo no interpreta ni ejecuta sus valores. Las precondiciones y postcondiciones son afirmaciones que el integrador externo debe evaluar y verificar. `proposal_hash` es SHA-256 sobre la representación JSON canónica ordenada de todos los campos del contrato excepto el propio hash.
+The contract is `cds.remediation-proposal/1`. A proposal contains `proposal_id`, `action`, `preconditions`, `postconditions`, `rollback`, and `expires_at`. `action` and `rollback` are declarative objects; the module does not interpret or execute their values. Preconditions and postconditions are assertions that the external integrator must evaluate and verify. `proposal_hash` is SHA-256 over the sorted canonical JSON representation of all contract fields except the hash itself.
 
-## Estados y transiciones
+## States and transitions
 
-El ciclo permitido es:
+The permitted lifecycle is:
 
 ```text
 proposed -> reviewed -> confirmation_1_pending -> confirmation_1_recorded
@@ -16,19 +16,19 @@ proposed -> reviewed -> confirmation_1_pending -> confirmation_1_recorded
          -> verification_required -> verified
 ```
 
-Las salidas controladas son `failed`, `rolled_back`, `expired` y `cancelled`. `approved_once` es deliberadamente de un solo uso: una vez que se pasa a `executing`, el consentimiento no puede reutilizarse para iniciar otra ejecución. Una propuesta vencida se rechaza y pasa a `expired`; no se permite iniciar ejecución después de la expiración.
+Controlled outcomes are `failed`, `rolled_back`, `expired`, and `cancelled`. `approved_once` is deliberately single-use: once the state advances to `executing`, consent cannot be reused to start another execution. An expired proposal is rejected and transitions to `expired`; execution cannot start after expiration.
 
-## Doble confirmación fuera del modelo
+## Dual confirmation outside the model
 
-`record_confirmation_1` y `record_confirmation_2` son primitivas internas para integradores que ya hayan validado atestaciones externas. Solo registran referencias (`confirmation_id` y `actor_ref`); no autentican a las personas, no verifican una firma ni convierten esas referencias en autoridad. El segundo actor debe ser distinto y el identificador de confirmación no puede reutilizarse.
+`record_confirmation_1` and `record_confirmation_2` are internal primitives for integrators that have already validated external attestations. They only record references (`confirmation_id` and `actor_ref`); they do not authenticate people, verify a signature, or turn those references into authority. The second actor must be different, and a confirmation identifier cannot be reused.
 
-La superficie MCP de este PR **no expone** las transiciones de registro de confirmación ni `begin_execution`, `verify`, `fail` o `rollback`. Solo permite crear la propuesta, registrar una referencia de revisión, solicitar las fases de confirmación y cancelar/expirar. Por tanto, una llamada MCP no puede fabricar el estado `approved_once` ni declarar que una remediación fue ejecutada. Un integrador externo solo puede usar las primitivas internas después de validar una atestación verificable vinculada al hash de la propuesta, el policy digest, la identidad/rol y la vigencia de la aprobación.
+The MCP surface in this PR **does not expose** confirmation-recording transitions or `begin_execution`, `verify`, `fail`, or `rollback`. It only allows proposal creation, recording a review reference, requesting the confirmation phases, and cancellation/expiration. Therefore, an MCP call cannot fabricate the `approved_once` state or claim that remediation was executed. An external integrator may use the internal primitives only after validating a verifiable attestation bound to the proposal hash, policy digest, identity/role, and approval validity period.
 
-## Auditoría y redacción
+## Auditing and redaction
 
-Cada transición conserva `proposal_id`, `proposal_hash`, evento y detalles. Las claves y valores que parezcan contener `password`, `secret`, `token`, `api_key`, `credential` o `private_key` se sustituyen por `[REDACTED]`. No se guardan tokens de aprobación. La auditoría en memoria de este módulo es un registro de estado; un integrador puede persistir el `snapshot()` usando su almacenamiento append-only existente. La implementación MCP mantiene las propuestas únicamente en memoria del proceso: un reinicio descarta el estado. No debe usarse como libro de aprobaciones, evidencia durable ni fuente de verdad para un cambio real.
+Each transition retains the `proposal_id`, `proposal_hash`, event, and details. Keys and values that appear to contain `password`, `secret`, `token`, `api_key`, `credential`, or `private_key` are replaced with `[REDACTED]`. Approval tokens are not stored. This module's in-memory audit is a state record; an integrator may persist `snapshot()` using its existing append-only storage. The MCP implementation keeps proposals only in process memory: a restart discards the state. It must not be used as an approval ledger, durable evidence, or source of truth for a real change.
 
-## Uso seguro
+## Safe usage
 
 ```python
 from engine.remediation_proposals import ProposalMachine, RemediationProposal
@@ -37,15 +37,15 @@ proposal = RemediationProposal.from_mapping(document)
 machine = ProposalMachine(proposal)
 machine.review("reviewer-42")
 machine.request_confirmation_1()
-# El proveedor externo autentica y separa a los confirmadores.
+# The external provider authenticates the confirmers and keeps them separate.
 machine.record_confirmation_1("approval-1", "operator-1")
 machine.request_confirmation_2()
 machine.record_confirmation_2("approval-2", "operator-2")
-# El integrador evalúa preconditions antes de solicitar la ejecución real.
+# The integrator evaluates preconditions before requesting actual execution.
 machine.begin_execution()
 machine.require_verification()
-# El integrador verifica postconditions y decide:
-machine.verify()  # o machine.fail(...), seguido de rollback declarativo
+# The integrator verifies postconditions and decides:
+machine.verify()  # or machine.fail(...), followed by declarative rollback
 ```
 
-Las pruebas `tests/test_remediation_proposals.py` son offline y no requieren credenciales, red, MCP ni cambios reales.
+The tests in `tests/test_remediation_proposals.py` are offline and require no credentials, network, MCP, or real changes.

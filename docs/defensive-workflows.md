@@ -1,20 +1,20 @@
-# Defensive workflows declarativos
+# Declarative defensive workflows
 
-`engine.defensive_workflows` ofrece un motor pequeño para ejecutar workflows defensivos expresados como DAG JSON. El contrato está versionado en `engine/defensive_workflow.schema.json` (`schema_version: "1.0"`). Un documento contiene un `workflow_id`, nodos con `id`, nombre de `adapter`, dependencias y parámetros JSON, y un presupuesto compartido opcional.
+`engine.defensive_workflows` provides a small engine for running defensive workflows expressed as JSON DAGs. The contract is versioned in `engine/defensive_workflow.schema.json` (`schema_version: "1.0"`). A document contains a `workflow_id`, nodes with an `id`, adapter name, dependencies, and JSON parameters, plus an optional shared budget.
 
-## Seguridad y límites
+## Security and limits
 
-El cliente nunca proporciona shell, `argv`, comandos, ejecutables ni callables. El integrador construye `WorkflowEngine` con un diccionario allowlist de adapters Python previamente registrados. Los parámetros se validan como JSON y tienen límite de bytes; la definición limita nodos y exige un DAG acíclico. Cada nodo consume el mismo `max_steps` y sus resultados están limitados por `max_output_bytes`.
+The client never provides a shell, `argv`, commands, executables, or callables. The integrator constructs `WorkflowEngine` with an allowlist dictionary of previously registered Python adapters. Parameters are validated as JSON and have a byte limit; the definition bounds the number of nodes and requires an acyclic DAG. Every node consumes from the same `max_steps` budget, and its results are bounded by `max_output_bytes`.
 
-Los adapters reciben únicamente `AdapterContext` y un mapping de parámetros. Pueden llamar a `context.checkpoint()` para observar cancelación o pausa cooperativa. El motor no importa ni ejecuta procesos, shell o comandos. Las cancelaciones no interrumpen de forma forzosa un adapter: el adapter debe cooperar llamando a checkpoint y el estado transiciona de forma auditable.
+Adapters receive only `AdapterContext` and a parameter mapping. They can call `context.checkpoint()` to observe cooperative cancellation or pause requests. The engine does not import or execute processes, shells, or commands. Cancellation does not forcibly interrupt an adapter: the adapter must cooperate by calling a checkpoint, and the state transition is auditable.
 
-## Estados y checkpoints
+## States and checkpoints
 
-Las transiciones son `planned -> running -> paused|cancelled|completed|failed`; un workflow pausado puede reanudarse con `run(..., resume=True)`, saltando nodos ya completados. `cancel()` y `pause()` solicitan una transición cooperativa. Después de cada nodo, el motor guarda un checkpoint con nodos completados, resultados acotados, pasos, error y un máximo de 512 eventos de auditoría. No se persisten adapters, parámetros secretos ni objetos Python.
+The transitions are `planned -> running -> paused|cancelled|completed|failed`; a paused workflow can be resumed with `run(..., resume=True)`, skipping nodes that have already completed. `cancel()` and `pause()` request cooperative transitions. After each node, the engine stores a checkpoint containing completed nodes, bounded results, steps, errors, and up to 512 audit events. Adapters, secret parameters, and Python objects are not persisted.
 
-`MemoryStateStore` es el default para integración embebida y tests. `JsonStateStore(path)` persiste solo esos snapshots acotados en JSON; la aplicación integradora debe proteger el archivo y definir su retención. La instancia MCP incluida en este PR usa el almacén en memoria: reiniciar el proceso descarta checkpoints y resultados. No debe interpretarse como persistencia durable ni utilizarse como registro de auditoría de larga duración.
+`MemoryStateStore` is the default for embedded integrations and tests. `JsonStateStore(path)` persists only those bounded snapshots as JSON; the integrating application must protect the file and define its retention policy. The MCP instance included in this PR uses the in-memory store: restarting the process discards checkpoints and results. This must not be interpreted as durable persistence or used as a long-term audit log.
 
-## API mínima
+## Minimal API
 
 ```python
 from engine.defensive_workflows import WorkflowEngine
@@ -23,11 +23,11 @@ engine = WorkflowEngine({
     "inventory.read": read_inventory,
     "finding.summarize": summarize_findings,
 })
-plan = engine.plan(document)       # valida schema, allowlist y aciclicidad
-record = engine.run(document)      # ejecuta solo adapters registrados
+plan = engine.plan(document)       # validates schema, allowlist, and acyclicity
+record = engine.run(document)      # runs registered adapters only
 engine.pause("asset-triage")
 engine.cancel("asset-triage")
 checkpoint = engine.checkpoint("asset-triage")
 ```
 
-Los adapters deben tener una allowlist propia para cualquier fuente externa y aplicar sus controles de autorización. El motor es deliberadamente un núcleo de scheduling; la integración futura puede envolverlo en una API, pero no debe convertir parámetros declarativos en comandos.
+Adapters must maintain their own allowlist for any external source and apply the relevant authorization controls. The engine is deliberately a scheduling core; a future integration may wrap it in an API, but declarative parameters must never be turned into commands.

@@ -1,15 +1,15 @@
 # Read-only endpoint inventory contract
 
-`engine.endpoint_inventory` valida el documento versionado `cds.endpoint-inventory/1` como una entrada offline declarativa. El lector usa un descriptor sin seguir symlinks, limita el fichero a 2 MiB, rechaza JSON duplicado/no finito/profundamente anidado y no abre sockets, SSH, shell ni procesos. El inventario no descubre endpoints y sus campos no autorizan ninguna acción.
+`engine.endpoint_inventory` validates the versioned `cds.endpoint-inventory/1` document as a declarative offline input. The reader uses a file descriptor that does not follow symlinks, limits the file to 2 MiB, rejects duplicate, non-finite, or deeply nested JSON, and opens no sockets, SSH sessions, shells, or processes. The inventory does not discover endpoints, and its fields do not authorize any action.
 
-El objeto `provenance` conserva el tipo y etiqueta de la fuente, el colector, la hora de colección y opcionalmente el SHA-256 de los bytes de entrada. El digest del documento se calcula sobre JSON UTF-8 con claves ordenadas y separadores compactos, excluyendo únicamente `digest`; si el documento declara digest, debe coincidir exactamente. Este digest detecta cambios accidentales y liga el resultado al contenido validado, pero no autentica al editor ni a la fuente.
+The `provenance` object preserves the source type and label, collector, collection time, and optionally the SHA-256 digest of the input bytes. The document digest is calculated over UTF-8 JSON with sorted keys and compact separators, excluding only `digest`; if the document declares a digest, it must match exactly. This digest detects accidental changes and binds the result to the validated content, but it does not authenticate the editor or the source.
 
-Las claves están cerradas. Los registros solo permiten identidad y estado (`endpoint_id`, `hostname`, `platform`, versión, direcciones, estado y referencias textuales). Campos como `command`, `exec`, `shell`, `ssh`, credenciales, secretos, payloads y escrituras no son aceptados; cualquier clave no declarada se rechaza antes de normalizar. No se conserva un `metadata` arbitrario que pudiera esconder instrucciones peligrosas.
+The key set is closed. Records allow only identity and state fields (`endpoint_id`, `hostname`, `platform`, version, addresses, status, and textual references). Fields such as `command`, `exec`, `shell`, `ssh`, credentials, secrets, payloads, and writes are not accepted; any undeclared key is rejected before normalization. No arbitrary `metadata` field is retained that could conceal dangerous instructions.
 
-## Integración MCP
+## MCP integration
 
-El servidor expone `validate_endpoint_inventory` y `load_endpoint_inventory` como herramientas offline. Sus respuestas usan el envelope `cds.endpoint-inventory-result/1`: el documento normalizado completo vive en `inventory`, mientras que la ruta relativa y el estado de ejecución viven fuera del documento en `source`, `execution` y `network_access`. Esta separación preserva exactamente el digest canónico; el código de transporte no muta `provenance` ni añade campos a la raíz del contrato. Las llamadas quedan registradas mediante la auditoría del workspace.
+The server exposes `validate_endpoint_inventory` and `load_endpoint_inventory` as offline tools. Their responses use the `cds.endpoint-inventory-result/1` envelope: the complete normalized document lives in `inventory`, while the relative path and execution status live outside the document in `source`, `execution`, and `network_access`. This separation preserves the canonical digest exactly; transport code does not mutate `provenance` or add fields to the contract root. Calls are recorded through workspace auditing.
 
-Las herramientas no conectan a los endpoints, no ejecutan sus campos, no convierten direcciones en destinos de red y no confieren autorización para recopilar datos.
+The tools do not connect to endpoints, execute their fields, convert addresses into network destinations, or grant authorization to collect data.
 
-Fixture offline: `tests/fixtures/endpoint_inventory_read_only.json`. La cobertura está en `tests/test_endpoint_inventory.py`.
+Offline fixture: `tests/fixtures/endpoint_inventory_read_only.json`. Coverage is in `tests/test_endpoint_inventory.py`.
