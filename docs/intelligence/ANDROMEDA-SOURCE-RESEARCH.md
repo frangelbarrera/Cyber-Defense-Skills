@@ -144,7 +144,7 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 **Value and limitations:** Daily, CVE-keyed predictive exploitation-probability signal useful for prioritization; percentile is relative ranking. EPSS estimates observed exploitation over next 30 days, not severity, organizational risk, actual asset exposure, or confirmation that a CVE was exploited. Combine with environment context and confirmed-exploitation sources; no exploit code/PoCs accessed.
 
-### 7. SSVC / CISA y CERT/CC (prioritization de vulnerabilities)
+### 7. SSVC / CISA and CERT/CC (vulnerability prioritization)
 
 **Source / publisher:** CISA; Carnegie Mellon University Software Engineering Institute (SEI) / CERT/CC. **Domain:** vulnerabilities and response prioritization. **Priority suggested by this profile:** medium-high for guidance and internal policy automation; low as a vulnerability-data feed. Do not ingest inferred decisions as facts without authorship, context, date, and tree version. **Confidence:** high for the official purpose description, CISA values, PDF/JSON export, resources/repository, and license within the declared scope; medium for point-in-time release status; low/UNKNOWN for synchronization, full download, contractual cadence, and CISA content-reuse rights.
 
@@ -298,7 +298,7 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 **Value and limitations:** Useful, maintained-by-curation security metadata for npm packages, with OSV machine-readable records and GHSA identifiers, plus npm's dependency-tree audit service. This is not one interchangeable 'npm advisories/registry security data' feed: distinguish GitHub Advisory Database npm ecosystem corpus from npm registry metadata and request-scoped npm audit endpoints. No independently verified complete npm-only export, guaranteed cadence, delta protocol, or rights grant for npm endpoints. Contains advisory metadata only in this proposed scope; do not fetch/execute package code or PoCs.
 
-### 14. Sonatype Guide / OSS Index — componente y vulnerabilities (incl. Maven Central)
+### 14. Sonatype Guide / OSS Index — components and vulnerabilities (including Maven Central)
 
 **Source / publisher:** Sonatype, Inc. **Domain:** Maven Central / Sonatype Guide. **Priority suggested by this profile:** medium. **Confidence:** medium; endpoints/formats/migration were verified in official documentation; bulk access, vulnerability-data cadence, and content licensing/redistribution have not been verified and are marked UNKNOWN/REVIEW_REQUIRED.
 
@@ -562,7 +562,7 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 **Value and limitations:** Useful evidence of CVEs and fixed versions by package/repository/release, including backports. It is not, by itself, an exploitability assessment, severity rating, formal vulnerable-version range, or narrative advisory; inferring pre-fix vulnerability requires consumer logic. The security.alpinelinux.org tracker is a separate component and declares that it derives from CVE, NVD, and secfixes; do not include it as a secdb endpoint. Historical branch coverage varies.
 
-### 26. GitHub Advisory Database (GHSA) — advisories de open-source packages
+### 26. GitHub Advisory Database (GHSA) — open-source package advisories
 
 **Source / publisher:** GitHub. **Domain:** container image and package ecosystem advisories (supply chain). **Priority suggested by this profile:** high. **Confidence:** high for endpoints/JSON/pagination/declared license; medium for practical full-download mechanisms; UNKNOWN for SLA/cadence and delta guarantees.
 
@@ -584,7 +584,7 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 **Value and limitations:** Useful for reviewed and curated advisories, package/version ranges, and open-source ecosystems. It is a package-advisory source, not a unitary vulnerability catalog for container images; it does not itself include complete package-to-image matching or OCI image metadata. The broad category contains independent sources (OSV, Linux distributions, Docker Scout, etc.) with different APIs, licenses, and conditions; do not infer shared access or terms.
 
-### 27. Microsoft MSRC Security Update Guide — Windows Desktop, Server y IoT
+### 27. Microsoft MSRC Security Update Guide — Windows Desktop, Server, and IoT
 
 **Source / publisher:** Microsoft Security Response Center (MSRC), Microsoft Corporation. **Domain:** cybersecurity / vulnerabilities and security updates for Windows operating systems. **Priority suggested by this profile:** high. **Confidence:** high for declared routes, anonymity, and API nature (OpenAPI/repository/Microsoft announcement); medium for payload interpretation and product coverage; low/REVIEW_REQUIRED for specific license, limits, and history/cadence guarantees.
 
@@ -1504,7 +1504,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Primary sources reviewed:** https://www.ericsson.com/en/about-us/security/security-bulletins; https://www.ericsson.com/en/about-us/security/psirt; https://www.ericsson.com/en/about-us/security/ericsson-product-security-and-vulnerability-disclosure-policy; https://www.ericsson.com/en/legal; https://www.ericsson.com/en/news/2024/1/ericsson-authorized-as-cve-numbering-authority.
 
-### 61. MikroTik Security advisories (RouterOS / dispositivos MikroTik)
+### 61. MikroTik Security advisories (RouterOS / MikroTik devices)
 
 **Source / publisher:** SIA Mikrotīkls (MikroTik). **Domain:** networking and telecommunications. **Priority suggested by this profile:** high. **Confidence:** medium-high for HTML page, publisher, and advisory data; low for automation/feed, limits, and reuse rights.
 
@@ -1929,7 +1929,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://compliance.hanwhavision.com/>
 - <https://www.hanwhavision.com/us/policy/terms>
 
-### 73. Bosch PSIRT security advisories (incl. IoT y consumo)
+### 73. Bosch PSIRT security advisories (including IoT and consumer products)
 
 **Source / publisher:** Robert Bosch GmbH / Bosch PSIRT (includes Bosch brands and divisions). **Domain:** Bosch product security advisories. **Priority suggested by this profile:** medium. **Confidence:** medium for advisory content/fields and feed existence; low for license, exact API/feed, limits, and bulk download.
 
@@ -1962,7 +1962,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://github.com/BoschSmartHome/bosch-smart-home-files>
 - <https://www.bosch-smarthome.com/gb/en/software-securityupdates/>
 
-### 74. Synology Product Security Advisories (NAS y productos Synology)
+### 74. Synology Product Security Advisories (NAS and Synology products)
 
 **Source / publisher:** Synology Inc. (Synology Security Team). **Domain:** synology.com. **Priority suggested by this profile:** high. **Confidence:** high for RSS endpoints, observed fields, advisory-page content, and terms; medium for completeness/scope; legal review required for reuse.
 
@@ -2459,7 +2459,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://api.github.com/repos/PX4/PX4-Autopilot/releases>
 - <https://github.com/PX4/PX4-user_guide>
 
-### 88. ArduPilot — official documentation y firmware builds
+### 88. ArduPilot — official documentation and firmware builds
 
 **Source / publisher:** ArduPilot Dev Team / ArduPilot project. **Domain:** ardupilot.org. **Priority suggested by this profile:** high. **Confidence:** medium.
 
