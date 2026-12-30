@@ -1,54 +1,54 @@
-# Andromeda: investigación de fuentes de inteligencia
+# Andromeda: intelligence-source research
 
 **Research cut-off:** 2026-11-14. **Consolidation:** 2026-11-16. **Status:** 106 research profiles completed (a0–a105); duplicate records are consolidated by upstream source. The catalog grows from 55 to 104 records. No source is declared as an implemented connector. The catalog's existing `phase_1` and `planned` states are planning labels, not evidence of an operational connector; this research effort implemented no connectors. This research verifies primary documentation; it does not itself authorize copying or redistributing datasets.
 
-## Qué se investigó en este corte
+## Research covered in this cut
 
 The 106 profiles cover global vulnerability sources, taxonomies and prioritization; package and distribution advisories; operating systems; OT manufacturers; networking and telecommunications; IoT and consumer electronics; drones, robotics, firmware and chipsets; and research/exploitation references. Each profile records evidence, endpoints, formats, download/synchronization, cadence, history, limits, identifiers/products, and licensing disposition. Some profiles research the same origin from different scopes and are consolidated into a single source record without losing complementary evidence.
 
-**Inventario por dominio:** Vulnerabilidades globales y taxonomías (CVE, NVD/CPE, EUVD, CWE, KEV, EPSS, SSVC, CERT/CC, VulnCheck); software libre/paquetes y sistemas operativos (OSV, GitHub Advisories, PyPI, npm, Maven/Sonatype, Go, RustSec, RubySec, Packagist, NuGet, Linux, Debian, Ubuntu, Red Hat, SUSE, Alpine, Microsoft, Apple, Android, ChromeOS, FreeBSD, RTOS); OT industrial (Siemens, Rockwell, Schneider, ABB, Honeywell, Emerson, Yokogawa, Mitsubishi, Omron, Beckhoff, WAGO, Phoenix Contact, Bosch Rexroth, B&R, CODESYS, Moxa, Advantech, Hitachi Energy, GE Vernova y CISA ICS); redes/telecom (Cisco, Juniper, Fortinet, Palo Alto, Check Point, Huawei, Nokia, Ericsson, MikroTik, Ubiquiti, TP-Link, NETGEAR, HPE Aruba, F5, Cloudflare, 3GPP); IoT/electrónica (Axis, Hikvision, Dahua, Hanwha Vision, Bosch, Synology, QNAP, Ring, Nest, SmartThings, LG, Samsung TV, Sony, Xiaomi, TP-Link Kasa/Tapo); y drones/robótica/embebidos (DJI, Parrot, Autel, PX4, ArduPilot, Betaflight, INAV, ROS 2, Qualcomm, MediaTek, NXP, Broadcom, Espressif, Nordic), además de Exploit-DB, Metasploit, Nuclei, Packet Storm, GitHub público y CERT/CC.
+**Domain inventory:** Global vulnerability sources and taxonomies (CVE, NVD/CPE, EUVD, CWE, KEV, EPSS, SSVC, CERT/CC, VulnCheck); open-source software/packages and operating systems (OSV, GitHub Advisories, PyPI, npm, Maven/Sonatype, Go, RustSec, RubySec, Packagist, NuGet, Linux, Debian, Ubuntu, Red Hat, SUSE, Alpine, Microsoft, Apple, Android, ChromeOS, FreeBSD, RTOS); industrial OT (Siemens, Rockwell, Schneider, ABB, Honeywell, Emerson, Yokogawa, Mitsubishi, Omron, Beckhoff, WAGO, Phoenix Contact, Bosch Rexroth, B&R, CODESYS, Moxa, Advantech, Hitachi Energy, GE Vernova, and CISA ICS); networking and telecommunications (Cisco, Juniper, Fortinet, Palo Alto, Check Point, Huawei, Nokia, Ericsson, MikroTik, Ubiquiti, TP-Link, NETGEAR, HPE Aruba, F5, Cloudflare, 3GPP); IoT and electronics (Axis, Hikvision, Dahua, Hanwha Vision, Bosch, Synology, QNAP, Ring, Nest, SmartThings, LG, Samsung TV, Sony, Xiaomi, TP-Link Kasa/Tapo); drones, robotics, and embedded systems (DJI, Parrot, Autel, PX4, ArduPilot, Betaflight, INAV, ROS 2, Qualcomm, MediaTek, NXP, Broadcom, Espressif, Nordic); and Exploit-DB, Metasploit, Nuclei, Packet Storm, public GitHub, and CERT/CC.
 
 Most sources remain in `research_required` or are only partially researched. `UNKNOWN` means a capability has not been verified; it does not mean the capability does not exist. Finding feeds/APIs or accessing public HTML does not establish permission to store or redistribute content. No bulk collections were downloaded, and no exploits, PoCs, or templates were executed.
 
-## Fichas terminadas
+## Completed source profiles
 
 ### 1. CVE Program / CVE List V5
 
-**Fuente / editor:** CVE Program; content is published by CVE Program partners; repository maintained under CVEProject. **Dominio:** vulnerability intelligence. **Prioridad sugerida por la ficha:** high. **Confianza:** high for repository, documented downloads, formats and cadence; low/review required for legal reuse terms and hosting limits
+**Source / publisher:** CVE Program; content is published by CVE Program partners; repository maintained under CVEProject. **Domain:** vulnerability intelligence. **Priority suggested by this profile:** high. **Confidence:** high for repository, documented downloads, formats, and cadence; low/REVIEW_REQUIRED for legal reuse terms and hosting limits.
 
-**URL canónica:** https://github.com/CVEProject/cvelistV5 [1] [2] [3] [4] [5] [6] [7]
+**Canonical URL:** https://github.com/CVEProject/cvelistV5 [1] [2] [3] [4] [5] [6] [7]
 
-**Acceso y formatos verificados:** CVE Record Format JSON (version carried by each record; current schema production release is 5.2 per repository notes/API docs); Public unauthenticated Git clone/pull and downloadable ZIP release assets are documented; data is also browser-searchable/downloadable from repository; Legacy CSV, HTML, XML, CVRF downloads unsupported since 2024-06-30; No pagination applies to Git/release archive access; do not infer/use a separate API or scraping mechanism [1] [2] [3] [4]
+**Verified access and formats:** CVE Record Format JSON (version carried by each record; current schema production release is 5.2 per repository notes/API docs); Public unauthenticated Git clone/pull and downloadable ZIP release assets are documented; data is also browser-searchable/downloadable from repository; Legacy CSV, HTML, XML, CVRF downloads unsupported since 2024-06-30; No pagination applies to Git/release archive access; do not infer/use a separate API or scraping mechanism [1] [2] [3] [4]
 
-**Endpoints comprobados:** https://github.com/CVEProject/cvelistV5 (canonical public repository; git clone/pull documented); https://github.com/CVEProject/cvelistV5/releases (release assets; full daily baseline and hourly delta ZIPs); https://cveawg.mitre.org/api-docs/ (CVE Services API documentation, not identified as bulk public download endpoint); https://api.github.com/repos/CVEProject/cvelistV5 (public GitHub repository metadata; no content license declared in metadata) [1] [2] [3] [4] [5]
+**Verified endpoints:** https://github.com/CVEProject/cvelistV5 (canonical public repository; git clone/pull documented); https://github.com/CVEProject/cvelistV5/releases (release assets; full daily baseline and hourly delta ZIPs); https://cveawg.mitre.org/api-docs/ (CVE Services API documentation, not identified as bulk public download endpoint); https://api.github.com/repos/CVEProject/cvelistV5 (public GitHub repository metadata; no content license declared in metadata) [1] [2] [3] [4] [5]
 
-**Descarga completa:** Yes: daily full baseline release asset named YYYY-MM-DD_all_CVEs_at_midnight.zip; repository README says each release contains current records and ZIP assets are large. Git clone provides the repository dataset. Specific current asset URL varies by release and must be resolved from its release page; no single static full ZIP URL documented.
+**Full download:** Yes: daily full baseline release asset named YYYY-MM-DD_all_CVEs_at_midnight.zip; repository README says each release contains current records and ZIP assets are large. Git clone provides the repository dataset. Specific current asset URL varies by release and must be resolved from its release page; no single static full ZIP URL documented.
 
-**Incremental / cadencia / historial:** Documented options: git clone then git pull; or hourly release ZIPs named YYYY-MM-DD_delta_CVEs_at_Hour00Z.zip, explicitly delta only since baseline. deltaLog.json retains rolling ~30 days normally; complete prior deltaLog history can be viewed in Git history. Do not infer semantics beyond docs. Cadencia: Repository content updated through official CVE Services API about every 7 minutes; release artifacts include midnight UTC daily full baseline and hourly UTC deltas. This is documented cadence, not availability SLA. Historial: Git history provides repository revisions and full historical deltaLog.json history; release pages contain descriptions of CVEs added/updated since prior release. Record-level modified/published/reserved dates are available in schema, but README documents historic date corrections and known discrepancies (including approx. 515 MITRE CNA-LR records May 8–June 7 2024). No promise of immutable record history; retain local snapshots/commits if audit history required.
+**Incremental updates / cadence / history:** Documented options: git clone then git pull; or hourly release ZIPs named YYYY-MM-DD_delta_CVEs_at_Hour00Z.zip, explicitly delta only since baseline. deltaLog.json retains rolling ~30 days normally; complete prior deltaLog history can be viewed in Git history. Do not infer semantics beyond docs. Cadence: Repository content updated through official CVE Services API about every 7 minutes; release artifacts include midnight UTC daily full baseline and hourly UTC deltas. This is documented cadence, not availability SLA. History: Git history provides repository revisions and full historical deltaLog.json history; release pages contain descriptions of CVEs added/updated since prior release. Record-level modified/published/reserved dates are available in schema, but README documents historic date corrections and known discrepancies (including approx. 515 MITRE CNA-LR records May 8–June 7 2024). No promise of immutable record history; retain local snapshots/commits if audit history required.
 
-**Límites y autenticación:** Repository and releases publicly accessible without credentials per documented download path. No pagination for Git/release file download; exact hosting throttles/size limits UNKNOWN. ZIP files described as very large. CVE Services API is distinct: most endpoints require credentials; it is not needed for the documented bulk repository downloads. No public API rate-limit/pagination claims verified; REVIEW_REQUIRED.
+**Limits and authentication:** Repository and releases publicly accessible without credentials per documented download path. No pagination for Git/release file download; exact hosting throttles/size limits UNKNOWN. ZIP files described as very large. CVE Services API is distinct: most endpoints require credentials; it is not needed for the documented bulk repository downloads. No public API rate-limit/pagination claims verified; REVIEW_REQUIRED.
 
-**Identidad de producto y versiones:** Primary key CVE ID (e.g., CVE-YYYY-NNNN); record schema carries CVE record metadata, descriptions, references, provider containers and affected product/version data. Product identity/version support includes CPE and PURL-capable fields (PURL support added in format 5.2); records can use CNA, CVE Program and optional ADP containers. Completeness/normalization of product/version fields varies by record/provider; not a complete software inventory.
+**Product and version identity:** Primary key CVE ID (e.g., CVE-YYYY-NNNN); record schema carries CVE record metadata, descriptions, references, provider containers and affected product/version data. Product identity/version support includes CPE and PURL-capable fields (PURL support added in format 5.2); records can use CNA, CVE Program and optional ADP containers. Completeness/normalization of product/version fields varies by record/provider; not a complete software inventory.
 
-**Licencia y redistribución:** Conservative: content is governed by CVE Program Terms of Use, separate from software/client licenses. Official README links terms, but the terms page extraction only yielded title and exact current license text/permission conditions could not be verified here; repository GitHub metadata reports license=null. Treat content license as UNKNOWN / REVIEW_REQUIRED; do not assume CC0, public domain, or an open-source license. Client software license is not a grant for CVE content. Controles: Official site says content may be searched, downloaded and used per CVE Program Terms of Use. Exact attribution wording, commercial-use permission, downstream republication/redistribution conditions and any required notices are REVIEW_REQUIRED because terms text was not readable/verified. Require legal review before republishing or commercial redistribution; preserve record provenance and source links as prudent controls, not a verified license requirement.
+**License and redistribution:** Conservative: content is governed by CVE Program Terms of Use, separate from software/client licenses. Official README links terms, but the terms page extraction only yielded title and exact current license text/permission conditions could not be verified here; repository GitHub metadata reports license=null. Treat content license as UNKNOWN / REVIEW_REQUIRED; do not assume CC0, public domain, or an open-source license. Client software license is not a grant for CVE content. Controls: Official site says content may be searched, downloaded and used per CVE Program Terms of Use. Exact attribution wording, commercial-use permission, downstream republication/redistribution conditions and any required notices are REVIEW_REQUIRED because terms text was not readable/verified. Require legal review before republishing or commercial redistribution; preserve record provenance and source links as prudent controls, not a verified license requirement.
 
-**Valor y límites:** High-value, global identifier/catalog of vulnerabilities publicly identified by or reported to the CVE Program; record quality and enrichment vary among CNAs/ADPs. This fiche covers only official CVE List V5 repository/download distribution—not NVD, CVE Services write/automation API, KEV as a standalone source, or third-party mirrors. Must parse multiple containers; duplicate references may occur. Metrics can be affected by documented historical date corrections/discrepancies. No exploit code/PoCs accessed.
+**Value and limitations:** High-value, global identifier/catalog of vulnerabilities publicly identified by or reported to the CVE Program; record quality and enrichment vary among CNAs/ADPs. This fiche covers only official CVE List V5 repository/download distribution—not NVD, CVE Services write/automation API, KEV as a standalone source, or third-party mirrors. Must parse multiple containers; duplicate references may occur. Metrics can be affected by documented historical date corrections/discrepancies. No exploit code/PoCs accessed.
 
-### 2. NVD API 2.0 / CPE (vulnerabilidades globales)
+### 2. NVD API 2.0 / CPE (global vulnerabilities)
 
 **Source / publisher:** National Vulnerability Database (NVD), National Institute of Standards and Technology (NIST), U.S. Department of Commerce. **Domain:** Cybersecurity; vulnerabilities and product catalog. **Priority suggested by this profile:** high. **Confidence:** high for endpoints, parameters, pagination, usage limits, published cadence, and NIST's notice/position on CPE; medium for rights in the global CVE dataset because of third-party contributions; REVIEW_REQUIRED for field-level legal scope and the current direct XML format.
 
-**URL canónica:** https://nvd.nist.gov/ [8] [9] [10] [11] [12] [13] [14]
+**Canonical URL:** https://nvd.nist.gov/ [8] [9] [10] [11] [12] [13] [14]
 
 **Verified access and formats:** REST API over HTTP GET, with UTF-8 JSON responses; public API, no authentication required; optional API key in the `apiKey` header increases the rate limit. Downloadable JSON 2.0 feeds are compressed as ZIP/GZ and include META files with size and SHA-256 metadata. The legacy CPE XML dictionary is mentioned on the CPE page, but the feeds page lists the CPE Dictionary and CPE Match feeds with JSON 2.0 schemas; current direct XML format: REVIEW_REQUIRED. [8] [9] [10] [11]
 
-**Endpoints comprobados:** GET https://services.nvd.nist.gov/rest/json/cves/2.0 — CVE/vulnerabilidades; GET https://services.nvd.nist.gov/rest/json/cpes/2.0 — CPE Dictionary; GET https://services.nvd.nist.gov/rest/json/cpematch/2.0 — criterios de coincidencia CPE (componente adyacente, no confundir con CPE Dictionary); Descargas feed: https://nvd.nist.gov/vuln/data-feeds; JSON 2.0 en https://nvd.nist.gov/feeds/json/cve/2.0/ (feeds CVE), /feeds/json/cpe/2.0/ (CPE) y /feeds/json/cpematch/2.0/ (match); verificar enlaces/filename actuales en página oficial antes de automatizar [8] [9] [10] [11] [12]
+**Verified endpoints:** GET https://services.nvd.nist.gov/rest/json/cves/2.0 — CVE/vulnerability records; GET https://services.nvd.nist.gov/rest/json/cpes/2.0 — CPE Dictionary; GET https://services.nvd.nist.gov/rest/json/cpematch/2.0 — CPE match criteria (a separate component; do not confuse it with the CPE Dictionary); feed downloads: https://nvd.nist.gov/vuln/data-feeds; JSON 2.0 feeds at https://nvd.nist.gov/feeds/json/cve/2.0/ (CVE feeds), /feeds/json/cpe/2.0/ (CPE), and /feeds/json/cpematch/2.0/ (match criteria). Verify current links and filenames on the official page before automating downloads. [8] [9] [10] [11] [12]
 
 **Full download:** Yes: paginate the API from `startIndex=0` through `totalResults`, or import the complete JSON 2.0 feeds. Complete yearly CVE feeds and full CPE Dictionary/Match feeds are listed on the feeds page with META/GZ/ZIP links; yearly CVE feeds are updated once per day. Completeness requires implementing pagination or downloading/importing all relevant feeds, validating META/SHA-256, and treating the scopes separately: CVE, CPE Dictionary, and CPE Match.
 
 **Incremental updates / cadence / history:** For the API, filter `lastModStartDate` and `lastModEndDate` from the last checkpoint and query all paginated results; NVD recommends synchronizing no more often than once every two hours. CPE also exposes a modification filter covering creation, modification, and deprecation. Alternatively, use the rolling eight-day recent/modified CVE feeds, approximately every two hours, checking META before download. Do not assume CPE changes are reflected as CVE modifications. **Cadence:** API data is updated at the frequency of the NVD site; no fixed interval is guaranteed. JSON 2.0 feeds: yearly CVE feeds once per day; recent/modified CVE feeds approximately every two hours; CPE Dictionary and CPE Match are listed as META-backed feeds updated as changes occur (their independent exact frequency is REVIEW_REQUIRED). The CPE page states that updates occur overnight when modifications/new names exist. **History:** CVE records include `published` and `lastModified`; changes may result from publication, analysis/status updates, or CNA-source changes. API Change History exists as a separate resource/documentation; its retention and historical completeness are REVIEW_REQUIRED. CPE returns the `cpeNameId` UUID, `created`/`lastModified`, a `deprecated` flag, and optional `deprecatedBy`; CPE Match returns the `matchCriteriaId` UUID and metadata/version ranges. Do not infer that the API provides complete historical snapshots.
 
-**Límites y autenticación:** Todas las APIs usan GET. Sin clave: 5 solicitudes por ventana móvil de 30 s; con apiKey: 50/30 s. Clave opcional solicitada mediante formulario y enviada en header apiKey. Paginación offset startIndex (base cero), resultsPerPage y totalResults; CVE máximo/default documentado 2.000 por respuesta; CPE máximo/default documentado 10.000. Fechas lastMod requieren ambos extremos, ISO-8601; NVD recomienda espera de 6 s entre solicitudes y sincronización no más de cada 2 h. Límites de tamaño/timeout global: REVIEW_REQUIRED.
+**Limits and authentication:** All APIs use GET. Without a key: 5 requests per rolling 30-second window; with `apiKey`: 50 per 30 seconds. The optional key is requested through a form and sent in the `apiKey` header. Offset pagination uses `startIndex` (zero-based), `resultsPerPage`, and `totalResults`; documented maximum/default is 2,000 per response for CVE and 10,000 for CPE. `lastMod` dates require both endpoints in ISO-8601 format; NVD recommends a six-second pause between requests and synchronization no more often than every two hours. Global size/timeout limits: REVIEW_REQUIRED.
 
 **Product and version identity:** A CVE-ID identifies a vulnerability. CVE records may include descriptions, references, CVSS metrics, CWE, and configurations/applicability; content/enrichment may vary and depend on CNAs. CPE 2.3: a 13-component name separated by colons, with the `cpe:2.3` prefix and 11 components describing part, vendor, product, version, and other attributes; the CPE Name UUID is `cpeNameId`. Match criteria use a `matchCriteriaId` UUID and inclusive/exclusive version ranges; they do not necessarily correspond to a single CPE. Product/version fields are declarative matching metadata, not proof of installation or exploitation.
 
@@ -60,11 +60,11 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 **Source / publisher:** European Union Agency for Cybersecurity (ENISA). **Domain:** cybersecurity vulnerability intelligence. **Priority suggested by this profile:** high. **Confidence:** high for endpoints, limits, cadence of the two dumps, scope, and sources; low for content licensing, history, undocumented limits, and full export (marked UNKNOWN/REVIEW_REQUIRED). Reviewed 2026-11-14.
 
-**URL canónica:** https://euvd.enisa.europa.eu/ [15] [16] [17] [18] [19]
+**Canonical URL:** https://euvd.enisa.europa.eu/ [15] [16] [17] [18] [19]
 
-**Acceso y formatos verificados:** API REST GET; documentación oficial afirma sin autenticación, headers custom ni request body.; Dump CSV euvd_id,cve_id; solo registros enlazados a CVE publicados.; Dump JSON KEV con cveId, euvdId, dateAdded, sources.; Otros endpoints devuelven JSON (según documentación API); schema detallado completo: UNKNOWN. [15] [16] [17] [18]
+**Verified access and formats:** REST API GET; official documentation states that authentication, custom headers, and request bodies are not required. CSV dump: `euvd_id`, `cve_id`; only records linked to published CVEs. JSON KEV dump with `cveId`, `euvdId`, `dateAdded`, `sources`. Other endpoints return JSON (per API documentation); full detailed schema: UNKNOWN. [15] [16] [17] [18]
 
-**Endpoints comprobados:** GET https://euvdservices.enisa.europa.eu/api/lastvulnerabilities (máximo 8 registros); GET https://euvdservices.enisa.europa.eu/api/exploitedvulnerabilities (máximo 8); GET https://euvdservices.enisa.europa.eu/api/criticalvulnerabilities (máximo 8); GET https://euvdservices.enisa.europa.eu/api/search (paginación page desde 0, size default 10, máximo 100; filtros documentados); GET https://euvdservices.enisa.europa.eu/api/enisaid?id={id}; GET https://euvdservices.enisa.europa.eu/api/advisory?id={id}; GET https://euvdservices.enisa.europa.eu/api/dump/cve-euvd-mapping (CSV integral de mapeo CVE-EUVD); GET https://euvdservices.enisa.europa.eu/api/kev/dump (JSON integral KEV consolidado) [15] [16] [17] [18] [19]
+**Verified endpoints:** GET https://euvdservices.enisa.europa.eu/api/lastvulnerabilities (maximum 8 records); GET https://euvdservices.enisa.europa.eu/api/exploitedvulnerabilities (maximum 8); GET https://euvdservices.enisa.europa.eu/api/criticalvulnerabilities (maximum 8); GET https://euvdservices.enisa.europa.eu/api/search (pagination: `page` starts at 0; default `size` is 10, maximum 100; documented filters); GET https://euvdservices.enisa.europa.eu/api/enisaid?id={id}; GET https://euvdservices.enisa.europa.eu/api/advisory?id={id}; GET https://euvdservices.enisa.europa.eu/api/dump/cve-euvd-mapping (complete CVE-EUVD mapping CSV); GET https://euvdservices.enisa.europa.eu/api/kev/dump (complete consolidated KEV JSON). [15] [16] [17] [18] [19]
 
 **Full download:** Partially verified: a complete dump is available only for the CVE-EUVD mapping and consolidated KEV; no complete dump of all EUVD records is documented. Do not assume an alternative endpoint.
 
@@ -80,13 +80,13 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 4. Common Weakness Enumeration (CWE)
 
-**Fuente / editor:** The MITRE Corporation (CWE Program). **Dominio:** cwe.mitre.org. **Prioridad sugerida por la ficha:** high. **Confianza:** high para los endpoints REST y licencia; medium para completitud bulk y límites, que no se detallan en documentación consultada.
+**Source / publisher:** The MITRE Corporation (CWE Program). **Domain:** cwe.mitre.org. **Priority suggested by this profile:** high. **Confidence:** high for REST endpoints and license; medium for bulk completeness and limits, which are not specified in the documentation reviewed.
 
-**URL canónica:** https://cwe.mitre.org/ [20] [21] [22] [23] [24] [25] [26] [27] [28]
+**Canonical URL:** https://cwe.mitre.org/ [20] [21] [22] [23] [24] [25] [26] [27] [28]
 
 **Verified access and formats:** Downloads: `Booklet.html`, `CSV.zip`, and `XML.zip` by entry/view; XML is documented as containing the required related content and references. The official REST API returns a JSON representation of XML content for weakness/category/view; access requires no registration or credentials. Exact OpenAPI/Swagger endpoint: REVIEW_REQUIRED; the Quick Start says to download `openapi.json`, but the exact link could not be verified from that guide. [20] [21] [22] [23]
 
-**Endpoints comprobados:** https://cwe-api.mitre.org/api/v1/cwe/version — versión y fecha actual; verificado: versión 4.21, ContentDate 2026-10-28, 984 weaknesses/431 categories/62 views.; https://cwe-api.mitre.org/api/v1/cwe/weakness/79 — API de detalle por identificador, ejemplo oficial.; https://cwe-api.mitre.org/api/v1/cwe/74,79 — recuperación múltiple, ejemplo oficial.; https://cwe-api.mitre.org/api/v1/cwe/74/parents?view=1000 — relación jerárquica, ejemplo oficial.; https://cwe-api.mitre.org/api/v1/cwe/74/children?view=1000 ; https://cwe-api.mitre.org/api/v1/cwe/74/descendants?view=1000 ; https://cwe-api.mitre.org/api/v1/cwe/74/ancestors?view=1000 — ejemplos documentados.; https://cwe-api.mitre.org/api/v1/cwe/category/189 ; https://cwe-api.mitre.org/api/v1/cwe/view/1425 — ejemplos oficiales.; https://cwe.mitre.org/data/downloads.html — página oficial de descargas por vistas. [20] [21] [22] [23] [24]
+**Verified endpoints:** https://cwe-api.mitre.org/api/v1/cwe/version — current version and date; verified version 4.21, ContentDate 2026-10-28, with 984 weaknesses, 431 categories, and 62 views; https://cwe-api.mitre.org/api/v1/cwe/weakness/79 — official example of the identifier-based detail API; https://cwe-api.mitre.org/api/v1/cwe/74,79 — official multi-ID retrieval example; https://cwe-api.mitre.org/api/v1/cwe/74/parents?view=1000 — official hierarchical relationship example; https://cwe-api.mitre.org/api/v1/cwe/74/children?view=1000; https://cwe-api.mitre.org/api/v1/cwe/74/descendants?view=1000; https://cwe-api.mitre.org/api/v1/cwe/74/ancestors?view=1000 — documented examples; https://cwe-api.mitre.org/api/v1/cwe/category/189; https://cwe-api.mitre.org/api/v1/cwe/view/1425 — official examples; https://cwe.mitre.org/data/downloads.html — official downloads page for views. [20] [21] [22] [23] [24]
 
 **Full download:** The official page describes XML/CSV artifacts for views, but the exact URL of a complete release package was not verified; REVIEW_REQUIRED. The API allows content queries and MITRE recommends populating a local cache; do not claim that a specific endpoint is a complete bulk export.
 
@@ -102,53 +102,53 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 5. CISA Known Exploited Vulnerabilities (KEV) Catalog
 
-**Fuente / editor:** Cybersecurity and Infrastructure Security Agency (CISA), U.S. Department of Homeland Security. **Dominio:** vulnerability intelligence / known exploitation. **Prioridad sugerida por la ficha:** high. **Confianza:** high for official endpoints, formats, fields, and CC0 scope; medium for operational cadence (documented by official-data GitHub mirror); UNKNOWN for undocumented quotas/rate limits and any API/delta guarantee
+**Source / publisher:** Cybersecurity and Infrastructure Security Agency (CISA), U.S. Department of Homeland Security. **Domain:** vulnerability intelligence / known exploitation. **Priority suggested by this profile:** high. **Confidence:** high for official endpoints, formats, fields, and CC0 scope; medium for operational cadence (documented by official-data GitHub mirror); UNKNOWN for undocumented quotas/rate limits and any API/delta guarantee
 
-**URL canónica:** https://www.cisa.gov/known-exploited-vulnerabilities-catalog [29] [30] [31] [32] [33] [34] [35] [36]
+**Canonical URL:** https://www.cisa.gov/known-exploited-vulnerabilities-catalog [29] [30] [31] [32] [33] [34] [35] [36]
 
-**Acceso y formatos verificados:** JSON feed, publicly accessible over HTTPS; whole catalog; CSV file, publicly accessible over HTTPS; whole catalog; HTML catalog and print view; web presentation, HTML catalog paginated (20 results per page as observed/documented on catalog page); No authentication documented or required for these public files; no API contract beyond static download documented [29] [30] [31] [32]
+**Verified access and formats:** JSON feed, publicly accessible over HTTPS; whole catalog; CSV file, publicly accessible over HTTPS; whole catalog; HTML catalog and print view; web presentation, HTML catalog paginated (20 results per page as observed/documented on catalog page); No authentication documented or required for these public files; no API contract beyond static download documented [29] [30] [31] [32]
 
-**Endpoints comprobados:** https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json; https://www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv; https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print; https://www.cisa.gov/sites/default/files/licenses/kev/license.txt; https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities_schema.json [29] [30] [31] [32] [33]
+**Verified endpoints:** https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json; https://www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv; https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print; https://www.cisa.gov/sites/default/files/licenses/kev/license.txt; https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities_schema.json [29] [30] [31] [32] [33]
 
-**Descarga completa:** Verified direct JSON and CSV URLs return full catalog files; JSON contains catalogVersion, dateReleased, count, vulnerabilities. CISA's page links both formats. Full-download workflow is simply retrieval of the respective file URL. No code or PoC fetched/executed.
+**Full download:** Verified direct JSON and CSV URLs return full catalog files; JSON contains catalogVersion, dateReleased, count, vulnerabilities. CISA's page links both formats. Full-download workflow is simply retrieval of the respective file URL. No code or PoC fetched/executed.
 
-**Incremental / cadencia / historial:** No official CISA delta endpoint or pagination contract for the data files verified; treat JSON/CSV as full snapshots and compare versions/content locally. Official GitHub mirror is updated shortly after canonical CISA updates and provides public commit history/dashboard as supplemental revision discovery, not a separate CISA delta API. Cadencia: CISA KEV GitHub mirror documentation says updates occur whenever KEV is updated, typically weekdays during normal U.S. Eastern business hours when new/updated entries exist; CISA and mirror expected to synchronize within minutes. Schema updates infrequently (perhaps a few times per year). No guaranteed SLA/fixed schedule verified. Historial: CISA catalog files do not provide an easily accessible inline file revision log per official mirror README. GitHub mirror has Git commit history and interactive change dashboard https://cisagov.github.io/kev-data/; useful for historical comparisons, but it is a mirror and not the canonical publisher. Catalog JSON exposes catalogVersion/dateReleased for current snapshot.
+**Incremental updates / cadence / history:** No official CISA delta endpoint or pagination contract for the data files verified; treat JSON/CSV as full snapshots and compare versions/content locally. Official GitHub mirror is updated shortly after canonical CISA updates and provides public commit history/dashboard as supplemental revision discovery, not a separate CISA delta API. Cadence: CISA KEV GitHub mirror documentation says updates occur whenever KEV is updated, typically weekdays during normal U.S. Eastern business hours when new/updated entries exist; CISA and mirror expected to synchronize within minutes. Schema updates infrequently (perhaps a few times per year). No guaranteed SLA/fixed schedule verified. History: CISA catalog files do not provide an easily accessible inline file revision log per official mirror README. GitHub mirror has Git commit history and interactive change dashboard https://cisagov.github.io/kev-data/; useful for historical comparisons, but it is a mirror and not the canonical publisher. Catalog JSON exposes catalogVersion/dateReleased for current snapshot.
 
-**Límites y autenticación:** No rate limit, API pagination, authentication requirement, or request quota documented for static JSON/CSV downloads: UNKNOWN. Files are whole-catalog snapshots; HTML browsing is paginated (20 shown per page). Do not infer a general API or scrape the HTML as an API.
+**Limits and authentication:** No rate limit, API pagination, authentication requirement, or request quota documented for static JSON/CSV downloads: UNKNOWN. Files are whole-catalog snapshots; HTML browsing is paginated (20 shown per page). Do not infer a general API or scrape the HTML as an API.
 
-**Identidad de producto y versiones:** Records use CVE IDs (cveID); include vendorProject, product, vulnerabilityName, dateAdded, shortDescription, requiredAction, dueDate, knownRansomwareCampaignUse, notes, cwes; JSON also has forensicTriage in current schema/data. Products are text labels, not normalized identities. Affected software version ranges are not a dedicated field and are not comprehensively supplied: UNKNOWN/absent; consult linked vendor advisories separately. Notes may contain third-party URLs and prose.
+**Product and version identity:** Records use CVE IDs (cveID); include vendorProject, product, vulnerabilityName, dateAdded, shortDescription, requiredAction, dueDate, knownRansomwareCampaignUse, notes, cwes; JSON also has forensicTriage in current schema/data. Products are text labels, not normalized identities. Affected software version ranges are not a dedicated field and are not comprehensively supplied: UNKNOWN/absent; consult linked vendor advisories separately. Notes may contain third-party URLs and prose.
 
-**Licencia y redistribución:** The CISA KEV license file explicitly distributes the KEV database under CC0 1.0; lawful reuse, modification, redistribution and commercial use of the licensed data are permitted. CC0 is for KEV database content, not CISA/DHS trademarks/seals or third-party linked material. Conservative ingestion license: CC0 for structured KEV data only; exclude/carefully review linked external text/assets and do not imply endorsement. Controles: CC0 supports redistribution, including commercial use, of KEV database data. Attribution is not a CC0 condition, but retain source/provenance and license reference as a good practice. Do not use CISA logo/DHS seal or imply endorsement. Third-party links/content remain subject to their own terms/licenses; review before republishing. Software client licensing is independent and not specified by this source.
+**License and redistribution:** The CISA KEV license file explicitly distributes the KEV database under CC0 1.0; lawful reuse, modification, redistribution and commercial use of the licensed data are permitted. CC0 is for KEV database content, not CISA/DHS trademarks/seals or third-party linked material. Conservative ingestion license: CC0 for structured KEV data only; exclude/carefully review linked external text/assets and do not imply endorsement. Controls: CC0 supports redistribution, including commercial use, of KEV database data. Attribution is not a CC0 condition, but retain source/provenance and license reference as a good practice. Do not use CISA logo/DHS seal or imply endorsement. Third-party links/content remain subject to their own terms/licenses; review before republishing. Software client licensing is independent and not specified by this source.
 
-**Valor y límites:** High-value authoritative CISA list of vulnerabilities known to be exploited in the wild, suitable as a prioritization signal. Single source record covers JSON/CSV/HTML and mirror as distinct access/history components. Not a complete vulnerability database, exploit feed, severity/risk score, or version-range inventory; catalog inclusion is not evidence of PoC availability. Metadata only; do not retrieve exploit code/PoCs.
+**Value and limitations:** High-value authoritative CISA list of vulnerabilities known to be exploited in the wild, suitable as a prioritization signal. Single source record covers JSON/CSV/HTML and mirror as distinct access/history components. Not a complete vulnerability database, exploit feed, severity/risk score, or version-range inventory; catalog inclusion is not evidence of PoC availability. Metadata only; do not retrieve exploit code/PoCs.
 
 ### 6. FIRST Exploit Prediction Scoring System (EPSS)
 
-**Fuente / editor:** EPSS Special Interest Group at FIRST; scores generated by Empirical Security. **Dominio:** Vulnerability exploitation likelihood signals. **Prioridad sugerida por la ficha:** high. **Confianza:** high for documented access, fields, cadence and stated terms; medium for archive/attribution; low/UNKNOWN for dataset-specific license, rate caps, precise delivery timing and redistribution beyond stated terms
+**Source / publisher:** EPSS Special Interest Group at FIRST; scores generated by Empirical Security. **Domain:** Vulnerability exploitation likelihood signals. **Priority suggested by this profile:** high. **Confidence:** high for documented access, fields, cadence and stated terms; medium for archive/attribution; low/UNKNOWN for dataset-specific license, rate caps, precise delivery timing and redistribution beyond stated terms
 
-**URL canónica:** https://www.first.org/epss/ [37] [38] [39] [40] [41] [42] [43] [44]
+**Canonical URL:** https://www.first.org/epss/ [37] [38] [39] [40] [41] [42] [43] [44]
 
-**Acceso y formatos verificados:** API returns structured response; response format reference: https://api.first.org/epss (no auth/registration documented); Gzip-compressed CSV; fields cve, epss, percentile; daily full file; free, no registration; Historical CSV files use same three-field format; later model-era files may have a leading # comment with model version and publish date [37] [38] [39] [40]
+**Verified access and formats:** API returns structured response; response format reference: https://api.first.org/epss (no auth/registration documented); Gzip-compressed CSV; fields cve, epss, percentile; daily full file; free, no registration; Historical CSV files use same three-field format; later model-era files may have a leading # comment with model version and publish date [37] [38] [39] [40]
 
-**Endpoints comprobados:** https://api.first.org/data/v1/epss (lookup API); https://epss.empiricalsecurity.com/epss_scores-current.csv.gz (redirects; current complete gzip CSV; follow redirects); https://epss.empiricalsecurity.com/epss_scores-YYYY-MM-DD.csv.gz (documented historical daily CSV pattern); https://github.com/empiricalsec/epss_scores (daily archive; publisher-linked from official data page) [37] [38] [39] [40] [41]
+**Verified endpoints:** https://api.first.org/data/v1/epss (lookup API); https://epss.empiricalsecurity.com/epss_scores-current.csv.gz (redirects; current complete gzip CSV; follow redirects); https://epss.empiricalsecurity.com/epss_scores-YYYY-MM-DD.csv.gz (documented historical daily CSV pattern); https://github.com/empiricalsec/epss_scores (daily archive; publisher-linked from official data page) [37] [38] [39] [40] [41]
 
-**Descarga completa:** Verified official documentation names stable current complete CSV URL https://epss.empiricalsecurity.com/epss_scores-current.csv.gz and date-pattern full-file URL. URL redirects; follow redirects. Data page directs bulk use to CSV/archive, not API. Exact byte size/checksum/retention guarantee UNKNOWN.
+**Full download:** Verified official documentation names stable current complete CSV URL https://epss.empiricalsecurity.com/epss_scores-current.csv.gz and date-pattern full-file URL. URL redirects; follow redirects. Data page directs bulk use to CSV/archive, not API. Exact byte size/checksum/retention guarantee UNKNOWN.
 
-**Incremental / cadencia / historial:** No documented delta/change-feed endpoint found. Daily complete CSV is recommended for bulk refresh; GitHub archive offers dated snapshots. Do not infer delta support. Cadencia: Published daily; exact publication time/time zone or SLA UNKNOWN. Historial: Historical daily scores documented back to 2021-04-14. Model boundaries documented: EPSS v1 2021-04-14; v2 (v2022.01.01) 2022-02-04; v3 (v2023.03.01) 2023-03-07; v4 (v2025.03.14) 2025-03-17; v5 (v2026.06.15) 2026-06-15. Changes across model boundaries can represent methodology shifts. API documents past-date lookup and single-CVE 30-day time series.
+**Incremental updates / cadence / history:** No documented delta/change-feed endpoint was found. Daily complete CSV is recommended for bulk refresh; GitHub archive offers dated snapshots. Do not infer delta support. **Cadence:** Published daily; exact publication time/time zone or SLA: UNKNOWN. **History:** Historical daily scores documented back to 2021-04-14. Model boundaries documented: EPSS v1 2021-04-14; v2 (v2022.01.01) 2022-02-04; v3 (v2023.03.01) 2023-03-07; v4 (v2025.03.14) 2025-03-17; v5 (v2026.06.15) 2026-06-15. Changes across model boundaries may represent methodology shifts. API documents past-date lookup and single-CVE 30-day time series.
 
-**Límites y autenticación:** Public API designed for one CVE/small batches, not bulk synchronization; docs show comma-separated CVEs, date, scope=time-series, score/percentile filters, ordering, offset and limit global parameters. Example default first 100; exact maximum page/row limits and rate limits UNKNOWN. No registration/auth documented. Full CSV is recommended for population-wide access.
+**Limits and authentication:** Public API designed for one CVE/small batches, not bulk synchronization; docs show comma-separated CVEs, date, scope=time-series, score/percentile filters, ordering, offset and limit global parameters. Example default first 100; exact maximum page/row limits and rate limits UNKNOWN. No registration/auth documented. Full CSV is recommended for population-wide access.
 
-**Identidad de producto y versiones:** One record per CVE; fields cve, epss (0–1 probability), percentile (relative rank). Forecast horizon is next 30 days. Dataset/model revisions v1–v5 as listed under history. Not product/version inventory or proof of exploitation; metadata signal only.
+**Product and version identity:** One record per CVE; fields: `cve`, `epss` (0–1 probability), and `percentile` (relative rank). Forecast horizon is the next 30 days. Dataset/model revisions v1–v5 are listed under history. This is not a product/version inventory or proof of exploitation; metadata signal only.
 
-**Licencia y redistribución:** Conservative: REVIEW_REQUIRED before commercial redistribution or republishing. FIRST Terms (effective September 2023) grant limited license to distribute retrieved Content only insofar as applicable law permits and only for vulnerability disclosure, cybersecurity incident response, or preventative cybersecurity uses, with proprietary notices retained; other purposes require prior written permission unless copyright/IP policy allows. Terms address Services Content generally, not an explicit EPSS-specific data license. Software-client license is separate and UNKNOWN/not assessed. Controles: Attribution is requested for EPSS use in publications/products. Preserve copyright/trademark/proprietary notices. FIRST Terms restrict distribution/use to stated cybersecurity purposes; commercial republication/sale or broad redistribution REVIEW_REQUIRED/obtain written permission. Exact EPSS dataset-specific rights and whether terms govern every mirror UNKNOWN. Do not assume software repo licensing applies to score content.
+**License and redistribution:** Conservative: REVIEW_REQUIRED before commercial redistribution or republishing. FIRST Terms (effective September 2023) grant limited license to distribute retrieved Content only insofar as applicable law permits and only for vulnerability disclosure, cybersecurity incident response, or preventative cybersecurity uses, with proprietary notices retained; other purposes require prior written permission unless copyright/IP policy allows. Terms address Services Content generally, not an explicit EPSS-specific data license. Software-client license is separate and UNKNOWN/not assessed. Controls: Attribution is requested for EPSS use in publications/products. Preserve copyright/trademark/proprietary notices. FIRST Terms restrict distribution/use to stated cybersecurity purposes; commercial republication/sale or broad redistribution REVIEW_REQUIRED/obtain written permission. Exact EPSS dataset-specific rights and whether terms govern every mirror UNKNOWN. Do not assume software repo licensing applies to score content.
 
-**Valor y límites:** Daily, CVE-keyed predictive exploitation-probability signal useful for prioritization; percentile is relative ranking. EPSS estimates observed exploitation over next 30 days, not severity, organizational risk, actual asset exposure, or confirmation that a CVE was exploited. Combine with environment context and confirmed-exploitation sources; no exploit code/PoCs accessed.
+**Value and limitations:** Daily, CVE-keyed predictive exploitation-probability signal useful for prioritization; percentile is relative ranking. EPSS estimates observed exploitation over next 30 days, not severity, organizational risk, actual asset exposure, or confirmation that a CVE was exploited. Combine with environment context and confirmed-exploitation sources; no exploit code/PoCs accessed.
 
-### 7. SSVC / CISA y CERT/CC (priorización de vulnerabilidades)
+### 7. SSVC / CISA and CERT/CC (vulnerability prioritization)
 
 **Source / publisher:** CISA; Carnegie Mellon University Software Engineering Institute (SEI) / CERT/CC. **Domain:** vulnerabilities and response prioritization. **Priority suggested by this profile:** medium-high for guidance and internal policy automation; low as a vulnerability-data feed. Do not ingest inferred decisions as facts without authorship, context, date, and tree version. **Confidence:** high for the official purpose description, CISA values, PDF/JSON export, resources/repository, and license within the declared scope; medium for point-in-time release status; low/UNKNOWN for synchronization, full download, contractual cadence, and CISA content-reuse rights.
 
-**URL canónica:** https://certcc.github.io/SSVC/ [45] [46] [47] [48] [49] [50] [51] [52]
+**Canonical URL:** https://certcc.github.io/SSVC/ [45] [46] [47] [48] [49] [50] [51] [52]
 
 **Verified access and formats:** CISA says the calculator exports user-entered decisions as PDF or JSON; this is an export of user-entered decisions, not an official prioritized-vulnerability feed. The CERT/CC repository describes Markdown documentation/graphics and CSV/JSON data files, plus JSON schemas, examples, and decision tables. Public GitHub browsing access was observed; bulk/versioned download via Git was not evaluated and is not necessary here. No code/PoC was executed or downloaded. No API endpoint is inferred. [45] [46] [47] [48]
 
@@ -170,17 +170,17 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 **Source / publisher:** CERT Coordination Center (CERT/CC), Software Engineering Institute, Carnegie Mellon University. **Domain:** vulnerability advisories / coordinated vulnerability disclosure. **Priority suggested by this profile:** high. **Confidence:** high for documented endpoints, public API authentication, fields, and restrictions on the historical archive; medium for current operation/cadence; low/UNKNOWN for current complete bulk export, API rate limits/pagination, and current content license.
 
-**URL canónica:** https://www.kb.cert.org/ [53] [54] [55] [56] [57] [58] [59] [60]
+**Canonical URL:** https://www.kb.cert.org/ [53] [54] [55] [56] [57] [58] [59] [60]
 
 **Verified access and formats:** Vulnerability Notes API: JSON; documentation also shows CSAF 2.0 under `/csaf/`. The API is public without authentication, according to primary documentation. Public individual pages and HTML search are available; web search shows pagination (`?page=2`, etc.). Authentication was not independently verified for every endpoint beyond the documented statement that the Vulnerability Note API requires no authentication. [53] [54] [55] [56]
 
-**Endpoints comprobados:** https://kb.cert.org/vuls/api/{VU_NUMBER}/ — nota individual JSON (ejemplo oficial: /vuls/api/257161/); https://kb.cert.org/vuls/api/{VU_NUMBER}/vuls/ — vulnerabilidades asociadas; JSON (ejemplo oficial); https://kb.cert.org/vuls/api/{VU_NUMBER}/vendors/ — registros/estados/declaraciones de proveedores; JSON (ejemplo oficial); https://kb.cert.org/vuls/api/{VU_NUMBER}/vendors/vuls/ — estado de proveedor por vulnerabilidad; JSON (ejemplo oficial); https://kb.cert.org/vuls/api/vuls/cve/{CVE_ID}/ — búsqueda por CVE; JSON (ejemplo oficial); https://kb.cert.org/vuls/api/{YEAR}/summary/ y /vuls/api/{YEAR}/{MONTH}/summary/ — listas resumidas por periodo (rutas documentadas con ejemplos); https://kb.cert.org/vuls/api/{YEAR}/{MONTH}/ — notas publicadas del periodo; https://kb.cert.org/vuls/api/vendors/{YEAR}/{MONTH}/summary/ y /vuls/api/vendors/{YEAR}/{MONTH}/ — registros de proveedores (documentados); https://kb.cert.org/vuls/api/{VU_NUMBER}/csaf/ — advisory específico en CSAF 2.0; ejemplo documentado; https://www.kb.cert.org/vuls/search/ — búsqueda web por palabra clave, proveedor y año; https://www.kb.cert.org/vuls/bypublished/desc/ — listado web por publicación con paginación observada [53] [54] [55] [56] [57]
+**Verified endpoints:** https://kb.cert.org/vuls/api/{VU_NUMBER}/ — individual JSON note (official example: `/vuls/api/257161/`). https://kb.cert.org/vuls/api/{VU_NUMBER}/vuls/ — associated vulnerabilities, JSON (official example). https://kb.cert.org/vuls/api/{VU_NUMBER}/vendors/ — vendor records/status/declarations, JSON (official example). https://kb.cert.org/vuls/api/{VU_NUMBER}/vendors/vuls/ — vendor status by vulnerability, JSON (official example). https://kb.cert.org/vuls/api/vuls/cve/{CVE_ID}/ — CVE lookup, JSON (official example). https://kb.cert.org/vuls/api/{YEAR}/summary/ and `/vuls/api/{YEAR}/{MONTH}/summary/` — period summary lists (documented routes with examples). https://kb.cert.org/vuls/api/{YEAR}/{MONTH}/ — notes published during the period. https://kb.cert.org/vuls/api/vendors/{YEAR}/{MONTH}/summary/ and `/vuls/api/vendors/{YEAR}/{MONTH}/` — vendor records (documented). https://kb.cert.org/vuls/api/{VU_NUMBER}/csaf/ — specific advisory in CSAF 2.0; documented example. https://www.kb.cert.org/vuls/search/ — web search by keyword, vendor, and year. https://www.kb.cert.org/vuls/bypublished/desc/ — web listing ordered by publication date with observed pagination. [53] [54] [55] [56] [57]
 
 **Full download:** UNKNOWN for a current complete dump of all notes through the API. Official documentation exposes individual-note paths and time-bounded/summary lists, but does not document a bulk-download endpoint or promise completeness. The Vulnerability-Data-Archive repository contains a historical archive of converted JSON exports, covering almost all non-sensitive content from approximately May 1998 through its last publication on 2020-06-03; it was explicitly superseded by the VINCE API and is no longer maintained.
 
 **Incremental updates / cadence / history:** No formal delta, cursor, webhook, or synchronization-token mechanism is documented. Monthly/yearly routes and Published/Public/Updated indexes allow segmented queries; using last-update/revision dates for reconciliation would be a client implementation, not a guaranteed delta capability. The historical archive's Git history does not provide synchronization for current notes. **Cadence:** UNKNOWN as an interval/SLA; no fixed publication cadence was found. The database page shows recent notes, and the list ordered by publication/update shows activity, but these examples verify only observed activity. **History:** Each record exposes Date First Published and Date Last Updated; the field documentation defines Document Revision as a revision number. An example CSAF API record includes `revision_history`/version and release dates. The historical archive has a delivery changelog, with its last release on 2020-06-03. An API endpoint to retrieve every historical version of each note was not verified.
 
-**Límites y autenticación:** Sin autenticación para Vulnerability Note API según documentación oficial. UNKNOWN: límites de tasa/cuotas, máximo de resultados, paginación API y política de disponibilidad. El índice HTML demuestra paginación (?page=2) hasta 243 páginas en la muestra extraída; no extrapolar ese esquema al API. Cobertura limitada a notas coordinadas/publicadas y datos no sensibles; el archivo advierte datos incompletos e inconsistentes y que solo aproximadamente 6% de informes fueron analizados/coordinados/escritos/publicados como notas.
+**Limits and authentication:** No authentication for the Vulnerability Note API according to official documentation. UNKNOWN: rate limits/quotas, maximum results, API pagination, and availability policy. The HTML index demonstrates pagination (`?page=2`) up to 243 pages in the extracted sample; do not extrapolate that scheme to the API. Coverage is limited to coordinated/published notes and non-sensitive data; the archive warns that data is incomplete/inconsistent and that only approximately 6% of reports were analyzed/coordinated/written/published as notes.
 
 **Product and version identity:** CERT VU# identifiers (usually 4–6 digits; the API uses the number in the path); CVE IDs and CSAF/CVSS references. Documented fields include title, affected products/vendors and status (Affected/Not Affected/Unknown), vendor statements, solution, references, dates, revision, and CVSS metrics. The sample CSAF note warns that the advisory is limited and primarily identifies vendors, not specific products. Product/version specificity varies by note and vendor statement; there is no universal version schema guaranteeing coverage.
 
@@ -192,11 +192,11 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 **Source / publisher:** VulnCheck, Inc. **Domain:** vulncheck.com. **Priority suggested by this profile:** high. **Confidence:** high for documented endpoints, access, fields, rate limits, and attribution; medium for the scope of permissions because of an apparent conflict with general terms; UNKNOWN for source-specific cadence/history/deltas.
 
-**URL canónica:** https://docs.vulncheck.com/community/vulncheck-kev/introduction [61] [62] [63] [64] [65] [66] [67] [68] [69]
+**Canonical URL:** https://docs.vulncheck.com/community/vulncheck-kev/introduction [61] [62] [63] [64] [65] [66] [67] [68] [69]
 
-**Acceso y formatos verificados:** JSON legible por máquina; esquema/documentación presenta campos de cadena, arrays, fechas y objetos.; Acceso por dashboard y API; cuenta VulnCheck Community y token API para llamadas programáticas. [61] [62] [63] [64]
+**Verified access and formats:** Machine-readable JSON; the schema/documentation includes string fields, arrays, dates, and objects. Access is through a dashboard and API; a VulnCheck Community account and API token are required for programmatic calls. [61] [62] [63] [64]
 
-**Endpoints comprobados:** GET https://api.vulncheck.com/v3/backup/vulncheck-kev — solicita enlace a backup completo; Bearer token requerido.; GET https://api.vulncheck.com/v3/index/vulncheck-kev — índice paginado documentado por API general; Bearer token requerido. [61] [62] [63] [64] [65]
+**Verified endpoints:** GET https://api.vulncheck.com/v3/backup/vulncheck-kev — requests a link to the complete backup; Bearer token required. GET https://api.vulncheck.com/v3/index/vulncheck-kev — paginated index documented in the general API; Bearer token required. [61] [62] [63] [64] [65]
 
 **Full download:** A full copy is documented through `/v3/backup/vulncheck-kev`; the endpoint returns a download link. A token is required. The dataset was not executed or downloaded; actual URL availability/retention was not tested.
 
@@ -212,41 +212,41 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 10. OSV database / APIs / bulk
 
-**Fuente / editor:** OSV.dev (Google/OpenSSF project; aggregates upstream advisory sources). **Dominio:** Vulnerability advisories for open-source software. **Prioridad sugerida por la ficha:** high. **Confianza:** high for official documented URLs, formats, API limits, and mixed-source licensing; medium for endpoint-level details not displayed in the overview; low/UNKNOWN for cadence interval, revision history, auth, pagination, and legal clearance of downstream aggregate use.
+**Source / publisher:** OSV.dev (Google/OpenSSF project; aggregates upstream advisory sources). **Domain:** Vulnerability advisories for open-source software. **Priority suggested by this profile:** high. **Confidence:** high for official documented URLs, formats, API limits, and mixed-source licensing; medium for endpoint-level details not displayed in the overview; low/UNKNOWN for cadence interval, revision history, auth, pagination, and legal clearance of downstream aggregate use.
 
-**URL canónica:** https://osv.dev/ [70] [71] [72] [73] [74] [75] [76] [77] [78]
+**Canonical URL:** https://osv.dev/ [70] [71] [72] [73] [74] [75] [76] [77] [78]
 
-**Acceso y formatos verificados:** Bulk records are OSV Schema JSON; all.zip is a ZIP archive.; Changes index is CSV: ISO modified timestamp plus ecosystem path/ID globally; ecosystem-local CSV omits ecosystem prefix.; Bulk is documented as publicly downloadable over HTTPS/GCS; API uses REST/JSON.; API authentication requirement: UNKNOWN; published API documentation does not specify one.; No code, PoCs, or exploit material accessed or downloaded. [70] [71] [72] [73]
+**Verified access and formats:** Bulk records are OSV Schema JSON; all.zip is a ZIP archive.; Changes index is CSV: ISO modified timestamp plus ecosystem path/ID globally; ecosystem-local CSV omits ecosystem prefix.; Bulk is documented as publicly downloadable over HTTPS/GCS; API uses REST/JSON.; API authentication requirement: UNKNOWN; published API documentation does not specify one.; No code, PoCs, or exploit material accessed or downloaded. [70] [71] [72] [73]
 
-**Endpoints comprobados:** https://api.osv.dev/v1/query (query a package version or commit; JSON REST API); https://api.osv.dev/v1/querybatch (batched queries; JSON REST API); https://api.osv.dev/v1/vulns/{id} (retrieve vulnerability by OSV ID); https://storage.googleapis.com/osv-vulnerabilities/all.zip (documented full-database archive URL); https://storage.googleapis.com/osv-vulnerabilities/modified_id.csv (documented global modified-record index); https://storage.googleapis.com/osv-vulnerabilities/{ECOSYSTEM}/all.zip (documented ecosystem archive pattern); https://storage.googleapis.com/osv-vulnerabilities/{ECOSYSTEM}/{ID}.json (documented individual-record pattern); https://storage.googleapis.com/osv-vulnerabilities/ecosystems.txt (documented ecosystem list) [70] [71] [72] [73] [74]
+**Verified endpoints:** https://api.osv.dev/v1/query (query a package version or commit; JSON REST API); https://api.osv.dev/v1/querybatch (batched queries; JSON REST API); https://api.osv.dev/v1/vulns/{id} (retrieve vulnerability by OSV ID); https://storage.googleapis.com/osv-vulnerabilities/all.zip (documented full-database archive URL); https://storage.googleapis.com/osv-vulnerabilities/modified_id.csv (documented global modified-record index); https://storage.googleapis.com/osv-vulnerabilities/{ECOSYSTEM}/all.zip (documented ecosystem archive pattern); https://storage.googleapis.com/osv-vulnerabilities/{ECOSYSTEM}/{ID}.json (documented individual-record pattern); https://storage.googleapis.com/osv-vulnerabilities/ecosystems.txt (documented ecosystem list) [70] [71] [72] [73] [74]
 
-**Descarga completa:** Official documentation calls gs://osv-vulnerabilities/all.zip the full dump, including withdrawn records; HTTP URL documented by bucket path convention is https://storage.googleapis.com/osv-vulnerabilities/all.zip. The browser extractor could not render the binary archive; its existence/content was therefore not independently tested by downloading it.
+**Full download:** Official documentation calls gs://osv-vulnerabilities/all.zip the full dump, including withdrawn records; HTTP URL documented by bucket path convention is https://storage.googleapis.com/osv-vulnerabilities/all.zip. The browser extractor could not render the binary archive; its existence/content was therefore not independently tested by downloading it.
 
-**Incremental / cadencia / historial:** Use global modified_id.csv or ecosystem-specific modified_id.csv; CSV rows are sorted reverse chronological by modified timestamp and identify records to fetch individually. Documentation says stop at a previously seen timestamp. No deletion/tombstone or checkpoint consistency semantics documented; withdrawn records are included in full archive, and records without ecosystem are exported under [EMPTY]. Cadencia: Exports are described as continuously exported; exact schedule, latency/SLA, and guaranteed refresh interval: UNKNOWN. Historial: OSV records carry modified timestamps (and may include published/withdrawn). The bulk change index identifies latest modified record; a complete immutable revision history or historical snapshots is not documented: UNKNOWN.
+**Incremental updates / cadence / history:** Use global `modified_id.csv` or ecosystem-specific `modified_id.csv`; CSV rows are sorted in reverse chronological order by modified timestamp and identify records to fetch individually. Documentation says to stop at a previously seen timestamp. Deletion/tombstone or checkpoint-consistency semantics are not documented; withdrawn records are included in the full archive, and records without an ecosystem are exported under `[EMPTY]`. **Cadence:** Exports are described as continuously exported; exact schedule, latency/SLA, and guaranteed refresh interval: UNKNOWN. **History:** OSV records carry modified timestamps (and may include published/withdrawn). The bulk change index identifies the latest modified record; a complete immutable revision history or historical snapshots are not documented: UNKNOWN.
 
-**Límites y autenticación:** Official API docs say currently no API rate limits; HTTP/1.1 response size limit 32 MiB, no response-size limit with HTTP/2. API pagination: UNKNOWN/not documented on overview. Authentication: UNKNOWN/not specified. Bulk CSV is streamable and sorted newest first; no pagination mechanism or download-size limits documented.
+**Limits and authentication:** Official API docs say currently no API rate limits; HTTP/1.1 response size limit 32 MiB, no response-size limit with HTTP/2. API pagination: UNKNOWN/not documented on overview. Authentication: UNKNOWN/not specified. Bulk CSV is streamable and sorted newest first; no pagination mechanism or download-size limits documented.
 
-**Identidad de producto y versiones:** OSV schema record has id, aliases, affected[].package.ecosystem/name/purl; affected ranges may specify SEMVER or GIT events (introduced/fixed/last_affected/limit), and versions may enumerate affected versions. OSV IDs follow database-prefixed identifier conventions; record contents and ecosystem coverage vary by contributing source. References are metadata URLs; do not retrieve or execute exploit content.
+**Product and version identity:** OSV schema record has id, aliases, affected[].package.ecosystem/name/purl; affected ranges may specify SEMVER or GIT events (introduced/fixed/last_affected/limit), and versions may enumerate affected versions. OSV IDs follow database-prefixed identifier conventions; record contents and ecosystem coverage vary by contributing source. References are metadata URLs; do not retrieve or execute exploit content.
 
-**Licencia y redistribución:** Do not assign one blanket license to aggregated OSV content. Official data-source page lists differing upstream licenses (including CC-BY, CC0, MIT, BSD, Apache-2.0, CC-BY-SA, and CC-BY-NC-ND) and also OSV-maintained converted datasets. Treat per-record/source content licensing as mixed and REVIEW_REQUIRED; source-level license/attribution must be preserved and checked before redistribution or publication. OSV.dev software repository is Apache-2.0, but that software license does not license all aggregated advisory content. OSV Schema repository is separately licensed (see its LICENSE); neither software/schema license establishes blanket data rights. Controles: Bulk availability does not itself grant uniform rights to every record. Before redistribution, commercial use, or publication, resolve each contributing dataset's terms, attribution, share-alike/noncommercial/no-derivatives restrictions and any conversion-specific terms. Preserve provenance/attribution; follow applicable license notices. Mixed-content redistribution clearance: REVIEW_REQUIRED.
+**License and redistribution:** Do not assign one blanket license to aggregated OSV content. Official data-source page lists differing upstream licenses (including CC-BY, CC0, MIT, BSD, Apache-2.0, CC-BY-SA, and CC-BY-NC-ND) and also OSV-maintained converted datasets. Treat per-record/source content licensing as mixed and REVIEW_REQUIRED; source-level license/attribution must be preserved and checked before redistribution or publication. OSV.dev software repository is Apache-2.0, but that software license does not license all aggregated advisory content. OSV Schema repository is separately licensed (see its LICENSE); neither software/schema license establishes blanket data rights. Controls: Bulk availability does not itself grant uniform rights to every record. Before redistribution, commercial use, or publication, resolve each contributing dataset's terms, attribution, share-alike/noncommercial/no-derivatives restrictions and any conversion-specific terms. Preserve provenance/attribution; follow applicable license notices. Mixed-content redistribution clearance: REVIEW_REQUIRED.
 
-**Valor y límites:** Useful canonical interchange data with full dump, per-ecosystem archives, individual JSON records, modification indexes, and lookup/batch API. Broad ecosystem coverage but source-dependent completeness and licensing; exports are not a single uniformly licensed work. Exact refresh interval, stable revision history, authentication and API pagination remain undocumented/UNKNOWN. One ficha covers the OSV aggregate; upstream sources/converters and their licenses are not individually cataloged here.
+**Value and limitations:** Useful canonical interchange data with full dump, per-ecosystem archives, individual JSON records, modification indexes, and lookup/batch API. Broad ecosystem coverage but source-dependent completeness and licensing; exports are not a single uniformly licensed work. Exact refresh interval, stable revision history, authentication and API pagination remain undocumented/UNKNOWN. One ficha covers the OSV aggregate; upstream sources/converters and their licenses are not individually cataloged here.
 
 ### 11. GitHub Advisory Database
 
 **Source / publisher:** GitHub. **Domain:** github.com. **Priority suggested by this profile:** high. **Confidence:** high for endpoints/fields and the repository's declared license; medium for the possibility of historical synchronization; low/UNKNOWN for complete bulk download, global cadence, and license scope for each upstream datum.
 
-**URL canónica:** https://github.com/advisories [79] [80] [81] [82] [83] [84] [85] [86] [87]
+**Canonical URL:** https://github.com/advisories [79] [80] [81] [82] [83] [84] [85] [86] [87]
 
 **Verified access and formats:** REST API: JSON; `Accept: application/vnd.github+json`; documentation example uses `X-GitHub-Api-Version: 2026-03-10`. Repository: individual advisories in OSV JSON format; public. The API permits unauthenticated access to public resources; fine-grained tokens are optional and require no permissions for these endpoints. [79] [80] [81] [82]
 
-**Endpoints comprobados:** GET https://api.github.com/advisories — lista de advisories globales; admite filtros documentados, incluidos ghsa_id, cve_id, ecosystem, type, published, updated, modified, before/after, per_page.; GET https://api.github.com/advisories/{ghsa_id} — advisory individual por GHSA ID.; https://github.com/github/advisory-database — repositorio público con archivos individuales OSV organizados bajo advisories/github-reviewed/ y advisories/unreviewed/. [79] [80] [81] [82] [83]
+**Verified endpoints:** GET https://api.github.com/advisories — global advisory list; supports documented filters including `ghsa_id`, `cve_id`, `ecosystem`, `type`, `published`, `updated`, `modified`, `before`/`after`, and `per_page`. GET https://api.github.com/advisories/{ghsa_id} — individual advisory by GHSA ID. https://github.com/github/advisory-database — public repository with individual OSV files organized under `advisories/github-reviewed/` and `advisories/unreviewed/`. [79] [80] [81] [82] [83]
 
 **Full download:** The `github/advisory-database` repository is public and contains individual advisory files; GitHub documents that repository as a mirror of its advisory database. The README does not document a complete snapshot endpoint/file or guarantee temporal completeness; therefore, full-download/snapshot procedure and exact correspondence with the web database are REVIEW_REQUIRED. No bulk endpoint is claimed. The Git repository exposes history, subject to verification of coverage and synchronization.
 
 **Incremental updates / cadence / history:** The listing endpoint accepts `modified`/`updated` date/range filters and `before`/`after` cursor pagination through `Link`, enabling incremental queries; it does not document a stable synchronization cursor, retention, or an omission-free guarantee. The repository publishes Git changes/history, but exact synchronization/cadence is REVIEW_REQUIRED. **Cadence:** UNKNOWN as a documented global cadence. Documentation says EPSS is synchronized daily; this applies only to EPSS data, not the entire database. **History:** The API returns `published_at`, `updated_at`, `github_reviewed_at`, and `withdrawn_at` where applicable; the Git repository provides commit/change history. No immutable revisions API or retention policy is documented; withdrawn advisories may remain locatable by GHSA.
 
-**Límites y autenticación:** Lista: per_page máximo 100; cursores before/after tomados de Link; admite ordenación. 200, 422 (validación/spam) y 429 documentados. Público sin auth; rate limit general REST sin auth 60 req/h por IP, autenticado usual 5.000 req/h, además de límites secundarios/cambios. Respuesta por defecto excluye malware y muestra reviewed no-malware si no se especifican parámetros; incluir type=malware para malware. Límites específicos adicionales del endpoint: UNKNOWN.
+**Limits and authentication:** List endpoint: `per_page` maximum 100; `before`/`after` cursors are taken from `Link`; sorting is supported. Documented responses include 200, 422 (validation/spam), and 429. Public access without authentication; general REST rate limit without authentication is 60 requests/hour per IP, normally 5,000/hour when authenticated, plus secondary limits/changes. The default response excludes malware and shows reviewed non-malware advisories unless parameters are specified; use `type=malware` to include malware. Additional endpoint-specific limits: UNKNOWN.
 
 **Product and version identity:** GHSA-xxxx-xxxx-xxxx (allowed alphabet `23456789cfghjmpqrvwx`, lowercase); also CVE when available, CWE, CVSS 3.1/4.0, and EPSS. Documented product fields: ecosystem, package name, `vulnerable_version_range`, and `first_patched_version`; JSON API also identifies type, severity, references, dates, and ranges. Ecosystems include Composer, Erlang, Go, GitHub Actions, Maven, npm, NuGet, pip, Pub, RubyGems, Rust, and Swift; coverage is not universal.
 
@@ -256,53 +256,53 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 12. PyPI advisories and security metadata
 
-**Fuente / editor:** Python Packaging Authority (PyPA) community-maintained advisory database; PyPI is operated by Python Software Foundation (PSF); OSV.dev provides integrated query service. **Dominio:** pypi.org. **Prioridad sugerida por la ficha:** high. **Confianza:** high for documented endpoints, payload fields and OSV pagination; medium for licensing scope; bulk export and cadence UNKNOWN
+**Source / publisher:** Python Packaging Authority (PyPA) community-maintained advisory database; PyPI is operated by Python Software Foundation (PSF); OSV.dev provides integrated query service. **Domain:** pypi.org. **Priority suggested by this profile:** high. **Confidence:** high for documented endpoints, payload fields and OSV pagination; medium for licensing scope; bulk export and cadence UNKNOWN
 
-**URL canónica:** https://github.com/pypa/advisory-database [88] [89] [90] [91] [92] [93] [94] [95] [71] [96]
+**Canonical URL:** https://github.com/pypa/advisory-database [88] [89] [90] [91] [92] [93] [94] [95] [71] [96]
 
-**Acceso y formatos verificados:** PyPI JSON API: unauthenticated HTTPS GET, application/json; Advisory repository: YAML records in a public GitHub repository; edits proposed by pull request; OSV query API: unauthenticated HTTPS POST with JSON request/response; use ecosystem value PyPI [88] [89] [90] [91]
+**Verified access and formats:** PyPI JSON API: unauthenticated HTTPS GET, application/json; Advisory repository: YAML records in a public GitHub repository; edits proposed by pull request; OSV query API: unauthenticated HTTPS POST with JSON request/response; use ecosystem value PyPI [88] [89] [90] [91]
 
-**Endpoints comprobados:** GET https://pypi.org/pypi/{project}/json — project metadata; vulnerabilities array for latest release; GET https://pypi.org/pypi/{project}/{version}/json — release-specific JSON and vulnerability field (route described in JSON API documentation); POST https://api.osv.dev/v1/query — advisory lookup for a PyPI package and version; POST https://api.osv.dev/v1/querybatch — batch package/version lookup; response supplies vulnerability IDs and modified times; https://github.com/pypa/advisory-database/tree/main/vulns — source repository's advisory YAML records [88] [89] [90] [91] [92]
+**Verified endpoints:** GET https://pypi.org/pypi/{project}/json — project metadata; vulnerabilities array for latest release; GET https://pypi.org/pypi/{project}/{version}/json — release-specific JSON and vulnerability field (route described in JSON API documentation); POST https://api.osv.dev/v1/query — advisory lookup for a PyPI package and version; POST https://api.osv.dev/v1/querybatch — batch package/version lookup; response supplies vulnerability IDs and modified times; https://github.com/pypa/advisory-database/tree/main/vulns — source repository's advisory YAML records [88] [89] [90] [91] [92]
 
-**Descarga completa:** UNKNOWN for a documented supported bulk-download API from PyPI. Repository records are publicly browsable as YAML and Git history; a complete repository/archive retrieval is technically possible, but no stable bulk endpoint, snapshot contract, or completeness/cadence guarantee was verified. OSV query endpoints are lookups, not a complete-feed download.
+**Full download:** UNKNOWN for a documented supported bulk-download API from PyPI. Repository records are publicly browsable as YAML and Git history; a complete repository/archive retrieval is technically possible, but no stable bulk endpoint, snapshot contract, or completeness/cadence guarantee was verified. OSV query endpoints are lookups, not a complete-feed download.
 
-**Incremental / cadencia / historial:** No documented PyPI advisories delta/sync endpoint or cursor established. PyPI JSON has last_serial, but documentation does not establish that it is an advisory-only delta cursor. OSV per-query results include modified timestamps and pagination tokens; not a global delta feed. Git commit history can be inspected, but no synchronization SLA documented. Cadencia: UNKNOWN; source documentation describes human pull requests and automation allocating IDs after merge, but gives no schedule or freshness SLA. Historial: Advisories use OSV-style YAML, commonly IDs PYSEC-YYYY-N; existing records can be changed via pull request and new IDs assigned by automation after merge. Git repository commit history supplies revisions. PyPI JSON vulnerability objects include aliases, summary/details, fixed_in, id, link, source and withdrawn timestamp when applicable; withdrawn advises retraction. No immutable snapshot cadence documented.
+**Incremental updates / cadence / history:** No documented PyPI advisories delta/sync endpoint or cursor established. PyPI JSON has last_serial, but documentation does not establish that it is an advisory-only delta cursor. OSV per-query results include modified timestamps and pagination tokens; not a global delta feed. Git commit history can be inspected, but no synchronization SLA documented. Cadence: UNKNOWN; source documentation describes human pull requests and automation allocating IDs after merge, but gives no schedule or freshness SLA. History: Advisories use OSV-style YAML, commonly IDs PYSEC-YYYY-N; existing records can be changed via pull request and new IDs assigned by automation after merge. Git repository commit history supplies revisions. PyPI JSON vulnerability objects include aliases, summary/details, fixed_in, id, link, source and withdrawn timestamp when applicable; withdrawn advises retraction. No immutable snapshot cadence documented.
 
-**Límites y autenticación:** PyPI JSON endpoints are public and require no auth per documented examples; no advisory-specific rate limit documented. General PyPI API docs say no edge rate limiting currently, but asks consumers to avoid bursts and reserves right to prohibit irresponsible use. OSV docs state currently no API rate limits, HTTP/1.1 response max 32 MiB (no limit stated for HTTP/2); /v1/query paginates beyond 1,000 results or 20 seconds using page_token/next_page_token; querybatch pagination at 1,000 per query or 3,000 total. No API key documented.
+**Limits and authentication:** PyPI JSON endpoints are public and require no auth per documented examples; no advisory-specific rate limit documented. General PyPI API docs say no edge rate limiting currently, but asks consumers to avoid bursts and reserves right to prohibit irresponsible use. OSV docs state currently no API rate limits, HTTP/1.1 response max 32 MiB (no limit stated for HTTP/2); /v1/query paginates beyond 1,000 results or 20 seconds using page_token/next_page_token; querybatch pagination at 1,000 per query or 3,000 total. No API key documented.
 
-**Identidad de producto y versiones:** Package ecosystem PyPI; names should follow ecosystem package name, version strings; PURL form pkg:pypi/{name}@{version} supported by OSV. Advisory IDs include PYSEC-YYYY-N and aliases can include CVE/GHSA; affected ranges/versions follow OSV schema. PyPI project JSON latest-release view is not sufficient for arbitrary version matching; use release-specific route or OSV query.
+**Product and version identity:** Package ecosystem PyPI; names should follow ecosystem package name, version strings; PURL form pkg:pypi/{name}@{version} supported by OSV. Advisory IDs include PYSEC-YYYY-N and aliases can include CVE/GHSA; affected ranges/versions follow OSV schema. PyPI project JSON latest-release view is not sufficient for arbitrary version matching; use release-specific route or OSV query.
 
-**Licencia y redistribución:** Conservative: REVIEW_REQUIRED before bulk copying, republishing, or commercial redistribution. The advisory repository has a LICENSE file containing Creative Commons Attribution 4.0 International (CC BY 4.0) grant for that licensed material; comply with attribution, license-link, modification notice and no-endorsement requirements. Do not infer that license for PyPI's aggregate JSON/API fields, every advisory record, linked CVE content, PyPI package metadata or software clients. PyPI current Terms of Service distinguish included licenses from other user content; terms grant users specified reproduction/distribution/publication rights for non-included content but do not establish a blanket CC license for this separate advisory corpus or authorize resale. Verify record provenance and current license before reuse. Controles: For repository material confirmed under CC BY 4.0, commercial sharing and adaptation are permitted subject to attribution, license notice/link, modification indication, and no additional restrictions/endorsement. For PyPI/OSV aggregate content and third-party-sourced record portions: REVIEW_REQUIRED; no blanket redistribution/commercial/publication permission verified. Preserve source IDs, links, attribution and provenance; assess each record's upstream terms.
+**License and redistribution:** Conservative: REVIEW_REQUIRED before bulk copying, republishing, or commercial redistribution. The advisory repository has a LICENSE file containing Creative Commons Attribution 4.0 International (CC BY 4.0) grant for that licensed material; comply with attribution, license-link, modification notice and no-endorsement requirements. Do not infer that license for PyPI's aggregate JSON/API fields, every advisory record, linked CVE content, PyPI package metadata or software clients. PyPI current Terms of Service distinguish included licenses from other user content; terms grant users specified reproduction/distribution/publication rights for non-included content but do not establish a blanket CC license for this separate advisory corpus or authorize resale. Verify record provenance and current license before reuse. Controls: For repository material confirmed under CC BY 4.0, commercial sharing and adaptation are permitted subject to attribution, license notice/link, modification indication, and no additional restrictions/endorsement. For PyPI/OSV aggregate content and third-party-sourced record portions: REVIEW_REQUIRED; no blanket redistribution/commercial/publication permission verified. Preserve source IDs, links, attribution and provenance; assess each record's upstream terms.
 
-**Valor y límites:** High-value structured package vulnerability metadata with package/version ranges, fixed versions, advisory identifiers, aliases, references, and withdrawn status; useful for dependency-risk matching. This is a component group, not a single feed: PyPA community database is source corpus, OSV is integrated query API, PyPI JSON exposes per-project/release results. Coverage/matching can be incomplete or heuristic; PyPI says it is a package repository, not code auditor. No verified complete API export, delta contract, cadence SLA, or universal content license.
+**Value and limitations:** High-value structured package vulnerability metadata with package/version ranges, fixed versions, advisory identifiers, aliases, references, and withdrawn status; useful for dependency-risk matching. This is a component group, not a single feed: PyPA community database is source corpus, OSV is integrated query API, PyPI JSON exposes per-project/release results. Coverage/matching can be incomplete or heuristic; PyPI says it is a package repository, not code auditor. No verified complete API export, delta contract, cadence SLA, or universal content license.
 
 ### 13. npm security advisories (GitHub Advisory Database; npm ecosystem)
 
-**Fuente / editor:** GitHub; imports npm Security Advisories Database and other sources. **Dominio:** npm. **Prioridad sugerida por la ficha:** high. **Confianza:** medium: primary docs verify OSV storage, npm ecosystem coverage, GHSA IDs, CC-BY-4.0 statement, and npm CLI audit endpoints/payloads; complete download, exact export API behavior, cadence, endpoint limits/auth, and npm endpoint content rights remain UNKNOWN or REVIEW_REQUIRED.
+**Source / publisher:** GitHub; imports npm Security Advisories Database and other sources. **Domain:** npm. **Priority suggested by this profile:** high. **Confidence:** medium: primary docs verify OSV storage, npm ecosystem coverage, GHSA IDs, CC-BY-4.0 statement, and npm CLI audit endpoints/payloads; complete download, exact export API behavior, cadence, endpoint limits/auth, and npm endpoint content rights remain UNKNOWN or REVIEW_REQUIRED.
 
-**URL canónica:** https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm [84] [87] [97] [98] [99] [100] [101] [102]
+**Canonical URL:** https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm [84] [87] [97] [98] [99] [100] [101] [102]
 
-**Acceso y formatos verificados:** GitHub Advisory Database repository stores acknowledged advisories as individual OSV-format files; repository reports CC-BY-4.0 license for project content.; npm audit Bulk Advisory is JSON POST request/response keyed by package names and version lists; response includes advisory objects with name, url, id, severity, vulnerable_versions, title.; npm Quick Audit submits package-lock dependency tree and npm/node/platform/arch/node_env metadata; result format includes audit/advisory data; this is client interaction, not documented complete dataset export.; npm registry package metadata is JSON; package document includes all versions and metadata fields per registry API docs.; Public read access to npm registry and public GitHub repository is documented/observed; npm audit requires a client-generated dependency payload. Authentication requirements for anonymous advisory-file enumeration not fully verified; UNKNOWN where not stated. [84] [87] [97] [98]
+**Verified access and formats:** GitHub Advisory Database repository stores acknowledged advisories as individual OSV-format files; repository reports CC-BY-4.0 license for project content.; npm audit Bulk Advisory is JSON POST request/response keyed by package names and version lists; response includes advisory objects with name, url, id, severity, vulnerable_versions, title.; npm Quick Audit submits package-lock dependency tree and npm/node/platform/arch/node_env metadata; result format includes audit/advisory data; this is client interaction, not documented complete dataset export.; npm registry package metadata is JSON; package document includes all versions and metadata fields per registry API docs.; Public read access to npm registry and public GitHub repository is documented/observed; npm audit requires a client-generated dependency payload. Authentication requirements for anonymous advisory-file enumeration not fully verified; UNKNOWN where not stated. [84] [87] [97] [98]
 
-**Endpoints comprobados:** https://registry.npmjs.org/-/npm/v1/security/advisories/bulk (npm CLI audit POST endpoint; request-scoped response, not verified bulk-download feed); https://registry.npmjs.org/-/npm/v1/security/audits/quick (npm CLI fallback endpoint; request-scoped; documented by npm CLI; current availability beyond documentation UNKNOWN); https://api.github.com/repos/github/advisory-database/contents/advisories (GitHub contents API path for repository data; API access is documented generically by GitHub, exhaustive pagination/rate behavior for this dataset not verified here); https://github.com/github/advisory-database/tree/main/advisories (repository advisory files; npm records are under npm ecosystem paths; no implied API contract); https://registry.npmjs.org/{package} (registry package metadata; not an advisory endpoint); https://registry.npmjs.org/{package}/{version} (registry package-version metadata; not an advisory endpoint) [84] [87] [97] [98] [99]
+**Verified endpoints:** https://registry.npmjs.org/-/npm/v1/security/advisories/bulk (npm CLI audit POST endpoint; request-scoped response, not verified bulk-download feed); https://registry.npmjs.org/-/npm/v1/security/audits/quick (npm CLI fallback endpoint; request-scoped; documented by npm CLI; current availability beyond documentation UNKNOWN); https://api.github.com/repos/github/advisory-database/contents/advisories (GitHub contents API path for repository data; API access is documented generically by GitHub, exhaustive pagination/rate behavior for this dataset not verified here); https://github.com/github/advisory-database/tree/main/advisories (repository advisory files; npm records are under npm ecosystem paths; no implied API contract); https://registry.npmjs.org/{package} (registry package metadata; not an advisory endpoint); https://registry.npmjs.org/{package}/{version} (registry package-version metadata; not an advisory endpoint) [84] [87] [97] [98] [99]
 
-**Descarga completa:** GitHub repository is a public Git repository containing advisory files, so repository checkout can retrieve repository contents; no canonical, versioned npm-only complete archive/download endpoint or snapshot guarantee verified. npm Bulk/Quick Audit endpoints are POST query services and do not constitute full download. Registry package metadata is per-package, not an advisory corpus download.
+**Full download:** GitHub repository is a public Git repository containing advisory files, so repository checkout can retrieve repository contents; no canonical, versioned npm-only complete archive/download endpoint or snapshot guarantee verified. npm Bulk/Quick Audit endpoints are POST query services and do not constitute full download. Registry package metadata is per-package, not an advisory corpus download.
 
-**Incremental / cadencia / historial:** Git history / GitHub repository changes can support repository-level change tracking, but a stable public npm-only delta protocol or completeness/watermark contract was not verified. npm audit endpoints accept current dependency trees, not client-side delta cursors. Do not infer CouchDB replication endpoints from registry documentation. Cadencia: UNKNOWN: reviewed primary repository documentation describes curation and repository updates, but does not promise a fixed cadence or SLA. npm docs recommend recurring audits because advisory data may update at any time. Historial: Git repository provides commit history and individual advisory files; individual records can be revised via curated pull requests. GitHub says repository is a mirror, contributions route through a primary data source, and organization may make backwards-incompatible changes. npm audit response does not document a historical snapshot/revision query.
+**Incremental updates / cadence / history:** Git history/GitHub repository changes can support repository-level change tracking, but a stable public npm-only delta protocol or completeness/watermark contract was not verified. npm audit endpoints accept current dependency trees, not client-side delta cursors. Do not infer CouchDB replication endpoints from registry documentation. **Cadence:** UNKNOWN: reviewed primary repository documentation describes curation and repository updates, but does not promise a fixed cadence or SLA. npm docs recommend recurring audits because advisory data may update at any time. **History:** Git repository provides commit history and individual advisory files; individual records can be revised through curated pull requests. GitHub says the repository is a mirror, contributions route through a primary data source, and the organization may make backwards-incompatible changes. npm audit responses do not document a historical snapshot/revision query.
 
-**Límites y autenticación:** No fixed record-count limit, pagination scheme, or rate limit for complete advisory dataset retrieval verified from source documentation. GitHub API has general API constraints, but this entry does not claim a specific limit. npm Bulk/Quick endpoints take POST payloads rather than page/cursor; npm CLI docs do not specify bulk payload size or endpoint auth for arbitrary consumers. Registry API search docs' page size limits concern search only and must not be applied to advisories.
+**Limits and authentication:** No fixed record-count limit, pagination scheme, or rate limit for complete advisory dataset retrieval verified from source documentation. GitHub API has general API constraints, but this entry does not claim a specific limit. npm Bulk/Quick endpoints take POST payloads rather than page/cursor; npm CLI docs do not specify bulk payload size or endpoint auth for arbitrary consumers. Registry API search docs' page size limits concern search only and must not be applied to advisories.
 
-**Identidad de producto y versiones:** GitHub advisory records have unique GHSA-xxxx-xxxx-xxxx identifiers; OSV records may include aliases such as CVE identifiers. npm ecosystem package identifiers are package names (including scopes); affected versions/ranges are described in OSV affected package/range fields. npm audit output advisory fields include name, url, id, severity, vulnerable_versions, title. Registry metadata identifies package and versions using name and version; package docs also include dist tags. Completeness/normalization of npm-specific identifiers is UNKNOWN.
+**Product and version identity:** GitHub advisory records have unique GHSA-xxxx-xxxx-xxxx identifiers; OSV records may include aliases such as CVE identifiers. npm ecosystem package identifiers are package names (including scopes); affected versions/ranges are described in OSV affected package/range fields. npm audit output advisory fields include name, url, id, severity, vulnerable_versions, title. Registry metadata identifies package and versions using name and version; package docs also include dist tags. Completeness/normalization of npm-specific identifiers is UNKNOWN.
 
-**Licencia y redistribución:** Conservative: content redistribution/commercial/publication REVIEW_REQUIRED until confirming applicable license per record and attribution obligations. GitHub Advisory Database README states project is licensed CC-BY-4.0; this supports attributed reuse of covered repository content subject to license terms, but provenance, third-party references, imported records, and npm Registry security data terms may differ. Client software (npm CLI) licensing is separate from advisory content licensing. Do not assume registry metadata or audit response content is CC-BY-4.0. Controles: For GitHub Advisory Database material, preserve attribution and comply with CC-BY-4.0; verify record/source-specific rights and notices before republishing or commercial redistribution. npm documentation accessed here does not establish a blanket license for audit response/advisory content or registry metadata. Commercial use, public redistribution of raw npm endpoint results, and bulk republication: REVIEW_REQUIRED. No PoCs or exploit code included.
+**License and redistribution:** Conservative: content redistribution/commercial/publication REVIEW_REQUIRED until confirming applicable license per record and attribution obligations. GitHub Advisory Database README states project is licensed CC-BY-4.0; this supports attributed reuse of covered repository content subject to license terms, but provenance, third-party references, imported records, and npm Registry security data terms may differ. Client software (npm CLI) licensing is separate from advisory content licensing. Do not assume registry metadata or audit response content is CC-BY-4.0. Controls: For GitHub Advisory Database material, preserve attribution and comply with CC-BY-4.0; verify record/source-specific rights and notices before republishing or commercial redistribution. npm documentation accessed here does not establish a blanket license for audit response/advisory content or registry metadata. Commercial use, public redistribution of raw npm endpoint results, and bulk republication: REVIEW_REQUIRED. No PoCs or exploit code included.
 
-**Valor y límites:** Useful, maintained-by-curation security metadata for npm packages, with OSV machine-readable records and GHSA identifiers, plus npm's dependency-tree audit service. This is not one interchangeable 'npm advisories/registry security data' feed: distinguish GitHub Advisory Database npm ecosystem corpus from npm registry metadata and request-scoped npm audit endpoints. No independently verified complete npm-only export, guaranteed cadence, delta protocol, or rights grant for npm endpoints. Contains advisory metadata only in this proposed scope; do not fetch/execute package code or PoCs.
+**Value and limitations:** Useful, maintained-by-curation security metadata for npm packages, with OSV machine-readable records and GHSA identifiers, plus npm's dependency-tree audit service. This is not one interchangeable 'npm advisories/registry security data' feed: distinguish GitHub Advisory Database npm ecosystem corpus from npm registry metadata and request-scoped npm audit endpoints. No independently verified complete npm-only export, guaranteed cadence, delta protocol, or rights grant for npm endpoints. Contains advisory metadata only in this proposed scope; do not fetch/execute package code or PoCs.
 
-### 14. Sonatype Guide / OSS Index — componente y vulnerabilidades (incl. Maven Central)
+### 14. Sonatype Guide / OSS Index — components and vulnerabilities (including Maven Central)
 
 **Source / publisher:** Sonatype, Inc. **Domain:** Maven Central / Sonatype Guide. **Priority suggested by this profile:** medium. **Confidence:** medium; endpoints/formats/migration were verified in official documentation; bulk access, vulnerability-data cadence, and content licensing/redistribution have not been verified and are marked UNKNOWN/REVIEW_REQUIRED.
 
-**URL canónica:** https://guide.sonatype.com/ [103] [104] [105] [106] [107] [108] [109] [110]
+**Canonical URL:** https://guide.sonatype.com/ [103] [104] [105] [106] [107] [108] [109] [110]
 
 **Verified access and formats:** REST; official OpenAPI 3.1; JSON responses and media type `application/vnd.ossindex.component-report.v1+json` for OSS Index compatibility. The Guide API requires a Bearer token according to OpenAPI; the compatibility API requires HTTP Basic (OSS Index username and API token). Plan/credits and access depend on the account; anonymous/legacy flows are in transition, so current anonymous access is REVIEW_REQUIRED. [103] [104] [105] [106]
 
@@ -322,31 +322,31 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 15. Go Vulnerability Database
 
-**Fuente / editor:** Go Security Team, Go project (Google). **Dominio:** go.dev / vuln.go.dev. **Prioridad sugerida por la ficha:** high. **Confianza:** high for documented API, schema, public access, bulk ZIP, and stated CC BY 4.0; medium for operational currentness; cadence/history guarantees UNKNOWN.
+**Source / publisher:** Go Security Team, Go project (Google). **Domain:** go.dev / vuln.go.dev. **Priority suggested by this profile:** high. **Confidence:** high for documented API, schema, public access, bulk ZIP, and stated CC BY 4.0; medium for operational currentness; cadence/history guarantees UNKNOWN.
 
-**URL canónica:** https://vuln.go.dev/ [111] [112] [113] [114] [115] [116] [117] [118] [70] [119]
+**Canonical URL:** https://vuln.go.dev/ [111] [112] [113] [114] [115] [116] [117] [118] [70] [119]
 
-**Acceso y formatos verificados:** API: GET only; no query parameters or specific headers required; JSON or gzip-compressed JSON selected by .json / .json.gz suffix.; Individual reports use OSV JSON; indexes provide JSON metadata.; Bulk database download is ZIP containing index and OSV files.; HTTP(S) and file:// database URLs are documented for govulncheck; canonical service uses HTTPS.; No API key/authentication requirement documented; pagination is not documented or needed for listed endpoints. [111] [112] [113] [114]
+**Verified access and formats:** API: GET only; no query parameters or specific headers required; JSON or gzip-compressed JSON selected by .json / .json.gz suffix.; Individual reports use OSV JSON; indexes provide JSON metadata.; Bulk database download is ZIP containing index and OSV files.; HTTP(S) and file:// database URLs are documented for govulncheck; canonical service uses HTTPS.; No API key/authentication requirement documented; pagination is not documented or needed for listed endpoints. [111] [112] [113] [114]
 
-**Endpoints comprobados:** GET https://vuln.go.dev/index/db.json[.gz]; GET https://vuln.go.dev/index/modules.json[.gz]; GET https://vuln.go.dev/index/vulns.json[.gz]; GET https://vuln.go.dev/ID/$id.json[.gz] (documented example: /ID/GO-2022-0191.json); GET https://vuln.go.dev/vulndb.zip (bulk ZIP documented and reachable); https://vuln.go.dev/copyright [111] [112] [113] [114] [115]
+**Verified endpoints:** GET https://vuln.go.dev/index/db.json[.gz]; GET https://vuln.go.dev/index/modules.json[.gz]; GET https://vuln.go.dev/index/vulns.json[.gz]; GET https://vuln.go.dev/ID/$id.json[.gz] (documented example: /ID/GO-2022-0191.json); GET https://vuln.go.dev/vulndb.zip (bulk ZIP documented and reachable); https://vuln.go.dev/copyright [111] [112] [113] [114] [115]
 
-**Descarga completa:** Documented full snapshot at https://vuln.go.dev/vulndb.zip containing all index and OSV files. Reachability verified; not unpacked or audited. Excluded reports are not served by the API. No specific file-size/download limit documented (UNKNOWN).
+**Full download:** Documented full snapshot at https://vuln.go.dev/vulndb.zip containing all index and OSV files. Reachability verified; not unpacked or audited. Excluded reports are not served by the API. No specific file-size/download limit documented (UNKNOWN).
 
-**Incremental / cadencia / historial:** No dedicated delta endpoint documented. Index metadata includes modified timestamps at database/module/vulnerability level; clients can compare indexes and retrieve individual reports via /ID/$id.json[.gz]. This is not described as a guaranteed change-feed protocol. Modified time may lag publication; do not treat as wall-clock invalidation signal. Cadencia: UNKNOWN: documentation says database modified timestamps can lag making modifications live but publishes no fixed update schedule or SLA. Live index retrieved during research showed modified=2026-10-01T20:24:15Z; bulk archive embedded index showed 2026-11-11T02:51:11Z, illustrating a possible update between requests; timestamps are observations, not a documented cadence. Historial: Each record has modified timestamp and GO-<YEAR>-<ENTRYID> identifier; indexes include latest modification metadata. No API for full historical versions/revision snapshots or guaranteed changelog documented (UNKNOWN). Repository x/vulndb contains internal source material but official access docs explicitly warn not to rely on its YAML, which may change without warning; it is not the public data API.
+**Incremental updates / cadence / history:** No dedicated delta endpoint documented. Index metadata includes modified timestamps at database/module/vulnerability level; clients can compare indexes and retrieve individual reports via /ID/$id.json[.gz]. This is not described as a guaranteed change-feed protocol. Modified time may lag publication; do not treat as wall-clock invalidation signal. Cadence: UNKNOWN: documentation says database modified timestamps can lag making modifications live but publishes no fixed update schedule or SLA. Live index retrieved during research showed modified=2026-10-01T20:24:15Z; bulk archive embedded index showed 2026-11-11T02:51:11Z, illustrating a possible update between requests; timestamps are observations, not a documented cadence. History: Each record has modified timestamp and GO-<YEAR>-<ENTRYID> identifier; indexes include latest modification metadata. No API for full historical versions/revision snapshots or guaranteed changelog documented (UNKNOWN). Repository x/vulndb contains internal source material but official access docs explicitly warn not to rely on its YAML, which may change without warning; it is not the public data API.
 
-**Límites y autenticación:** No query parameters or specific headers; no auth requirement or pagination documented. Per-record and index endpoints have no documented rate, size, or request limits (UNKNOWN). Bulk ZIP offered. Legacy endpoints exist but are planned for removal and are not specified here; do not rely on them. Excluded reports are unavailable via API.
+**Limits and authentication:** No query parameters or specific headers; no auth requirement or pagination documented. Per-record and index endpoints have no documented rate, size, or request limits (UNKNOWN). Bulk ZIP offered. Legacy endpoints exist but are planned for removal and are not specified here; do not rely on them. Excluded reports are unavailable via API.
 
-**Identidad de producto y versiones:** OSV schema; IDs are unique GO-<YEAR>-<ENTRYID>. Records describe affected Go modules/packages, standard-library package as stdlib and Go command as toolchain, affected versions/ranges and optional fixed versions; versions follow Go module/SemVer conventions. Package/symbol imports identify affected functions/methods and may include GOOS/GOARCH. Aliases may link IDs in other databases. Review status can be REVIEWED or UNREVIEWED; missing means REVIEWED. Conservative version mapping can produce false positives. Not a general cross-ecosystem source.
+**Product and version identity:** OSV schema; IDs are unique GO-<YEAR>-<ENTRYID>. Records describe affected Go modules/packages, standard-library package as stdlib and Go command as toolchain, affected versions/ranges and optional fixed versions; versions follow Go module/SemVer conventions. Package/symbol imports identify affected functions/methods and may include GOOS/GOARCH. Aliases may link IDs in other databases. Review status can be REVIEWED or UNREVIEWED; missing means REVIEWED. Conservative version mapping can produce false positives. Not a general cross-ecosystem source.
 
-**Licencia y redistribución:** Conservative: report/content data explicitly stated by the canonical copyright page and repository to be CC BY 4.0; attribution required under CC BY 4.0. This is separate from repository/client source code (repository says Go source files use BSD-style license). Imported CVE and GitHub Advisory information are named as included sources; evaluate applicable upstream terms/attribution independently for redistributed derived content (REVIEW_REQUIRED). Do not assume the client software license governs records. Controles: CC BY 4.0 permits commercial reuse and redistribution subject to license conditions, notably appropriate credit, license link, and indication of changes; do not imply endorsement or impose additional restrictions inconsistent with license. Preserve record/source attribution where available and identify modifications. Review upstream CVE/GitHub Advisory notices and specific third-party content before redistribution/publication (REVIEW_REQUIRED). No separate no-commercial-use restriction identified for Go database content.
+**License and redistribution:** Conservative: report/content data explicitly stated by the canonical copyright page and repository to be CC BY 4.0; attribution required under CC BY 4.0. This is separate from repository/client source code (repository says Go source files use BSD-style license). Imported CVE and GitHub Advisory information are named as included sources; evaluate applicable upstream terms/attribution independently for redistributed derived content (REVIEW_REQUIRED). Do not assume the client software license governs records. Controls: CC BY 4.0 permits commercial reuse and redistribution subject to license conditions, notably appropriate credit, license link, and indication of changes; do not imply endorsement or impose additional restrictions inconsistent with license. Preserve record/source attribution where available and identify modifications. Review upstream CVE/GitHub Advisory notices and specific third-party content before redistribution/publication (REVIEW_REQUIRED). No separate no-commercial-use restriction identified for Go database content.
 
-**Valor y límites:** High-value curated Go-specific vulnerability intelligence, with package/symbol-aware affectedness, version details, aliases and review status, suited to Go dependency risk assessment. The Go Security Team curates reports collected from sources including NVD, GitHub Advisory Database and maintainer submissions. Coverage is intentionally scoped/excludes some advisories; excludes are not available through the API. Content can be UNREVIEWED, version mapping may be conservative, and severity labels are intentionally omitted. Treat as one canonical source ficha; do not conflate the internal x/vulndb repository, govulncheck client, or pkg.go.dev browser as separate feeds.
+**Value and limitations:** High-value curated Go-specific vulnerability intelligence, with package/symbol-aware affectedness, version details, aliases and review status, suited to Go dependency risk assessment. The Go Security Team curates reports collected from sources including NVD, GitHub Advisory Database and maintainer submissions. Coverage is intentionally scoped/excludes some advisories; excludes are not available through the API. Content can be UNREVIEWED, version mapping may be conservative, and severity labels are intentionally omitted. Treat as one canonical source ficha; do not conflate the internal x/vulndb repository, govulncheck client, or pkg.go.dev browser as separate feeds.
 
 ### 16. RustSec Advisory Database
 
 **Source / publisher:** Rust Secure Code Working Group (rustsec/advisory-db repository). **Domain:** rustsec.org. **Priority suggested by this profile:** high for Rust dependency inventory/auditing; it does not replace multi-language sources or applicability assessment. **Confidence:** high for the repository, schema, and declared license rules; medium for the crates.io ZIP route because it is derived from the generic format documented by OSV.dev, not a URL explicitly cited by RustSec. Exact cadence, a RustSec-specific API, and limits: UNKNOWN.
 
-**URL canónica:** https://github.com/rustsec/advisory-db [120] [121] [122] [123] [70] [124]
+**Canonical URL:** https://github.com/rustsec/advisory-db [120] [121] [122] [123] [70] [124]
 
 **Verified access and formats:** Public Git repository with Markdown advisories and TOML front matter; no authentication is described. RustSec declares real-time OSV export; access is through ZIP and the OSV API. RustSec documentation does not specify the exact URL for its API query: UNKNOWN. OSV offers JSON records by ID and ZIP files by ecosystem, documented by OSV.dev; the RustSec dataset corresponds to the crates.io ecosystem. [120] [121] [122] [123]
 
@@ -366,57 +366,57 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 17. RubySec Ruby Advisory Database (ruby-advisory-db)
 
-**Fuente / editor:** RubySec community; GitHub repository maintained by rubysec contributors. **Dominio:** RubyGems ecosystem security advisories. **Prioridad sugerida por la ficha:** high. **Confianza:** medium-high for repository organization/schema/license caveat; medium for retrieval details; cadence and dataset-wide reuse permissions unverified
+**Source / publisher:** RubySec community; GitHub repository maintained by rubysec contributors. **Domain:** RubyGems ecosystem security advisories. **Priority suggested by this profile:** high. **Confidence:** medium-high for repository organization/schema/license caveat; medium for retrieval details; cadence and dataset-wide reuse permissions unverified
 
-**URL canónica:** https://github.com/rubysec/ruby-advisory-db [125] [126] [127] [128] [129] [130] [131] [132]
+**Canonical URL:** https://github.com/rubysec/ruby-advisory-db [125] [126] [127] [128] [129] [130] [131] [132]
 
-**Acceso y formatos verificados:** Advisory files are YAML, organized by gems/<gem>/ and rubies/<implementation>/; public repository access; documented contribution via issue/pull request.; Identifiers used in advisory filenames/fields include CVE, GHSA and legacy OSVDB; advisories link to full advisory URL.; No official machine-readable HTTP API endpoint verified. Do not treat RubySec website archive or repository hosting interfaces as a documented API.; No code or PoCs retrieved or executed; descriptions treated as advisory metadata. [125] [126] [127] [128]
+**Verified access and formats:** Advisory files are YAML, organized by gems/<gem>/ and rubies/<implementation>/; public repository access; documented contribution via issue/pull request.; Identifiers used in advisory filenames/fields include CVE, GHSA and legacy OSVDB; advisories link to full advisory URL.; No official machine-readable HTTP API endpoint verified. Do not treat RubySec website archive or repository hosting interfaces as a documented API.; No code or PoCs retrieved or executed; descriptions treated as advisory metadata. [125] [126] [127] [128]
 
-**Endpoints comprobados:** https://github.com/rubysec/ruby-advisory-db (public Git repository; directory tree and individual advisory files); https://github.com/rubysec/ruby-advisory-db/archive/refs/heads/master.zip (GitHub source archive endpoint; format endpoint inferred from GitHub standard archive convention, not directly tested); https://rubysec.com/advisories/archives/ (RubySec human-readable advisory archive; not an API) [125] [126] [127] [128] [129]
+**Verified endpoints:** https://github.com/rubysec/ruby-advisory-db (public Git repository; directory tree and individual advisory files); https://github.com/rubysec/ruby-advisory-db/archive/refs/heads/master.zip (GitHub source archive endpoint; format endpoint inferred from GitHub standard archive convention, not directly tested); https://rubysec.com/advisories/archives/ (RubySec human-readable advisory archive; not an API) [125] [126] [127] [128] [129]
 
-**Descarga completa:** The complete data is the public Git repository, including its gems/ and rubies/ trees. Git clone is the repository-native complete retrieval method; GitHub source ZIP is a platform archive option but was not directly tested here. No first-party release snapshot, API dump, or guaranteed immutable download endpoint verified.
+**Full download:** The complete data is the public Git repository, including its gems/ and rubies/ trees. Git clone is the repository-native complete retrieval method; GitHub source ZIP is a platform archive option but was not directly tested here. No first-party release snapshot, API dump, or guaranteed immutable download endpoint verified.
 
-**Incremental / cadencia / historial:** Git provides repository history and ordinary fetch/pull of changes; the rubysec/rubygems-advisories client documents downloading and updating the database. This does not establish a public API, a delta feed contract, or stable synchronization protocol for external consumers. Cadencia: No fixed or guaranteed publication cadence documented/verified; community contributions are accepted through issues and pull requests. Current activity/cadence is UNKNOWN. Historial: Git commit history provides repository revision history; no separate advisory revision field or immutable per-advisory revision protocol documented. For audit, pin a commit SHA and retain file history. Individual advisory date is public disclosure date, not necessarily record creation/update timestamp.
+**Incremental updates / cadence / history:** Git provides repository history and ordinary fetch/pull of changes; the `rubysec/rubygems-advisories` client documents downloading and updating the database. This does not establish a public API, delta-feed contract, or stable synchronization protocol for external consumers. **Cadence:** No fixed or guaranteed publication cadence was documented/verified; community contributions are accepted through issues and pull requests. Current activity/cadence is UNKNOWN. **History:** Git commit history provides repository revision history; no separate advisory revision field or immutable per-advisory revision protocol is documented. For audit, pin a commit SHA and retain file history. An individual advisory date is a public disclosure date, not necessarily the record creation/update timestamp.
 
-**Límites y autenticación:** Public repository access requires no authentication for ordinary reading/cloning; GitHub platform rate/availability limits may apply. No repository-specific pagination, record-count, API rate-limit, or authentication contract verified. GitHub web UI/API should not be mistaken for a RubySec-declared endpoint.
+**Limits and authentication:** Public repository access requires no authentication for ordinary reading/cloning; GitHub platform rate/availability limits may apply. No repository-specific pagination, record-count, API rate-limit, or authentication contract verified. GitHub web UI/API should not be mistaken for a RubySec-declared endpoint.
 
-**Identidad de producto y versiones:** Schema identifies affected gem (required) or Ruby implementation engine (required for rubies/); optional library/framework/platform; CVE/GHSA/OSVDB; title, full-advisory URL, disclosure date, description, CVSS v2/v3/v4, unaffected_versions and patched_versions. Gem directory names align with Ruby libraries/gems on rubygems.org. Scope includes gems and Ruby implementations, not only RubyGems.org-hosted gem advisories.
+**Product and version identity:** Schema identifies affected gem (required) or Ruby implementation engine (required for rubies/); optional library/framework/platform; CVE/GHSA/OSVDB; title, full-advisory URL, disclosure date, description, CVSS v2/v3/v4, unaffected_versions and patched_versions. Gem directory names align with Ruby libraries/gems on rubygems.org. Scope includes gems and Ruby implementations, not only RubyGems.org-hosted gem advisories.
 
-**Licencia y redistribución:** Conservative: REVIEW_REQUIRED for dataset redistribution or product use. Repository LICENSE.txt says submitted contributor-owned code/data are released to public domain, but expressly warns not all database material is public domain and identifies possible OSVDB-copyrighted material, requiring users of data in products/services to review OSVDB terms. This data license is distinct from license of the Ruby client software; client LICENSE terms must be reviewed separately. Do not assume all records are CC0/public domain. Controles: Attribution/redistribution/commercial/publication conditions are not uniformly established for the entire dataset. Per repository LICENSE, records of uncertain provenance (including possible OSVDB material) require rights/terms review before redistribution, commercial use, or publication. Preserve source URLs and record provenance; obtain legal review for bulk reuse. Client software rights do not determine content-data rights.
+**License and redistribution:** Conservative: REVIEW_REQUIRED for dataset redistribution or product use. Repository LICENSE.txt says submitted contributor-owned code/data are released to public domain, but expressly warns not all database material is public domain and identifies possible OSVDB-copyrighted material, requiring users of data in products/services to review OSVDB terms. This data license is distinct from license of the Ruby client software; client LICENSE terms must be reviewed separately. Do not assume all records are CC0/public domain. Controls: Attribution/redistribution/commercial/publication conditions are not uniformly established for the entire dataset. Per repository LICENSE, records of uncertain provenance (including possible OSVDB material) require rights/terms review before redistribution, commercial use, or publication. Preserve source URLs and record provenance; obtain legal review for bulk reuse. Client software rights do not determine content-data rights.
 
-**Valor y límites:** Community-curated vulnerability metadata relevant to Ruby gems and Ruby implementations, with version constraints and external references; useful for dependency risk matching. Coverage/completeness, response time, freshness, and uniform licensing are not guaranteed. Scope is broader than RubyGems advisories alone. No undocumented API/scraping or exploit reproduction assumed.
+**Value and limitations:** Community-curated vulnerability metadata relevant to Ruby gems and Ruby implementations, with version constraints and external references; useful for dependency risk matching. Coverage/completeness, response time, freshness, and uniform licensing are not guaranteed. Scope is broader than RubyGems advisories alone. No undocumented API/scraping or exploit reproduction assumed.
 
 ### 18. Packagist Security Advisory Feed (FriendsOfPHP component)
 
-**Fuente / editor:** Packagist.org; underlying FriendsOfPHP advisories are community-curated. **Dominio:** packagist.org; github.com/FriendsOfPHP/security-advisories. **Prioridad sugerida por la ficha:** high. **Confianza:** high for documented endpoints, response fields, source attribution and repo format; medium for license distinction; low/UNKNOWN for full export, cadence, quotas, history guarantees and content redistribution rights.
+**Source / publisher:** Packagist.org; underlying FriendsOfPHP advisories are community-curated. **Domain:** packagist.org; github.com/FriendsOfPHP/security-advisories. **Priority suggested by this profile:** high. **Confidence:** high for documented endpoints, response fields, source attribution and repo format; medium for license distinction; low/UNKNOWN for full export, cadence, quotas, history guarantees and content redistribution rights.
 
-**URL canónica:** https://packagist.org/security-advisories/ [133] [134] [135] [136] [137]
+**Canonical URL:** https://packagist.org/security-advisories/ [133] [134] [135] [136] [137]
 
-**Acceso y formatos verificados:** Packagist API returns JSON; anonymous access documented.; FriendsOfPHP repository advisories are YAML files organized by Composer package name; the README gives required fields and validation guidance.; Repository access is public on GitHub; no supported bulk-feed/download mechanism beyond documented Packagist API verified here. [133] [134] [135] [136]
+**Verified access and formats:** Packagist API returns JSON; anonymous access documented.; FriendsOfPHP repository advisories are YAML files organized by Composer package name; the README gives required fields and validation guidance.; Repository access is public on GitHub; no supported bulk-feed/download mechanism beyond documented Packagist API verified here. [133] [134] [135] [136]
 
-**Endpoints comprobados:** GET https://packagist.org/api/security-advisories/?packages[]=vendor/package (documented package query; multiple packages supported); GET https://packagist.org/api/security-advisories/?updatedSince=UNIX_TIMESTAMP (documented update query); No verified endpoint for a complete unfiltered download of all FriendsOfPHP records; do not infer one. [133] [134] [135] [136] [137]
+**Verified endpoints:** GET https://packagist.org/api/security-advisories/?packages[]=vendor/package (documented package query; multiple packages supported); GET https://packagist.org/api/security-advisories/?updatedSince=UNIX_TIMESTAMP (documented update query); No verified endpoint for a complete unfiltered download of all FriendsOfPHP records; do not infer one. [133] [134] [135] [136] [137]
 
-**Descarga completa:** UNKNOWN. The documented API requires either package names or updatedSince; documentation does not describe a complete unfiltered snapshot/export. Repository is browsable publicly, but no full-download workflow verified for this catalog entry.
+**Full download:** UNKNOWN. The documented API requires either package names or updatedSince; documentation does not describe a complete unfiltered snapshot/export. Repository is browsable publicly, but no full-download workflow verified for this catalog entry.
 
 **Incremental updates / cadence / history:** The documented `updatedSince` timestamp parameter retrieves updates; cursor semantics, retention window, deletion/tombstone behavior, and snapshot-to-delta bootstrap procedure for this advisory endpoint are UNKNOWN. **Cadence:** UNKNOWN; no fixed refresh/publication cadence is documented in the primary sources reviewed. **History:** The GitHub repository exposes commit/history features, but a stable advisory-level revision/changelog or guaranteed retention contract is UNKNOWN. Packagist API documents updates since a timestamp but not revision history.
 
-**Límites y autenticación:** Packagist API documentation marks advisory listing Anonymous; no auth required. Request must provide package list or updatedSince timestamp. Pagination, maximum package count, rate limits, delta retention, and endpoint-specific quotas are UNKNOWN. General API guidance requests User-Agent and advises max 10 concurrent requests (20 only for static files); this is guidance, not a verified advisory endpoint quota.
+**Limits and authentication:** Packagist API documentation marks advisory listing Anonymous; no auth required. Request must provide package list or updatedSince timestamp. Pagination, maximum package count, rate limits, delta retention, and endpoint-specific quotas are UNKNOWN. General API guidance requests User-Agent and advises max 10 concurrent requests (20 only for static files); this is guidance, not a verified advisory endpoint quota.
 
-**Identidad de producto y versiones:** Packagist assigns PKSA IDs, primary for Composer; CVE and GHSA may also be present. API fields include advisoryId, packageName, title, link, cve, affectedVersions (Composer constraints), sources, reportedAt, composerRepository, and optional severity. FriendsOfPHP records use Composer package references (`composer://`), branch names, affected version constraints, fix time, title/link, and optional CVE. Not authoritative for referenced products per repository README.
+**Product and version identity:** Packagist assigns PKSA IDs, primary for Composer; CVE and GHSA may also be present. API fields include advisoryId, packageName, title, link, cve, affectedVersions (Composer constraints), sources, reportedAt, composerRepository, and optional severity. FriendsOfPHP records use Composer package references (`composer://`), branch names, affected version constraints, fix time, title/link, and optional CVE. Not authoritative for referenced products per repository README.
 
-**Licencia y redistribución:** FriendsOfPHP README and LICENSE state the repository is public-domain/unencumbered software (Unlicense-style dedication), permitting broad use of the software. REVIEW_REQUIRED for advisory CONTENT/data rights: the broad software license declaration does not independently establish rights or terms for third-party text, links, or all contributed advisory metadata. Packagist feed/content terms and license not established by reviewed docs. Conservative status: metadata-only internal use pending content-license review; no blanket content-license claim. Controles: FriendsOfPHP LICENSE permits copying, modifying, publishing, selling, and distribution of the software, commercial or non-commercial; README requests linking to official disclosure and cautions database is not authoritative. This does not conclusively resolve rights in contributed advisory content or Packagist-aggregated content. Attribution requirement: no explicit mandatory attribution verified; retain source links/IDs and attribute FriendsOfPHP/Packagist as provenance. Public/commercial republication of copied advisory text: REVIEW_REQUIRED.
+**License and redistribution:** FriendsOfPHP README and LICENSE state the repository is public-domain/unencumbered software (Unlicense-style dedication), permitting broad use of the software. REVIEW_REQUIRED for advisory CONTENT/data rights: the broad software license declaration does not independently establish rights or terms for third-party text, links, or all contributed advisory metadata. Packagist feed/content terms and license not established by reviewed docs. Conservative status: metadata-only internal use pending content-license review; no blanket content-license claim. Controls: FriendsOfPHP LICENSE permits copying, modifying, publishing, selling, and distribution of the software, commercial or non-commercial; README requests linking to official disclosure and cautions database is not authoritative. This does not conclusively resolve rights in contributed advisory content or Packagist-aggregated content. Attribution requirement: no explicit mandatory attribution verified; retain source links/IDs and attribute FriendsOfPHP/Packagist as provenance. Public/commercial republication of copied advisory text: REVIEW_REQUIRED.
 
-**Valor y límites:** Useful Composer/PHP package vulnerability metadata and affected-version constraints; Packagist aggregates FriendsOfPHP and GitHub Security Advisories. One catalog record here covers the FriendsOfPHP component as surfaced through Packagist, not the independent GitHub advisory source. Not authoritative; incomplete coverage, full export/cadence/history and data redistribution rights are not established.
+**Value and limitations:** Useful Composer/PHP package vulnerability metadata and affected-version constraints; Packagist aggregates FriendsOfPHP and GitHub Security Advisories. One catalog record here covers the FriendsOfPHP component as surfaced through Packagist, not the independent GitHub advisory source. Not authoritative; incomplete coverage, full export/cadence/history and data redistribution rights are not established.
 
 ### 19. NuGet security advisories (NuGet.org VulnerabilityInfo feed)
 
 **Source / publisher:** Microsoft / NuGet.org; Microsoft's official documentation states that nuget.org derives this data from GitHub Advisory Database and exposes GitHub-reviewed advisories for NuGet packages. **Domain:** nuget.org / NuGet V3. **Priority suggested by this profile:** high. **Confidence:** high for declared endpoints/protocol/fields/scope; low/REVIEW_REQUIRED for content license, redistribution, and SLA.
 
-**URL canónica:** https://data.nuget.org/v3/index.json [138] [139] [140] [141] [142] [143] [79]
+**Canonical URL:** https://data.nuget.org/v3/index.json [138] [139] [140] [141] [142] [143] [79]
 
 **Verified access and formats:** JSON service index; JSON vulnerability index (array of 1–16 objects: `@name`, `@id`, `@updated`, optional `comment`); JSON pages with a lowercase package-ID dictionary mapped to arrays of `{url, severity, versions}`. Public HTTP(S) access observed, no login; specific authentication method: UNKNOWN (NuGet API documents the resource but does not authenticate this public feed). `severity` is an integer: 0 low, 1 medium, 2 high, 3 critical; `versions` uses NuGet interval syntax; `url` points to advisory information. GitHub GraphQL API was not called, and scraping is not proposed. [138] [139] [140] [141]
 
-**Endpoints comprobados:** https://data.nuget.org/v3/index.json — índice de servicio vulnerability-only, verificado y anuncia VulnerabilityInfo/6.7.0.; https://data.nuget.org/v3/vulnerabilities/index.json — índice live publicado por el service index.; https://data.nuget.org/v3-vulnerabilities/2026.11.14.05.29.55/vulnerability.base.json — URL observada en el índice; acceso JSON comprobado.; https://data.nuget.org/v3-vulnerabilities/2026.11.14.05.29.55/2026.11.14.05.29.55/vulnerability.update.json — URL observada en el índice; el endpoint figura en el índice live, pero descarga independiente no comprobada.; https://api.nuget.org/v3/index.json — índice de servicio completo, identificado por documentación oficial como fuente alternativa audit-source; no es necesario usarlo para el feed de vulnerabilidades.; Las URLs base/update son versionadas y cambian; recuperar siempre el @id absoluto desde vulnerability index, no codificar la ruta observada.; https://github.com/advisories — base aguas arriba; no confundir con un endpoint NuGet ni deducir APIs alternas. [138] [139] [140] [141] [142]
+**Verified endpoints:** https://data.nuget.org/v3/index.json — vulnerability-only service index, verified and advertising VulnerabilityInfo/6.7.0. https://data.nuget.org/v3/vulnerabilities/index.json — live index published by the service index. https://data.nuget.org/v3-vulnerabilities/2026.11.14.05.29.55/vulnerability.base.json — URL observed in the index; JSON access verified. https://data.nuget.org/v3-vulnerabilities/2026.11.14.05.29.55/2026.11.14.05.29.55/vulnerability.update.json — URL observed in the index; the endpoint appears in the live index, but independent download was not verified. https://api.nuget.org/v3/index.json — full service index, identified by official documentation as an alternative audit source; not required for the vulnerability feed. Base/update URLs are versioned and change; always retrieve the absolute `@id` from the vulnerability index instead of hard-coding the observed path. https://github.com/advisories — upstream database; do not confuse it with a NuGet endpoint or infer alternative APIs. [138] [139] [140] [141] [142]
 
 **Full download:** Yes: VulnerabilityInfo documentation says NuGet downloads the full listing for local searches; the versioned base page was opened and the JSON shows coverage by package ID, advisory, and version range. The full base page measured 842,176 characters using the extractor. To consume current state, combine all pages listed in the index; the update page's independent download was not verified in this review.
 
@@ -432,37 +432,37 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 20. Linux kernel security tracking (vulns.git / linux-cve-announce)
 
-**Fuente / editor:** Linux kernel project; repository maintained by Linux kernel CVE assignment team (kernel.org CNA). **Dominio:** Operating systems / Linux kernel vulnerabilities. **Prioridad sugerida por la ficha:** high. **Confianza:** high for repository identity, Git formats, documented update model, and content/software license separation; medium for access behavior; low/REVIEW_REQUIRED for exact redistribution rights and archive bulk access.
+**Source / publisher:** Linux kernel project; repository maintained by Linux kernel CVE assignment team (kernel.org CNA). **Domain:** Operating systems / Linux kernel vulnerabilities. **Priority suggested by this profile:** high. **Confidence:** high for repository identity, Git formats, documented update model, and content/software license separation; medium for access behavior; low/REVIEW_REQUIRED for exact redistribution rights and archive bulk access.
 
-**URL canónica:** https://git.kernel.org/pub/scm/linux/security/vulns.git/ [144] [145] [146] [147] [148] [149] [150] [151] [152] [153] [154] [155] [3]
+**Canonical URL:** https://git.kernel.org/pub/scm/linux/security/vulns.git/ [144] [145] [146] [147] [148] [149] [150] [151] [152] [153] [154] [155] [3]
 
-**Acceso y formatos verificados:** Public Git repository and cgit-style browsable tree/log; no account indicated as required for public read/clone.; Published CVEs include .json (CVE submission record), .mbox (announcement email), .sha1 (fixing commit), and in HOWTO-described .cvss (CVSS 3.1 vector/rationale); repository README attributes CVE data to CVE Terms of Use.; CVE data records use CVE JSON; repository contains CVE_JSON_5.0_schema.json and CVE_JSON_5.1.1_schema.json.; Mailing-list archive is the announcement channel, not established here as a bulk-download API. No API or scraping interface is documented by the inspected source. [144] [145] [146] [147]
+**Verified access and formats:** Public Git repository and cgit-style browsable tree/log; no account indicated as required for public read/clone.; Published CVEs include .json (CVE submission record), .mbox (announcement email), .sha1 (fixing commit), and in HOWTO-described .cvss (CVSS 3.1 vector/rationale); repository README attributes CVE data to CVE Terms of Use.; CVE data records use CVE JSON; repository contains CVE_JSON_5.0_schema.json and CVE_JSON_5.1.1_schema.json.; Mailing-list archive is the announcement channel, not established here as a bulk-download API. No API or scraping interface is documented by the inspected source. [144] [145] [146] [147]
 
-**Endpoints comprobados:** https://git.kernel.org/pub/scm/linux/security/vulns.git/ (repository web view); https://git.kernel.org/pub/scm/linux/security/vulns.git/tree/ (root tree); https://git.kernel.org/pub/scm/linux/security/vulns.git/tree/cve/ (CVE tree); https://git.kernel.org/pub/scm/linux/security/vulns.git/tree/cve/published/ (published records tree); https://git.kernel.org/pub/scm/linux/security/vulns.git/tree/HOWTO (repository guidance); https://lore.kernel.org/linux-cve-announce/ (officially cited announcement archive; extraction was blocked by anti-bot page during review); https://git.kernel.org/pub/scm/linux/security/vulns.git (HTTPS clone URL confirmed by repository page); git://git.kernel.org/pub/scm/linux/security/vulns.git (clone URL confirmed); https://kernel.googlesource.com/pub/scm/linux/security/vulns.git (alternate clone URL confirmed by repository page) [144] [145] [146] [147] [148]
+**Verified endpoints:** https://git.kernel.org/pub/scm/linux/security/vulns.git/ (repository web view); https://git.kernel.org/pub/scm/linux/security/vulns.git/tree/ (root tree); https://git.kernel.org/pub/scm/linux/security/vulns.git/tree/cve/ (CVE tree); https://git.kernel.org/pub/scm/linux/security/vulns.git/tree/cve/published/ (published records tree); https://git.kernel.org/pub/scm/linux/security/vulns.git/tree/HOWTO (repository guidance); https://lore.kernel.org/linux-cve-announce/ (officially cited announcement archive; extraction was blocked by anti-bot page during review); https://git.kernel.org/pub/scm/linux/security/vulns.git (HTTPS clone URL confirmed by repository page); git://git.kernel.org/pub/scm/linux/security/vulns.git (clone URL confirmed); https://kernel.googlesource.com/pub/scm/linux/security/vulns.git (alternate clone URL confirmed by repository page) [144] [145] [146] [147] [148]
 
-**Descarga completa:** Supported in principle: complete public Git clone of vulns.git, including the tracked tree and Git history; repository page confirms HTTPS, git:// and kernel.googlesource clone URLs. HOWTO documents querying records from a local checkout. Full clone was not run/downloaded in this research. Mail archive full export/download mechanism: UNKNOWN.
+**Full download:** Supported in principle: complete public Git clone of vulns.git, including the tracked tree and Git history; repository page confirms HTTPS, git:// and kernel.googlesource clone URLs. HOWTO documents querying records from a local checkout. Full clone was not run/downloaded in this research. Mail archive full export/download mechanism: UNKNOWN.
 
-**Incremental / cadencia / historial:** Use Git fetch/pull against the repository's public clone URL and compare commits/tree; Git history is present. No source-specific delta API or cursor protocol documented. Mail-list incremental subscription is described in the CVE docs. Cadencia: Documented repo HOWTO says it is updated with each new kernel release, stable and -rc. CVE documentation says assignments are announced frequently; release page characterizes stable updates as as-needed, usually weekly, and mainline releases every 9–10 weeks. No guaranteed exact schedule/SLA. Historial: Git commit history is publicly browsable at https://git.kernel.org/pub/scm/linux/security/vulns.git/log/ and accessible via clone; archive distinguishes reserved, published, rejected and returned states. Historical revisions/diffs are available through Git. Mailing list provides announcement history; archive access was anti-bot challenged in this check.
+**Incremental updates / cadence / history:** Use Git fetch/pull against the repository's public clone URL and compare commits/tree; Git history is present. No source-specific delta API or cursor protocol is documented. Mailing-list incremental subscription is described in the CVE docs. **Cadence:** Repository HOWTO says it is updated with each new kernel release, stable and -rc. CVE documentation says assignments are announced frequently; the release page characterizes stable updates as as-needed, usually weekly, and mainline releases every 9–10 weeks. No exact schedule/SLA is guaranteed. **History:** Git commit history is publicly browsable at https://git.kernel.org/pub/scm/linux/security/vulns.git/log/ and accessible via clone; the archive distinguishes reserved, published, rejected, and returned states. Historical revisions/diffs are available through Git. The mailing list provides announcement history; archive access was challenged by anti-bot protection in this check.
 
-**Límites y autenticación:** Public repository read access; no auth requirement indicated for clone/browse. No pagination scheme, rate limit, file-size/quota limit, or stable API contract documented: UNKNOWN. Archive automated access is constrained by an anti-bot challenge seen during review. CVEs are assigned only for fixes in actively supported kernel.org stable branches under the documented process; applicability to a downstream/distribution kernel is user-specific.
+**Limits and authentication:** Public repository read access; no auth requirement indicated for clone/browse. No pagination scheme, rate limit, file-size/quota limit, or stable API contract documented: UNKNOWN. Archive automated access is constrained by an anti-bot challenge seen during review. CVEs are assigned only for fixes in actively supported kernel.org stable branches under the documented process; applicability to a downstream/distribution kernel is user-specific.
 
-**Identidad de producto y versiones:** Primary identifier is CVE-YYYY-NNNN; records correspond to Linux kernel project fixes and link to original fix commit IDs. Published records describe affected/fixed kernel versions; HOWTO lists JSON metadata, CVSS 3.1 details, announcement, and commit file. Product scope is upstream Linux kernel, not all Linux distributions or vendor kernels. Exact version ranges must be read per record and cross-checked against the target vendor/build.
+**Product and version identity:** Primary identifier is CVE-YYYY-NNNN; records correspond to Linux kernel project fixes and link to original fix commit IDs. Published records describe affected/fixed kernel versions; HOWTO lists JSON metadata, CVSS 3.1 details, announcement, and commit file. Product scope is upstream Linux kernel, not all Linux distributions or vendor kernels. Exact version ranges must be read per record and cross-checked against the target vendor/build.
 
-**Licencia y redistribución:** Conservative: CVE record data is explicitly stated by vulns.git README to be under CVE-ToU (https://www.cve.org/Legal/TermsOfUse), with a copy in LICENSES/cve-tou.txt. Client scripts/tools are separately GPL-2.0-only per README. Do not apply software license to the CVE contents. Review current CVE Terms of Use before reuse; exact commercial/publication permissions and attribution requirements are REVIEW_REQUIRED because the terms page extraction yielded only a title in this check. Controles: Commercial redistribution, republishing full datasets, derived-feed publication, and required attribution: REVIEW_REQUIRED against current CVE-ToU; do not assume public Git access means unrestricted content license. For client software, observe GPL-2.0-only separately. Keep source/record identifiers and attribution when permitted; no independent blanket redistribution grant verified.
+**License and redistribution:** Conservative: CVE record data is explicitly stated by vulns.git README to be under CVE-ToU (https://www.cve.org/Legal/TermsOfUse), with a copy in LICENSES/cve-tou.txt. Client scripts/tools are separately GPL-2.0-only per README. Do not apply software license to the CVE contents. Review current CVE Terms of Use before reuse; exact commercial/publication permissions and attribution requirements are REVIEW_REQUIRED because the terms page extraction yielded only a title in this check. Controls: Commercial redistribution, republishing full datasets, derived-feed publication, and required attribution: REVIEW_REQUIRED against current CVE-ToU; do not assume public Git access means unrestricted content license. For client software, observe GPL-2.0-only separately. Keep source/record identifiers and attribution when permitted; no independent blanket redistribution grant verified.
 
-**Valor y límites:** High-value authoritative upstream CVE assignments and fix-commit tracking, published record files, announcement mail, and Git revisions. This is one upstream-kernel source rather than a complete vulnerability corpus: excludes or does not decide distro-specific applicability; not a vulnerability-report intake feed for unfixed issues; no documented API/structured delta feed. CVSS/context does not establish impact on a particular config/system. Exploit/PoC payloads are outside this catalog scope.
+**Value and limitations:** High-value authoritative upstream CVE assignments and fix-commit tracking, published record files, announcement mail, and Git revisions. This is one upstream-kernel source rather than a complete vulnerability corpus: excludes or does not decide distro-specific applicability; not a vulnerability-report intake feed for unfixed issues; no documented API/structured delta feed. CVSS/context does not establish impact on a particular config/system. Exploit/PoC payloads are outside this catalog scope.
 
-### 21. Debian Security Tracker — distribuciones
+### 21. Debian Security Tracker — distributions
 
 **Source / publisher:** Debian Security Team. **Domain:** Debian vulnerabilities and package status by distribution. **Priority suggested by this profile:** high for exposure analysis in the Debian ecosystem; inclusion is subject to content/license review. **Confidence:** high for the JSON URL, visible structure, and declared provenance; medium for complete-download scope (observed in a direct response); low/UNKNOWN for cadence, limits, and reuse terms.
 
-**URL canónica:** https://security-tracker.debian.org/ [156] [157] [158] [159] [160] [161]
+**Canonical URL:** https://security-tracker.debian.org/ [156] [157] [158] [159] [160] [161]
 
 **Verified access and formats:** Public HTTPS, no authentication observed. Aggregated UTF-8 JSON at `/tracker/data/json`; response begins with a JSON object indexed by source package and CVE. Do not assume other export formats or an API. [156] [157] [158] [159]
 
 **Verified endpoints:** https://security-tracker.debian.org/tracker/data/json (aggregated JSON dump); https://security-tracker.debian.org/tracker/CVE-<CVE-ID> (CVE page; pattern documented by the tracker); https://security-tracker.debian.org/tracker/source-package/<source-package> (source-package page; pattern verified on the site) [156] [157] [158] [159] [160]
 
-**Descarga completa:** Sí: el endpoint JSON entrega un volcado agregado completo en una respuesta; extracción revisada reportó 370,713 caracteres originales. No hay evidencia de paginación para este endpoint.
+**Full download:** Yes: the JSON endpoint returns a complete aggregate dump in one response; the reviewed extraction reported 370,713 original characters. No pagination evidence was found for this endpoint.
 
 **Incremental updates / cadence / history:** UNKNOWN. No documented delta/since/cursor endpoint was found. The Debian Git repository is the declared provenance and allows Git changes to be reviewed, but this does not imply an incremental consumption interface. **Cadence:** UNKNOWN as a calendar/SLA. The tracker is a database maintained by the Debian Security Team; no fixed cadence is documented. The endpoint reflects live data at query time. **History:** The main page attributes the data to the Debian Security Team's `security-tracker` Git repository. Git history exists as repository provenance; frequency, retention, and revisions exposed by the JSON endpoint: UNKNOWN.
 
@@ -474,15 +474,15 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 **Value and limitations:** Useful coverage of vulnerability status in Debian source packages by distribution and fixed/unfixed versions. The official page says the content derives from DSA advisories, CVE, NVD, and BTS and must be imported into the database before it appears. This record is limited to the aggregated Debian Security Tracker distributions; it is not a complete advisory source or CVSS feed. Do not execute/download PoCs; this research verifies metadata only.
 
-### 22. Ubuntu Security Notices (USN) + OVAL; CSAF no verificado
+### 22. Ubuntu Security Notices (USN) + OVAL; CSAF not verified
 
 **Source / publisher:** Canonical Ltd. / Ubuntu Security Team. **Domain:** ubuntu.com / security-metadata.canonical.com. **Priority suggested by this profile:** high for Ubuntu advisories/patches; CSAF cannot be assessed until a feed is confirmed. **Confidence:** high for endpoints and documented OVAL content; medium for limits because no contract was found; low/UNKNOWN for CSAF, specific license, and USN bulk download.
 
-**URL canónica:** https://ubuntu.com/security/notices [162] [163] [164] [165] [166] [167]
+**Canonical URL:** https://ubuntu.com/security/notices [162] [163] [164] [165] [166] [167]
 
 **Verified access and formats:** USN: HTML on advisory pages and the public listing. OVAL: compressed XML in `.bz2`, downloadable over HTTPS; USN, CVE, and PKG datasets, plus OVAL for OCI/cloud images. CSAF: UNKNOWN; no CSAF feed or endpoint published by Canonical was verified. Do not infer CSAF from OVAL or VEX. Ubuntu VEX is a separate source/format (OpenVEX/JSON per https://ubuntu.com/security/vex), not included as CSAF. [162] [163] [164] [165]
 
-**Endpoints comprobados:** https://ubuntu.com/security/notices (listado/búsqueda web de USN); https://ubuntu.com/security/notices/<USN-ID> (página HTML individual; patrón ilustrado por https://ubuntu.com/security/notices/USN-1-1); https://security-metadata.canonical.com/oval/ (índice de descargas OVAL); https://security-metadata.canonical.com/oval/com.ubuntu.<release>.usn.oval.xml.bz2 (nomenclatura oficial OVAL USN; ejemplo focal: https://security-metadata.canonical.com/oval/com.ubuntu.focal.usn.oval.xml.bz2); https://security-metadata.canonical.com/oval/com.ubuntu.<release>.cve.oval.xml.bz2 y com.ubuntu.<release>.pkg.oval.xml.bz2 (tipos CVE y PKG expuestos en el índice); https://security-metadata.canonical.com/oval/oci.com.ubuntu.<release>.usn.oval.xml.bz2 (nomenclatura OVAL para imágenes oficiales cloud) [162] [163] [164] [165] [166]
+**Verified endpoints:** https://ubuntu.com/security/notices (web listing/search for USNs); https://ubuntu.com/security/notices/<USN-ID> (individual HTML page; pattern illustrated by https://ubuntu.com/security/notices/USN-1-1); https://security-metadata.canonical.com/oval/ (OVAL download index); https://security-metadata.canonical.com/oval/com.ubuntu.<release>.usn.oval.xml.bz2 (official USN OVAL naming convention; focused example: https://security-metadata.canonical.com/oval/com.ubuntu.focal.usn.oval.xml.bz2); https://security-metadata.canonical.com/oval/com.ubuntu.<release>.cve.oval.xml.bz2 and com.ubuntu.<release>.pkg.oval.xml.bz2 (CVE and PKG types exposed in the index); https://security-metadata.canonical.com/oval/oci.com.ubuntu.<release>.usn.oval.xml.bz2 (OVAL naming convention for official cloud images). [162] [163] [164] [165] [166]
 
 **Full download:** OVAL: public navigable index with complete files by release/type (the index exposes names, modification dates, and sizes; this is a documentation check, not a file download). USN: UNKNOWN whether an official complete/bulk download exists; the page reviewed offers search/listing and individual pages. CSAF: UNKNOWN/unverified.
 
@@ -496,15 +496,15 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 **Value and limitations:** Primary source of Ubuntu security-fix advisories; OVAL supports automated evaluation by release and distinguishes CVE/USN/packages, with complete downloadable files. Limitations: USN web does not document an API or bulk download; incremental synchronization/cadence/SLA and limits are UNKNOWN; the content license is not established as open. CSAF is unconfirmed and must be treated as an absent/UNKNOWN component, not an available feed.
 
-### 23. Red Hat Security Data (distribuciones)
+### 23. Red Hat Security Data (distributions)
 
 **Source / publisher:** Red Hat Product Security. **Domain:** security-vulnerability-data. **Priority suggested by this profile:** high. **Confidence:** high for documented CSAF API, page limits, and license; medium for catalog description; UNKNOWN/REVIEW_REQUIRED for global authentication policies, quotas, and complete download by component.
 
-**URL canónica:** https://access.redhat.com/security/data [168] [169] [170] [171] [172] [119]
+**Canonical URL:** https://access.redhat.com/security/data [168] [169] [170] [171] [172] [119]
 
 **Verified access and formats:** CSAF/VEX: JSON and XML output from the CSAF API, as documented. OVAL/DS v2: vulnerability definitions for RHEL and certain additional products; the page says they are maintained and expected to be deprecated. OSV: records derived from CSAF for RPM; Red Hat recommends consuming them from OSV.dev. The page also groups SBOM, repository-to-CPE mapping, RHSA RSS, and CPE dictionary; exact formats/URLs for those artifacts: REVIEW_REQUIRED. Public HTTPS GET access is illustrated for the API endpoints in the documentation; authentication requirements for all resources: UNKNOWN. [168] [169] [170] [171]
 
-**Endpoints comprobados:** https://access.redhat.com/hydra/rest/securitydata/csaf.json — índice CSAF, observado y documentado; https://access.redhat.com/hydra/rest/securitydata/csaf.xml — índice CSAF XML, ruta documentada; https://access.redhat.com/hydra/rest/securitydata/csaf/<RHSA_ID>.json — documento individual, ruta documentada; https://access.redhat.com/hydra/rest/securitydata/csaf/<RHSA_ID>.xml — representación XML, ruta documentada; https://access.redhat.com/hydra/rest/securitydata/cve.json — ejemplo oficial de búsqueda de CVEs por advisory; ruta documentada en ejemplo; https://access.redhat.com/security/data — índice del conjunto de recursos publicados; no extrapolar rutas de descargas no visibles en esta revisión [168] [169] [170] [171] [172]
+**Verified endpoints:** https://access.redhat.com/hydra/rest/securitydata/csaf.json — CSAF index, observed and documented. https://access.redhat.com/hydra/rest/securitydata/csaf.xml — CSAF XML index, documented route. https://access.redhat.com/hydra/rest/securitydata/csaf/<RHSA_ID>.json — individual document, documented route. https://access.redhat.com/hydra/rest/securitydata/csaf/<RHSA_ID>.xml — XML representation, documented route. https://access.redhat.com/hydra/rest/securitydata/cve.json — official CVE search example by advisory; documented in example. https://access.redhat.com/security/data — index of published resources; do not extrapolate download routes not visible in this review. [168] [169] [170] [171] [172]
 
 **Full download:** The official page offers raw resources and a Security Data Archive section for retired files, but the extraction reviewed did not expose the specific feed/archive URLs; full download and complete-set coverage: REVIEW_REQUIRED. The CSAF API index paginates results and therefore is not equivalent to a single complete dump.
 
@@ -520,41 +520,41 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 24. SUSE Security Advisories / CSAF / OVAL
 
-**Fuente / editor:** SUSE LLC. **Dominio:** vulnerability-intelligence. **Prioridad sugerida por la ficha:** high. **Confianza:** high for official formats, stated cadence, CC-BY-4.0, and listed public directories; medium for historical/incremental behavior; REVIEW_REQUIRED for sync semantics, completeness guarantees, rate limits, and full authentication/access policy. Reviewed 2026-11-14.
+**Source / publisher:** SUSE LLC. **Domain:** vulnerability-intelligence. **Priority suggested by this profile:** high. **Confidence:** high for official formats, stated cadence, CC-BY-4.0, and listed public directories; medium for historical/incremental behavior; REVIEW_REQUIRED for sync semantics, completeness guarantees, rate limits, and full authentication/access policy. Reviewed 2026-11-14.
 
-**URL canónica:** https://www.suse.com/support/security/ [173] [174] [175] [176] [177] [178] [179]
+**Canonical URL:** https://www.suse.com/support/security/ [173] [174] [175] [176] [177] [178] [179]
 
-**Acceso y formatos verificados:** CSAF 2.0 advisory documents: JSON, indexed by advisory; CSAF 2.0 VEX documents: JSON, indexed by CVE.; OVAL XML; patch-indexed and vulnerability/CVE-indexed sets; vulnerability sets include alternative fixed/not-affecting variants; per-service-pack files and bzip2 files exist.; CVRF also currently referenced by SUSE security-data article, but deprecated in favor of CSAF with supply planned to stop after end-2026.; Public HTTPS download/listing verified; authentication requirement not indicated for these public resources (UNKNOWN outside tested public paths). [173] [174] [175] [176]
+**Verified access and formats:** CSAF 2.0 advisory documents: JSON, indexed by advisory; CSAF 2.0 VEX documents: JSON, indexed by CVE.; OVAL XML; patch-indexed and vulnerability/CVE-indexed sets; vulnerability sets include alternative fixed/not-affecting variants; per-service-pack files and bzip2 files exist.; CVRF also currently referenced by SUSE security-data article, but deprecated in favor of CSAF with supply planned to stop after end-2026.; Public HTTPS download/listing verified; authentication requirement not indicated for these public resources (UNKNOWN outside tested public paths). [173] [174] [175] [176]
 
-**Endpoints comprobados:** https://ftp.suse.com/pub/projects/security/csaf/ (CSAF archive, years, index.txt, changes.csv, deletions.csv, LICENSE); https://ftp.suse.com/pub/projects/security/csaf/2026/ (year archive; JSON, .asc signatures and .sha256/.sha512 checksums visible); https://ftp.suse.com/pub/projects/security/oval/ (OVAL directory listing; product/version files and compressed variants); https://www.suse.com/support/update/ (human-facing advisory index; pagination visible; not treated as API); https://www.suse.com/support/security/oval/ (official OVAL docs); https://www.suse.com/support/security/csaf/ (official CSAF docs) [173] [174] [175] [176] [177]
+**Verified endpoints:** https://ftp.suse.com/pub/projects/security/csaf/ (CSAF archive, years, index.txt, changes.csv, deletions.csv, LICENSE); https://ftp.suse.com/pub/projects/security/csaf/2026/ (year archive; JSON, .asc signatures and .sha256/.sha512 checksums visible); https://ftp.suse.com/pub/projects/security/oval/ (OVAL directory listing; product/version files and compressed variants); https://www.suse.com/support/update/ (human-facing advisory index; pagination visible; not treated as API); https://www.suse.com/support/security/oval/ (official OVAL docs); https://www.suse.com/support/security/csaf/ (official CSAF docs) [173] [174] [175] [176] [177]
 
-**Descarga completa:** CSAF archive listing has per-year directories plus index.txt and changes.csv; OVAL has per-product/version full XML files and .bz2 alternatives. Full product/feed retrieval appears available through directory listings and direct objects; no single all-data bundle documented. Complete automated mirroring procedure and completeness guarantees UNKNOWN.
+**Full download:** CSAF archive listing has per-year directories plus index.txt and changes.csv; OVAL has per-product/version full XML files and .bz2 alternatives. Full product/feed retrieval appears available through directory listings and direct objects; no single all-data bundle documented. Complete automated mirroring procedure and completeness guarantees UNKNOWN.
 
-**Incremental / cadencia / historial:** CSAF archive exposes changes.csv and deletions.csv, which may support change tracking; semantics/schema for robust incremental synchronization not verified—REVIEW_REQUIRED. No OVAL delta feed documented; safest observed mode is fetch full per-product documents. Do not infer API or scraping contract. Cadencia: SUSE documents security data sets refreshed once a day during night time (article dated 2026-11-10). Advisory web pages update multiple times during working day. Actual FTP timestamps vary by feed/product; no stronger SLA verified. Historial: CSAF generation began February 2023 and includes past advisories/CVEs; archive organized by year from 2012 onward, with JSON signatures/checksums observed. Changes/deletions CSV exposed; revision semantics, retention guarantee, and stable revision history contract REVIEW_REQUIRED. OVAL includes historical/past-product files. Advisory IDs include SUSE-SU-YYYY:NNNN-N on advisory listing; CSAF archive includes product-family-prefixed identifiers (examples esba-, essa-, esea-).
+**Incremental updates / cadence / history:** The CSAF archive exposes `changes.csv` and `deletions.csv`, which may support change tracking; semantics/schema for robust incremental synchronization are not verified—REVIEW_REQUIRED. No OVAL delta feed is documented; the safest observed mode is to fetch full per-product documents. Do not infer an API or scraping contract. **Cadence:** SUSE documents security datasets refreshed once a day overnight (article dated 2026-11-10). Advisory web pages update multiple times during working days. Actual FTP timestamps vary by feed/product; no stronger SLA was verified. **History:** CSAF generation began in February 2023 and includes past advisories/CVEs; archive is organized by year from 2012 onward, with JSON signatures/checksums observed. Changes/deletions CSV are exposed; revision semantics, retention guarantee, and stable revision-history contract are REVIEW_REQUIRED. OVAL includes historical/past-product files. Advisory IDs include SUSE-SU-YYYY:NNNN-N on the advisory listing; CSAF archive includes product-family-prefixed identifiers (examples `esba-`, `essa-`, `esea-`).
 
-**Límites y autenticación:** CSAF and OVAL directory indexes are public and large; no documented pagination for FTP indexes, rate limit, API, or authentication. SUSE update web listing shows numbered pages but is not claimed as an integration endpoint. Per-file sizes can be large (OVAL index indicates some XML hundreds of MB); plan bandwidth/storage and verify checksum/signatures. HTTP range behavior, rate limits, quotas UNKNOWN.
+**Limits and authentication:** CSAF and OVAL directory indexes are public and large; no documented pagination for FTP indexes, rate limit, API, or authentication. SUSE update web listing shows numbered pages but is not claimed as an integration endpoint. Per-file sizes can be large (OVAL index indicates some XML hundreds of MB); plan bandwidth/storage and verify checksum/signatures. HTTP range behavior, rate limits, quotas UNKNOWN.
 
-**Identidad de producto y versiones:** CSAF advisories and VEX CVE-indexed documents; OVAL definitions map CVE/security status to RPM/source-RPM package names and versions, with SUSE Linux Enterprise and openSUSE products. OVAL filenames encode product/release/service pack (e.g., suse.linux.enterprise.15-sp7.xml, opensuse.leap.16.0.xml). SUSE states data granularity is source RPM, so all generated binary RPMs may show same status although not all contain affected code. Product catalog and schema field mapping require implementation validation.
+**Product and version identity:** CSAF advisories and VEX CVE-indexed documents; OVAL definitions map CVE/security status to RPM/source-RPM package names and versions, with SUSE Linux Enterprise and openSUSE products. OVAL filenames encode product/release/service pack (e.g., suse.linux.enterprise.15-sp7.xml, opensuse.leap.16.0.xml). SUSE states data granularity is source RPM, so all generated binary RPMs may show same status although not all contain affected code. Product catalog and schema field mapping require implementation validation.
 
-**Licencia y redistribución:** Content: SUSE CSAF and OVAL documentation expressly states Creative Commons Attribution 4.0 (CC BY 4.0); security-data blog says security data under Creative Commons but omits version, so for these specified feeds use the explicit CC-BY-4.0 statements. Client software/tool license is separate and UNKNOWN/not applicable to raw-feed content. Preserve attribution and license notices; confirm scope for any auxiliary pages/content before reuse. Controles: CC BY 4.0 permits redistribution, including commercial use, subject to attribution, license link, indication of changes, and no implication of endorsement; retain the archive LICENSE and per-document signature/checksum files where appropriate. Public/commercial redistribution of feed content is permitted under that license subject to terms; legal review recommended for bundled non-feed material, trademarks, or interpretations. Attribution format from SUSE not specified—REVIEW_REQUIRED.
+**License and redistribution:** Content: SUSE CSAF and OVAL documentation expressly states Creative Commons Attribution 4.0 (CC BY 4.0); security-data blog says security data under Creative Commons but omits version, so for these specified feeds use the explicit CC-BY-4.0 statements. Client software/tool license is separate and UNKNOWN/not applicable to raw-feed content. Preserve attribution and license notices; confirm scope for any auxiliary pages/content before reuse. Controls: CC BY 4.0 permits redistribution, including commercial use, subject to attribution, license link, indication of changes, and no implication of endorsement; retain the archive LICENSE and per-document signature/checksum files where appropriate. Public/commercial redistribution of feed content is permitted under that license subject to terms; legal review recommended for bundled non-feed material, trademarks, or interpretations. Attribution format from SUSE not specified—REVIEW_REQUIRED.
 
-**Valor y límites:** High-value primary vendor distribution security status and package fix data, with machine-readable CSAF/VEX and OVAL; historical coverage and daily refresh. Not a general vulnerability database. OVAL status is source-RPM-level and kernel livepatch logic has special cases; SUSE says OVAL expresses some livepatch relations that CSAF/CVRF cannot currently express. Feeds differ in granularity/purpose; keep CSAF advisory/VEX and OVAL as separately parsed components within this one broad source record. No exploit code/PoCs collected.
+**Value and limitations:** High-value primary vendor distribution security status and package fix data, with machine-readable CSAF/VEX and OVAL; historical coverage and daily refresh. Not a general vulnerability database. OVAL status is source-RPM-level and kernel livepatch logic has special cases; SUSE says OVAL expresses some livepatch relations that CSAF/CVRF cannot currently express. Feeds differ in granularity/purpose; keep CSAF advisory/VEX and OVAL as separately parsed components within this one broad source record. No exploit code/PoCs collected.
 
 ### 25. Alpine Linux security database (secdb)
 
 **Source / publisher:** Alpine Linux project. **Domain:** Linux distributions / vulnerabilities and security fixes. **Priority suggested by this profile:** high. **Confidence:** high for endpoints, formats, fields, and stated license; medium for interpreting coverage/cadence.
 
-**URL canónica:** https://secdb.alpinelinux.org/ [180] [181] [182] [183] [184] [185] [186] [187] [188] [189]
+**Canonical URL:** https://secdb.alpinelinux.org/ [180] [181] [182] [183] [184] [185] [186] [187] [188] [189]
 
 **Verified access and formats:** Public HTTP downloads of complete JSON and YAML files by branch/repository; endpoints checked for v3.24/main and community. No API was observed or documented; the directory index is static navigation. Do not infer an API/scraping contract. [180] [181] [182] [183]
 
-**Endpoints comprobados:** https://secdb.alpinelinux.org/ (índice de ramas); https://secdb.alpinelinux.org/v3.24/ (índice de repositorios); https://secdb.alpinelinux.org/v3.24/main.json; https://secdb.alpinelinux.org/v3.24/main.yaml; https://secdb.alpinelinux.org/v3.24/community.json; https://secdb.alpinelinux.org/v3.24/community.yaml; https://secdb.alpinelinux.org/license.txt [180] [181] [182] [183] [184]
+**Verified endpoints:** https://secdb.alpinelinux.org/ (branch index); https://secdb.alpinelinux.org/v3.24/ (repository index); https://secdb.alpinelinux.org/v3.24/main.json; https://secdb.alpinelinux.org/v3.24/main.yaml; https://secdb.alpinelinux.org/v3.24/community.json; https://secdb.alpinelinux.org/v3.24/community.yaml; https://secdb.alpinelinux.org/license.txt. [180] [181] [182] [183] [184]
 
 **Full download:** Yes: complete individual JSON/YAML files by branch/repository, publicly accessible without authentication according to the endpoints verified. A single complete bundle for all branches was not verified; branches/repository files must be enumerated from the index.
 
 **Incremental updates / cadence / history:** UNKNOWN. No delta endpoint, cursor, incremental feed, or pagination was verified. Periodic download/comparison of files is a client strategy, not a source capability claim. **Cadence:** No fixed interval is documented/guaranteed. Index modification dates show variable publication; the official tracker says that after fixed security updates are published, its update may take less than 24 hours, which is not an SLA for secdb. **History:** The GitHub `alpine-secdb` project is marked DEPRECATED; it instructs users to use secdb.alpinelinux.org and points to GitLab generation scripts. The site provides current data by branch; revision history/versioning of the published files was not verified. History in the legacy repository must not be treated as guaranteed history for the current feed.
 
-**Límites y autenticación:** Endpoints consultados son públicos, sin login ni token; sin paginación en archivos descargables ni límite de tasa/cupo documentado verificado. UNKNOWN para límites operativos específicos, caching y SLA.
+**Limits and authentication:** Consulted endpoints are public, with no login or token; downloadable files have no pagination and no verified documented rate limit/quota. UNKNOWN for specific operational limits, caching, and SLA.
 
 **Product and version identity:** Data is organized by distribution/release (e.g. v3.24, edge) and repository (main/community); each package includes its name and security fixes indexed by Alpine package version (including revision `-rN`), with CVE IDs and observed ALPINE IDs. JSON includes architecture(s), base URL, and `apkurl` template variables. This is not a universal complete catalog of affected products: it reflects fixes/backports for Alpine packages.
 
@@ -562,11 +562,11 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 **Value and limitations:** Useful evidence of CVEs and fixed versions by package/repository/release, including backports. It is not, by itself, an exploitability assessment, severity rating, formal vulnerable-version range, or narrative advisory; inferring pre-fix vulnerability requires consumer logic. The security.alpinelinux.org tracker is a separate component and declares that it derives from CVE, NVD, and secfixes; do not include it as a secdb endpoint. Historical branch coverage varies.
 
-### 26. GitHub Advisory Database (GHSA) — advisories de paquetes open source
+### 26. GitHub Advisory Database (GHSA) — open-source package advisories
 
 **Source / publisher:** GitHub. **Domain:** container image and package ecosystem advisories (supply chain). **Priority suggested by this profile:** high. **Confidence:** high for endpoints/JSON/pagination/declared license; medium for practical full-download mechanisms; UNKNOWN for SLA/cadence and delta guarantees.
 
-**URL canónica:** https://github.com/advisories [81] [82] [83] [84] [87] [190] [70]
+**Canonical URL:** https://github.com/advisories [81] [82] [83] [84] [87] [190] [70]
 
 **Verified access and formats:** REST: JSON; `Accept: application/vnd.github+json`; API version documented in example is 2026-03-10. Repository: individual records in OSV JSON format; public through the interface/Git repository. Advisory data (CC-BY 4.0 according to repository documentation). GitHub client/API software has separate terms: REVIEW_REQUIRED for specific uses. [81] [82] [83] [84]
 
@@ -584,17 +584,17 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 **Value and limitations:** Useful for reviewed and curated advisories, package/version ranges, and open-source ecosystems. It is a package-advisory source, not a unitary vulnerability catalog for container images; it does not itself include complete package-to-image matching or OCI image metadata. The broad category contains independent sources (OSV, Linux distributions, Docker Scout, etc.) with different APIs, licenses, and conditions; do not infer shared access or terms.
 
-### 27. Microsoft MSRC Security Update Guide — Windows Desktop, Server y IoT
+### 27. Microsoft MSRC Security Update Guide — Windows Desktop, Server, and IoT
 
 **Source / publisher:** Microsoft Security Response Center (MSRC), Microsoft Corporation. **Domain:** cybersecurity / vulnerabilities and security updates for Windows operating systems. **Priority suggested by this profile:** high. **Confidence:** high for declared routes, anonymity, and API nature (OpenAPI/repository/Microsoft announcement); medium for payload interpretation and product coverage; low/REVIEW_REQUIRED for specific license, limits, and history/cadence guarantees.
 
-**URL canónica:** https://msrc.microsoft.com/update-guide/ [191] [192] [193] [194] [195] [196] [197] [198]
+**Canonical URL:** https://msrc.microsoft.com/update-guide/ [191] [192] [193] [194] [195] [196] [197] [198]
 
-**Acceso y formatos verificados:** Acceso HTTP GET anónimo; Microsoft anunció retirada de autenticación y requisito de API key en 2021.; CVRF v3 documentado por API; ruta CSAF documentada por OpenAPI.; Swagger declara respuestas de éxito pero no especifica exhaustivamente media types para todos los endpoints; payloads CVRF se sirven como documento estructurado. Formato de payload CSAF: JSON conforme a CSAF según endpoint; validar esquema contra documento obtenido.; La web Security Update Guide es una interfaz HTML; no se presume API basada en ella ni scraping. [191] [192] [193] [194]
+**Verified access and formats:** Anonymous HTTP GET access; Microsoft announced removal of authentication and API-key requirements in 2021. CVRF v3 is documented by the API; the CSAF route is documented by OpenAPI. Swagger declares successful responses but does not exhaustively specify media types for every endpoint; CVRF payloads are served as structured documents. CSAF payload format: JSON per the endpoint; validate against the retrieved schema. The Security Update Guide website is an HTML interface; do not assume an API based on it or use scraping. [191] [192] [193] [194]
 
-**Endpoints comprobados:** GET https://api.msrc.microsoft.com/cvrf/v3.0/updates — resumen/lista de actualizaciones; acepta filtros OData sobre fechas de publicación inicial y actual.; GET https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/{id} — documento detallado CVRF; ID con patrón yyyy-mmm, p. ej. 2025-Apr.; GET https://api.msrc.microsoft.com/cvrf/v3.0/csaf/{id} — documento CSAF por ID.; GET https://api.msrc.microsoft.com/cvrf/v3.0/swagger/v3/swagger.json — OpenAPI oficial; también enumera endpoint de resúmenes por clave y metadatos OData. [191] [192] [193] [194] [195]
+**Verified endpoints:** GET https://api.msrc.microsoft.com/cvrf/v3.0/updates — update summary/list; accepts OData filters on initial/current publication dates. GET https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/{id} — detailed CVRF document; ID pattern `yyyy-mmm`, e.g. 2025-Apr. GET https://api.msrc.microsoft.com/cvrf/v3.0/csaf/{id} — CSAF document by ID. GET https://api.msrc.microsoft.com/cvrf/v3.0/swagger/v3/swagger.json — official OpenAPI; also lists a summary-by-key endpoint and OData metadata. [191] [192] [193] [194] [195]
 
-**Descarga completa:** Para un release mensual, el GET a /cvrf/{id} o /csaf/{id} entrega el documento de ese ID completo (respuesta HTTP 200 verificada para CVRF 2025-Apr). No se encontró endpoint oficial para exportación completa en un único fichero de todo el histórico; enumerar summaries y descargar IDs documentados. UNKNOWN si hay garantía de integridad/estabilidad de descarga o límite de tamaño.
+**Full download:** For a monthly release, GET `/cvrf/{id}` or `/csaf/{id}` returns the complete document for that ID (HTTP 200 response verified for CVRF 2025-Apr). No official endpoint was found for a single-file export of the entire history; enumerate summaries and download documented IDs. UNKNOWN whether download integrity/stability is guaranteed or a size limit applies.
 
 **Incremental updates / cadence / history:** The `/updates` endpoint lists summaries and documents OData filtering by initial/current date; use the update link/ID to retrieve the complete document and compare revisions. No delta feed, cursor, or official field-change synchronization mechanism was verified; detecting changes requires re-querying documents. Do not infer scraping. **Cadence:** Microsoft publishes monthly security updates and documents dated releases; exact service cadence/SLA and API availability time: UNKNOWN. Check periodically; a release document may be revised after its initial publication. **History:** CVRF includes release ID, document status/version, and dates; the payload queried showed Final status, version 1.0, initial date, and last-update date. Microsoft documents that CVEs may be revised and that the record shows the last revision date. An immutable historical-revisions endpoint or snapshots for every revision were not verified; retain local copies only after legal review.
 
@@ -608,41 +608,41 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 28. Apple macOS, iOS, iPadOS security releases
 
-**Fuente / editor:** Apple Inc.. **Dominio:** support.apple.com. **Prioridad sugerida por la ficha:** high. **Confianza:** high for official public index and advisory fields; low/UNKNOWN for machine interface, bulk download, cadence guarantees, revision history and content reuse rights.
+**Source / publisher:** Apple Inc. **Domain:** support.apple.com. **Priority suggested by this profile:** high. **Confidence:** high for official public index and advisory fields; low/UNKNOWN for machine interface, bulk download, cadence guarantees, revision history and content reuse rights.
 
-**URL canónica:** https://support.apple.com/en-us/100100 [199] [200] [201] [202] [203]
+**Canonical URL:** https://support.apple.com/en-us/100100 [199] [200] [201] [202] [203]
 
-**Acceso y formatos verificados:** Public HTML over HTTPS; readable without authentication.; Advisory pages provide human-readable product/OS version, release date, supported devices, component, impact, remediation description, and CVE-ID where available.; No official machine-readable API, RSS endpoint, schema, or bulk-download endpoint verified; do not infer or scrape an undocumented interface. [199] [200] [201] [202]
+**Verified access and formats:** Public HTML over HTTPS; readable without authentication.; Advisory pages provide human-readable product/OS version, release date, supported devices, component, impact, remediation description, and CVE-ID where available.; No official machine-readable API, RSS endpoint, schema, or bulk-download endpoint verified; do not infer or scrape an undocumented interface. [199] [200] [201] [202]
 
-**Endpoints comprobados:** https://support.apple.com/en-us/100100 — HTML security-release index; individual security-content advisories link from entries.; https://support.apple.com/en-us/102657 — Background Security Improvements documentation.; https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a/web — deployment/software-update process and release-date details. [199] [200] [201] [202] [203]
+**Verified endpoints:** https://support.apple.com/en-us/100100 — HTML security-release index; individual security-content advisories link from entries.; https://support.apple.com/en-us/102657 — Background Security Improvements documentation.; https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a/web — deployment/software-update process and release-date details. [199] [200] [201] [202] [203]
 
-**Descarga completa:** UNKNOWN. Index/advisories can be read as public HTML; no complete dataset export or documented full-history download verified. Operating-system installers/updates are separate software distributions and are not the advisory corpus.
+**Full download:** UNKNOWN. Index/advisories can be read as public HTML; no complete dataset export or documented full-history download verified. Operating-system installers/updates are separate software distributions and are not the advisory corpus.
 
-**Incremental / cadencia / historial:** No official feed, API, change token, cursor, delta endpoint, or pagination contract verified. Index itself lists recent releases; any polling/parsing would require separate review and is not documented as an integration mechanism. Cadencia: No fixed security-advisory publication cadence promised. Apple states background improvements provide lightweight security releases between software updates; deployment docs describe OS updates as frequently released and upgrades as much less frequent. Historial: Release index provides dated entries and links to individual advisories; individual records include release dates and version identifiers. Revision history, immutable snapshots, correction/change log, and retention guarantees are UNKNOWN.
+**Incremental updates / cadence / history:** No official feed, API, change token, cursor, delta endpoint, or pagination contract was verified. The index itself lists recent releases; any polling/parsing would require separate review and is not documented as an integration mechanism. **Cadence:** No fixed security-advisory publication cadence is promised. Apple states that Background Security Improvements provide lightweight security releases between software updates; deployment documentation describes OS updates as frequent and upgrades as much less frequent. **History:** Release index provides dated entries and links to individual advisories; individual records include release dates and version identifiers. Revision history, immutable snapshots, correction/change log, and retention guarantees: UNKNOWN.
 
-**Límites y autenticación:** Public documentation needs no login. No documented rate limits, pagination parameters, API authentication, service-level guarantee, or bulk access. HTML index may be lengthy; completeness of historical coverage not guaranteed by retrieved page.
+**Limits and authentication:** Public documentation needs no login. No documented rate limits, pagination parameters, API authentication, service-level guarantee, or bulk access. HTML index may be lengthy; completeness of historical coverage not guaranteed by retrieved page.
 
-**Identidad de producto y versiones:** Product identifiers are human-readable OS names (macOS, iOS, iPadOS), versions, release dates, supported device models, affected components, and CVE-IDs where possible. Background Security Improvements are versioned relative to base OS with letter suffixes. Build identifiers are not consistently shown in security advisories.
+**Product and version identity:** Product identifiers are human-readable OS names (macOS, iOS, iPadOS), versions, release dates, supported device models, affected components, and CVE IDs where available. Background Security Improvements are versioned relative to the base OS with letter suffixes. Build identifiers are not consistently shown in security advisories.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. Apple's software license agreements govern use of Apple software and updates; they do not establish a license to republish advisory text or the security-release dataset. No explicit content/data reuse license or public-domain grant verified. Treat advisory content as copyrighted Apple material; use only limited metadata pending legal review. Controles: REVIEW_REQUIRED for copying/republication/commercial redistribution of Apple advisory prose, tables, or bulk content. Attribution should identify Apple and link to the original advisory; attribution alone does not grant permission. Avoid redistributing installers, update packages, or software. No explicit attribution or redistribution terms for the advisory corpus verified.
+**License and redistribution:** REVIEW_REQUIRED. Apple's software license agreements govern use of Apple software and updates; they do not establish a license to republish advisory text or the security-release dataset. No explicit content/data reuse license or public-domain grant verified. Treat advisory content as copyrighted Apple material; use only limited metadata pending legal review. Controls: REVIEW_REQUIRED for copying/republication/commercial redistribution of Apple advisory prose, tables, or bulk content. Attribution should identify Apple and link to the original advisory; attribution alone does not grant permission. Avoid redistributing installers, update packages, or software. No explicit attribution or redistribution terms for the advisory corpus verified.
 
-**Valor y límites:** High-value primary source for Apple OS security fixes, affected releases/devices, CVE references and Apple-reported exploitation context. This broad record is limited to the public security-release index and linked advisories for macOS, iOS and iPadOS; it does not treat software update delivery/download infrastructure as a verified feed. CVE identifiers and details may be absent; advisories may be revised without a documented revision log.
+**Value and limitations:** High-value primary source for Apple OS security fixes, affected releases/devices, CVE references and Apple-reported exploitation context. This broad record is limited to the public security-release index and linked advisories for macOS, iOS and iPadOS; it does not treat software update delivery/download infrastructure as a verified feed. CVE identifiers and details may be absent; advisories may be revised without a documented revision log.
 
 ### 29. Android Security Bulletins (ASB; AOSP security bulletins)
 
 **Source / publisher:** Google / Android Open Source Project (AOSP). **Domain:** operating systems and mobile; Android security vulnerabilities and patches. **Priority suggested by this profile:** high. **Confidence:** high for index, cadence, fields, and expressly documented license; UNKNOWN for machine interfaces, bulk download, limits, and pagination.
 
-**URL canónica:** https://source.android.com/docs/security/bulletin/asb-overview [204] [205] [206] [207] [208]
+**Canonical URL:** https://source.android.com/docs/security/bulletin/asb-overview [204] [205] [206] [207] [208]
 
 **Verified access and formats:** HTML pages/web documentation; public reading access observed without authentication. Tables rendered in HTML with CVE, references, type, severity, and AOSP versions. Bulletins link to public AOSP patches and external references; no patches or code were downloaded. No JSON, CSV, RSS, or ingestion API is documented. [204] [205] [206] [207]
 
-**Endpoints comprobados:** https://source.android.com/docs/security/bulletin/asb-overview (índice oficial con lista de boletines disponibles e hipervínculos); https://source.android.com/docs/security/bulletin/2026/2026-10-01 (ejemplo abierto; la ruta del boletín usa año/fecha, no se verifica como endpoint API); https://source.android.com/license (licencias de documentación y otro contenido); No se identificó ni verificó API, feed, endpoint de descarga masiva o exportación estructurada; UNKNOWN para endpoints adicionales. [204] [205] [206] [207] [208]
+**Verified endpoints:** https://source.android.com/docs/security/bulletin/asb-overview (official index with list of available bulletins and hyperlinks); https://source.android.com/docs/security/bulletin/2026/2026-10-01 (opened example; bulletin path uses year/date, not verified as an API endpoint); https://source.android.com/license (licenses for documentation and other content). No API, feed, bulk-download endpoint, or structured export was identified or verified; additional endpoints: UNKNOWN. [204] [205] [206] [207] [208]
 
 **Full download:** UNKNOWN: no official mechanism for full dataset download/export was verified; the ASB overview page provides a linked index/history, but it is not assumed to be a downloadable dataset.
 
 **Incremental updates / cadence / history:** No delta, cursor, or incremental API is documented. As a web-only documented alternative, review the index and linked bulletins; do not infer automated scraping. **Cadence:** Monthly; the official guide says the first Monday of each month unless it is a holiday. The example says partners are notified at least one month before publication. The guide says platform patches are merged into AOSP 24–48 hours after quarterly bulletins (March, June, September, December). **History:** The index retains historical bulletins; the page reviewed lists history at least back to August 2015. Each bulletin may include a Versions/Date/Notes table: the October 2026 example has revisions 1.0 (published Oct 5) and 1.1 (AOSP links added Oct 8).
 
-**Límites y autenticación:** Acceso público sin login en páginas verificadas. UNKNOWN: límites de tasa, cuotas, paginación API y garantías de disponibilidad/exportación; no se documentó API. El índice contiene múltiples componentes: Android Security Bulletin, upstream Linux kernel fixes, SOC manufacturer fixes, Android Automotive OS Update Bulletin y Android Wear Bulletin; esta ficha cubre solo el ASB Android general.
+**Limits and authentication:** Public page access without login was observed on verified pages. UNKNOWN: rate limits, quotas, API pagination, and availability/export guarantees; no API was documented. The index contains multiple components: Android Security Bulletin, upstream Linux kernel fixes, SoC manufacturer fixes, Android Automotive OS Update Bulletin, and Android Wear Bulletin; this profile covers only the general Android ASB.
 
 **Product and version identity:** Identifiers: CVE, Android bug IDs with A- prefix, vendor references (QC-, M-, N-, B-, U-), patch levels YYYY-MM-DD, and affected AOSP versions; may include component/subcomponent, type, and severity. The example lists AOSP versions 14, 15, 16, 16-qpr2, and 17. Scope is not an inventory of devices/OEMs: manufacturer products and Pixel/partner bulletins may be published separately.
 
@@ -652,31 +652,31 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 30. ChromeOS security updates
 
-**Fuente / editor:** Google (ChromeOS team; Chrome Enterprise and Education Help; Chrome Releases blog). **Dominio:** operating_systems. **Prioridad sugerida por la ficha:** high. **Confianza:** high for documented public pages and stated cadence/fields; medium for content licensing disposition; API/bulk-sync claims are limited to what documentation reviewed establishes
+**Source / publisher:** Google (ChromeOS team; Chrome Enterprise and Education Help; Chrome Releases blog). **Domain:** operating_systems. **Priority suggested by this profile:** high. **Confidence:** high for documented public pages and stated cadence/fields; medium for content licensing disposition; API/bulk-sync claims are limited to what documentation reviewed establishes
 
-**URL canónica:** https://chromereleases.googleblog.com/ [209] [210] [211] [212] [213] [214] [215] [216] [217] [218]
+**Canonical URL:** https://chromereleases.googleblog.com/ [209] [210] [211] [212] [213] [214] [215] [216] [217] [218]
 
-**Acceso y formatos verificados:** Publicly viewable HTML web pages; fetch returns rendered text. No structured API, JSON/XML feed, downloadable dataset, or authentication requirement verified for these records.; Individual blog posts include release text and metadata; exact security details may include CVE, severity, component, reported date, OS/browser version, and third-party fixes. [209] [210] [211] [212]
+**Verified access and formats:** Publicly viewable HTML web pages; fetch returns rendered text. No structured API, JSON/XML feed, downloadable dataset, or authentication requirement verified for these records.; Individual blog posts include release text and metadata; exact security details may include CVE, severity, component, reported date, OS/browser version, and third-party fixes. [209] [210] [211] [212]
 
-**Endpoints comprobados:** https://support.google.com/chrome/a/answer/7679408?hl=en&co=CHROME_ENTERPRISE._Product%3DChromeOS — current ChromeOS enterprise release notes; https://support.google.com/chrome/a/answer/10314655?hl=en — previous release notes archive; https://chromereleases.googleblog.com/ — Chrome Releases announcements; individual ChromeOS stable/dev/LTS posts; https://support.google.com/chrome/a/answer/12239814?hl=en — LTS release notes [209] [210] [211] [212] [213]
+**Verified endpoints:** https://support.google.com/chrome/a/answer/7679408?hl=en&co=CHROME_ENTERPRISE._Product%3DChromeOS — current ChromeOS enterprise release notes; https://support.google.com/chrome/a/answer/10314655?hl=en — previous release notes archive; https://chromereleases.googleblog.com/ — Chrome Releases announcements; individual ChromeOS stable/dev/LTS posts; https://support.google.com/chrome/a/answer/12239814?hl=en — LTS release notes [209] [210] [211] [212] [213]
 
-**Descarga completa:** No official bulk export or complete downloadable archive verified. Previous-release Help page is a browsable archive; blog has an archive UI. Completeness guarantees, stable bulk endpoint, and offline full-dump mechanism UNKNOWN.
+**Full download:** No official bulk export or complete downloadable archive verified. Previous-release Help page is a browsable archive; blog has an archive UI. Completeness guarantees, stable bulk endpoint, and offline full-dump mechanism UNKNOWN.
 
-**Incremental / cadencia / historial:** No documented API, delta token, cursor, webhook, or incremental-sync contract verified. Human-facing current/previous release pages and blog posts only; do not infer scraping/API access. Any manual monitoring is REVIEW_REQUIRED and must respect applicable site rules. Cadencia: Enterprise notes say ChromeOS updates are published one week before ChromeOS Stable release. Google auto-update policy says platform software is developed/tested every two weeks, not a guarantee that security advisories publish on that cadence. LTS receives frequent security fixes and cumulative feature updates every six months; exact security-fix cadence UNKNOWN. Source reviewed 2026-11-14. Historial: A previous-release notes archive exists and the Chrome Releases blog has dated posts/archive. Google support archive reports a table update date; no revision-history API, immutable snapshots, change log, or retention guarantee verified. Blog examples identify M/ChromeOS OS version and browser version.
+**Incremental updates / cadence / history:** No documented API, delta token, cursor, webhook, or incremental-sync contract was verified. Human-facing current/previous release pages and blog posts only; do not infer scraping/API access. Any manual monitoring is REVIEW_REQUIRED and must respect applicable site rules. **Cadence:** Enterprise notes say ChromeOS updates are published one week before ChromeOS Stable release. Google auto-update policy says platform software is developed/tested every two weeks; this is not a guarantee that security advisories are published on that cadence. LTS receives frequent security fixes and cumulative feature updates every six months; exact security-fix cadence: UNKNOWN. Reviewed 2026-11-14. **History:** A previous-release notes archive exists and the Chrome Releases blog has dated posts/archive. Google support archive reports a table update date; no revision-history API, immutable snapshots, change log, or retention guarantee was verified. Blog examples identify M/ChromeOS OS version and browser version.
 
-**Límites y autenticación:** Public browser access observed without sign-in. No documented API limits, quotas, rate limits, page size, pagination parameters, or authentication contract verified. Archive navigation is UI-based. Admin Console device data/policies are a separate authenticated, privileged product surface and are not part of this public source.
+**Limits and authentication:** Public browser access observed without sign-in. No documented API limits, quotas, rate limits, page size, pagination parameters, or authentication contract verified. Archive navigation is UI-based. Admin Console device data/policies are a separate authenticated, privileged product surface and are not part of this public source.
 
-**Identidad de producto y versiones:** Release records can identify channel (Stable/Dev/LTS etc.), milestone (M/Chrome), ChromeOS OS version, browser version, release date, affected product (ChromeOS or ChromeOS Flex), CVE, severity, component, and bug ID. Auto Update policy maps manufacturer device/model to automatic-update end month; this is product-support metadata, not a security-advisory feed. Not all fields occur in every post.
+**Product and version identity:** Release records can identify channel (Stable/Dev/LTS etc.), milestone (M/Chrome), ChromeOS OS version, browser version, release date, affected product (ChromeOS or ChromeOS Flex), CVE, severity, component, and bug ID. Auto Update policy maps manufacturer device/model to automatic-update end month; this is product-support metadata, not a security-advisory feed. Not all fields occur in every post.
 
-**Licencia y redistribución:** REVIEW_REQUIRED for reuse of the actual Help Center/blog prose, tables, and graphics. Google Developers CC BY 4.0 policy is explicitly scoped to pages carrying its notice and does not establish a license for these Chrome Help/blog pages. Google Terms say Google content may be used as allowed by terms/additional terms and retain IP rights. Factual metadata may be reusable subject to applicable law; preserve source attribution and links; avoid storing/reproducing expressive prose absent verified permission. ChromeOS software/client licenses are separate and do not license update-notes content. Controles: No blanket permission for commercial republication, redistribution, or public mirroring of these source pages verified. Linking to canonical pages and limited factual metadata with attribution is the conservative approach; verbatim/substantial text, logos, images, and bulk mirror require rights review/permission (REVIEW_REQUIRED). Never imply affiliation; do not redistribute OS update payloads under this record.
+**License and redistribution:** REVIEW_REQUIRED for reuse of the actual Help Center/blog prose, tables, and graphics. Google Developers CC BY 4.0 policy is explicitly scoped to pages carrying its notice and does not establish a license for these Chrome Help/blog pages. Google Terms say Google content may be used as allowed by terms/additional terms and retain IP rights. Factual metadata may be reusable subject to applicable law; preserve source attribution and links; avoid storing/reproducing expressive prose absent verified permission. ChromeOS software/client licenses are separate and do not license update-notes content. Controls: No blanket permission for commercial republication, redistribution, or public mirroring of these source pages verified. Linking to canonical pages and limited factual metadata with attribution is the conservative approach; verbatim/substantial text, logos, images, and bulk mirror require rights review/permission (REVIEW_REQUIRED). Never imply affiliation; do not redistribute OS update payloads under this record.
 
-**Valor y límites:** Useful primary-source metadata for ChromeOS release and security fixes, including some CVE/severity/component details and OS/browser build versions. Broad family spans ChromeOS/Flex channels and enterprise feature notes; this record is limited to official release-note/advisory pages, not update binaries, client updater, device inventory, or vulnerability exploit material. Individual details may be delayed, omitted, or differ by channel/product; not a complete vulnerability database. Source pages were opened and checked; no code/PoCs downloaded or executed.
+**Value and limitations:** Useful primary-source metadata for ChromeOS release and security fixes, including some CVE/severity/component details and OS/browser build versions. Broad family spans ChromeOS/Flex channels and enterprise feature notes; this record is limited to official release-note/advisory pages, not update binaries, client updater, device inventory, or vulnerability exploit material. Individual details may be delayed, omitted, or differ by channel/product; not a complete vulnerability database. Source pages were opened and checked; no code/PoCs downloaded or executed.
 
 ### 31. FreeBSD Security Advisories
 
 **Source / publisher:** The FreeBSD Project / FreeBSD Security Officer. **Domain:** security advisories / operating systems. **Priority suggested by this profile:** high. **Confidence:** high for index, `.asc` format, published fields/archive, signatures, and documented rules; medium for accessibility/no-auth behavior at checked URLs; UNKNOWN for specific advisory license, API, feed formats, quotas, and fixed cadence.
 
-**URL canónica:** https://www.freebsd.org/security/advisories/ [219] [220] [221] [222] [223] [224]
+**Canonical URL:** https://www.freebsd.org/security/advisories/ [219] [220] [221] [222] [223] [224]
 
 **Verified access and formats:** HTML index; individual notice in ASCII OpenPGP clear-signed text (`.asc`), signed with the Security Officer's PGP key. The guide describes standard fields. Associated patches are archived under the patches directory; they are outside the advisory-content record and were not obtained. RSS/Atom/JSON/CSV: UNKNOWN; do not assume a feed or API undocumented in the reviewed evidence. [219] [220] [221] [222]
 
@@ -696,79 +696,79 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 32. RTOS / embedded OS security sources (FreeRTOS, Zephyr, VxWorks, QNX)
 
-**Fuente / editor:** Amazon FreeRTOS; Zephyr Project; Wind River; BlackBerry QNX/BBPSIRT. **Dominio:** Embedded operating systems security advisories. **Prioridad sugerida por la ficha:** high. **Confianza:** medium; endpoint existence/content checked in official pages, but bulk access, legal reuse and some product-specific coverage remain UNKNOWN/REVIEW_REQUIRED
+**Source / publisher:** Amazon FreeRTOS; Zephyr Project; Wind River; BlackBerry QNX/BBPSIRT. **Domain:** Embedded operating systems security advisories. **Priority suggested by this profile:** high. **Confidence:** medium; endpoint existence/content checked in official pages, but bulk access, legal reuse and some product-specific coverage remain UNKNOWN/REVIEW_REQUIRED
 
-**URL canónica:** https://www.freertos.org/Security/03-Vulnerabilities [225] [226] [227] [228] [229] [230] [231] [232]
+**Canonical URL:** https://www.freertos.org/Security/03-Vulnerabilities [225] [226] [227] [228] [229] [230] [231] [232]
 
-**Acceso y formatos verificados:** FreeRTOS: HTML table/list, public; exact downloadable format/API UNKNOWN.; Zephyr: HTML documentation organized by year and CVE, public; no machine-readable feed verified.; Wind River: public HTML notice list and response pages; product-specific notice access may require support login; exact download/feed UNKNOWN.; QNX: reporting page directs to BlackBerry PSIRT advisories/knowledge base; public QNX-specific bulk endpoint UNKNOWN. [225] [226] [227] [228]
+**Verified access and formats:** FreeRTOS: HTML table/list, public; exact downloadable format/API UNKNOWN.; Zephyr: HTML documentation organized by year and CVE, public; no machine-readable feed verified.; Wind River: public HTML notice list and response pages; product-specific notice access may require support login; exact download/feed UNKNOWN.; QNX: reporting page directs to BlackBerry PSIRT advisories/knowledge base; public QNX-specific bulk endpoint UNKNOWN. [225] [226] [227] [228]
 
-**Endpoints comprobados:** FreeRTOS public page: https://www.freertos.org/Security/03-Vulnerabilities; AWS FreeRTOS security updates: https://docs.aws.amazon.com/freertos/latest/security-updates/security-updates.html; Zephyr vulnerability history: https://docs.zephyrproject.org/latest/security/vulnerabilities.html; Wind River notices portal: https://support2.windriver.com/index.php?page=security-notices; Wind River responses: https://www.windriver.com/security/vulnerability-responses; QNX security reporting / advisory referral: https://blackberry.qnx.com/en/developers/security-reporting [225] [226] [227] [228] [229]
+**Verified endpoints:** FreeRTOS public page: https://www.freertos.org/Security/03-Vulnerabilities; AWS FreeRTOS security updates: https://docs.aws.amazon.com/freertos/latest/security-updates/security-updates.html; Zephyr vulnerability history: https://docs.zephyrproject.org/latest/security/vulnerabilities.html; Wind River notices portal: https://support2.windriver.com/index.php?page=security-notices; Wind River responses: https://www.windriver.com/security/vulnerability-responses; QNX security reporting / advisory referral: https://blackberry.qnx.com/en/developers/security-reporting [225] [226] [227] [228] [229]
 
-**Descarga completa:** UNKNOWN for all components; no documented complete bulk export, archive, or official API verified. Browser-visible pages can be read individually; this does not establish permission or supported scraping/download method.
+**Full download:** UNKNOWN for all components; no documented complete bulk export, archive, or official API verified. Browser-visible pages can be read individually; this does not establish permission or supported scraping/download method.
 
-**Incremental / cadencia / historial:** UNKNOWN; no documented delta endpoint, cursor, webhook, or pagination contract verified. Do not infer scraping/API. Cadencia: FreeRTOS page says table lists updates from last three years, updated Sep 2026; cadence not specified. Zephyr vulnerability page is maintained with newly disclosed/fixed findings; no fixed cadence stated. Wind River portal shows release and last-modified dates per notices, but no general cadence guarantee. QNX advisory cadence UNKNOWN. Historial: Zephyr states its page collects vulnerabilities discovered and fixed in each release, with prior years on separate pages and entries keyed by CVE; page content may be updated after embargo. FreeRTOS public list is limited to last three years, so older history may be unavailable there. Wind River list exposes notice release/last-modified dates; no revision archive contract verified. QNX history/revisions UNKNOWN.
+**Incremental updates / cadence / history:** UNKNOWN; no documented delta endpoint, cursor, webhook, or pagination contract verified. Do not infer scraping/API. Cadence: FreeRTOS page says table lists updates from last three years, updated Sep 2026; cadence not specified. Zephyr vulnerability page is maintained with newly disclosed/fixed findings; no fixed cadence stated. Wind River portal shows release and last-modified dates per notices, but no general cadence guarantee. QNX advisory cadence UNKNOWN. History: Zephyr states its page collects vulnerabilities discovered and fixed in each release, with prior years on separate pages and entries keyed by CVE; page content may be updated after embargo. FreeRTOS public list is limited to last three years, so older history may be unavailable there. Wind River list exposes notice release/last-modified dates; no revision archive contract verified. QNX history/revisions UNKNOWN.
 
-**Límites y autenticación:** No public pagination, rate limits, API authentication, or full-download limits documented for FreeRTOS/Zephyr. Wind River notice portal is accessible publicly, but detailed/customer notices may be restricted; pagination and API limits UNKNOWN. QNX support resources described for registered support-plan customers; advisory search/knowledge-base terms and access limits UNKNOWN. No credentials used.
+**Limits and authentication:** No public pagination, rate limits, API authentication, or full-download limits documented for FreeRTOS/Zephyr. Wind River notice portal is accessible publicly, but detailed/customer notices may be restricted; pagination and API limits UNKNOWN. QNX support resources described for registered support-plan customers; advisory search/knowledge-base terms and access limits UNKNOWN. No credentials used.
 
-**Identidad de producto y versiones:** CVE identifiers are explicitly listed by FreeRTOS and Zephyr; Zephyr entries state affected component/fix release or branch. Wind River notices identify product, requirement, release date, modification date, and some CVEs; portal includes multiple Wind River product lines, not VxWorks-only. QNX advisories are handled by BlackBerry PSIRT; product/version identifiers and any QNX-specific public coverage must be verified notice by notice. Exact version coverage completeness UNKNOWN.
+**Product and version identity:** CVE identifiers are explicitly listed by FreeRTOS and Zephyr; Zephyr entries state affected component/fix release or branch. Wind River notices identify product, requirement, release date, modification date, and some CVEs; portal includes multiple Wind River product lines, not VxWorks-only. QNX advisories are handled by BlackBerry PSIRT; product/version identifiers and any QNX-specific public coverage must be verified notice by notice. Exact version coverage completeness UNKNOWN.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. Software licenses do not automatically license advisory/documentation content. No blanket content license, reuse license, or redistribution grant verified for these pages. Conservative default: metadata-only storage (URLs, CVE, title, vendor, product/version identifiers and dates); do not republish full advisory text or redistribute downloaded vendor content absent explicit permission/license review. Controles: Do not assume bulk download, republication, commercial reuse, or public display is permitted. Preserve source URL, publisher attribution, CVE/vendor identifiers and dates for metadata. For full texts, attachments, or derived summaries intended for redistribution/commercial publication, obtain legal/license review and honor any customer login, confidentiality, embargo, or notice restrictions. Never store or redistribute PoCs/exploit code under this catalog record.
+**License and redistribution:** REVIEW_REQUIRED. Software licenses do not automatically license advisory/documentation content. No blanket content license, reuse license, or redistribution grant verified for these pages. Conservative default: metadata-only storage (URLs, CVE, title, vendor, product/version identifiers and dates); do not republish full advisory text or redistribute downloaded vendor content absent explicit permission/license review. Controls: Do not assume bulk download, republication, commercial reuse, or public display is permitted. Preserve source URL, publisher attribution, CVE/vendor identifiers and dates for metadata. For full texts, attachments, or derived summaries intended for redistribution/commercial publication, obtain legal/license review and honor any customer login, confidentiality, embargo, or notice restrictions. Never store or redistribute PoCs/exploit code under this catalog record.
 
-**Valor y límites:** Useful first-party vulnerability notices and fixed-version/product context, but this is a grouped research record, not one uniform source. FreeRTOS and Zephyr have public vulnerability lists; Wind River portal aggregates multiple products and is not VxWorks-specific; QNX directs users to BlackBerry PSIRT and may rely on support resources. No common schema, API, complete-download guarantee, sync method, cadence, or content license is verified. Exploit references, if encountered, are metadata only; do not execute/download code or PoCs.
+**Value and limitations:** Useful first-party vulnerability notices and fixed-version/product context, but this is a grouped research record, not one uniform source. FreeRTOS and Zephyr have public vulnerability lists; Wind River portal aggregates multiple products and is not VxWorks-specific; QNX directs users to BlackBerry PSIRT and may rely on support resources. No common schema, API, complete-download guarantee, sync method, cadence, or content license is verified. Exploit references, if encountered, are metadata only; do not execute/download code or PoCs.
 
 ### 33. Siemens ProductCERT Security Advisories (OT/product advisories)
 
-**Fuente / editor:** Siemens ProductCERT / Siemens PSIRT. **Dominio:** Vulnerability intelligence / industrial OT product security. **Prioridad sugerida por la ficha:** high. **Confianza:** high for portal, Atom endpoint, terms and documented fields; medium for synchronization implications; low/UNKNOWN for complete download, CSAF collection mechanics, limits and history completeness
+**Source / publisher:** Siemens ProductCERT / Siemens PSIRT. **Domain:** Vulnerability intelligence / industrial OT product security. **Priority suggested by this profile:** high. **Confidence:** high for portal, Atom endpoint, terms and documented fields; medium for synchronization implications; low/UNKNOWN for complete download, CSAF collection mechanics, limits and history completeness
 
-**URL canónica:** https://productcert.siemens.com/ [233] [234] [235] [236] [237] [238] [239]
+**Canonical URL:** https://productcert.siemens.com/ [233] [234] [235] [236] [237] [238] [239]
 
-**Acceso y formatos verificados:** HTML human-readable per-advisory pages; publicly reachable without login in inspected sample.; Atom/XML RSS feed at verified URL; direct response yielded a large feed (reported extracted source length ~2.93 MB).; CSAF machine-readable advisory data is officially advertised and distributed via ROLIE; exact ROLIE collection endpoint and complete feed retrieval semantics REVIEW_REQUIRED. Provider metadata discovery URL is declared by Siemens security.txt.; Advisory PDFs appear in some records/downloads, but completeness/endpoint patterns not established; not included as a guaranteed format.; Mailing list subscription is manual by email to productcert@siemens.com with prescribed subject; not an API. [233] [234] [235] [236]
+**Verified access and formats:** HTML human-readable per-advisory pages; publicly reachable without login in inspected sample.; Atom/XML RSS feed at verified URL; direct response yielded a large feed (reported extracted source length ~2.93 MB).; CSAF machine-readable advisory data is officially advertised and distributed via ROLIE; exact ROLIE collection endpoint and complete feed retrieval semantics REVIEW_REQUIRED. Provider metadata discovery URL is declared by Siemens security.txt.; Advisory PDFs appear in some records/downloads, but completeness/endpoint patterns not established; not included as a guaranteed format.; Mailing list subscription is manual by email to productcert@siemens.com with prescribed subject; not an API. [233] [234] [235] [236]
 
-**Endpoints comprobados:** https://productcert.siemens.com/ (official portal); https://cert-portal.siemens.com/productcert/rss/advisories.atom (official Atom feed; direct response retrieved); https://cert-portal.siemens.com/productcert/csaf/provider-metadata.json (official CSAF discovery URL in Siemens security.txt; underlying metadata/feed URL not independently resolved here); https://cert-portal.siemens.com/productcert/html/ssa-<SSA-ID>.html (per-advisory HTML URL pattern verified via official portal/feed entries); https://www.siemens.com/.well-known/security.txt (official CSAF discovery metadata); https://productcert.siemens.com/terms-of-use/ (content-use terms) [233] [234] [235] [236] [237]
+**Verified endpoints:** https://productcert.siemens.com/ (official portal); https://cert-portal.siemens.com/productcert/rss/advisories.atom (official Atom feed; direct response retrieved); https://cert-portal.siemens.com/productcert/csaf/provider-metadata.json (official CSAF discovery URL in Siemens security.txt; underlying metadata/feed URL not independently resolved here); https://cert-portal.siemens.com/productcert/html/ssa-<SSA-ID>.html (per-advisory HTML URL pattern verified via official portal/feed entries); https://www.siemens.com/.well-known/security.txt (official CSAF discovery metadata); https://productcert.siemens.com/terms-of-use/ (content-use terms) [233] [234] [235] [236] [237]
 
-**Descarga completa:** UNKNOWN. The Atom endpoint responds with a substantial feed, but no documented guarantee that it includes all historical records or a complete bulk-download/archive mechanism was found. Individual HTML records are linked from feed. CSAF availability is documented, but full corpus download behavior not verified.
+**Full download:** UNKNOWN. The Atom endpoint responds with a substantial feed, but no documented guarantee that it includes all historical records or a complete bulk-download/archive mechanism was found. Individual HTML records are linked from feed. CSAF availability is documented, but full corpus download behavior not verified.
 
-**Incremental / cadencia / historial:** Feed-based update monitoring is supported in principle: portal recommends RSS/CSAF ingestion and sends notifications on newly released or updated records; Atom entries carry SSA IDs, links, updated timestamps and version cues. No documented delta protocol, cursor, pagination contract, deletion/tombstone behavior, or stable incremental-sync guarantees verified. Do not infer API or scraping interface. Cadencia: No fixed publication schedule or polling cadence documented. Siemens describes coordinated, timely disclosure and routine advisory updates; 2023 official announcement reports about 300 new advisories and updates in 2022, not a promised cadence. Feed sample was updated 2026-11-10; review date 2026-11-14. Historial: Advisories include version, publication date, last-update date and current version in the inspected sample; RSS records expose update timestamps. Revisions may update existing SSA records. No complete historical revision/archive or change-log endpoint verified. Official policy version history states v1.0 initial publication 12/11/2026 (date as displayed; anomalous relative to review date and must be treated cautiously).
+**Incremental updates / cadence / history:** Feed-based update monitoring is supported in principle: portal recommends RSS/CSAF ingestion and sends notifications on newly released or updated records; Atom entries carry SSA IDs, links, updated timestamps and version cues. No documented delta protocol, cursor, pagination contract, deletion/tombstone behavior, or stable incremental-sync guarantees verified. Do not infer API or scraping interface. Cadence: No fixed publication schedule or polling cadence documented. Siemens describes coordinated, timely disclosure and routine advisory updates; 2023 official announcement reports about 300 new advisories and updates in 2022, not a promised cadence. Feed sample was updated 2026-11-10; review date 2026-11-14. History: Advisories include version, publication date, last-update date and current version in the inspected sample; RSS records expose update timestamps. Revisions may update existing SSA records. No complete historical revision/archive or change-log endpoint verified. Official policy version history states v1.0 initial publication 12/11/2026 (date as displayed; anomalous relative to review date and must be treated cautiously).
 
-**Límites y autenticación:** Inspected portal, HTML pages, terms, Atom and security.txt are public and did not require authentication. No documented rate limits, pagination, page-size limits, retention, API auth, or feed polling limits found (UNKNOWN). RSS fetch was large; extraction output truncated, so response was not independently validated as complete. CSAF discovery is through security.txt; exact ROLIE endpoint/collection pagination is REVIEW_REQUIRED.
+**Limits and authentication:** Inspected portal, HTML pages, terms, Atom and security.txt are public and did not require authentication. No documented rate limits, pagination, page-size limits, retention, API auth, or feed polling limits found (UNKNOWN). RSS fetch was large; extraction output truncated, so response was not independently validated as complete. CSAF discovery is through security.txt; exact ROLIE endpoint/collection pagination is REVIEW_REQUIRED.
 
-**Identidad de producto y versiones:** Unique advisory IDs use SSA-######; advisories identify CVE IDs where applicable, products and affected versions, vulnerability descriptions, CVSS scores/vectors, mitigations/remediation and dates. Official policy says these are expected data points in HTML and CSAF. Example inspected page exposes advisory version/current version and last update; schemas/product identifier normalization and coverage for every record UNKNOWN.
+**Product and version identity:** Unique advisory IDs use SSA-######; advisories identify CVE IDs where applicable, products and affected versions, vulnerability descriptions, CVSS scores/vectors, mitigations/remediation and dates. Official policy says these are expected data points in HTML and CSAF. Example inspected page exposes advisory version/current version and last update; schemas/product identifier normalization and coverage for every record UNKNOWN.
 
-**Licencia y redistribución:** Content terms explicitly grant third parties rights to use, redistribute and modify Siemens Security Advisories and Security Bulletins, including commercial use, subject to conditions. Scope is limited to informing the redistributor’s own organization, affiliates, or customers about specific advisories/bulletins; modifications must be technically correct and consistent with Siemens recommendations; redistributed material must link to original authoritative Siemens text. Permission revocable for violations. Other Siemens Terms of Use/IP/export provisions remain applicable. This is a content permission, not a license for client software; no client software is required or assessed. Conservative disposition: permitted only within these stated conditions; seek legal review before general public redistribution, republication as a standalone corpus, or use beyond the specified informing purpose. Controles: Must preserve mandatory link to original Siemens advisory; any modification must be technically correct and aligned with Siemens recommendations. Commercial use is allowed only within purpose limitation (inform own organization, affiliates, or customers) and other Siemens terms; public posting/open republication or unrestricted redistribution is not affirmatively authorized by the special provisions (REVIEW_REQUIRED). Attribute Siemens/original source and preserve authoritative link; no separate attribution wording requirement verified. Content permissions do not license software clients.
+**License and redistribution:** Content terms explicitly grant third parties rights to use, redistribute and modify Siemens Security Advisories and Security Bulletins, including commercial use, subject to conditions. Scope is limited to informing the redistributor’s own organization, affiliates, or customers about specific advisories/bulletins; modifications must be technically correct and consistent with Siemens recommendations; redistributed material must link to original authoritative Siemens text. Permission revocable for violations. Other Siemens Terms of Use/IP/export provisions remain applicable. This is a content permission, not a license for client software; no client software is required or assessed. Conservative disposition: permitted only within these stated conditions; seek legal review before general public redistribution, republication as a standalone corpus, or use beyond the specified informing purpose. Controls: Must preserve mandatory link to original Siemens advisory; any modification must be technically correct and aligned with Siemens recommendations. Commercial use is allowed only within purpose limitation (inform own organization, affiliates, or customers) and other Siemens terms; public posting/open republication or unrestricted redistribution is not affirmatively authorized by the special provisions (REVIEW_REQUIRED). Attribute Siemens/original source and preserve authoritative link; no separate attribution wording requirement verified. Content permissions do not license software clients.
 
-**Valor y límites:** High-value primary manufacturer intelligence for Siemens industrial/OT products: validated vulnerability advisories, affected versions, CVEs/CVSS, fixes and mitigations. A broad Siemens portfolio, not an OT-only feed; contains software, services and other product domains. Treat a source record as the Siemens ProductCERT advisory source, not as a guarantee that every advisory is OT-relevant. No API is currently described as available: official policy lists product/vulnerability-query API as in development. Avoid inferring scraping/API, and use documented feeds/pages only. Coverage, bulk history, deltas, pagination and rate limits remain unverified.
+**Value and limitations:** High-value primary manufacturer intelligence for Siemens industrial/OT products: validated vulnerability advisories, affected versions, CVEs/CVSS, fixes and mitigations. A broad Siemens portfolio, not an OT-only feed; contains software, services and other product domains. Treat a source record as the Siemens ProductCERT advisory source, not as a guarantee that every advisory is OT-relevant. No API is currently described as available: official policy lists product/vulnerability-query API as in development. Avoid inferring scraping/API, and use documented feeds/pages only. Coverage, bulk history, deltas, pagination and rate limits remain unverified.
 
 ### 34. Rockwell Automation PSIRT Security Advisories
 
-**Fuente / editor:** Rockwell Automation, Inc.. **Dominio:** OT / industrial automation product security. **Prioridad sugerida por la ficha:** high. **Confianza:** high for official pages, examples and stated content restrictions; low/unknown for programmatic access, cadence, full-history coverage and sync capabilities
+**Source / publisher:** Rockwell Automation, Inc. **Domain:** OT / industrial automation product security. **Priority suggested by this profile:** high. **Confidence:** high for official pages, examples and stated content restrictions; low/unknown for programmatic access, cadence, full-history coverage and sync capabilities
 
-**URL canónica:** https://www.rockwellautomation.com/en-us/trust-center/security-advisories.html [240] [241] [242] [243]
+**Canonical URL:** https://www.rockwellautomation.com/en-us/trust-center/security-advisories.html [240] [241] [242] [243]
 
-**Acceso y formatos verificados:** HTML advisory index and HTML individual advisories; publicly readable in browser without authentication in checked pages.; No official JSON, XML, RSS/Atom, API, bulk export, or downloadable complete dataset verified.; Index page states users can subscribe to product security alerts; subscription mechanism/format not verified. [240] [241] [242] [243]
+**Verified access and formats:** HTML advisory index and HTML individual advisories; publicly readable in browser without authentication in checked pages.; No official JSON, XML, RSS/Atom, API, bulk export, or downloadable complete dataset verified.; Index page states users can subscribe to product security alerts; subscription mechanism/format not verified. [240] [241] [242] [243]
 
-**Endpoints comprobados:** https://www.rockwellautomation.com/en-us/trust-center/security-advisories.html — official advisory index/listing (web page); https://www.rockwellautomation.com/en-us/trust-center/security-advisories/advisory.SD1802.html — verified example individual advisory; do not assume this pattern covers all identifiers/locales [240] [241] [242] [243]
+**Verified endpoints:** https://www.rockwellautomation.com/en-us/trust-center/security-advisories.html — official advisory index/listing (web page); https://www.rockwellautomation.com/en-us/trust-center/security-advisories/advisory.SD1802.html — verified example individual advisory; do not assume this pattern covers all identifiers/locales [240] [241] [242] [243]
 
-**Descarga completa:** UNKNOWN. No official complete archive or bulk download was identified or documented. Individual advisories are available as web pages; do not treat these as authorization to scrape or bulk-download.
+**Full download:** UNKNOWN. No official complete archive or bulk download was identified or documented. Individual advisories are available as web pages; do not treat these as authorization to scrape or bulk-download.
 
-**Incremental / cadencia / historial:** UNKNOWN. No documented delta feed, API, cursor, timestamp query, or pagination contract verified. Manual index review is not a documented sync mechanism. Cadencia: UNKNOWN. Rockwell says it publishes advisories for validated vulnerabilities; no fixed publication/update schedule was found. Advisory revisions may update after initial publication. Historial: Individual advisories may contain Revision History rows with revision number, date, and description (verified on SD1802, revision 1.0, 2026-10-23). Completeness, retention and access to superseded versions are UNKNOWN; pages may change without notice.
+**Incremental updates / cadence / history:** UNKNOWN. No documented delta feed, API, cursor, timestamp query, or pagination contract was verified. Manual index review is not a documented sync mechanism. **Cadence:** UNKNOWN. Rockwell says it publishes advisories for validated vulnerabilities; no fixed publication/update schedule was found. Advisory revisions may be updated after initial publication. **History:** Individual advisories may contain Revision History rows with revision number, date, and description (verified on SD1802, revision 1.0, 2026-10-23). Completeness, retention, and access to superseded versions are UNKNOWN; pages may change without notice.
 
-**Límites y autenticación:** Checked index and example advisory readable without login. Pagination, rate limits, robots/API policy, stable availability, and any authentication differences elsewhere: UNKNOWN. No programmatic endpoint inferred. The vulnerability policy says PSIRT assigns an internal unique tracking number; that internal number is not necessarily public.
+**Limits and authentication:** Checked index and example advisory readable without login. Pagination, rate limits, robots/API policy, stable availability, and any authentication differences elsewhere: UNKNOWN. No programmatic endpoint inferred. The vulnerability policy says PSIRT assigns an internal unique tracking number; that internal number is not necessarily public.
 
-**Identidad de producto y versiones:** Advisories can expose Rockwell advisory identifiers (example SD1802), CVE IDs, impact/CVSS/CWE and exploited status where supplied, affected/corrected product or software versions, and catalog numbers. Fields vary or may be blank/not applicable; third-party-component notices can report no confirmed Rockwell product impact. Advisory ID formats are not a substitute for product identifiers.
+**Product and version identity:** Advisories can expose Rockwell advisory identifiers (example SD1802), CVE IDs, impact/CVSS/CWE and exploited status where supplied, affected/corrected product or software versions, and catalog numbers. Fields vary or may be blank/not applicable; third-party-component notices can report no confirmed Rockwell product impact. Advisory ID formats are not a substitute for product identifiers.
 
-**Licencia y redistribución:** Conservative: proprietary/copyrighted website content; no open content license verified. Official Terms and Conditions of Access state site material is protected, and copying, reproduction, distribution, republication, downloading, display, posting or transmission is prohibited absent prior written permission, except as expressly stated. Obtain legal review/permission before storing or reusing full advisory text, redistributing, or publishing derived excerpts. This disposition concerns advisory CONTENT, not software/client licensing. Controles: Do not redistribute, republish, mirror, bulk-download, or commercially/publicly publish advisory content without prior written permission or legal confirmation of an applicable exception. Linking to official pages and retaining minimal factual metadata may still require policy/legal review; attribution does not itself grant rights. Preserve source attribution and retrieval/revision date if a permitted use is approved. Rockwell page disclaimers disclaim accuracy/timeliness/completeness warranties.
+**License and redistribution:** Conservative: proprietary/copyrighted website content; no open content license verified. Official Terms and Conditions of Access state site material is protected, and copying, reproduction, distribution, republication, downloading, display, posting or transmission is prohibited absent prior written permission, except as expressly stated. Obtain legal review/permission before storing or reusing full advisory text, redistributing, or publishing derived excerpts. This disposition concerns advisory CONTENT, not software/client licensing. Controls: Do not redistribute, republish, mirror, bulk-download, or commercially/publicly publish advisory content without prior written permission or legal confirmation of an applicable exception. Linking to official pages and retaining minimal factual metadata may still require policy/legal review; attribution does not itself grant rights. Preserve source attribution and retrieval/revision date if a permitted use is approved. Rockwell page disclaimers disclaim accuracy/timeliness/completeness warranties.
 
-**Valor y límites:** High-value primary OT-vendor source for Rockwell product advisories and customer mitigations, with product/version/catalog-number and CVE detail where disclosed. A single source record covers the advisory index and linked HTML advisories only; alert subscription is a distinct unverified mechanism. No verified machine-readable feed, complete download, delta sync, pagination, fixed cadence, or guaranteed historical archive. Not a vulnerability-exploitation dataset; retain references as metadata only, do not fetch/execute PoCs.
+**Value and limitations:** High-value primary OT-vendor source for Rockwell product advisories and customer mitigations, with product/version/catalog-number and CVE detail where disclosed. A single source record covers the advisory index and linked HTML advisories only; alert subscription is a distinct unverified mechanism. No verified machine-readable feed, complete download, delta sync, pagination, fixed cadence, or guaranteed historical archive. Not a vulnerability-exploitation dataset; retain references as metadata only, do not fetch/execute PoCs.
 
 ### 35. Schneider Electric PSIRT / CPCERT Security Notifications
 
 **Source / publisher:** Schneider Electric SE; Corporate Product CERT (CPCERT). **Domain:** OT/ICS cybersecurity advisories. **Priority suggested by this profile:** high. **Confidence:** high for policy, official pages, declared formats, and terms; medium for operational portal details; UNKNOWN for APIs, limits, fixed cadence, and bulk download.
 
-**URL canónica:** https://www.se.com/ww/en/work/support/cybersecurity/security-notifications/ [244] [245] [246] [247] [248]
+**Canonical URL:** https://www.se.com/ww/en/work/support/cybersecurity/security-notifications/ [244] [245] [246] [247] [248]
 
 **Verified access and formats:** Public web portal, no authentication observed; browsing access through HTML pages. Individual profile declares PDF, JSON, and ASC (signature/`.json.asc` file); direct URLs and content/validity of each download were not verified. Listings link PDFs and CSAF in some cases; no global CSAF endpoint was verified, and no API, RSS, or scraping is assumed. [244] [245] [246] [247]
 
-**Endpoints comprobados:** https://www.se.com/ww/en/work/support/cybersecurity/security-notifications/ — portal de notificaciones actuales y listado; https://www.se.com/ww/en/work/support/cybersecurity/security-notifications-archive/ — archivo histórico; https://www.se.com/us/en/download/document/SEVD-2025-070-01/ — ficha de descarga individual oficial; expone PDF, JSON y JSON.asc (rutas de archivo no verificadas) [244] [245] [246] [247] [248]
+**Verified endpoints:** https://www.se.com/ww/en/work/support/cybersecurity/security-notifications/ — current notifications portal and listing. https://www.se.com/ww/en/work/support/cybersecurity/security-notifications-archive/ — historical archive. https://www.se.com/us/en/download/document/SEVD-2025-070-01/ — official individual download page; exposes PDF, JSON, and JSON.asc (file routes not verified). [244] [245] [246] [247] [248]
 
 **Full download:** UNKNOWN as to complete bulk download. The public web archive presents historical records, but a complete export or downloadable package was not verified; individual records offer formats according to their pages.
 
@@ -784,31 +784,31 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 36. ABB Cyber security alerts and notifications (incl. OT/product advisories)
 
-**Fuente / editor:** ABB. **Dominio:** abb.com. **Prioridad sugerida por la ficha:** high. **Confianza:** medium; official portal and sample PDF verified, but CSAF target URL, feed behavior, and content reuse terms remain unverified
+**Source / publisher:** ABB. **Domain:** abb.com. **Priority suggested by this profile:** high. **Confidence:** medium; official portal and sample PDF verified, but CSAF target URL, feed behavior, and content reuse terms remain unverified
 
-**URL canónica:** https://www.abb.com/global/en/company/about/cybersecurity/alerts-and-notifications [249] [250] [251] [252]
+**Canonical URL:** https://www.abb.com/global/en/company/about/cybersecurity/alerts-and-notifications [249] [250] [251] [252]
 
-**Acceso y formatos verificados:** Public web portal with latest/archived notice listings; ABB offers email notifications for newly published advisories (subscription flow details UNKNOWN).; Portal labels a Security Advisory CSAF feed; individual rows expose CSAF download links. CSAF payload extension/content type and complete feed URL: REVIEW_REQUIRED.; Individual PDF advisories are linked through ABB Search library Download.aspx and publicly viewable/downloadable; PDF confirmed on sample endpoint.; No public API, scraping interface, or other machine endpoint verified; do not infer one. [249] [250] [251] [252]
+**Verified access and formats:** Public web portal with latest/archived notice listings; ABB offers email notifications for newly published advisories (subscription flow details UNKNOWN).; Portal labels a Security Advisory CSAF feed; individual rows expose CSAF download links. CSAF payload extension/content type and complete feed URL: REVIEW_REQUIRED.; Individual PDF advisories are linked through ABB Search library Download.aspx and publicly viewable/downloadable; PDF confirmed on sample endpoint.; No public API, scraping interface, or other machine endpoint verified; do not infer one. [249] [250] [251] [252]
 
-**Endpoints comprobados:** https://www.abb.com/global/en/company/about/cybersecurity/alerts-and-notifications (official portal; verified page includes Latest, Archived, email alerts and feeds); https://search.abb.com/library/Download.aspx?DocumentID=7PAA025438&LanguageCode=en&DocumentPartId=&Action=Launch (verified direct PDF document launch endpoint for advisory ID 7PAA025438); Exact machine-readable CSAF feed URL: UNKNOWN; portal labels a ‘Security Advisory CSAF feed’ and ‘CSAF feed’ link, but destination not verified from extracted page content. [249] [250] [251] [252]
+**Verified endpoints:** https://www.abb.com/global/en/company/about/cybersecurity/alerts-and-notifications (official portal; verified page includes Latest, Archived, email alerts and feeds); https://search.abb.com/library/Download.aspx?DocumentID=7PAA025438&LanguageCode=en&DocumentPartId=&Action=Launch (verified direct PDF document launch endpoint for advisory ID 7PAA025438); Exact machine-readable CSAF feed URL: UNKNOWN; portal labels a ‘Security Advisory CSAF feed’ and ‘CSAF feed’ link, but destination not verified from extracted page content. [249] [250] [251] [252]
 
-**Descarga completa:** Individual linked PDFs and CSAF artifacts are offered per advisory. Bulk/full-corpus download or export mechanism is UNKNOWN; do not treat the feed label as proof of a complete archive download. Sample PDF endpoint resolves to advisory PDF content.
+**Full download:** Individual linked PDFs and CSAF artifacts are offered per advisory. Bulk/full-corpus download or export mechanism is UNKNOWN; do not treat the feed label as proof of a complete archive download. Sample PDF endpoint resolves to advisory PDF content.
 
-**Incremental / cadencia / historial:** Portal offers a CSAF feed and email notifications for newly published advisories, suggesting update notification/feed consumption; exact feed URL, cursor/delta semantics, deletions, ordering and guarantees are UNKNOWN. No pagination or delta contract verified. Cadencia: No fixed publication schedule or SLA for advisory updates documented on checked source pages; publication occurs when ABB publishes notices. Cadence UNKNOWN. Historial: Portal separates Latest and Archived. Listing exposes last-update date, title, products, CVSS, revision (PDF/CSAF), ABB document ID, and download links. Historical entries include explicit updated dates; examples show revisions (e.g. sample 7PAA025438 listed A/1). Retention/completeness and immutable revision history are not guaranteed by reviewed documentation (UNKNOWN).
+**Incremental updates / cadence / history:** The portal offers a CSAF feed and email notifications for newly published advisories, suggesting update-notification/feed consumption; exact feed URL, cursor/delta semantics, deletions, ordering, and guarantees are UNKNOWN. No pagination or delta contract was verified. **Cadence:** No fixed publication schedule or SLA for advisory updates is documented on the source pages checked; publication occurs when ABB publishes notices. Cadence: UNKNOWN. **History:** Portal separates Latest and Archived. Listing exposes last-update date, title, products, CVSS, revision (PDF/CSAF), ABB document ID, and download links. Historical entries include explicit update dates; examples show revisions (e.g. sample 7PAA025438 listed A/1). Retention/completeness and immutable revision history are not guaranteed by reviewed documentation (UNKNOWN).
 
-**Límites y autenticación:** Portal and sample PDF were publicly accessible without login during review. Authentication requirements for feed/subscription and all individual documents: UNKNOWN. Rate limits, pagination, page size, retention, request limits and feed completeness: UNKNOWN. No limits or API contract documented/verified.
+**Limits and authentication:** Portal and sample PDF were publicly accessible without login during review. Authentication requirements for feed/subscription and all individual documents: UNKNOWN. Rate limits, pagination, page size, retention, request limits and feed completeness: UNKNOWN. No limits or API contract documented/verified.
 
-**Identidad de producto y versiones:** Portal rows provide ABB advisory/document IDs (examples 7PAA025438 and 9AKK108473A3188), title, product(s), CVSS score, revision; advisory documents may include affected product/version detail. CSAF offers a labeled download link. Exact CSAF fields/schema and uniform presence of CVE/CWE/CPE/product-version identifiers are REVIEW_REQUIRED; inspect each advisory. The sample entry identifies My Control System 26.5 and document ID 7PAA025438.
+**Product and version identity:** Portal rows provide ABB advisory/document IDs (examples 7PAA025438 and 9AKK108473A3188), title, product(s), CVSS score, revision; advisory documents may include affected product/version detail. CSAF offers a labeled download link. Exact CSAF fields/schema and uniform presence of CVE/CWE/CPE/product-version identifiers are REVIEW_REQUIRED; inspect each advisory. The sample entry identifies My Control System 26.5 and document ID 7PAA025438.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. ABB portal/PDF/CSAF content license or explicit permission for republication, redistribution, commercial use, or derivative database publication was not found in reviewed official pages. Treat content as copyrighted, all rights reserved/permission required unless ABB terms for the specific content establish otherwise. Separate from software/client licensing: no client software is required or assessed; no software license grant can be inferred from publication of advisories or CSAF. Controles: Do not redistribute or republish full advisory text, PDFs, or CSAF data (including commercially) without explicit ABB permission or verified applicable license. Conservative catalog policy: store source URLs, retrieval timestamps, identifiers and minimal factual metadata; link to ABB-hosted originals; no mirroring, bulk republication or derivative content dataset until legal review. Attribution should identify ABB and link the original; attribution alone is not permission.
+**License and redistribution:** REVIEW_REQUIRED. ABB portal/PDF/CSAF content license or explicit permission for republication, redistribution, commercial use, or derivative database publication was not found in reviewed official pages. Treat content as copyrighted, all rights reserved/permission required unless ABB terms for the specific content establish otherwise. Separate from software/client licensing: no client software is required or assessed; no software license grant can be inferred from publication of advisories or CSAF. Controls: Do not redistribute or republish full advisory text, PDFs, or CSAF data (including commercially) without explicit ABB permission or verified applicable license. Conservative catalog policy: store source URLs, retrieval timestamps, identifiers and minimal factual metadata; link to ABB-hosted originals; no mirroring, bulk republication or derivative content dataset until legal review. Attribution should identify ABB and link the original; attribution alone is not permission.
 
-**Valor y límites:** High-value primary manufacturer source for ABB OT/industrial and broader product security notices, including B&R product notices surfaced by ABB. Group scope is broader than OT (includes consumer/building/other products); filter products per use case rather than treating all notices as OT. Portal supports latest/archive discovery, product/CVSS/revision/ID metadata, PDF and labeled CSAF links. Bulk retrieval, exact feed endpoint/protocol, update guarantees, and reuse rights remain unverified.
+**Value and limitations:** High-value primary manufacturer source for ABB OT/industrial and broader product security notices, including B&R product notices surfaced by ABB. Group scope is broader than OT (includes consumer/building/other products); filter products per use case rather than treating all notices as OT. Portal supports latest/archive discovery, product/CVSS/revision/ID metadata, PDF and labeled CSAF links. Bulk retrieval, exact feed endpoint/protocol, update guarantees, and reuse rights remain unverified.
 
 ### 37. Honeywell PSIRT / Cyber Security Notifications
 
 **Source / publisher:** Honeywell International Inc. **Domain:** automation.honeywell.com. **Priority suggested by this profile:** high. **Confidence:** medium: official pages were checked directly; access and listing examples were confirmed. License, completeness, downloadable formats, and synchronization behavior were not confirmed.
 
-**URL canónica:** https://automation.honeywell.com/us/en/support/productivity-solutions/cyber-security-notifications [253] [254] [255]
+**Canonical URL:** https://automation.honeywell.com/us/en/support/productivity-solutions/cyber-security-notifications [253] [254] [255]
 
 **Verified access and formats:** Public HTML portal shows a list of notifications with title/date/revision; some documents appear linked from the page, but download URLs and formats were not verified here (UNKNOWN). No feed/API, structured export, or index endpoint other than the portal was verified. Do not assume scraping/API. [253] [254] [255]
 
@@ -828,31 +828,31 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 38. Emerson cybersecurity advisories (OT/product security)
 
-**Fuente / editor:** Emerson Electric Co.. **Dominio:** emerson.com; emerson-css.my.site.com. **Prioridad sugerida por la ficha:** high. **Confianza:** medium; official source pages and a representative PDF checked, but access completeness, licensing, bulk-download and synchronization contract remain unverified
+**Source / publisher:** Emerson Electric Co. **Domain:** emerson.com; emerson-css.my.site.com. **Priority suggested by this profile:** high. **Confidence:** medium; official source pages and a representative PDF checked, but access completeness, licensing, bulk-download and synchronization contract remain unverified
 
-**URL canónica:** https://www.emerson.com/en/corporate/trust-center [256] [257] [258] [259] [260] [261]
+**Canonical URL:** https://www.emerson.com/en/corporate/trust-center [256] [257] [258] [259] [260] [261]
 
-**Acceso y formatos verificados:** HTML listing/article (Customer Center); PDF notifications (direct public Emerson-hosted URLs verified for examples); Trust Center announces subscription for updates; some brand notification areas require login (e.g. Ovation); access varies by component/product [256] [257] [258] [259]
+**Verified access and formats:** HTML listing/article (Customer Center); PDF notifications (direct public Emerson-hosted URLs verified for examples); Trust Center announces subscription for updates; some brand notification areas require login (e.g. Ovation); access varies by component/product [256] [257] [258] [259]
 
-**Endpoints comprobados:** https://www.emerson.com/en/corporate/trust-center (official central Trust Center; security advisories and brand-level notifications); https://emerson-css.my.site.com/communities/ArticleDetails?urlName=Cybersecurity-Advisories (publicly readable Emerson Customer Center article listing; Hardware, Software); https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/marketing/products/measurement-instrumentation/documents/emr.rmt20004.rev3.pdf (example downloadable product notification PDF); https://www.emerson.com/documents/automation/security-notification-cyber-security-notification-hcc-embedded-interniche-tcp-ip-stack-vulnerability-en-7831500.pdf (official notification PDF URL; full content not verified by extraction); https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/security-notification-emerson-cyber-security-notification-valvelink.pdf (official notification PDF URL, indexed as July 2025 example); https://www.emerson.com/en/corporate/coordinated-vulnerability-disclosure-policy (official disclosure policy) [256] [257] [258] [259] [260]
+**Verified endpoints:** https://www.emerson.com/en/corporate/trust-center (official central Trust Center; security advisories and brand-level notifications); https://emerson-css.my.site.com/communities/ArticleDetails?urlName=Cybersecurity-Advisories (publicly readable Emerson Customer Center article listing; Hardware, Software); https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/marketing/products/measurement-instrumentation/documents/emr.rmt20004.rev3.pdf (example downloadable product notification PDF); https://www.emerson.com/documents/automation/security-notification-cyber-security-notification-hcc-embedded-interniche-tcp-ip-stack-vulnerability-en-7831500.pdf (official notification PDF URL; full content not verified by extraction); https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/security-notification-emerson-cyber-security-notification-valvelink.pdf (official notification PDF URL, indexed as July 2025 example); https://www.emerson.com/en/corporate/coordinated-vulnerability-disclosure-policy (official disclosure policy) [256] [257] [258] [259] [260]
 
-**Descarga completa:** UNKNOWN for a complete corpus/export. Individual linked PDF notifications can be downloaded directly; one example was retrieved and read in full. No documented bulk archive or complete download mechanism verified.
+**Full download:** UNKNOWN for a complete corpus/export. Individual linked PDF notifications can be downloaded directly; one example was retrieved and read in full. No documented bulk archive or complete download mechanism verified.
 
-**Incremental / cadencia / historial:** UNKNOWN; no documented API, RSS/feed, delta token, or change endpoint verified. Do not infer scraping/API. Official policy says customers can subscribe for updates; subscription protocol and payload are undocumented here. Cadencia: No fixed publication cadence documented. Official CVD policy (revised 2026-09-03) says advisories are published when a confirmed vulnerability requires action or broad awareness; time-critical customer notifications may be ad hoc. Historial: Customer Center listing reports Created/Last Published Date 2026-10-13 and shows dated entries including 2015–2026, with document identifiers; example PDF EMR.RMT20004 revision 3 dated 2021-01-25. No version-history endpoint, immutable snapshot guarantee, or complete historical coverage verified; policy states Emerson may update notifications at any time.
+**Incremental updates / cadence / history:** UNKNOWN; no documented API, RSS/feed, delta token, or change endpoint was verified. Do not infer scraping/API. Official policy says customers can subscribe for updates; subscription protocol and payload are undocumented here. **Cadence:** No fixed publication cadence is documented. Official CVD policy (revised 2026-09-03) says advisories are published when a confirmed vulnerability requires action or broad awareness; time-critical customer notifications may be ad hoc. **History:** Customer Center listing reports Created/Last Published Date 2026-10-13 and shows dated entries from 2015–2026, with document identifiers; example PDF EMR.RMT20004 revision 3 dated 2021-01-25. No version-history endpoint, immutable snapshot guarantee, or complete historical coverage was verified; policy states Emerson may update notifications at any time.
 
-**Límites y autenticación:** Public HTML listing was readable without sign-in in this check. Trust Center says some notification sections require login (Ovation explicitly); access is product/brand dependent. Pagination, rate limits, API auth, and full-corpus access: UNKNOWN. Do not assume every advisory/download is public.
+**Limits and authentication:** Public HTML listing was readable without sign-in in this check. Trust Center says some notification sections require login (Ovation explicitly); access is product/brand dependent. Pagination, rate limits, API auth, and full-corpus access: UNKNOWN. Do not assume every advisory/download is public.
 
-**Identidad de producto y versiones:** Listing uses identifiers such as EMR-MAS-SA-2026-0002, EMR-MAS-SA-2026-0001, EMR-MAS-SA-2024-0001, EMR-MAS-SA-2022-0014/0015, EMR15-12; example PDF uses EMR.RMT20004 revision 3 and identifies Rosemount Transmitter Interface Software (all versions) plus SKUs. CVD policy says advisories include affected versions, vulnerability descriptions, CVSS scores, impacts, and remediation; exact fields vary by notice. CVE is used in example. Product families in central Trust Center include AspenTech, Guardian, MySoftware, NI, Ovation, PACSystems/Movicon; this is a broad, multi-brand collection, not a single uniform dataset.
+**Product and version identity:** Listing uses identifiers such as EMR-MAS-SA-2026-0002, EMR-MAS-SA-2026-0001, EMR-MAS-SA-2024-0001, EMR-MAS-SA-2022-0014/0015, EMR15-12; example PDF uses EMR.RMT20004 revision 3 and identifies Rosemount Transmitter Interface Software (all versions) plus SKUs. CVD policy says advisories include affected versions, vulnerability descriptions, CVSS scores, impacts, and remediation; exact fields vary by notice. CVE is used in example. Product families in central Trust Center include AspenTech, Guardian, MySoftware, NI, Ovation, PACSystems/Movicon; this is a broad, multi-brand collection, not a single uniform dataset.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. No explicit content license or permission to bulk copy/reuse found in reviewed official pages/documents. Individual notice example carries Emerson copyright and an as-is/no-warranty disclaimer; that disclaimer is not a content reuse license. Conservatively retain metadata and source links only until rights review; do not republish full notice text/PDFs as a corpus. Controles: Commercial reuse, republication, mirroring, and redistribution permission: UNKNOWN / REVIEW_REQUIRED. Attribution should name Emerson and retain the original advisory ID, revision/date, and source URL where metadata is used; attribution alone does not grant rights. Separate content rights from any client software terms (no client software is required/identified for this source). Obtain permission/legal review before redistributing documents or publishing substantial copied text.
+**License and redistribution:** REVIEW_REQUIRED. No explicit content license or permission to bulk copy/reuse found in reviewed official pages/documents. Individual notice example carries Emerson copyright and an as-is/no-warranty disclaimer; that disclaimer is not a content reuse license. Conservatively retain metadata and source links only until rights review; do not republish full notice text/PDFs as a corpus. Controls: Commercial reuse, republication, mirroring, and redistribution permission: UNKNOWN / REVIEW_REQUIRED. Attribution should name Emerson and retain the original advisory ID, revision/date, and source URL where metadata is used; attribution alone does not grant rights. Separate content rights from any client software terms (no client software is required/identified for this source). Obtain permission/legal review before redistributing documents or publishing substantial copied text.
 
-**Valor y límites:** High-value primary manufacturer source for Emerson product vulnerability notices, mitigations, product/version scope, CVEs/CVSS and acknowledgments per official policy. One public Customer Center list is available, but centralized Trust Center groups multiple brands, some sections require login, listing coverage/download completeness is unverified, formats and schemas are heterogeneous, and no supported API/delta/pagination contract was found. Keep this record scoped to Emerson source family; separate brand sources if implementation requires uniform access. Exploitation details are not collected; metadata only.
+**Value and limitations:** High-value primary manufacturer source for Emerson product vulnerability notices, mitigations, product/version scope, CVEs/CVSS and acknowledgments per official policy. One public Customer Center list is available, but centralized Trust Center groups multiple brands, some sections require login, listing coverage/download completeness is unverified, formats and schemas are heterogeneous, and no supported API/delta/pagination contract was found. Keep this record scoped to Emerson source family; separate brand sources if implementation requires uniform access. Exploitation details are not collected; metadata only.
 
 ### 39. Yokogawa Security Advisory Reports (YSAR)
 
 **Source / publisher:** Yokogawa Group / Yokogawa PSIRT. **Domain:** yokogawa.com. **Priority suggested by this profile:** high. **Confidence:** high for policy, listing, and express restrictions in the terms reviewed; medium for archive scope/completeness; low/UNKNOWN for bulk/API endpoint, synchronization, and fixed cadence.
 
-**URL canónica:** https://www.yokogawa.com/us/library/resources/white-papers/yokogawa-security-advisory-report-list/ [262] [263] [264] [265] [266] [267]
+**Canonical URL:** https://www.yokogawa.com/us/library/resources/white-papers/yokogawa-security-advisory-report-list/ [262] [263] [264] [265] [266] [267]
 
 **Verified access and formats:** Official HTML index and individual PDF documents; only these formats were verified. Public web access to the index and linked sample PDF; authentication for those resources is not specified in the documentation reviewed. JSON, XML, CSV, RSS, CSAF, API, bulk package, dedicated sitemap, or authorized extraction/scraping mechanism were not verified. [262] [263] [264] [265]
 
@@ -872,57 +872,57 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 40. Mitsubishi Electric Product Security Vulnerability Information
 
-**Fuente / editor:** Mitsubishi Electric Corporation (PSIRT). **Dominio:** mitsubishielectric.com. **Prioridad sugerida por la ficha:** high. **Confianza:** high for official URLs, published-list content, CNA and policy statements; low/UNKNOWN for RSS endpoint, machine access, cadence guarantees and reuse rights
+**Source / publisher:** Mitsubishi Electric Corporation (PSIRT). **Domain:** mitsubishielectric.com. **Priority suggested by this profile:** high. **Confidence:** high for official URLs, published-list content, CNA and policy statements; low/UNKNOWN for RSS endpoint, machine access, cadence guarantees and reuse rights
 
-**URL canónica:** https://www.mitsubishielectric.com/psirt/vulnerability/index.html [268] [269] [270] [271] [272] [273]
+**Canonical URL:** https://www.mitsubishielectric.com/psirt/vulnerability/index.html [268] [269] [270] [271] [272] [273]
 
-**Acceso y formatos verificados:** Public HTML landing/listing and annual sections; no authentication observed; Individual English-language advisory PDF verified by URL; other languages/forms UNKNOWN; FA-specific page presents tabular/list-style information and links to advisories and ICSA references; No API, machine-readable export, or structured feed endpoint verified; do not infer one [268] [269] [270] [271]
+**Verified access and formats:** Public HTML landing/listing and annual sections; no authentication observed; Individual English-language advisory PDF verified by URL; other languages/forms UNKNOWN; FA-specific page presents tabular/list-style information and links to advisories and ICSA references; No API, machine-readable export, or structured feed endpoint verified; do not infer one [268] [269] [270] [271]
 
-**Endpoints comprobados:** https://www.mitsubishielectric.com/psirt/vulnerability/index.html (landing page; explicitly warns RSS service may stop/change); https://www.mitsubishielectric.com/psirt/vulnerability/all.html (annual public advisory listing); https://www.mitsubishielectric.com/psirt/vulnerability/pdf/2026-006_en.pdf (official PDF; example advisory); https://www.mitsubishielectric.com/fa/about-us/security/vulnerability/index.html (separate FA-focused advisory/status listing; may lag PSIRT and includes third-party ICSA references); RSS endpoint: UNKNOWN (landing page mentions RSS but extraction did not expose its URL); Bulk/download/API endpoint: UNKNOWN [268] [269] [270] [271] [272]
+**Verified endpoints:** https://www.mitsubishielectric.com/psirt/vulnerability/index.html (landing page; explicitly warns RSS service may stop/change); https://www.mitsubishielectric.com/psirt/vulnerability/all.html (annual public advisory listing); https://www.mitsubishielectric.com/psirt/vulnerability/pdf/2026-006_en.pdf (official PDF; example advisory); https://www.mitsubishielectric.com/fa/about-us/security/vulnerability/index.html (separate FA-focused advisory/status listing; may lag PSIRT and includes third-party ICSA references); RSS endpoint: UNKNOWN (landing page mentions RSS but extraction did not expose its URL); Bulk/download/API endpoint: UNKNOWN [268] [269] [270] [271] [272]
 
-**Descarga completa:** Individual advisory PDF accessible as a public URL; verified official PDF example 2026-006_en.pdf. No complete corpus archive/bulk download verified; full download of all records UNKNOWN.
+**Full download:** Individual advisory PDF accessible as a public URL; verified official PDF example 2026-006_en.pdf. No complete corpus archive/bulk download verified; full download of all records UNKNOWN.
 
-**Incremental / cadencia / historial:** No documented delta protocol, cursor, stable feed URL or pagination parameters verified. Annual listing provides dates and [Update] labels; manual checking may detect changes but is not a documented sync mechanism. RSS availability/endpoint UNKNOWN; publisher cautions service is not guaranteed and URL may change. Cadencia: No fixed publication cadence or SLA for advisories documented. Items are posted as vulnerabilities are disclosed; FA listing notes possible lag relative to Mitsubishi site when third-party ICSA links are posted. Historial: Annual listing exposes entries by year, with [Update] markings. FA listing includes release/update dates and update-history entries for some notices, demonstrating revisions. Immutable revision/archive guarantee UNKNOWN.
+**Incremental updates / cadence / history:** No documented delta protocol, cursor, stable feed URL, or pagination parameters were verified. Annual listing provides dates and [Update] labels; manual checking may detect changes but is not a documented sync mechanism. RSS availability/endpoint: UNKNOWN; the publisher cautions that the service is not guaranteed and the URL may change. **Cadence:** No fixed publication cadence or SLA for advisories is documented. Items are posted as vulnerabilities are disclosed; the FA listing notes possible lag relative to the Mitsubishi site when third-party ICSA links are posted. **History:** Annual listing exposes entries by year, with [Update] markings. FA listing includes release/update dates and update-history entries for some notices, demonstrating revisions. Immutable revision/archive guarantee: UNKNOWN.
 
-**Límites y autenticación:** Public pages/PDFs accessible without authentication in checked examples. No rate limits, pagination parameters, page-size limits, or access restrictions documented/verified. Annual list may be lengthy; no guarantee of completeness beyond published page. RSS service is explicitly not guaranteed and may stop/change, with maintenance suspensions possible.
+**Limits and authentication:** Public pages/PDFs accessible without authentication in checked examples. No rate limits, pagination parameters, page-size limits, or access restrictions documented/verified. Annual list may be lengthy; no guarantee of completeness beyond published page. RSS service is explicitly not guaranteed and may stop/change, with maintenance suspensions possible.
 
-**Identidad de producto y versiones:** Advisories include CVE IDs and product names, affected product/version ranges, remediation/mitigation details; verified in FA listing and official advisory materials. PSIRT says it is a CNA and assigns CVE IDs within agreed scope. Exact fields vary by advisory; not a normalized dataset.
+**Product and version identity:** Advisories include CVE IDs and product names, affected product/version ranges, remediation/mitigation details; verified in the FA listing and official advisory materials. PSIRT says it is a CNA and assigns CVE IDs within the agreed scope. Exact fields vary by advisory; this is not a normalized dataset.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. No explicit license/terms granting reuse of advisory text or data located in reviewed primary pages. Treat advisory content as copyrighted and retain conservatively; no assumption of open data or software license. Controles: REVIEW_REQUIRED before republishing full advisory text/PDFs, commercial redistribution, or public mirrors. The reviewed disclosure policy describes vulnerability publication but grants no redistribution/commercial-use license. Prefer linking to canonical Mitsubishi Electric notices; confirm permissions and attribution requirements with publisher/legal counsel.
+**License and redistribution:** REVIEW_REQUIRED. No explicit license/terms granting reuse of advisory text or data located in reviewed primary pages. Treat advisory content as copyrighted and retain conservatively; no assumption of open data or software license. Controls: REVIEW_REQUIRED before republishing full advisory text/PDFs, commercial redistribution, or public mirrors. The reviewed disclosure policy describes vulnerability publication but grants no redistribution/commercial-use license. Prefer linking to canonical Mitsubishi Electric notices; confirm permissions and attribution requirements with publisher/legal counsel.
 
-**Valor y límites:** Primary manufacturer source, timely product-specific details and revisions relevant to OT/FA; broad corporate scope also includes consumer products and software. FA page is a distinct supplementary listing and may lag. HTML/PDF-focused, no verified structured API or bulk corpus; update cadence, content licensing and redistribution rights unresolved.
+**Value and limitations:** Primary manufacturer source, timely product-specific details and revisions relevant to OT/FA; broad corporate scope also includes consumer products and software. FA page is a distinct supplementary listing and may lag. HTML/PDF-focused, no verified structured API or bulk corpus; update cadence, content licensing and redistribution rights unresolved.
 
 ### 41. OMRON Industrial Automation Vulnerability Advisories
 
-**Fuente / editor:** OMRON Corporation / OMRON Product Security Incident Response Team (PSIRT). **Dominio:** industrial cybersecurity / OT product vulnerability advisories. **Prioridad sugerida por la ficha:** high. **Confianza:** medium: official policy and official regional/product pages verified; exact global advisory URL and feed endpoint unresolved.
+**Source / publisher:** OMRON Corporation / OMRON Product Security Incident Response Team (PSIRT). **Domain:** industrial cybersecurity / OT product vulnerability advisories. **Priority suggested by this profile:** high. **Confidence:** medium: official policy and official regional/product pages verified; exact global advisory URL and feed endpoint unresolved.
 
-**URL canónica:** https://www.omron-ap.com/vulnerability-advisory/ [274] [275] [276] [277] [278] [279]
+**Canonical URL:** https://www.omron-ap.com/vulnerability-advisory/ [274] [275] [276] [277] [278] [279]
 
-**Acceso y formatos verificados:** HTML public pages confirmed; access did not require authentication in reviewed pages.; Robotics advisories page advertises RSS; exact feed endpoint and format are UNKNOWN.; Individual advisory attachments/download formats: UNKNOWN. No machine-readable API or general feed verified.; No product advisory page/API endpoint inferred from site links. [274] [275] [276] [277]
+**Verified access and formats:** HTML public pages confirmed; access did not require authentication in reviewed pages.; Robotics advisories page advertises RSS; exact feed endpoint and format are UNKNOWN.; Individual advisory attachments/download formats: UNKNOWN. No machine-readable API or general feed verified.; No product advisory page/API endpoint inferred from site links. [274] [275] [276] [277]
 
-**Endpoints comprobados:** https://www.omron-ap.com/vulnerability-advisory/ (official regional landing page; directs users to global Industrial Automation advisory page, but extraction did not expose target href: exact destination UNKNOWN); https://industrial.omron.eu/en/services-support/support/vulnerability-advisory (official regional information page; describes notices since 2022 and links onward, exact global destination UNKNOWN); https://robotics.omron.com/vulnerability-advisory/ (separate OMRON Robotics advisory page, includes RSS subscription link; exact RSS URL UNKNOWN); https://www.omron.com/global/en/inquiry/vulnerability_disclosure_policy/ (official disclosure policy); https://automation.omron.com/en/us/about-omron-automation/cybersecurity (official US automation portal, points to global industrial advisories; exact target UNKNOWN) [274] [275] [276] [277] [278]
+**Verified endpoints:** https://www.omron-ap.com/vulnerability-advisory/ (official regional landing page; directs users to global Industrial Automation advisory page, but extraction did not expose target href: exact destination UNKNOWN); https://industrial.omron.eu/en/services-support/support/vulnerability-advisory (official regional information page; describes notices since 2022 and links onward, exact global destination UNKNOWN); https://robotics.omron.com/vulnerability-advisory/ (separate OMRON Robotics advisory page, includes RSS subscription link; exact RSS URL UNKNOWN); https://www.omron.com/global/en/inquiry/vulnerability_disclosure_policy/ (official disclosure policy); https://automation.omron.com/en/us/about-omron-automation/cybersecurity (official US automation portal, points to global industrial advisories; exact target UNKNOWN) [274] [275] [276] [277] [278]
 
-**Descarga completa:** UNKNOWN; no bulk download or complete archive mechanism verified. Reviewed pages expose landing/table-style advisory information and onward individual-detail links; no downloadable complete corpus documented.
+**Full download:** UNKNOWN; no bulk download or complete archive mechanism verified. Reviewed pages expose landing/table-style advisory information and onward individual-detail links; no downloadable complete corpus documented.
 
-**Incremental / cadencia / historial:** UNKNOWN for Industrial Automation advisories. The separate Robotics page states RSS supports tracking new and updated advisories, but exact RSS URL, item fields, retention, and behavior are UNKNOWN; do not treat it as a feed for all Omron OT products. Cadencia: No fixed publication interval verified. Official Europe page says OMRON has published official vulnerability notices since 2022. Disclosure timing is coordinated with stakeholders after remediation/workaround readiness; no cadence/SLA for publication or updates specified. Historial: Official policy says advisory includes publication and update dates. Robotics page displays a Last Updated value for a listed advisory. Archive depth, revision history format, stable revision identifiers, and historic availability are UNKNOWN.
+**Incremental updates / cadence / history:** UNKNOWN for Industrial Automation advisories. The separate Robotics page states that RSS supports tracking new and updated advisories, but the exact RSS URL, item fields, retention, and behavior are UNKNOWN; do not treat it as a feed for all OMRON OT products. **Cadence:** No fixed publication interval was verified. The official Europe page says OMRON has published official vulnerability notices since 2022. Disclosure timing is coordinated with stakeholders after remediation/workaround readiness; no publication/update cadence or SLA is specified. **History:** Official policy says advisories include publication and update dates. The Robotics page displays a Last Updated value for a listed advisory. Archive depth, revision-history format, stable revision identifiers, and historical availability are UNKNOWN.
 
-**Límites y autenticación:** Reviewed pages are publicly accessible without login. No API, rate limits, pagination, query parameters, quotas, or authentication scheme for accessing advisories verified. Robotics page's RSS link target not exposed by text extraction; UNKNOWN. Cookie banner on AP website is not evidence of access restrictions to advisory content.
+**Limits and authentication:** Reviewed pages are publicly accessible without login. No API, rate limits, pagination, query parameters, quotas, or authentication scheme for accessing advisories verified. Robotics page's RSS link target not exposed by text extraction; UNKNOWN. Cookie banner on AP website is not evidence of access restrictions to advisory content.
 
-**Identidad de producto y versiones:** Official policy specifies intended advisory data: vulnerability summary; affected products/services with name, model, type number, version and other identifiers; impact; CVE ID; severity; remediation including fixed versions/workarounds/mitigations; publication/update dates. OMRON states it is a CNA authorized to assign CVE IDs for its own products/services. Actual completeness varies and should be checked per notice. Robotics example identifies ORS-SA-2026-001, CVE-2026-109618 and CVE-2026-109619, product families and CVSS severity/score.
+**Product and version identity:** Official policy specifies intended advisory data: vulnerability summary; affected products/services with name, model, type number, version and other identifiers; impact; CVE ID; severity; remediation including fixed versions/workarounds/mitigations; publication/update dates. OMRON states it is a CNA authorized to assign CVE IDs for its own products/services. Actual completeness varies and should be checked per notice. Robotics example identifies ORS-SA-2026-001, CVE-2026-109618 and CVE-2026-109619, product families and CVSS severity/score.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. No license or reuse terms for advisory CONTENT were verified. Do not assume permission to reproduce, redistribute, republish, or use commercially. This is distinct from any software/client license; no client software was identified or assessed. The disclosure policy's copyright warning specifically concerns communications between OMRON and reporters, not an explicit blanket content license for published advisories. Controles: Conservative default: link to canonical OMRON notices and retain source attribution; do not republish or commercially redistribute advisory text/attachments until rights-holder terms or legal review confirms permission. OMRON policy requests prior permission before reproducing, publishing, or reusing its communications with reporters; applicability to publicly posted advisory content is not explicitly resolved. Respect advisory-specific notices and third-party rights.
+**License and redistribution:** REVIEW_REQUIRED. No license or reuse terms for advisory CONTENT were verified. Do not assume permission to reproduce, redistribute, republish, or use commercially. This is distinct from any software/client license; no client software was identified or assessed. The disclosure policy's copyright warning specifically concerns communications between OMRON and reporters, not an explicit blanket content license for published advisories. Controls: Conservative default: link to canonical OMRON notices and retain source attribution; do not republish or commercially redistribute advisory text/attachments until rights-holder terms or legal review confirms permission. OMRON policy requests prior permission before reproducing, publishing, or reusing its communications with reporters; applicability to publicly posted advisory content is not explicitly resolved. Respect advisory-specific notices and third-party rights.
 
-**Valor y límites:** Primary manufacturer notices and remediation guidance for OMRON products/software/firmware/systems; policy specifies valuable CVE, severity, affected version, impact and fix/mitigation fields. This record covers the broad Industrial Automation advisory source only. Omron Robotics maintains a separate advisory page and advertised RSS; regional landing pages may only redirect. Do not merge Robotics into a presumed global feed. Exact global target href, comprehensive archive, content license, feed scope/URL and machine access details remain unverified; no scraping/API is inferred.
+**Value and limitations:** Primary manufacturer notices and remediation guidance for OMRON products/software/firmware/systems; policy specifies valuable CVE, severity, affected version, impact and fix/mitigation fields. This record covers the broad Industrial Automation advisory source only. Omron Robotics maintains a separate advisory page and advertised RSS; regional landing pages may only redirect. Do not merge Robotics into a presumed global feed. Exact global target href, comprehensive archive, content license, feed scope/URL and machine access details remain unverified; no scraping/API is inferred.
 
 ### 42. Beckhoff Security Advisories
 
 **Source / publisher:** Beckhoff Automation GmbH & Co. KG. **Domain:** beckhoff.com. **Priority suggested by this profile:** high. **Confidence:** high for HTML index, RSS 2.0, public PDFs, visible history, and CSAF publication statement; medium for RSS synchronization capability; low/UNKNOWN for CSAF endpoint, archive completeness, and redistribution rights.
 
-**URL canónica:** https://www.beckhoff.com/secinfo [280] [281] [282] [283] [284] [285]
+**Canonical URL:** https://www.beckhoff.com/secinfo [280] [281] [282] [283] [284] [285]
 
 **Verified access and formats:** HTML web index with a table of identifier, title, version, language, and download; public web access without observed authentication. Public RSS 2.0; includes title, HTML description, PDF URL, opaque GUID, date/time, and new/updated notices. Channel declares TTL 60 minutes; this is not a publication SLA. Individual advisories are downloadable as PDF documents. Beckhoff also confirms machine-readable CSAF publication; endpoint, feed discovery, and specific access: UNKNOWN; do not infer an API structure or scraping. [280] [281] [282] [283]
 
-**Endpoints comprobados:** https://www.beckhoff.com/secinfo (página oficial de índice; advisory PDFs enlazados individualmente); https://www.beckhoff.com/english/rss/beckhoff-ipc-security-rss-feed.xml (RSS 2.0; enlace self declarado en XML: https://www.beckhoff.com/en-en/company/news/rss-feeds/rss-ipc-security/beckhoff_ipc_security_rss_feed.xml); https://download.beckhoff.com/download/document/product-security/Advisories/advisory-2025-001.pdf (PDF oficial de ejemplo); https://certvde.com/en/advisories/vendor/beckhoff/ (publicación agrupada externa, componente distinguido) [280] [281] [282] [283] [284]
+**Verified endpoints:** https://www.beckhoff.com/secinfo — official index page; advisory PDFs linked individually. https://www.beckhoff.com/english/rss/beckhoff-ipc-security-rss-feed.xml — RSS 2.0; the XML declares this self-link: https://www.beckhoff.com/en-en/company/news/rss-feeds/rss-ipc-security/beckhoff_ipc_security_rss_feed.xml. https://download.beckhoff.com/download/document/product-security/Advisories/advisory-2025-001.pdf — official sample PDF. https://certvde.com/en/advisories/vendor/beckhoff/ — external grouped publication, kept as a separate component. [280] [281] [282] [283] [284]
 
 **Full download:** Complete access is verified in the sense that individual PDF documents are linked from the index and an RSS XML file is accessible; a complete corpus download through a package/export was not verified. The index presents advisories from 2014 to 2026 in the review; this does not prove absolute historical completeness. CSAF: UNKNOWN endpoint/full download.
 
@@ -938,75 +938,75 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 43. WAGO PSIRT / Security Advisories
 
-**Fuente / editor:** WAGO GmbH & Co. KG; advisories distributed/hosted via CERT@VDE (VDE Association for Electrical, Electronic & Information Technologies). **Dominio:** wago.com; certvde.com; wago.csaf-tp.certvde.com. **Prioridad sugerida por la ficha:** high. **Confianza:** high for verified URLs, RSS/HTML/CSAF formats and sample advisory fields; medium for overall feed scope; reuse rights, full historical coverage, limits and cadence guarantee UNKNOWN
+**Source / publisher:** WAGO GmbH & Co. KG; advisories distributed/hosted via CERT@VDE (VDE Association for Electrical, Electronic & Information Technologies). **Domain:** wago.com; certvde.com; wago.csaf-tp.certvde.com. **Priority suggested by this profile:** high. **Confidence:** high for verified URLs, RSS/HTML/CSAF formats and sample advisory fields; medium for overall feed scope; reuse rights, full historical coverage, limits and cadence guarantee UNKNOWN
 
-**URL canónica:** https://www.wago.com/global/products/automation-technology/psirt [286] [287] [288] [289] [290] [291]
+**Canonical URL:** https://www.wago.com/global/products/automation-technology/psirt [286] [287] [288] [289] [290] [291]
 
-**Acceso y formatos verificados:** Public unauthenticated HTTPS HTML advisory pages verified; Public unauthenticated RSS 2.0 feeds verified; WAGO feed contains title, summary/description, advisory link, GUID and pubDate; Public unauthenticated CSAF 2.0 JSON advisory verified for VDE-2026-020; white TLP distribution label is in document; No API beyond the specific public endpoints above verified; do not infer one [286] [287] [288] [289]
+**Verified access and formats:** Public unauthenticated HTTPS HTML advisory pages verified; Public unauthenticated RSS 2.0 feeds verified; WAGO feed contains title, summary/description, advisory link, GUID and pubDate; Public unauthenticated CSAF 2.0 JSON advisory verified for VDE-2026-020; white TLP distribution label is in document; No API beyond the specific public endpoints above verified; do not infer one [286] [287] [288] [289]
 
-**Endpoints comprobados:** https://www.wago.com/global/rss/psirt/rss.xml — WAGO PSIRT RSS 2.0, fetched successfully; https://certvde.com/en/advisories/vendor/wago/feeds/rss/ — CERT@VDE WAGO vendor RSS 2.0, fetched successfully; https://certvde.com/en/advisories/VDE-2026-020 — individual advisory HTML; https://wago.csaf-tp.certvde.com/.well-known/csaf/white/2026/vde-2026-020.json — individual CSAF 2.0 JSON example (exact file confirmed) [286] [287] [288] [289] [290]
+**Verified endpoints:** https://www.wago.com/global/rss/psirt/rss.xml — WAGO PSIRT RSS 2.0, fetched successfully; https://certvde.com/en/advisories/vendor/wago/feeds/rss/ — CERT@VDE WAGO vendor RSS 2.0, fetched successfully; https://certvde.com/en/advisories/VDE-2026-020 — individual advisory HTML; https://wago.csaf-tp.certvde.com/.well-known/csaf/white/2026/vde-2026-020.json — individual CSAF 2.0 JSON example (exact file confirmed) [286] [287] [288] [289] [290]
 
-**Descarga completa:** UNKNOWN: complete historical corpus bulk download/export, archive completeness, and download mechanism not verified. Individual feed/document fetch works. The RSS responses are long and extraction display truncates, so that is not evidence of a complete historical download. Individual CSAF JSON document is retrievable.
+**Full download:** UNKNOWN: complete historical corpus bulk download/export, archive completeness, and download mechanism not verified. Individual feed/document fetch works. The RSS responses are long and extraction display truncates, so that is not evidence of a complete historical download. Individual CSAF JSON document is retrievable.
 
-**Incremental / cadencia / historial:** RSS is the only verified change-notification mechanism. Feed exposes item dates and IDs/links; stable semantics for update/delete events, guaranteed retention, replay, delta tokens, or cursor pagination UNKNOWN. Do not infer incremental API behavior. Cadencia: No guaranteed cadence/SLA documented/verified. CERT@VDE vendor feed exposes lastBuildDate; items have pubDate. At review, feed reported lastBuildDate 2026-11-06; this is observed metadata, not a promise. Historial: Individual HTML/CSAF records can provide revision history; verified VDE-2026-020 shows initial release 2026-03-23, version 1.0.0 and one revision. RSS has dated item history but feed retention/completeness and preservation of prior revisions UNKNOWN.
+**Incremental updates / cadence / history:** RSS is the only verified change-notification mechanism. The feed exposes item dates and IDs/links; stable semantics for update/delete events, guaranteed retention, replay, delta tokens, or cursor pagination are UNKNOWN. Do not infer incremental API behavior. **Cadence:** No guaranteed cadence/SLA is documented/verified. CERT@VDE vendor feed exposes `lastBuildDate`; items have `pubDate`. At review, the feed reported `lastBuildDate` 2026-11-06; this is observed metadata, not a promise. **History:** Individual HTML/CSAF records can provide revision history; verified VDE-2026-020 shows initial release 2026-03-23, version 1.0.0, and one revision. RSS has dated item history, but feed retention/completeness and preservation of prior revisions are UNKNOWN.
 
-**Límites y autenticación:** Endpoints tested are publicly accessible without authentication. Rate limits, quotas, pagination parameters, feed item cap/retention, and service availability guarantees UNKNOWN. No pagination or auth mechanism verified. RSS extraction was truncated by the research reader; complete response size/retention not independently established.
+**Limits and authentication:** Endpoints tested are publicly accessible without authentication. Rate limits, quotas, pagination parameters, feed item cap/retention, and service availability guarantees UNKNOWN. No pagination or auth mechanism verified. RSS extraction was truncated by the research reader; complete response size/retention not independently established.
 
-**Identidad de producto y versiones:** VDE advisory IDs (e.g. VDE-2026-020), titles, timestamps, vulnerability summaries, affected product models and firmware ranges/fixed versions are present in verified advisory. CSAF includes tracking.id/aliases/revision_history and product_tree identifiers (example CSAFPID-11001 through CSAFPID-11016), plus CVE/CVSS fields where supplied. WAGO RSS GUIDs are present but their permanence/meaning UNKNOWN. CVE identifiers are not universal and must not be assumed for every item.
+**Product and version identity:** VDE advisory IDs (e.g. VDE-2026-020), titles, timestamps, vulnerability summaries, affected product models and firmware ranges/fixed versions are present in verified advisory. CSAF includes tracking.id/aliases/revision_history and product_tree identifiers (example CSAFPID-11001 through CSAFPID-11016), plus CVE/CVSS fields where supplied. WAGO RSS GUIDs are present but their permanence/meaning UNKNOWN. CVE identifiers are not universal and must not be assumed for every item.
 
-**Licencia y redistribución:** REVIEW_REQUIRED for reuse of advisory content. No explicit content license, blanket permission to republish, or public-domain/CC license verified on WAGO PSIRT or the checked CERT@VDE advisory/feed. CSAF document's TLP:WHITE label governs sharing restrictions/distribution markings, not a verified copyright license. Do not treat software license terms as content license. Conservative policy: retain source links and metadata only; seek written permission/legal review before reproducing substantial text, redistributing full advisories, or commercial/public republishing. Controles: Metadata-only indexing with source attribution and canonical links is the conservative default, subject to legal review. Full text, RSS/CSAF bulk mirroring, derived commercial datasets, and public republishing: REVIEW_REQUIRED; permission/license UNKNOWN. Attribute WAGO GmbH & Co. KG and CERT@VDE, advisory ID, source URL and retrieval/review date; do not imply endorsement. TLP:WHITE is present in the example CSAF, but does not independently resolve copyright/reuse rights.
+**License and redistribution:** REVIEW_REQUIRED for reuse of advisory content. No explicit content license, blanket permission to republish, or public-domain/CC license verified on WAGO PSIRT or the checked CERT@VDE advisory/feed. CSAF document's TLP:WHITE label governs sharing restrictions/distribution markings, not a verified copyright license. Do not treat software license terms as content license. Conservative policy: retain source links and metadata only; seek written permission/legal review before reproducing substantial text, redistributing full advisories, or commercial/public republishing. Controls: Metadata-only indexing with source attribution and canonical links is the conservative default, subject to legal review. Full text, RSS/CSAF bulk mirroring, derived commercial datasets, and public republishing: REVIEW_REQUIRED; permission/license UNKNOWN. Attribute WAGO GmbH & Co. KG and CERT@VDE, advisory ID, source URL and retrieval/review date; do not imply endorsement. TLP:WHITE is present in the example CSAF, but does not independently resolve copyright/reuse rights.
 
-**Valor y límites:** High-value primary-source OT manufacturer PSIRT stream covering WAGO products; records can identify affected hardware/product models, firmware ranges, remediations and revision data, and some advisories are available as machine-readable CSAF. Broad source record here covers WAGO PSIRT advisories surfaced through WAGO/CERT@VDE, not every WAGO security notice or software release note. Product scope varies per advisory. Historical completeness, feed retention, formal reuse license, rate limits and cadence guarantees are UNKNOWN. Exploitation references should be stored only as metadata; do not fetch/execute PoCs or code.
+**Value and limitations:** High-value primary-source OT manufacturer PSIRT stream covering WAGO products; records can identify affected hardware/product models, firmware ranges, remediations and revision data, and some advisories are available as machine-readable CSAF. Broad source record here covers WAGO PSIRT advisories surfaced through WAGO/CERT@VDE, not every WAGO security notice or software release note. Product scope varies per advisory. Historical completeness, feed retention, formal reuse license, rate limits and cadence guarantees are UNKNOWN. Exploitation references should be stored only as metadata; do not fetch/execute PoCs or code.
 
 ### 44. Phoenix Contact PSIRT security advisories
 
-**Fuente / editor:** Phoenix Contact GmbH & Co. KG (advisories distributed with CERT@VDE). **Dominio:** OT cybersecurity / vulnerability advisories. **Prioridad sugerida por la ficha:** high. **Confianza:** medium — primary PSIRT process/page and an official PDF advisory plus CERT@VDE HTML were inspected. Bulk access, CSAF retrieval, full history and content rights remain unverified.
+**Source / publisher:** Phoenix Contact GmbH & Co. KG (advisories distributed with CERT@VDE). **Domain:** OT cybersecurity / vulnerability advisories. **Priority suggested by this profile:** high. **Confidence:** medium — primary PSIRT process/page and an official PDF advisory plus CERT@VDE HTML were inspected. Bulk access, CSAF retrieval, full history and content rights remain unverified.
 
-**URL canónica:** https://www.phoenixcontact.com/en-pc/service-and-support/psirt [292] [293] [294] [295] [296] [297] [298]
+**Canonical URL:** https://www.phoenixcontact.com/en-pc/service-and-support/psirt [292] [293] [294] [295] [296] [297] [298]
 
-**Acceso y formatos verificados:** HTML advisory pages at CERT@VDE; individual advisory documents as PDF from Phoenix Contact; advisory explicitly links an individual CSAF JSON document.; Public web access verified for HTML/PDF without login; the individual CSAF URL is evidenced by citation but successful retrieval was not verified.; PSIRT describes Recent security advisories, newsletter subscription and advisories grouped by year; no supported API, machine-readable catalog index, RSS, or bulk export verified. [292] [293] [294] [295]
+**Verified access and formats:** HTML advisory pages at CERT@VDE; individual advisory documents as PDF from Phoenix Contact; advisory explicitly links an individual CSAF JSON document.; Public web access verified for HTML/PDF without login; the individual CSAF URL is evidenced by citation but successful retrieval was not verified.; PSIRT describes Recent security advisories, newsletter subscription and advisories grouped by year; no supported API, machine-readable catalog index, RSS, or bulk export verified. [292] [293] [294] [295]
 
-**Endpoints comprobados:** https://www.phoenixcontact.com/en-pc/service-and-support/psirt — official PSIRT page; Recent security advisories section; HTML page opened and verified.; https://certvde.com/en/advisories/VDE-2026-060 — individual CERT@VDE advisory HTML page opened and verified.; https://assets.phoenixcontact.com/file/53de810a-f3f1-454e-b444-d215626d266c/media/original?pcsa-2026-00007_vde-2026-060.pdf — official Phoenix Contact advisory PDF; opened and verified.; https://phoenixcontact.csaftp.certvde.com/.well-known/csaf/white/2026/vde-2026-060.json — exact CSAF JSON URL cited by the official advisory; fetch did not render content, so endpoint availability/downloadability REVIEW_REQUIRED.; https://certvde.com/de/advisories/vendor/phoenixcontact/ — vendor advisory overview linked from the official advisory; current access/content not independently verified.; https://certvde.com/en/advisories/vendor/phoenixcontact/ — vendor overview URL found in search; not opened; REVIEW_REQUIRED. [292] [293] [294] [295] [296]
+**Verified endpoints:** https://www.phoenixcontact.com/en-pc/service-and-support/psirt — official PSIRT page; Recent security advisories section; HTML page opened and verified.; https://certvde.com/en/advisories/VDE-2026-060 — individual CERT@VDE advisory HTML page opened and verified.; https://assets.phoenixcontact.com/file/53de810a-f3f1-454e-b444-d215626d266c/media/original?pcsa-2026-00007_vde-2026-060.pdf — official Phoenix Contact advisory PDF; opened and verified.; https://phoenixcontact.csaftp.certvde.com/.well-known/csaf/white/2026/vde-2026-060.json — exact CSAF JSON URL cited by the official advisory; fetch did not render content, so endpoint availability/downloadability REVIEW_REQUIRED.; https://certvde.com/de/advisories/vendor/phoenixcontact/ — vendor advisory overview linked from the official advisory; current access/content not independently verified.; https://certvde.com/en/advisories/vendor/phoenixcontact/ — vendor overview URL found in search; not opened; REVIEW_REQUIRED. [292] [293] [294] [295] [296]
 
-**Descarga completa:** UNKNOWN. No documented bulk archive/full corpus download was found. Individual PDF advisories are openly accessible; site claims advisories are grouped by year and recent ones appear on PSIRT page. Do not assume complete-history export or scrape undocumented page structures.
+**Full download:** UNKNOWN. No documented bulk archive/full corpus download was found. Individual PDF advisories are openly accessible; site claims advisories are grouped by year and recent ones appear on PSIRT page. Do not assume complete-history export or scrape undocumented page structures.
 
-**Incremental / cadencia / historial:** No documented API, feed protocol, cursor, delta, or pagination contract verified. PSIRT says page content is updated when new vulnerability information/advisories become available and offers a newsletter; newsletter is not established as a data feed. Individual CSAF link is available per advisory where exposed by CERT@VDE. Cadencia: Event-driven; Phoenix Contact says the page is updated as soon as new vulnerability information (e.g. advisories) is available and elsewhere calls the website regularly updated. No fixed publication schedule or guaranteed interval documented. Two-business-day acknowledgement applies to vulnerability reports, not advisory publication. Historial: The Phoenix Contact vulnerability-handling document says advisories are grouped by year and standardized advisories include unique advisory ID and revision history. A checked advisory contains PCSA-2026-00007 and VDE-2026-060; its PDF lists version 1.0.0 initial revision, while CERT@VDE HTML lists 1.0.0 and 1.0.1. Historical completeness/retention is UNKNOWN.
+**Incremental updates / cadence / history:** No documented API, feed protocol, cursor, delta, or pagination contract verified. PSIRT says page content is updated when new vulnerability information/advisories become available and offers a newsletter; newsletter is not established as a data feed. Individual CSAF link is available per advisory where exposed by CERT@VDE. Cadence: Event-driven; Phoenix Contact says the page is updated as soon as new vulnerability information (e.g. advisories) is available and elsewhere calls the website regularly updated. No fixed publication schedule or guaranteed interval documented. Two-business-day acknowledgement applies to vulnerability reports, not advisory publication. History: The Phoenix Contact vulnerability-handling document says advisories are grouped by year and standardized advisories include unique advisory ID and revision history. A checked advisory contains PCSA-2026-00007 and VDE-2026-060; its PDF lists version 1.0.0 initial revision, while CERT@VDE HTML lists 1.0.0 and 1.0.1. Historical completeness/retention is UNKNOWN.
 
-**Límites y autenticación:** No login required for the verified HTML/PDF examples. Access controls, rate limits, pagination parameters, API quotas, robots/scraping permissions and guaranteed availability are UNKNOWN. Do not infer a bulk endpoint or scrape/API contract. CSAF fetch itself was not verified despite link in advisory.
+**Limits and authentication:** No login required for the verified HTML/PDF examples. Access controls, rate limits, pagination parameters, API quotas, robots/scraping permissions and guaranteed availability are UNKNOWN. Do not infer a bulk endpoint or scrape/API contract. CSAF fetch itself was not verified despite link in advisory.
 
-**Identidad de producto y versiones:** Advisories use Phoenix Contact PCSA identifiers and CERT@VDE VDE identifiers; standard fields described include title, affected products, impact, CVSS v3 score/vector, mitigation, remediation and revision history. Example identifies article/order numbers, product names and affected/fixed firmware versions. Advisories may include CVE/CWE and external references; field completeness varies and should be validated per record.
+**Product and version identity:** Advisories use Phoenix Contact PCSA identifiers and CERT@VDE VDE identifiers; standard fields described include title, affected products, impact, CVSS v3 score/vector, mitigation, remediation and revision history. Example identifies article/order numbers, product names and affected/fixed firmware versions. Advisories may include CVE/CWE and external references; field completeness varies and should be validated per record.
 
-**Licencia y redistribución:** REVIEW_REQUIRED for reuse rights of advisory text, PDFs, HTML, CSAF content, product/version tables and images. No explicit content license or permission for commercial reuse/publication/redistribution was verified. Treat content as copyrighted, use only minimal factual metadata internally pending rights review, and do not assume the permissive license of any CSAF client/software applies to advisory content. Controles: Phoenix Contact advisory includes legal disclaimer and links/acknowledgements; neither the examined pages nor handling document establishes an affirmative redistribution or republication license. Commercial use, public republication, bulk mirroring, and redistribution: REVIEW_REQUIRED; obtain permission/legal review. Preserve source attribution and advisory IDs if limited citation is permitted. Newsletter terms and third-party CERT@VDE hosting terms also need review.
+**License and redistribution:** REVIEW_REQUIRED for reuse rights of advisory text, PDFs, HTML, CSAF content, product/version tables and images. No explicit content license or permission for commercial reuse/publication/redistribution was verified. Treat content as copyrighted, use only minimal factual metadata internally pending rights review, and do not assume the permissive license of any CSAF client/software applies to advisory content. Controls: Phoenix Contact advisory includes legal disclaimer and links/acknowledgements; neither the examined pages nor handling document establishes an affirmative redistribution or republication license. Commercial use, public republication, bulk mirroring, and redistribution: REVIEW_REQUIRED; obtain permission/legal review. Preserve source attribution and advisory IDs if limited citation is permitted. Newsletter terms and third-party CERT@VDE hosting terms also need review.
 
-**Valor y límites:** High-value primary OT manufacturer vulnerability data with concrete affected/fixed product versions, order numbers, severity/CVSS, mitigations, remediation and revision history. Scope is Phoenix Contact products/solutions/services, not a general vulnerability database. Publication is selective after confirmation and availability of fix/mitigation. No verified full-corpus download, stable machine interface, synchronization contract, or content license; individual advisories and CERT@VDE distribution are distinct components.
+**Value and limitations:** High-value primary OT manufacturer vulnerability data with concrete affected/fixed product versions, order numbers, severity/CVSS, mitigations, remediation and revision history. Scope is Phoenix Contact products/solutions/services, not a general vulnerability database. Publication is selective after confirmation and availability of fix/mitigation. No verified full-corpus download, stable machine interface, synchronization contract, or content license; individual advisories and CERT@VDE distribution are distinct components.
 
 ### 45. Bosch Rexroth Security Advisories
 
-**Fuente / editor:** Bosch Rexroth AG. **Dominio:** boschrexroth.com. **Prioridad sugerida por la ficha:** high. **Confianza:** medium: official listing, product-security page, and legal notice reviewed; feed exact URL and content license remain unverified.
+**Source / publisher:** Bosch Rexroth AG. **Domain:** boschrexroth.com. **Priority suggested by this profile:** high. **Confidence:** medium: official listing, product-security page, and legal notice reviewed; feed exact URL and content license remain unverified.
 
-**URL canónica:** https://www.boschrexroth.com/en/dc/product-security/security-advisories/ [299] [300] [301] [302]
+**Canonical URL:** https://www.boschrexroth.com/en/dc/product-security/security-advisories/ [299] [300] [301] [302]
 
-**Acceso y formatos verificados:** Public HTML listing with Security Advisory ID, assigned CVE IDs, CVSS, affected products, title, publication date, and last update; public standalone PDF advisory links are present in Bosch media hosting.; Official page states a feed exists; exact RSS endpoint/feed format UNKNOWN. No verified JSON/API, bulk export, sitemap contract, or documented programmatic access.; Access to the listing and the cited PDF is publicly reachable without observed authentication. [299] [300] [301] [302]
+**Verified access and formats:** Public HTML listing with Security Advisory ID, assigned CVE IDs, CVSS, affected products, title, publication date, and last update; public standalone PDF advisory links are present in Bosch media hosting.; Official page states a feed exists; exact RSS endpoint/feed format UNKNOWN. No verified JSON/API, bulk export, sitemap contract, or documented programmatic access.; Access to the listing and the cited PDF is publicly reachable without observed authentication. [299] [300] [301] [302]
 
-**Endpoints comprobados:** https://www.boschrexroth.com/en/dc/product-security/security-advisories/ (HTML advisory listing; confirmed; page output includes advisory fields/records); https://dc-mkt-prod.cloud.bosch.tech/xrm/media/global/company/security_advisories/bosch-sa-741752.pdf (direct PDF advisory for BOSCH-SA-741752, primary document); RSS feed: existence and notice verified on official listing (subscribing for notifications; only Bosch Rexroth products included), but exact feed URL UNKNOWN [299] [300] [301] [302]
+**Verified endpoints:** https://www.boschrexroth.com/en/dc/product-security/security-advisories/ (HTML advisory listing; confirmed; page output includes advisory fields/records); https://dc-mkt-prod.cloud.bosch.tech/xrm/media/global/company/security_advisories/bosch-sa-741752.pdf (direct PDF advisory for BOSCH-SA-741752, primary document); RSS feed: existence and notice verified on official listing (subscribing for notifications; only Bosch Rexroth products included), but exact feed URL UNKNOWN [299] [300] [301] [302]
 
-**Descarga completa:** UNKNOWN: no complete downloadable corpus or official bulk export is documented/verified. Individual PDFs are linked from listing; download-all completeness not established.
+**Full download:** UNKNOWN: no complete downloadable corpus or official bulk export is documented/verified. Individual PDFs are linked from listing; download-all completeness not established.
 
-**Incremental / cadencia / historial:** RSS is offered for new advisory notifications, but exact URL, payload, retention/backfill, delivery semantics, and completeness are UNKNOWN. No delta token, cursor, or incremental API documented. Listing itself is the only verified index; do not infer scraping/API. Cadencia: No fixed publication/update interval documented. Advisories are published as identified; index exposes publication date and last-update date. Feed described as notifying subscribers of new advisories. Historial: Listing includes Publication Date and Last Update. Individual advisory documents may provide revision/date detail; no revision endpoint or changelog for the corpus verified. Example BOSCH-SA-741752 published 2021-09-29 and last updated 2022-08-25 on listing.
+**Incremental updates / cadence / history:** RSS is offered for new-advisory notifications, but exact URL, payload, retention/backfill, delivery semantics, and completeness are UNKNOWN. No delta token, cursor, or incremental API is documented. The listing itself is the only verified index; do not infer scraping/API. **Cadence:** No fixed publication/update interval is documented. Advisories are published as identified; the index exposes publication date and last-update date. The feed is described as notifying subscribers about new advisories. **History:** Listing includes Publication Date and Last Update. Individual advisory documents may provide revision/date detail; no corpus revision endpoint or changelog was verified. Example BOSCH-SA-741752 was published 2021-09-29 and last updated 2022-08-25 on the listing.
 
-**Límites y autenticación:** No authentication observed for public listing or example PDF. No official pagination, rate limit, retention policy, bulk limit, or authentication requirements documented/verified. RSS scope explicitly excludes non-Bosch Rexroth products. Exact feed URL UNKNOWN.
+**Limits and authentication:** No authentication observed for public listing or example PDF. No official pagination, rate limit, retention policy, bulk limit, or authentication requirements documented/verified. RSS scope explicitly excludes non-Bosch Rexroth products. Exact feed URL UNKNOWN.
 
-**Identidad de producto y versiones:** Listing provides BOSCH-SA identifiers, CVE IDs (where assigned), CVSS, affected product names and sometimes ordering/product numbers, affected version ranges, publication/last-update dates. Example BOSCH-SA-757244 shows CVE-2025-2813, CVSS 7.5 and named fieldbus couplers/version data; BOSCH-SA-741752 lists CVE-2021-23855 through CVE-2021-23858 and IndraMotion MLC/XLC product details. Exploitation content not collected; CVEs treated only as metadata.
+**Product and version identity:** Listing provides BOSCH-SA identifiers, CVE IDs (where assigned), CVSS, affected product names and sometimes ordering/product numbers, affected version ranges, publication/last-update dates. Example BOSCH-SA-757244 shows CVE-2025-2813, CVSS 7.5 and named fieldbus couplers/version data; BOSCH-SA-741752 lists CVE-2021-23855 through CVE-2021-23858 and IndraMotion MLC/XLC product details. Exploitation content not collected; CVEs treated only as metadata.
 
-**Licencia y redistribución:** Conservative: CONTENT license UNKNOWN; no explicit open license located for advisory text/PDFs or metadata. Do not assume software/client licenses grant rights to advisory content. Legal notice reserves rights and cautions against reproduction/use; jurisdiction-specific notice wording differs. REVIEW_REQUIRED for any reuse beyond linking and minimal factual metadata needed for internal reference. Controles: Attribution should identify Bosch Rexroth AG and link to canonical advisory/document; attribution alone does not authorize republication. Commercial reuse, public redistribution, republishing full text/PDFs, or incorporating content into a paid product: REVIEW_REQUIRED / obtain written permission or legal review. A regional official legal notice describes complete/partial website reuse for public or commercial purposes as requiring prior consent (verify applicable jurisdiction). No specific advisory-content redistribution grant verified.
+**License and redistribution:** Conservative: CONTENT license UNKNOWN; no explicit open license located for advisory text/PDFs or metadata. Do not assume software/client licenses grant rights to advisory content. Legal notice reserves rights and cautions against reproduction/use; jurisdiction-specific notice wording differs. REVIEW_REQUIRED for any reuse beyond linking and minimal factual metadata needed for internal reference. Controls: Attribution should identify Bosch Rexroth AG and link to canonical advisory/document; attribution alone does not authorize republication. Commercial reuse, public redistribution, republishing full text/PDFs, or incorporating content into a paid product: REVIEW_REQUIRED / obtain written permission or legal review. A regional official legal notice describes complete/partial website reuse for public or commercial purposes as requiring prior consent (verify applicable jurisdiction). No specific advisory-content redistribution grant verified.
 
-**Valor y límites:** High-value primary manufacturer source for OT product vulnerabilities/remediation metadata and affected product/version ranges. One fiche only: corpus spans Bosch Rexroth offerings and potentially broader services; RSS is explicitly Rexroth-products-only, so it must not be treated as a comprehensive Bosch-group feed. HTML listing and individual PDFs are verified; exact RSS URL, bulk acquisition, machine-readable schema, API, pagination, full-history completeness, and fixed cadence are not verified. Do not execute/download code or PoCs; CVE references are metadata only.
+**Value and limitations:** High-value primary manufacturer source for OT product vulnerabilities/remediation metadata and affected product/version ranges. One fiche only: corpus spans Bosch Rexroth offerings and potentially broader services; RSS is explicitly Rexroth-products-only, so it must not be treated as a comprehensive Bosch-group feed. HTML listing and individual PDFs are verified; exact RSS URL, bulk acquisition, machine-readable schema, API, pagination, full-history completeness, and fixed cadence are not verified. Do not execute/download code or PoCs; CVE references are metadata only.
 
 ### 46. B&R Industrial Automation Cyber Security Advisories and Notices
 
 **Source / publisher:** B&R Industrial Automation (ABB group). **Domain:** OT / industrial automation cybersecurity. **Priority suggested by this profile:** high. **Confidence:** high for the process, advisory listing, published attributes, and announced formats; medium for availability/historical access; direct feed endpoints and license terms: UNKNOWN.
 
-**URL canónica:** https://www.br-automation.com/en/service/cyber-security/cyber-security-advisories-and-notices/ [303] [304] [249] [305] [306]
+**Canonical URL:** https://www.br-automation.com/en/service/cyber-security/cyber-security-advisories-and-notices/ [303] [304] [249] [305] [306]
 
 **Verified access and formats:** Public HTML advisory page; individual advisories include linked PDF documents. CSAF/ROLIE and RSS are announced by the ABB portal as notification/consumption options; exact endpoints, schemas/versions, and access requirements: UNKNOWN; do not assume an API. [303] [304] [249] [305]
 
@@ -1028,7 +1028,7 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 **Source / publisher:** CODESYS Group / CODESYS GmbH. **Domain:** codesys.com. **Priority suggested by this profile:** high. **Confidence:** medium; high for existence, publisher, index, listing, individual PDF, and dates/products; low/unknown for CSAF endpoint, synchronization, limits, licenses, and redistribution.
 
-**URL canónica:** https://us.codesys.com/ecosystem/security/latest-codesys-security-advisories/ [307] [308] [309] [310] [311]
+**Canonical URL:** https://us.codesys.com/ecosystem/security/latest-codesys-security-advisories/ [307] [308] [309] [310] [311]
 
 **Verified access and formats:** Public HTML index, no authentication observed for web access; individual advisories in PDF; the recent-advisories index shows a CSAF label/link for current entries. CSAF: explicitly indicated as a format for some records, but direct file URL/endpoint not verified; UNKNOWN. [307] [308] [309] [310]
 
@@ -1046,25 +1046,21 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 **Value and limitations:** Primary OT software manufacturer source: vulnerability notices with recommendations, mitigations/updates, dates, and product; PDFs and CSAF are indicated in the recent-advisory table. It is a heterogeneous collection of CODESYS advisories, not a single normalized catalog; disclosure does not guarantee adoption by third-party devices. Do not access/download/execute PoCs; retain exploitation references as metadata only. CSAF availability is indicated by the index for recent records, but endpoint and historical coverage are unknown.
 
-## Consolidación de fuentes y duplicados
+## Source consolidation and duplicates
 
 The historical `DJI-SECURITY` record is retained for provenance and compatibility, marked `blocked`, and its notes point to the current `DJI-DSRC-VULNERABILITY-REPORTING` profile; neither represents a public advisory feed nor authorizes collection of private reports. Autel retains its stable ID, but the visible name now identifies the Data Security page and clarifies that no public feed has been verified. The `research.catalog_yaml_proposal` field preserves original proposals as text for traceability; it is not the active record, has not been validated as an ingestion format, and must not feed connectors.
 
 The 106 task profiles do not correspond to 106 unique upstream records. The catalog retained 55 prior entries and added 49 new records, for a total of 104. Repeated/complementary research was consolidated without losing evidence: NVD API 2.0 with the CPE component; general GitHub Advisory Database with examination of its npm/ecosystem view; CERT/CC Vulnerability Notes with its public API; and Exploit-DB with the “metadata-only” and “research repositories” variants. CISA ICS/CSAF, Cisco PSIRT, and Axis were enriched in their existing entries. The DJI vulnerability-reporting program is retained as a separate contact/disclosure source, not as an advisory feed.
 
-## Fichas añadidas en esta continuación
+## Additional profiles in this continuation
 
 ### 48. Moxa Security Advisories
 
 **Source / publisher:** Moxa Inc. / Product Security Incident Response Team (PSIRT). **Domain:** OT security. **Priority suggested by this profile:** high. **Confidence:** high for endpoints, RSS 2.0 structure, policy, and terms; medium for homogeneous availability of advisory-page content; unknown for limits/cadence and historical completeness.
 
-**URL canónica:** <https://www.moxa.com/en/support/product-support/security-advisory/security-advisories-all>. **Documentación:** <https://www.moxa.com/en/support/product-support/security-advisory/cybersecurity-vulnerability-management-policy>.
+**Canonical URL:** <https://www.moxa.com/en/support/product-support/security-advisory/security-advisories-all>. **Documentation:** <https://www.moxa.com/en/support/product-support/security-advisory/cybersecurity-vulnerability-management-policy>.
 
-**Endpoints verificados:**
-- <https://www.moxa.com/en/support/product-support/security-advisory/security-advisories-all> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.moxa.com/en/rss/moxa-security-advisory> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.moxa.com/en/support/product-support/security-advisory/cybersecurity-vulnerability-management-policy> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.moxa.com/en/terms-of-use> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://www.moxa.com/en/support/product-support/security-advisory/security-advisories-all — official endpoint; see profile limitations. https://www.moxa.com/en/rss/moxa-security-advisory — official endpoint; see profile limitations. https://www.moxa.com/en/support/product-support/security-advisory/cybersecurity-vulnerability-management-policy — official endpoint; see profile limitations. https://www.moxa.com/en/terms-of-use — official endpoint; see profile limitations.
 
 **Formats and access:** Public HTML listing: advisories with ID/name/last update and product-series filter. Public RSS 2.0 feed, XML; items contain title, HTML description, advisory URL, and `pubDate`. Individual HTML advisory pages; some show complete content, while others may display a sign-in request (e.g. “Please sign in”).
 
@@ -1084,7 +1080,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary OT manufacturer source; high utility for vulnerabilities, CVEs, affected products/models/versions, and mitigations. The group includes listing, RSS, and pages; do not assume an API interface. Advisory-page content/access is not uniform; full download, exhaustive history, and specific reuse terms for individual advisories were not verified. Exploitation is metadata only; do not download or execute PoCs.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.moxa.com/en/support/product-support/security-advisory/security-advisories-all>
 - <https://www.moxa.com/en/rss/moxa-security-advisory>
 - <https://www.moxa.com/en/support/product-support/security-advisory/cybersecurity-vulnerability-management-policy>
@@ -1094,36 +1090,36 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 49. Advantech Product Security / ACIRT; Advantech Czech ICR security notifications (separately identified component)
 
-**Editor/publicador:** Advantech Co., Ltd. (ACIRT public channel); Advantech Czech s.r.o. (ICR portal and restricted digest). **Dominio:** OT / industrial connectivity, embedded and network products. **Prioridad propuesta por la ficha:** high. **Confianza:** high for the official pages, ICR format/access restrictions, and terms; low/UNKNOWN for global ACIRT machine access, coverage, and content rights.
+**Source / publisher:** Advantech Co., Ltd. (ACIRT public channel); Advantech Czech s.r.o. (ICR portal and restricted digest). **Domain:** OT / industrial connectivity, embedded and network products. **Priority suggested by this profile:** high. **Confidence:** high for the official pages, ICR format/access restrictions, and terms; low/UNKNOWN for global ACIRT machine access, coverage, and content rights.
 
-**URL canónica:** <https://www.advantech.com/en-us/security-advisory>. **Documentación:** <https://icr.advantech.com/resources/security-inquiries-and-reports>.
+**Canonical URL:** <https://www.advantech.com/en-us/security-advisory>. **Documentation:** <https://icr.advantech.com/resources/security-inquiries-and-reports>.
 
-**Endpoints verificados:**
+**Verified endpoints:**
 - <https://www.advantech.com/en-us/security-advisory> — official ACIRT contact/reporting page; no machine-readable feed or downloadable advisory endpoint verified in page extraction.
 - <https://icr.advantech.com/download/security-notifications> — Advantech Czech ICR documents listing; registration and accepted terms required for Vulnerability Digest.
 
-**Formatos y acceso:**
+**Formats and access:**
 - Global ACIRT page: advisory feed/file format and access method UNKNOWN; page text confirms reporting by email to ACIRT@advantech.com, not a feed.
 - ICR component: individual Security Advisories as PDF; release notes; continuously updated CVRF/XML v1.2 files per product group; listed PGP signature file for ICR-OS digest.
 - ICR CVRF files restricted to registered users who agree to Security Information Access Terms; access credentials/download mechanism not documented on public page.
 
-**Descarga completa:** Global ACIRT advisory corpus/download completeness UNKNOWN. ICR publicly lists one 39 MB ICR-OS all-items CVRF XML dated 2026-11-15 and a 438-byte .sig, but it is access-restricted; full corpus availability across all product groups UNKNOWN.
+**Full download:** Global ACIRT advisory corpus/download completeness UNKNOWN. ICR publicly lists one 39 MB ICR-OS all-items CVRF XML dated 2026-11-15 and a 438-byte .sig, but it is access-restricted; full corpus availability across all product groups UNKNOWN.
 
 **Incremental synchronization:** UNKNOWN. ICR describes CVRF/XML as continuously updated; no delta protocol, change cursor, pagination, API, or documented incremental method. Do not infer scraping/API.
 
-**Cadencia:** Global cadence UNKNOWN. Advantech Czech says digest is continuously updated and advisories/remedies are normally published together unless vulnerability is actively exploited; no guaranteed remediation timeline. Report acknowledgement is attempted within seven calendar days.
+**Cadence:** Global cadence UNKNOWN. Advantech Czech says digest is continuously updated and advisories/remedies are normally published together unless vulnerability is actively exploited; no guaranteed remediation timeline. Report acknowledgement is attempted within seven calendar days.
 
-**Historial y revisiones:** ICR page lists advisories from 2019 through 2026 and a dated current ICR-OS all-items digest; individual named PDFs evidence advisory history. Global ACIRT history/revision semantics UNKNOWN. CVRF revision/versioning and retention policy UNKNOWN.
+**History and revisions:** ICR page lists advisories from 2019 through 2026 and a dated current ICR-OS all-items digest; individual named PDFs evidence advisory history. Global ACIRT history/revision semantics UNKNOWN. CVRF revision/versioning and retention policy UNKNOWN.
 
-**Límites, autenticación y paginación:** Global page's public advisory access/auth, pagination and limits UNKNOWN (official extracted page only provides vulnerability-reporting contact). ICR digest requires registered users and agreement to Security Information Access Terms; terms describe valid agreement, confidentiality duties, intended customer/admin/authorized user access, termination ending access, and no commitment to scope or schedule. Pagination/rate limits UNKNOWN.
+**Limits, authentication, and pagination:** Global page's public advisory access/auth, pagination and limits UNKNOWN (official extracted page only provides vulnerability-reporting contact). ICR digest requires registered users and agreement to Security Information Access Terms; terms describe valid agreement, confidentiality duties, intended customer/admin/authorized user access, termination ending access, and no commitment to scope or schedule. Pagination/rate limits UNKNOWN.
 
-**Identificadores, productos y versiones:** Global public ACIRT page requests affected product and firmware version but naming/schema and identifier pattern UNKNOWN. ICR CVRF says each record covers vulnerabilities and affected product versions, split into product-group files; examples include SA-2026-02 and CVE references in advisory titles. No complete global product/version schema verified.
+**Product and version identity:** Global public ACIRT page requests affected product and firmware version but naming/schema and identifier pattern UNKNOWN. ICR CVRF says each record covers vulnerabilities and affected product versions, split into product-group files; examples include SA-2026-02 and CVE references in advisory titles. No complete global product/version schema verified.
 
-**Licencia y redistribución:** Conservative: REVIEW_REQUIRED / no general content license or open license verified for advisories, CVRF data, or PDFs. Do not treat the CVRF format or client software license as a license to the content. ICR Security Information Access Terms are a separate binding agreement for Security Information; they do not grant IP rights in covered material and impose confidentiality on information marked limited disclosure/amber. Global ACIRT content terms UNKNOWN. Do not republish, redistribute, or commercially/publicly mirror ICR digest/security information without explicit rights-holder permission and review of accepted terms; confidentiality obligations apply to covered Confidential Information and IP rights are not transferred. Public advisory redistribution rights and attribution requirements UNKNOWN; obtain written permission before redistribution/commercial use. No attribution rule verified.
+**License and redistribution:** Conservative: REVIEW_REQUIRED / no general content license or open license verified for advisories, CVRF data, or PDFs. Do not treat the CVRF format or client software license as a license to the content. ICR Security Information Access Terms are a separate binding agreement for Security Information; they do not grant IP rights in covered material and impose confidentiality on information marked limited disclosure/amber. Global ACIRT content terms UNKNOWN. Do not republish, redistribute, or commercially/publicly mirror ICR digest/security information without explicit rights-holder permission and review of accepted terms; confidentiality obligations apply to covered Confidential Information and IP rights are not transferred. Public advisory redistribution rights and attribution requirements UNKNOWN; obtain written permission before redistribution/commercial use. No attribution rule verified.
 
-**Valor y limitaciones:** Relevant primary OT-manufacturer vulnerability information, products and affected versions; global ACIRT and Advantech Czech ICR are distinct channels/entities, not one verified unified feed. ICR supplies CVRF/XML and advisory PDFs but digest access is contract-restricted. No verified global API, full-download guarantee, deltas, pagination, public content license, or uniform product coverage. Exclude exploit code/PoCs; retain reference metadata only.
+**Value and limitations:** Relevant primary OT-manufacturer vulnerability information, products and affected versions; global ACIRT and Advantech Czech ICR are distinct channels/entities, not one verified unified feed. ICR supplies CVRF/XML and advisory PDFs but digest access is contract-restricted. No verified global API, full-download guarantee, deltas, pagination, public content license, or uniform product coverage. Exclude exploit code/PoCs; retain reference metadata only.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.advantech.com/en-us/security-advisory>
 - <https://icr.advantech.com/resources/security-inquiries-and-reports>
 - <https://icr.advantech.com/download/security-notifications>
@@ -1131,16 +1127,11 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 50. Hitachi Energy Cybersecurity Alerts and Notifications
 
-**Editor/publicador:** Hitachi Energy Ltd.. **Dominio:** OT / energía industrial. **Prioridad propuesta por la ficha:** high. **Confianza:** media — páginas y enlaces oficiales confirmados visualmente; formato, cuerpo documental, cobertura y términos de reutilización no verificados.
+**Source / publisher:** Hitachi Energy Ltd. **Domain:** OT / industrial energy. **Priority suggested by this profile:** high. **Confidence:** medium — official pages and links visually confirmed; format, document body, coverage, and reuse terms not verified.
 
-**URL canónica:** <https://www.hitachienergy.com/products-and-solutions/cybersecurity/alerts-and-notifications>. **Documentación:** <https://publisher.hitachienergy.com/preview?DocumentID=9AKK107991A7713&LanguageCode=en&DocumentPartId=&Action=Launch>.
+**Canonical URL:** <https://www.hitachienergy.com/products-and-solutions/cybersecurity/alerts-and-notifications>. **Documentation:** <https://publisher.hitachienergy.com/preview?DocumentID=9AKK107991A7713&LanguageCode=en&DocumentPartId=&Action=Launch>.
 
-**Endpoints verificados:**
-- <https://www.hitachienergy.com/products-and-solutions/cybersecurity/alerts-and-notifications> — página oficial visible; incluye encabezado ‘List of Cybersecurity Advisories and Notifications’, enlace a policy, inscripción y clave PGP; en la inspección el listado de items no apareció en el contenido extraído/renderizado.
-- <https://www.hitachienergy.com/products-and-solutions/cybersecurity/alerts-and-notifications/subscribe> — página de suscripción oficial (el sitio enlaza también una ruta localizada /language-masters/en/offering/solutions/cybersecurity/alerts-and-notifications/subscribe).
-- <https://publisher.hitachienergy.com/preview?DocumentID=9AKK107991A7713&LanguageCode=en&DocumentPartId=&Action=Launch> — documento oficial identificado como Digital Products Vulnerability Handling Policy; contenido no pudo verificarse porque el visor devolvió error tras cargar.
-- <https://publisher.hitachienergy.com/preview?DocumentID=8DBD000230&LanguageCode=en&DocumentPartId=&Action=Launch> — URL oficial de preview de un advisory (RADIUS Vulnerability in AFS, AFR and AFF Series, según resultado indexado); no se descargó el documento.
-- <https://publisher.hitachienergy.com/preview?DocumentID=9AKK107991A8160&LanguageCode=en&DocumentPartId=&Action=Launch> — enlace oficial denominado ‘Our PGP key to verify the document signature’.
+**Verified endpoints:** https://www.hitachienergy.com/products-and-solutions/cybersecurity/alerts-and-notifications — official page visible; includes “List of Cybersecurity Advisories and Notifications” heading, policy link, subscription, and PGP key; the advisory-item listing did not appear in the extracted/rendered content during inspection. https://www.hitachienergy.com/products-and-solutions/cybersecurity/alerts-and-notifications/subscribe — official subscription page (the site also links a localized `/language-masters/en/offering/solutions/cybersecurity/alerts-and-notifications/subscribe` route). https://publisher.hitachienergy.com/preview?DocumentID=9AKK107991A7713&LanguageCode=en&DocumentPartId=&Action=Launch — official document identified as Digital Products Vulnerability Handling Policy; content could not be verified because the viewer returned an error after loading. https://publisher.hitachienergy.com/preview?DocumentID=8DBD000230&LanguageCode=en&DocumentPartId=&Action=Launch — official preview URL for an advisory (RADIUS Vulnerability in AFS, AFR and AFF Series, according to indexed results); the document was not downloaded. https://publisher.hitachienergy.com/preview?DocumentID=9AKK107991A8160&LanguageCode=en&DocumentPartId=&Action=Launch — official link titled “Our PGP key to verify the document signature”.
 
 **Formats and access:** Public HTML page accessible without observed authentication; cookie consent is present. Advisories are linked by DocumentID identifiers on the official publisher; final format/attachment could not be verified during this review. Do not assume PDF/API/feed. Subscription promises regular alerts/notifications via form; exact channel and additional requirements: UNKNOWN.
 
@@ -1148,7 +1139,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Incremental synchronization:** UNKNOWN. No RSS/Atom feed, API, delta, cursor, or incremental synchronization method was verified; do not infer them or implement scraping.
 
-**Cadencia:** La página de suscripción dice ‘regular alerts and notifications’; intervalo/cronograma y SLA UNKNOWN.
+**Cadence:** The subscription page describes “regular alerts and notifications”; no interval, schedule, or SLA is documented. Status: UNKNOWN.
 
 **History and revisions:** Some published advisory results/documents include a revision letter (indexed example: 8DBD000230-A); prior revisions, changelog, complete history, and retention policy are UNKNOWN. The dynamic listing did not expose entries during this check.
 
@@ -1160,7 +1151,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary OT manufacturer source for vulnerabilities, mitigations, and notices about Hitachi Energy products; may provide product identification and versions in each notice. This profile is limited to the central page/profile: it is not coverage of individual products, software repositories, CISA, or other sources. The advisory list and full content could not be verified in this review; no automated integration or republication until access, coverage, and rights are resolved.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.hitachienergy.com/products-and-solutions/cybersecurity/alerts-and-notifications>
 - <https://www.hitachienergy.com/products-and-solutions/cybersecurity/alerts-and-notifications/subscribe>
 - <https://www.hitachienergy.com/products-and-solutions/cybersecurity>
@@ -1170,40 +1161,36 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 51. GE Vernova cybersecurity advisories
 
-**Editor/publicador:** GE Vernova Inc. (business-unit pages; Gas Power listing and separate Steam Power listing verified). **Dominio:** gevernova.com. **Prioridad propuesta por la ficha:** High for OT product vulnerability monitoring; integration priority conditional on explicit authorization and manual/official delivery paths because bulk machine interface and republication rights are unverified.. **Confianza:** Medium for verified public landing pages, one direct PDF, portal access distinction, and website terms; low for completeness, systematic data fields, update synchronization and uninspected business-unit components. Review date requested: 2026-11-14.
+**Source / publisher:** GE Vernova Inc. (business-unit pages; Gas Power listing and separate Steam Power listing verified). **Domain:** gevernova.com. **Priority suggested by this profile:** High for OT product vulnerability monitoring; integration priority conditional on explicit authorization and manual/official delivery paths because bulk machine interface and republication rights are unverified. **Confidence:** Medium for verified public landing pages, one direct PDF, portal access distinction, and website terms; low for completeness, systematic data fields, update synchronization and uninspected business-unit components. Review date: 2026-11-14.
 
-**URL canónica:** <https://www.gevernova.com/security>. **Documentación:** <https://www.gevernova.com/gas-power/products/digital-and-controls/cybersecurity/security-advisories>.
+**Canonical URL:** <https://www.gevernova.com/security>. **Documentation:** <https://www.gevernova.com/gas-power/products/digital-and-controls/cybersecurity/security-advisories>.
 
-**Endpoints verificados:**
-- <https://www.gevernova.com/gas-power/products/digital-and-controls/cybersecurity/security-advisories %28Gas Power public listing; interactive filters; page states 91 security documents at inspection%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.gevernova.com/steam-power/services/automation-controls/cyber/security-advisories %28Steam Power public listing%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.gevernova.com/content/dam/gepower-new/global/en_US/documents/cyber-security/pdfs/SecurityAdvisory_ImproperAuthentication_SWMFS.pdf %28direct primary PDF example; Smallworld SWMFS, CVE-2025-3222%29> — endpoint revisado; ver limitaciones en la ficha
-- <UNKNOWN: no documented API, JSON/feed, sitemap contract, or stable bulk-download endpoint verified> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://www.gevernova.com/gas-power/products/digital-and-controls/cybersecurity/security-advisories — Gas Power public listing; interactive filters; page states 91 security documents at inspection. https://www.gevernova.com/steam-power/services/automation-controls/cyber/security-advisories — Steam Power public listing. https://www.gevernova.com/content/dam/gepower-new/global/en_US/documents/cyber-security/pdfs/SecurityAdvisory_ImproperAuthentication_SWMFS.pdf — direct primary PDF example; Smallworld SWMFS, CVE-2025-3222. UNKNOWN: no documented API, JSON/feed, sitemap contract, or stable bulk-download endpoint verified.
 
-**Formatos y acceso:**
+**Formats and access:**
 - HTML pages with category/device-type filters and a search control are publicly viewable without login; actual filtering is interactive.
 - Individual advisory documents are linked as PDF (verified primary PDF URL). Listing says documents include Security Advisories, Technical Information Letters (TILs), and other product cybersecurity information.
 - Email notifications are offered; subscription requirements and delivery mechanism not verified.
 - Power Customer Portal is described as authenticated and available only to GE Vernova customers; it may contain specific equipment/site information.
 - No machine-readable structured format verified.
 
-**Descarga completa:** UNKNOWN. The public Gas Power page says 'Browse all 91 security documents' at inspection, but no complete archive/export or bulk download is documented or verified. A directly addressable individual PDF was verified. Do not assume all business-unit documents are represented by this listing.
+**Full download:** UNKNOWN. The public Gas Power page says 'Browse all 91 security documents' at inspection, but no complete archive/export or bulk download is documented or verified. A directly addressable individual PDF was verified. Do not assume all business-unit documents are represented by this listing.
 
-**Sincronización incremental:** UNKNOWN. No official change feed, cursor, delta token, last-modified contract, pagination contract, or API documented/verified. Page offers email alerts, but alert payload/coverage and machine-ingestion terms are UNKNOWN. Do not infer scraping/API behavior.
+**Incremental synchronization:** UNKNOWN. No official change feed, cursor, delta token, last-modified contract, pagination contract, or API documented/verified. Page offers email alerts, but alert payload/coverage and machine-ingestion terms are UNKNOWN. Do not infer scraping/API behavior.
 
-**Cadencia:** No fixed publication schedule/cadence verified. The advisory page offers email notifications for new advisories; program page describes ongoing vulnerability monitoring and annual review of program effectiveness, not advisory publication frequency.
+**Cadence:** No fixed publication schedule/cadence verified. The advisory page offers email notifications for new advisories; program page describes ongoing vulnerability monitoring and annual review of program effectiveness, not advisory publication frequency.
 
-**Historial y revisiones:** No public revision history/versioning policy verified. Advisory documents may carry issue/date and revision information individually (must inspect each PDF); listing's full historical retention is UNKNOWN. GE Vernova terms state it may modify site content without obligation to update and that historical material may not be current.
+**History and revisions:** No public revision history/versioning policy verified. Advisory documents may carry issue/date and revision information individually (must inspect each PDF); listing's full historical retention is UNKNOWN. GE Vernova terms state it may modify site content without obligation to update and that historical material may not be current.
 
-**Límites, autenticación y paginación:** Public pages render without sign-in in tested fetch. Gas Power page exposes category and device-type filters, search, alphabetical sorting, and a count of 91 documents; page-size, pagination, rate limits, robots rules, and stable item URLs are UNKNOWN. Steam Power is a distinct listing. Power Customer Portal requires authentication and is limited to GE Vernova customers. No credentials or API access verified.
+**Limits, authentication, and pagination:** Public pages render without sign-in in tested fetch. Gas Power page exposes category and device-type filters, search, alphabetical sorting, and a count of 91 documents; page-size, pagination, rate limits, robots rules, and stable item URLs are UNKNOWN. Steam Power is a distinct listing. Power Customer Portal requires authentication and is limited to GE Vernova customers. No credentials or API access verified.
 
-**Identificadores, productos y versiones:** Example primary advisory is titled Smallworld SWMFS Improper Authentication and identifies CVE-2025-3222; advisory PDFs are product-specific. GE Vernova's public CVD page requests affected product, model/serial, software version and acquisition means. Comprehensive identifier schema, mandatory version fields, CVE coverage, and consistent product/version fields across all businesses are UNKNOWN. GE Vernova states it received CVE Numbering Authority designation in 2025; that does not guarantee every advisory has a CVE.
+**Product and version identity:** Example primary advisory is titled Smallworld SWMFS Improper Authentication and identifies CVE-2025-3222; advisory PDFs are product-specific. GE Vernova's public CVD page requests affected product, model/serial, software version and acquisition means. Comprehensive identifier schema, mandatory version fields, CVE coverage, and consistent product/version fields across all businesses are UNKNOWN. GE Vernova states it received CVE Numbering Authority designation in 2025; that does not guarantee every advisory has a CVE.
 
-**Licencia y redistribución:** Conservative: REVIEW_REQUIRED for any republication or commercial use of advisory content. GE Vernova Terms of Use (last updated 2024-07-16) reserve site content to GE Vernova/licensors/content providers and permit access/copy/download/print only for personal, non-commercial use without removing notices; other distribution, publication, derivative works, licensing and sale are expressly prohibited. Treat this content license separately from any software/tool used to collect or process it; no separate open content license for advisories verified. No permission verified for bulk redistribution, republication, commercial use, public mirror, repackaging, or derivative database. Terms prohibit those uses absent permission; obtain written authorization/legal review before. If limited permitted personal/noncommercial copying, retain copyright/trademark/proprietary notices. Site footer claims © 2026 GE Vernova and/or affiliates; PDF example indicates copyright 2026. Do not treat citation/attribution as permission.
+**License and redistribution:** Conservative: REVIEW_REQUIRED for any republication or commercial use of advisory content. GE Vernova Terms of Use (last updated 2024-07-16) reserve site content to GE Vernova/licensors/content providers and permit access/copy/download/print only for personal, non-commercial use without removing notices; other distribution, publication, derivative works, licensing and sale are expressly prohibited. Treat this content license separately from any software/tool used to collect or process it; no separate open content license for advisories verified. No permission verified for bulk redistribution, republication, commercial use, public mirror, repackaging, or derivative database. Terms prohibit those uses absent permission; obtain written authorization/legal review before. If limited permitted personal/noncommercial copying, retain copyright/trademark/proprietary notices. Site footer claims © 2026 GE Vernova and/or affiliates; PDF example indicates copyright 2026. Do not treat citation/attribution as permission.
 
-**Valor y limitaciones:** Useful primary manufacturer notices across a broad portfolio, with product/device filtering and PDF advisories/TILs; may provide affected products, CVEs, remediation and version scope on a per-document basis. This record intentionally covers the broad source family, not a consolidated API. Only Gas Power and Steam Power listing endpoints and one PDF example were directly verified; GE Vernova security page links additional business-unit advisory destinations (Grid Solutions, Wind, Power Conversion & Storage, Hydro Power, Electrification Software, Nuclear), whose endpoints/content/access were not inspected: REVIEW_REQUIRED. Dynamic listing internals, full corpus, completeness, change history, cadence, automated access rights and content schema remain UNKNOWN.
+**Value and limitations:** Useful primary manufacturer notices across a broad portfolio, with product/device filtering and PDF advisories/TILs; may provide affected products, CVEs, remediation and version scope on a per-document basis. This record intentionally covers the broad source family, not a consolidated API. Only Gas Power and Steam Power listing endpoints and one PDF example were directly verified; GE Vernova security page links additional business-unit advisory destinations (Grid Solutions, Wind, Power Conversion & Storage, Hydro Power, Electrification Software, Nuclear), whose endpoints/content/access were not inspected: REVIEW_REQUIRED. Dynamic listing internals, full corpus, completeness, change history, cadence, automated access rights and content schema remain UNKNOWN.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.gevernova.com/security>
 - <https://www.gevernova.com/gas-power/products/digital-and-controls/cybersecurity/security-advisories>
 - <https://www.gevernova.com/steam-power/services/automation-controls/cyber/security-advisories>
@@ -1214,40 +1201,34 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 52. CISA ICS Advisories / CSAF (OT)
 
-**Editor/publicador:** Cybersecurity and Infrastructure Security Agency (CISA); CSAF Trusted Provider; includes vendor-originated advisories republished by CISA. **Dominio:** vulnerability_advisories. **Prioridad propuesta por la ficha:** high. **Confianza:** high for feed/provider URLs, public CSAF 2.0 format and scope; medium for sync interpretation; low/UNKNOWN for rate limits and content redistribution rights.
+**Source / publisher:** Cybersecurity and Infrastructure Security Agency (CISA); CSAF Trusted Provider; includes vendor-originated advisories republished by CISA. **Domain:** vulnerability_advisories. **Priority suggested by this profile:** high. **Confidence:** high for feed/provider URLs, public CSAF 2.0 format and scope; medium for sync interpretation; low/UNKNOWN for rate limits and content redistribution rights.
 
-**URL canónica:** <https://www.cisa.gov/news-events/ics-advisories>. **Documentación:** <https://github.com/cisagov/CSAF>.
+**Canonical URL:** <https://www.cisa.gov/news-events/ics-advisories>. **Documentation:** <https://github.com/cisagov/CSAF>.
 
-**Endpoints verificados:**
-- <https://www.cisa.gov/sites/default/files/csaf/provider-metadata.json> — endpoint revisado; ver limitaciones en la ficha
-- <https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/cisa-csaf-ot-feed-tlp-white.json> — endpoint revisado; ver limitaciones en la ficha
-- <https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/cisa-csaf-it-feed-tlp-white.json> — endpoint revisado; ver limitaciones en la ficha
-- <https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/VA/white/cisa-csaf-va-feed-tlp-white.json> — endpoint revisado; ver limitaciones en la ficha
-- <https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-300-01.json> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.cisa.gov/news-events/ics-advisories/icsa-26-300-01> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://www.cisa.gov/sites/default/files/csaf/provider-metadata.json — endpoint reviewed; see profile limitations. https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/cisa-csaf-ot-feed-tlp-white.json — endpoint reviewed; see profile limitations. https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/cisa-csaf-it-feed-tlp-white.json — endpoint reviewed; see profile limitations. https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/VA/white/cisa-csaf-va-feed-tlp-white.json — endpoint reviewed; see profile limitations. https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-300-01.json — endpoint reviewed; see profile limitations. https://www.cisa.gov/news-events/ics-advisories/icsa-26-300-01 — endpoint reviewed; see profile limitations.
 
-**Formatos y acceso:**
+**Formats and access:**
 - CSAF 2.0 JSON documents, linked by a public ROLIE feed JSON file; unauthenticated read access verified.
 - Each feed entry links advisory JSON and companion .json.asc signature and .json.sha512 hash. Schema URL: https://docs.oasis-open.org/csaf/csaf/v2.0/csaf_json_schema.json
 - Web advisories are human-readable HTML; CISA states CSAF is available alongside new ICS advisories and advisories dating back to 2017.
 
-**Descarga completa:** Individual advisory JSON and ROLIE feed are directly accessible; feed response inspected is ~3.38 MB and was truncated by the research viewer, so full transfer/parsing was not independently verified here. Repository is publicly browsable/cloneable; no claim that repository download is required or a dedicated bulk archive endpoint exists. UNKNOWN whether CISA offers another bulk download mechanism.
+**Full download:** Individual advisory JSON and ROLIE feed are directly accessible; feed response inspected is ~3.38 MB and was truncated by the research viewer, so full transfer/parsing was not independently verified here. Repository is publicly browsable/cloneable; no claim that repository download is required or a dedicated bulk archive endpoint exists. UNKNOWN whether CISA offers another bulk download mechanism.
 
-**Sincronización incremental:** No delta API documented. ROLIE feed entries have id, published, updated, content.src, and links to JSON/hash/signature; consumer can compare updated timestamps or content hashes by refetching feed and documents. Git history is available through GitHub but no formal synchronization contract verified.
+**Incremental synchronization:** No delta API documented. ROLIE feed entries have id, published, updated, content.src, and links to JSON/hash/signature; consumer can compare updated timestamps or content hashes by refetching feed and documents. Git history is available through GitHub but no formal synchronization contract verified.
 
-**Cadencia:** UNKNOWN / no fixed publication cadence documented. Feed's updated value changes as content is updated; advisory releases appear on an ongoing basis. CISA reports CSAF availability for every new ICS Advisory and historical advisories dating back to 2017.
+**Cadence:** UNKNOWN / no fixed publication cadence documented. Feed's updated value changes as content is updated; advisory releases appear on an ongoing basis. CISA reports CSAF availability for every new ICS Advisory and historical advisories dating back to 2017.
 
-**Historial y revisiones:** CSAF entry exposes published and updated dates; example feed indicates an item originally published 2026-10-27 updated 2026-11-12. CISA repository README says republished vendor CSAFs retain original vendor dates and revision history. Human-readable advisory includes Revision History (example ICSA-26-300-01, initial release 2026-10-27). Git commit history may add repository-level provenance; completeness/retention guarantees UNKNOWN.
+**History and revisions:** CSAF entry exposes published and updated dates; example feed indicates an item originally published 2026-10-27 updated 2026-11-12. CISA repository README says republished vendor CSAFs retain original vendor dates and revision history. Human-readable advisory includes Revision History (example ICSA-26-300-01, initial release 2026-10-27). Git commit history may add repository-level provenance; completeness/retention guarantees UNKNOWN.
 
-**Límites, autenticación y paginación:** Feed metadata provides ROLIE feed URLs; no API key/auth required for public reads verified. No pagination protocol, per-request quota, rate limit, SLA, or retention limit documented in reviewed primary sources (UNKNOWN). GitHub/API infrastructure policies may apply; do not treat it as a CISA-specific guaranteed API. Three feeds are distinct (OT, IT, VA); this record intentionally covers OT only.
+**Limits, authentication, and pagination:** Feed metadata provides ROLIE feed URLs; no API key/auth required for public reads verified. No pagination protocol, per-request quota, rate limit, SLA, or retention limit documented in reviewed primary sources (UNKNOWN). GitHub/API infrastructure policies may apply; do not treat it as a CISA-specific guaranteed API. Three feeds are distinct (OT, IT, VA); this record intentionally covers OT only.
 
-**Identificadores, productos y versiones:** Advisory IDs such as ICSA-26-300-01; feed entries include vendor/product title. CSAF 2.0 product tree and vulnerability/product status data can encode affected products and versions; human advisory explicitly lists affected product/version, CVEs, vulnerability details, and mitigations. Coverage/normalization quality varies by vendor-republished content; exploit details only as advisory metadata, do not download or execute PoCs.
+**Product and version identity:** Advisory IDs such as ICSA-26-300-01; feed entries include vendor/product title. CSAF 2.0 product tree and vulnerability/product status data can encode affected products and versions; human advisory explicitly lists affected product/version, CVEs, vulnerability details, and mitigations. Coverage/normalization quality varies by vendor-republished content; exploit details only as advisory metadata, do not download or execute PoCs.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. CISA advisory pages state the product is subject to CISA Notification and Privacy & Use policy; no blanket content license or explicit permission for bulk republication/commercial redistribution was verified. Repository software license, if present, does not establish a license for advisory CONTENT or third-party vendor CSAFs. Conservative handling: store source URLs, IDs, hashes, minimal extracted factual metadata; link to source; do not republish full texts/data commercially or publicly pending legal review and applicable CISA/vendor terms. Keep CISA/vendor attribution, original advisory IDs, source links, publication/revision dates, and any TLP label; retain/verify .sha512 and .asc when handling documents. Feed labels are TLP:WHITE, but TLP label alone is not a copyright/license grant. Do not imply endorsement. Public/commercial redistribution of full content: REVIEW_REQUIRED; honor each vendor advisory's own terms and CISA page legal notice.
+**License and redistribution:** REVIEW_REQUIRED. CISA advisory pages state the product is subject to CISA Notification and Privacy & Use policy; no blanket content license or explicit permission for bulk republication/commercial redistribution was verified. Repository software license, if present, does not establish a license for advisory CONTENT or third-party vendor CSAFs. Conservative handling: store source URLs, IDs, hashes, minimal extracted factual metadata; link to source; do not republish full texts/data commercially or publicly pending legal review and applicable CISA/vendor terms. Keep CISA/vendor attribution, original advisory IDs, source links, publication/revision dates, and any TLP label; retain/verify .sha512 and .asc when handling documents. Feed labels are TLP:WHITE, but TLP label alone is not a copyright/license grant. Do not imply endorsement. Public/commercial redistribution of full content: REVIEW_REQUIRED; honor each vendor advisory's own terms and CISA page legal notice.
 
-**Valor y limitaciones:** High-value structured OT vulnerability, affected product/version, CVE, mitigation and revision metadata across CISA and participating vendors; machine-readable standard and feed-based discovery enable monitoring. Broad CISA repository also includes IT and vulnerability-advisory feeds, excluded from this OT record. Not a direct manufacturer-only corpus; vendor republication terms/content may differ. No documented guaranteed cadence, pagination, rate limits, or bulk-download SLA verified.
+**Value and limitations:** High-value structured OT vulnerability, affected product/version, CVE, mitigation and revision metadata across CISA and participating vendors; machine-readable standard and feed-based discovery enable monitoring. Broad CISA repository also includes IT and vulnerability-advisory feeds, excluded from this OT record. Not a direct manufacturer-only corpus; vendor republication terms/content may differ. No documented guaranteed cadence, pagination, rate limits, or bulk-download SLA verified.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.cisa.gov/news-events/ics-advisories>
 - <https://www.cisa.gov/news-events/news/transforming-vulnerability-management-cisa-adds-oasis-csaf-20-standard-ics-advisories>
 - <https://github.com/cisagov/CSAF>
@@ -1263,27 +1244,21 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Publisher:** Cisco Product Security Incident Response Team (PSIRT). **Domain:** networking and telecommunications; Cisco product vulnerabilities and advisories. **Priority suggested by this profile:** high for Cisco assets; limited to Cisco advisories. **Confidence:** high for documented endpoints/fields/quotas; UNKNOWN or REVIEW_REQUIRED for full download, revision synchronization, cadence, and intellectual-property/content redistribution rights.
 
-**URL canónica:** <https://developer.cisco.com/psirt/>. **Documentación:** <https://developer.cisco.com/docs/psirt/>.
+**Canonical URL:** <https://developer.cisco.com/psirt/>. **Documentation:** <https://developer.cisco.com/docs/psirt/>.
 
-**Endpoints verificados:**
-- <Base actual documentada: https://apix.cisco.com/security/advisories/v2 %28OpenAPI oficial indica aplicaciones creadas después del 2023-03-01%29. GET /all/firstpublished?startDate=YYYY-MM-DD&endDate=YYYY-MM-DD; opcionales summaryDetails, productNames, pageIndex, pageSize; evidencia: https://developer.cisco.com/docs/psirt/allfirstpublished/> — endpoint revisado; ver limitaciones en la ficha
-- <Ejemplo oficial adicional: GET https://apix.cisco.com/security/advisories/v2/year/2023?pageIndex=1&pageSize=10; evidencia: https://developer.cisco.com/docs/psirt/browsing-sorting-filterting-and-rate-limits/> — endpoint revisado; ver limitaciones en la ficha
-- <Hay otros endpoints documentados para consulta por CVE, advisory ID, producto/versión/tiempo. Rutas legadas /security/advisories marcadas para deprecación; URL antigua api.cisco.com indicaba expiración 2023-09-30 para aplicaciones previas. Verificar vigencia antes de implementar.> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** Documented current base: https://apix.cisco.com/security/advisories/v2 (official OpenAPI says applications created after 2023-03-01). GET `/all/firstpublished?startDate=YYYY-MM-DD&endDate=YYYY-MM-DD`; optional `summaryDetails`, `productNames`, `pageIndex`, `pageSize`; evidence: https://developer.cisco.com/docs/psirt/allfirstpublished/. Additional official example: GET https://apix.cisco.com/security/advisories/v2/year/2023?pageIndex=1&pageSize=10; evidence: https://developer.cisco.com/docs/psirt/browsing-sorting-filterting-and-rate-limits/. Other endpoints are documented for queries by CVE, advisory ID, product/version/time. Legacy `/security/advisories` routes are marked for deprecation; the old `api.cisco.com` URL indicated expiration on 2023-09-30 for earlier applications. Verify current status before implementation.
 
-**Formatos y acceso:**
-- REST API; respuesta JSON o XML mediante Accept
-- Fichas pueden incluir URLs de advisory HTML, CSAF JSON y CVRF XML
-- Requiere cuenta cisco.com registrada, registro de aplicación y Bearer access token (OpenAPI declara JWT); acceso descrito para clientes/partners registrados
+**Formats and access:** REST API; JSON or XML response via `Accept`. Advisory pages may include HTML advisory URLs, CSAF JSON, and CVRF XML. A registered cisco.com account, application registration, and Bearer access token (OpenAPI declares JWT) are required; access is described for registered customers/partners.
 
-**Descarga completa:** UNKNOWN: no se verificó dump bulk/exportación completa. Consultas por endpoints y paginación no equivalen a descarga íntegra garantizada; no inferir scraping.
+**Full download:** UNKNOWN: no bulk dump/complete export was verified. Endpoint queries and pagination do not equal a guaranteed full download; do not infer scraping.
 
 **Incremental synchronization:** No delta feed was verified. `/all/firstpublished` queries by initial publication date range; records include `lastUpdated`/version, but that endpoint is not confirmed to capture recent changes to older advisories. Treat incremental synchronization as REVIEW_REQUIRED; query pagination is not a delta mechanism, and manual reconciliation is required until a documented method is verified.
 
-**Cadencia:** UNKNOWN: no se documenta intervalo/frecuencia ni latencia de publicación. Hay mailing list de anuncios/cambios del API; advisories exponen firstPublished y lastUpdated.
+**Cadence:** UNKNOWN: no publication interval/frequency or latency is documented. An API announcements/changes mailing list exists; advisories expose `firstPublished` and `lastUpdated`.
 
 **History and revisions:** Objects include `lastUpdated`, `version`, and `status`. An archive/snapshot endpoint for retrieving prior revisions was not verified; UNKNOWN for retention and complete history.
 
-**Límites, autenticación y paginación:** Cuenta cisco.com y aplicación registrada; Bearer token/JWT. Paginación pageIndex/pageSize; máximo pageSize 100; sorting no soportado. OpenAPI declara pageIndex máximo 100. Cuotas publicadas por aplicación: 5 llamadas/segundo, 30/minuto, 5000/día; 429 al exceder. Confirmar vigencia de las cuotas antes de operación.
+**Limits, authentication, and pagination:** cisco.com account and registered application required; Bearer token/JWT. Pagination via `pageIndex`/`pageSize`; maximum `pageSize` 100; sorting unsupported. OpenAPI declares `pageIndex` maximum 100. Published per-application quotas: 5 calls/second, 30/minute, 5,000/day; 429 on excess. Confirm quotas are current before operation.
 
 **Identifiers, products, and versions:** Includes `advisoryId`, CVE, Cisco Bug ID, CWE, CVSS, `productNames`, `status`, `firstPublished`, `lastUpdated`, `version`, SIR, and publication/CSAF/CVRF links. Queries by product, version, and timeframe are documented. Cisco Software Checker references ASA, FMC, FTD, FXOS, IOS, IOS XE, NX-OS, and NX-OS in ACI Mode; this is not exhaustive coverage of all Cisco products.
 
@@ -1291,7 +1266,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary source of Cisco security advisories, useful for inventory and correlation of Cisco products through CVE/bug/version data and CSAF links. It is not a universal telecommunications feed; full download, cadence, historical archive, and republication rights are not established.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://developer.cisco.com/psirt/>
 - <https://developer.cisco.com/docs/psirt/>
 - <https://developer.cisco.com/docs/psirt/getting-started/>
@@ -1307,13 +1282,13 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Publisher:** Juniper Networks, Inc. **Domain:** networking and telecommunications; Juniper Networks product vulnerabilities. **Priority suggested by this profile:** high for Juniper product-security coverage; automated integration depends on verifying the feed and permission/license. **Confidence:** medium for identity/publisher and the nature of the portal; low for synchronization interface, completeness, cadence, and revision history because extraction was blocked and documentation was inaccessible. Reviewed 2026-11-14.
 
-**URL canónica:** <https://supportportal.juniper.net/s/knowledge>. **Documentación:** <https://supportportal.juniper.net/s/article/How-can-I-get-an-RSS-feed-of-Knowledge-Base-Security-Advisory-and-Technical-Bulletin-articles>.
+**Canonical URL:** <https://supportportal.juniper.net/s/knowledge>. **Documentation:** <https://supportportal.juniper.net/s/article/How-can-I-get-an-RSS-feed-of-Knowledge-Base-Security-Advisory-and-Technical-Bulletin-articles>.
 
 **Verified endpoints:** https://supportportal.juniper.net/s/knowledge — public portal; classifies Security Advisories (JSA), security alerts, vulnerabilities, and notices; endpoint reviewed, see profile limitations. UNKNOWN: exact RSS feed URL could not be verified in accessible primary content. No API, bulk export, or downloadable endpoint was verified; do not infer one.
 
 **Formats and access:** HTML web pages in the official portal; automated extraction returned a component error for sample pages. The portal lists an RSS section for Security Advisories, but URL, payload format, and exact subscription method are UNKNOWN in accessible evidence. The public section was visible without sign-in; the portal indicates login to show more Knowledge Base results. Full scope of JSA pages versus login: UNKNOWN.
 
-**Descarga completa:** UNKNOWN. No se encontró/documentó descarga completa, snapshot, dump ni endpoint de exportación. No asumir que RSS equivale a archivo completo.
+**Full download:** UNKNOWN. No complete download, snapshot, dump, or export endpoint was found/documented. Do not assume RSS is equivalent to a complete archive.
 
 **Incremental synchronization:** RSS is listed as an option in the official portal/Knowledge Base; endpoint, coverage, content, delta, cursor, limits, and update semantics could not be verified. No undocumented API/scraping.
 
@@ -1321,7 +1296,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **History and revisions:** Individual pages and articles from different years appear in the portal. Retention policy, revision history, changelog/previous versions, and identifier stability: UNKNOWN.
 
-**Límites, autenticación y paginación:** Portal informa que hay que iniciar sesión para mostrar más resultados de Knowledge Base; no se verificó el umbral ni si aplica a todos los JSA. Paginación, rate limits, autenticación RSS y límites del feed: UNKNOWN.
+**Limits, authentication, and pagination:** The portal says sign-in is required to show more Knowledge Base results; the threshold and whether it applies to all JSAs were not verified. Pagination, rate limits, RSS authentication, and feed limits: UNKNOWN.
 
 **Identifiers, products, and versions:** Pages may present CVE, CVSS, product, and affected/fixed versions; the official bulletin example refers to Juniper Cloud-Native Router and release 26.2. Required schema and per-advisory availability were not verified. JSA/date appear in some article titles; universal format: UNKNOWN.
 
@@ -1329,7 +1304,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Useful primary source for Juniper product vulnerability notices, CVE/CVSS identifiers, product/version scope, and published mitigations. Broad family of Security Advisories, not a generic vulnerability dataset; includes notices/bulletins across multiple product lines. Portal mixes Knowledge Base/TSB/JSA and may require login for more results. No full download/API/delta was verified; do not assume scraping or exhaustive coverage. Do not execute or download PoCs; retain exploitation references only as metadata.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://supportportal.juniper.net/s/knowledge>
 - <https://supportportal.juniper.net/s/article/How-can-I-get-an-RSS-feed-of-Knowledge-Base-Security-Advisory-and-Technical-Bulletin-articles>
 - <https://supportportal.juniper.net/s/article/2026-10-Security-Bulletin-Juniper-Cloud-Native-Router-Multiple-vulnerabilities-resolved-in-26-2-release>
@@ -1337,36 +1312,33 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 55. Fortinet PSIRT Advisories
 
-**Editor/publicador:** Fortinet Product Security Incident Response Team (PSIRT) / FortiGuard Labs. **Dominio:** networking_telecommunications. **Prioridad propuesta por la ficha:** high. **Confianza:** high for official pages, RSS URL, cadence and legal terms; medium for available per-advisory formats; unknown for full corpus, file endpoints, limits and machine-sync semantics.
+**Source / publisher:** Fortinet Product Security Incident Response Team (PSIRT) / FortiGuard Labs. **Domain:** networking_telecommunications. **Priority suggested by this profile:** high. **Confidence:** high for official pages, RSS URL, cadence and legal terms; medium for available per-advisory formats; unknown for full corpus, file endpoints, limits and machine-sync semantics.
 
-**URL canónica:** <https://www.fortiguard.com/psirt>. **Documentación:** <https://www.fortiguard.com/psirt_policy>.
+**Canonical URL:** <https://www.fortiguard.com/psirt>. **Documentation:** <https://www.fortiguard.com/psirt_policy>.
 
-**Endpoints verificados:**
-- <https://www.fortiguard.com/psirt %28advisory index; browsable HTML%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.fortiguard.com/psirt/{FG-IR-ID} %28individual advisory HTML; pattern evidenced by official advisory FG-IR-26-227%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.fortiguard.com/rss/ir.xml %28official PSIRT RSS feed; direct retrieval verified%29> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://www.fortiguard.com/psirt — advisory index; browsable HTML. https://www.fortiguard.com/psirt/{FG-IR-ID} — individual advisory HTML; pattern evidenced by official advisory FG-IR-26-227. https://www.fortiguard.com/rss/ir.xml — official PSIRT RSS feed; direct retrieval verified.
 
-**Formatos y acceso:**
+**Formats and access:**
 - Public, unauthenticated HTML index/advisories and RSS 2.0 XML verified.
 - Individual advisory pages show downloadable CVRF and CSAF; some also show STIX. Specific file URLs, serialization/profile versions, and endpoint parameters UNKNOWN (not inferred).
 
-**Descarga completa:** UNKNOWN. The advisory index and RSS are publicly accessible; no official bulk archive/full-corpus download was verified. RSS retrieval returned a large but truncated response in inspection, not proof of a server-side limit or complete historical corpus.
+**Full download:** UNKNOWN. The advisory index and RSS are publicly accessible; no official bulk archive/full-corpus download was verified. RSS retrieval returned a large but truncated response in inspection, not proof of a server-side limit or complete historical corpus.
 
-**Sincronización incremental:** RSS https://www.fortiguard.com/rss/ir.xml is explicitly described as real-time notification feed with links to vulnerabilities. Revised dates appear in feed records. No cursor, delta token, pagination contract, retention window, or guaranteed replay semantics documented; use feed for notification, then fetch canonical advisory pages, not as verified full sync.
+**Incremental synchronization:** RSS https://www.fortiguard.com/rss/ir.xml is explicitly described as real-time notification feed with links to vulnerabilities. Revised dates appear in feed records. No cursor, delta token, pagination contract, retention window, or guaranteed replay semantics documented; use feed for notification, then fetch canonical advisory pages, not as verified full sync.
 
-**Cadencia:** Fortinet policy and support article state advisories normally publish second Tuesday monthly; critical and certain active-exploitation situations may be out-of-cycle; policy reserves exceptions. RSS is described as real-time. Reviewed 2026-11-14.
+**Cadence:** Fortinet policy and support article state advisories normally publish second Tuesday monthly; critical and certain active-exploitation situations may be out-of-cycle; policy reserves exceptions. RSS is described as real-time. Reviewed 2026-11-14.
 
-**Historial y revisiones:** Feed entries expose 'Revised on' timestamps, and advisory page/index can reflect revisions; sample feed had revisions dated 2026-11-10/13. No versioned revision archive or change-log endpoint confirmed. Preserve fetched snapshots if revision history is needed.
+**History and revisions:** Feed entries expose 'Revised on' timestamps, and advisory page/index can reflect revisions; sample feed had revisions dated 2026-11-10/13. No versioned revision archive or change-log endpoint confirmed. Preserve fetched snapshots if revision history is needed.
 
-**Límites, autenticación y paginación:** Index, advisory HTML, RSS access verified without login. Account-based PSIRT contact alerts are separately described; not required for public reading. No documented API, page-size limit, pagination, rate limit, authentication requirement for bulk download, or stable machine contract found. Do not infer or scrape undocumented endpoints.
+**Limits, authentication, and pagination:** Index, advisory HTML, RSS access verified without login. Account-based PSIRT contact alerts are separately described; not required for public reading. No documented API, page-size limit, pagination, rate limit, authentication requirement for bulk download, or stable machine contract found. Do not infer or scrape undocumented endpoints.
 
-**Identificadores, productos y versiones:** Advisaries use Fortinet identifier FG-IR-YY-NNN and often CVE IDs; records describe vulnerability/CWE, severity/CVSS, affected Fortinet product(s), affected versions and solutions/fixed versions, publication/revision dates, attack vector/authentication and component. Confirm fields vary across advisories; individual page FG-IR-26-227 lists product/version affected and solution data.
+**Product and version identity:** Advisaries use Fortinet identifier FG-IR-YY-NNN and often CVE IDs; records describe vulnerability/CWE, severity/CVSS, affected Fortinet product(s), affected versions and solutions/fixed versions, publication/revision dates, attack vector/authentication and component. Confirm fields vary across advisories; individual page FG-IR-26-227 lists product/version affected and solution data.
 
-**Licencia y redistribución:** Conservative: copyright-protected Fortinet website content. Fortinet legal terms allow copying only for non-commercial use within one's organization (or FortiPartner customer organization) in support of Fortinet products, with copyright/proprietary notices retained; they prohibit public/commercial reproduction, distribution, publication, transmission, modification, and derivative works absent permission. Software-client license is separate and does not grant rights to advisory content. Commercial/public redistribution REVIEW_REQUIRED; obtain written permission or counsel review. Retain Fortinet copyright/proprietary notices and source attribution on permitted internal copies. Do not republish advisory text, package a public/commercial mirror, modify, or create derivative summaries without written permission/legal review. Linking to canonical Fortinet advisory URLs is the conservative alternative; exact applicability of terms to automated feeds/data extraction REVIEW_REQUIRED.
+**License and redistribution:** Conservative: copyright-protected Fortinet website content. Fortinet legal terms allow copying only for non-commercial use within one's organization (or FortiPartner customer organization) in support of Fortinet products, with copyright/proprietary notices retained; they prohibit public/commercial reproduction, distribution, publication, transmission, modification, and derivative works absent permission. Software-client license is separate and does not grant rights to advisory content. Commercial/public redistribution REVIEW_REQUIRED; obtain written permission or counsel review. Retain Fortinet copyright/proprietary notices and source attribution on permitted internal copies. Do not republish advisory text, package a public/commercial mirror, modify, or create derivative summaries without written permission/legal review. Linking to canonical Fortinet advisory URLs is the conservative alternative; exact applicability of terms to automated feeds/data extraction REVIEW_REQUIRED.
 
-**Valor y limitaciones:** High-value primary vendor vulnerability/remediation intelligence across Fortinet product families. This is one source record covering the PSIRT website, RSS notifications, and per-advisory downloadable formats; their capabilities differ. No verified bulk export/API, sync guarantees, complete historical download, explicit RSS retention, or redistribution license. Do not retrieve or execute exploit/PoC material; exploitation references only as metadata.
+**Value and limitations:** High-value primary vendor vulnerability/remediation intelligence across Fortinet product families. This is one source record covering the PSIRT website, RSS notifications, and per-advisory downloadable formats; their capabilities differ. No verified bulk export/API, sync guarantees, complete historical download, explicit RSS retention, or redistribution license. Do not retrieve or execute exploit/PoC material; exploitation references only as metadata.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.fortiguard.com/psirt>
 - <https://www.fortiguard.com/psirt_policy>
 - <https://www.fortiguard.com/rss/ir.xml>
@@ -1376,9 +1348,9 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 56. Palo Alto Networks Security Advisories
 
-**Editor/publicador:** Palo Alto Networks, Inc.. **Dominio:** redes y telecom. **Prioridad propuesta por la ficha:** high. **Confianza:** medium
+**Source / publisher:** Palo Alto Networks, Inc. **Domain:** networking and telecommunications. **Priority suggested by this profile:** high. **Confidence:** medium.
 
-**URL canónica:** <https://security.paloaltonetworks.com/>. **Documentación:** <https://security.paloaltonetworks.com/api>.
+**Canonical URL:** <https://security.paloaltonetworks.com/>. **Documentation:** <https://security.paloaltonetworks.com/api>.
 
 **Verified endpoints:** https://security.paloaltonetworks.com/ — portal with list/filters. https://security.paloaltonetworks.com/json — stable JSON documented by the portal/beta API; observed as a JSON advisory array. https://security.paloaltonetworks.com/CVE-2026-0300 — verified advisory page by CVE identifier. https://security.paloaltonetworks.com/api — API documentation (identified as beta); additional endpoints/subroutes: UNKNOWN. https://security.paloaltonetworks.com/rss — announced as an RSS option from the site, but response format/content was not verified.
 
@@ -1400,7 +1372,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary source for the manufacturer's own advisories, severity, impact, affected/fixed products/versions, mitigations, and exploitation status (metadata). Broad product scope; content may change and the API is beta. Do not download/execute PoCs or code: research is limited to metadata. A separate data license, complete history, pagination, and cadence were not verified.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://security.paloaltonetworks.com/>
 - <https://security.paloaltonetworks.com/api>
 - <https://security.paloaltonetworks.com/json>
@@ -1411,11 +1383,9 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Source / publisher:** Check Point Software Technologies Ltd. **Domain:** networking and telecommunications; Check Point product cybersecurity. **Priority suggested by this profile:** high (direct vendor relevance; automation depends on permission). **Confidence:** medium: portal, visible fields, terms, and RSS communications were verified in Check Point sources; technical details of CSV/API/sync and reuse rights were not verified.
 
-**URL canónica:** <https://support.checkpoint.com/security-advisories>. **Documentación:** <https://support.checkpoint.com/security-advisories>.
+**Canonical URL:** <https://support.checkpoint.com/security-advisories>. **Documentation:** <https://support.checkpoint.com/security-advisories>.
 
-**Endpoints verificados:**
-- <https://support.checkpoint.com/security-advisories> — landing page oficial; presenta tabla, búsqueda/filtros y Export to CSV en la interfaz; endpoint de backend/API UNKNOWN; export URL/método UNKNOWN.
-- <https://advisories.checkpoint.com/advisories/> — archivo oficial diferente, principalmente Threat Intelligence Vulnerability; no asumir que sea el mismo conjunto ni endpoint de Security Advisories.
+**Verified endpoints:** https://support.checkpoint.com/security-advisories — official landing page; presents a table, search/filters, and Export to CSV in the interface; backend/API endpoint UNKNOWN; export URL/method UNKNOWN. https://advisories.checkpoint.com/advisories/ — a different official archive, mainly Threat Intelligence Vulnerability; do not assume it is the same dataset or Security Advisories endpoint.
 
 **Formats and access:** Portal HTML with Severity, CVSS, Product, and Published Date filters; table includes Check Point Severity, Summary, CVSS, Published, Updated; web access was verified without authentication in the review. The portal interface offers “Export to CSV”; a CSV download was observed as a UI function, but its route, complete schema/fields, and full export behavior were not verified. RSS for the new SecureKnowledge platform: not supported according to a reply by an employee/moderator in the official community; no current RSS feed specific to this portal was found. Do not infer or use an undocumented API, scraping, or endpoints.
 
@@ -1435,7 +1405,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary source relevant to vulnerabilities affecting Check Point products, with CVE, severity, CVSS, summary, dates, filters, and announced export. Keep the profile limited to the Security Advisories portal; do not mix it with the Threat Intelligence Vulnerability archive or IPS newsletter. The express prohibition on automated extraction blocks automated integration absent written consent; CSV completeness and history are UNKNOWN. Do not execute/download PoCs or code; metadata only.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://support.checkpoint.com/security-advisories>
 - <https://advisories.checkpoint.com/advisories/>
 - <https://advisories.checkpoint.com/security-advisories-subscription/>
@@ -1444,56 +1414,43 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 58. Huawei PSIRT Security Advisories (carrier/enterprise network & telecom scope)
 
-**Editor/publicador:** Huawei Product Security Incident Response Team (Huawei Technologies Co., Ltd.). **Dominio:** Network and telecommunications product vulnerability advisories. **Prioridad propuesta por la ficha:** high. **Confianza:** medium (official policies and sample page verified; machine-readable service endpoint, download artifacts, limits, and bulk/history behavior not verified)
+**Source / publisher:** Huawei Product Security Incident Response Team (Huawei Technologies Co., Ltd.). **Domain:** Network and telecommunications product vulnerability advisories. **Priority suggested by this profile:** high. **Confidence:** medium (official policies and sample page verified; machine-readable service endpoint, download artifacts, limits, and bulk/history behavior not verified)
 
-**URL canónica:** <https://www.huawei.com/en/psirt/all-bulletins>. **Documentación:** <https://www.huawei.com/en/psirt/vul-response-process>.
+**Canonical URL:** <https://www.huawei.com/en/psirt/all-bulletins>. **Documentation:** <https://www.huawei.com/en/psirt/vul-response-process>.
 
-**Endpoints verificados:**
-- <https://www.huawei.com/en/psirt> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.huawei.com/en/psirt/all-bulletins> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.huawei.com/en/psirt/vul-response-process> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.huawei.com/en/psirt/security-advisories/2021/huawei-sa-20211020-01-outofwrite-en> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://www.huawei.com/en/psirt — endpoint reviewed; see profile limitations. https://www.huawei.com/en/psirt/all-bulletins — endpoint reviewed; see profile limitations. https://www.huawei.com/en/psirt/vul-response-process — endpoint reviewed; see profile limitations. https://www.huawei.com/en/psirt/security-advisories/2021/huawei-sa-20211020-01-outofwrite-en — endpoint reviewed; see profile limitations.
 
-**Formatos y acceso:**
+**Formats and access:**
 - HTML advisory pages publicly readable in browser; no authentication observed on inspected example.
 - Huawei states SA downloadable content is offered in CVRF and CSAF; since June 2024 SAs released based on CSAF v2.0. Exact machine-readable download URLs/endpoints were not verified.
 - Do not infer RSS/API/scraping routes: RSS page only describes timely acquisition, but feed URL was not exposed in fetched page.
 - The catalog/all-bulletins HTML view was reachable but rendered without entries in the text extraction; no pagination/search contract verified.
 
-**Descarga completa:** UNKNOWN: no official complete archive/bulk download was verified. Individual HTML advisory pages can be opened; Huawei says downloadable CVRF and CSAF material is available for SAs, but direct artifact URL, coverage/completeness and access conditions need verification.
+**Full download:** UNKNOWN: no official complete archive/bulk download was verified. Individual HTML advisory pages can be opened; Huawei says downloadable CVRF and CSAF material is available for SAs, but direct artifact URL, coverage/completeness and access conditions need verification.
 
-**Sincronización incremental:** Huawei documents a machine-to-machine interface based on CSAF for vulnerability information. Exact base URL, discovery metadata, filters, delta semantics, pagination, retention, authentication and rate limits are UNKNOWN; implementation must await documentation/permission rather than infer or scrape.
+**Incremental synchronization:** Huawei documents a machine-to-machine interface based on CSAF for vulnerability information. Exact base URL, discovery metadata, filters, delta semantics, pagination, retention, authentication and rate limits are UNKNOWN; implementation must await documentation/permission rather than infer or scrape.
 
-**Cadencia:** Documented: SAs routinely published on Wednesdays, with out-of-schedule publication possible for high-risk vulnerabilities and coordinated third-party disclosures. Notice says high-risk third-party findings receive SN within 24 hours of confirmation. Cadence is policy, not a guarantee of every product/domain record.
+**Cadence:** Documented: SAs routinely published on Wednesdays, with out-of-schedule publication possible for high-risk vulnerabilities and coordinated third-party disclosures. Notice says high-risk third-party findings receive SN within 24 hours of confirmation. Cadence is policy, not a guarantee of every product/domain record.
 
-**Historial y revisiones:** Individual advisory example has SA identifier, initial release date, last release date, and explicit version history (example V1.0 2021-10-20; V1.1 2022-05-23, update to software versions/fixes). Historic coverage/retention and revision feed unavailable/UNKNOWN.
+**History and revisions:** Individual advisory example has SA identifier, initial release date, last release date, and explicit version history (example V1.0 2021-10-20; V1.1 2022-05-23, update to software versions/fixes). Historic coverage/retention and revision feed unavailable/UNKNOWN.
 
-**Límites, autenticación y paginación:** No login observed for inspected PSIRT pages; advisory artifacts may have different access rules (UNKNOWN). Limits, pagination, quotas and authentication for CSAF machine-to-machine interface UNKNOWN. Huawei legal terms prohibit unauthorized access, excessive load and obtaining/copying/monitoring content by means not purposely available; do not implement scraping or speculate endpoints.
+**Limits, authentication, and pagination:** No login observed for inspected PSIRT pages; advisory artifacts may have different access rules (UNKNOWN). Limits, pagination, quotas and authentication for CSAF machine-to-machine interface UNKNOWN. Huawei legal terms prohibit unauthorized access, excessive load and obtaining/copying/monitoring content by means not purposely available; do not implement scraping or speculate endpoints.
 
-**Identificadores, productos y versiones:** Example advisory uses SA No huawei-sa-20211020-01-outofwrite; lists named models/modules, affected versions and resolved versions/patches; severity, CVSSv3 base/temporal scores and narrative impact/conditions. CVE identifiers may appear where assigned, but no universal field/identifier completeness verified. Advisories may cover carrier and enterprise products as well as other Huawei business lines.
+**Product and version identity:** Example advisory uses SA No huawei-sa-20211020-01-outofwrite; lists named models/modules, affected versions and resolved versions/patches; severity, CVSSv3 base/temporal scores and narrative impact/conditions. CVE identifiers may appear where assigned, but no universal field/identifier completeness verified. Advisories may cover carrier and enterprise products as well as other Huawei business lines.
 
-**Licencia y redistribución:** Conservative: Huawei site content is copyrighted by Huawei or licensors unless stated otherwise. Terms state no content may be reproduced, modified, distributed, copied, mirrored, stored in retrieval systems or otherwise used without prior written consent. No open content license verified. This restriction concerns advisory/site content; software client/code licensing is separate and no client license is implied. Do not republish, mirror, redistribute, embed full text/data, or use commercially without prior written consent from Huawei/rightsholder; attribution alone does not grant rights. Link to canonical source pages where permitted. Commercial/publication reuse and derived datasets: REVIEW_REQUIRED with Huawei/legal. Respect web terms; no automated collection except documented/authorized interface.
+**License and redistribution:** Conservative: Huawei site content is copyrighted by Huawei or licensors unless stated otherwise. Terms state no content may be reproduced, modified, distributed, copied, mirrored, stored in retrieval systems or otherwise used without prior written consent. No open content license verified. This restriction concerns advisory/site content; software client/code licensing is separate and no client license is implied. Do not republish, mirror, redistribute, embed full text/data, or use commercially without prior written consent from Huawei/rightsholder; attribution alone does not grant rights. Link to canonical source pages where permitted. Commercial/publication reuse and derived datasets: REVIEW_REQUIRED with Huawei/legal. Respect web terms; no automated collection except documented/authorized interface.
 
-**Valor y limitaciones:** Primary vendor source for vulnerability impact, severity, remediation and product/version applicability, useful for Huawei carrier/enterprise networking and telecom inventory. Broad PSIRT scope spans business units; this single record limits intended scope to network/telecom advisories. Machine-readable format is documented, but direct CSAF endpoints and complete-download behavior are unverified; do not conflate consumer monthly bulletins, cloud, EulerOS or other separate disclosure channels.
+**Value and limitations:** Primary vendor source for vulnerability impact, severity, remediation and product/version applicability, useful for Huawei carrier/enterprise networking and telecom inventory. Broad PSIRT scope spans business units; this single record limits intended scope to network/telecom advisories. Machine-readable format is documented, but direct CSAF endpoints and complete-download behavior are unverified; do not conflate consumer monthly bulletins, cloud, EulerOS or other separate disclosure channels.
 
-**Evidencia primaria revisada:**
-- <https://www.huawei.com/en/psirt>
-- <https://www.huawei.com/en/psirt/all-bulletins>
-- <https://www.huawei.com/en/psirt/vul-response-process>
-- <https://www.huawei.com/en/psirt/security-advisories/2021/huawei-sa-20211020-01-outofwrite-en>
-- <https://www.huawei.com/en/legal>
-- <https://www.huawei.com/en/rss-feeds>
-- <https://securitybulletin.huawei.com/>
+**Primary sources reviewed:** https://www.huawei.com/en/psirt; https://www.huawei.com/en/psirt/all-bulletins; https://www.huawei.com/en/psirt/vul-response-process; https://www.huawei.com/en/psirt/security-advisories/2021/huawei-sa-20211020-01-outofwrite-en; https://www.huawei.com/en/legal; https://www.huawei.com/en/rss-feeds; https://securitybulletin.huawei.com/.
 
 ### 59. Nokia Product Security Advisories (PSIRT)
 
 **Source / publisher:** Nokia; Nokia Product Security Incident Response Team (PSIRT). **Domain:** security advisories; networking and telecommunications products. **Priority suggested by this profile:** high. **Confidence:** high for official URL, HTML, and displayed fields; low/unknown for bulk download, feed/API, limits, and reuse license.
 
-**URL canónica:** <https://www.nokia.com/we-are-nokia/security/product-security-advisory/>. **Documentación:** <https://www.nokia.com/we-are-nokia/security/products/>.
+**Canonical URL:** <https://www.nokia.com/we-are-nokia/security/product-security-advisory/>. **Documentation:** <https://www.nokia.com/we-are-nokia/security/products/>.
 
-**Endpoints verificados:**
-- <https://www.nokia.com/we-are-nokia/security/product-security-advisory/> — listado oficial HTML
-- <https://www.nokia.com/we-are-nokia/security/product-security-advisory/cve-2025-9912/> — ejemplo de aviso HTML por CVE; patrón individual observado, no API documentada
+**Verified endpoints:** https://www.nokia.com/we-are-nokia/security/product-security-advisory/ — official HTML listing. https://www.nokia.com/we-are-nokia/security/product-security-advisory/cve-2025-9912/ — example HTML advisory by CVE; observed individual-page pattern, not a documented API.
 
 **Formats and access:** Public HTML in browser; listing with CVE, synopsis, and publication date. Individual HTML advisories with description, CVSS, affected products/versions, mitigation, and references according to the example opened. JSON, XML, CSV, STIX, official RSS/feed, and API: UNKNOWN; do not assume them.
 
@@ -1513,7 +1470,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary vendor source for disclosed vulnerabilities affecting multiple Nokia networking/telecommunications products. It is not an exhaustive vulnerability inventory, product inventory, or structured data service; Nokia decides publication according to responsible disclosure/public attention. This profile is limited to the aggregated portal; advisories cover diverse products and may contain different fields.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.nokia.com/we-are-nokia/security/product-security-advisory/>
 - <https://www.nokia.com/we-are-nokia/security/product-security-advisory/cve-2025-9912/>
 - <https://www.nokia.com/we-are-nokia/security/products/>
@@ -1523,7 +1480,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Publisher:** Telefonaktiebolaget LM Ericsson (Ericsson PSIRT). **Domain:** networking and telecommunications; Ericsson product security. **Priority suggested by this profile:** high. **Confidence:** medium: official Ericsson pages confirm purpose, general fields, conditional publication, and general terms; full download, technical structure, and synchronization remain UNKNOWN.
 
-**URL canónica:** <https://www.ericsson.com/en/about-us/security/security-bulletins>. **Documentación:** <https://www.ericsson.com/en/about-us/security/psirt>.
+**Canonical URL:** <https://www.ericsson.com/en/about-us/security/security-bulletins>. **Documentation:** <https://www.ericsson.com/en/about-us/security/psirt>.
 
 **Verified endpoints:** https://www.ericsson.com/en/about-us/security/security-bulletins — official public page; publishes a table/list of Product Security Bulletins and Notices. https://www.ericsson.com/en/about-us/security/ericsson-product-security-and-vulnerability-disclosure-policy — official disclosure policy and intended bulletin content. No API, RSS, separate data endpoint, or stable bulk-download URL was verified or inferred. The public-page extraction did not expose table records or individual links; individual endpoints: UNKNOWN. Direct automated access to the domain received HTTP 403/CAPTCHA in an independent check; the public page is accessible via web extraction, but complete automated download could not be verified.
 
@@ -1545,23 +1502,15 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary source for vulnerabilities in Ericsson products and services; relevant to networking/telecommunications. The policy documents CVE, CVSS, description, affected products/versions when applicable, and remediation. This profile is limited to a bulletin-index page; it does not equal all telecommunications advisories or a CVE feed. No structured endpoint, exhaustive coverage, export formats, revisions, or synchronization was verified. Do not execute or download PoCs; exploitation references, if any, are metadata only.
 
-**Evidencia primaria revisada:**
-- <https://www.ericsson.com/en/about-us/security/security-bulletins>
-- <https://www.ericsson.com/en/about-us/security/psirt>
-- <https://www.ericsson.com/en/about-us/security/ericsson-product-security-and-vulnerability-disclosure-policy>
-- <https://www.ericsson.com/en/legal>
-- <https://www.ericsson.com/en/news/2024/1/ericsson-authorized-as-cve-numbering-authority>
+**Primary sources reviewed:** https://www.ericsson.com/en/about-us/security/security-bulletins; https://www.ericsson.com/en/about-us/security/psirt; https://www.ericsson.com/en/about-us/security/ericsson-product-security-and-vulnerability-disclosure-policy; https://www.ericsson.com/en/legal; https://www.ericsson.com/en/news/2024/1/ericsson-authorized-as-cve-numbering-authority.
 
-### 61. MikroTik Security advisories (RouterOS / dispositivos MikroTik)
+### 61. MikroTik Security advisories (RouterOS / MikroTik devices)
 
-**Editor/publicador:** SIA Mikrotīkls (MikroTik). **Dominio:** redes y telecomunicaciones. **Prioridad propuesta por la ficha:** high. **Confianza:** medium-high para página HTML, editor y datos de advisories; baja para automatización/feed, límites y derechos de reutilización.
+**Source / publisher:** SIA Mikrotīkls (MikroTik). **Domain:** networking and telecommunications. **Priority suggested by this profile:** high. **Confidence:** medium-high for HTML page, publisher, and advisory data; low for automation/feed, limits, and reuse rights.
 
-**URL canónica:** <https://mikrotik.com/supportsec>. **Documentación:** <https://mikrotik.com/supportsec>.
+**Canonical URL:** <https://mikrotik.com/supportsec>. **Documentation:** <https://mikrotik.com/supportsec>.
 
-**Endpoints verificados:**
-- <https://mikrotik.com/supportsec %28página índice con advisories integrados%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://mikrotik.com/supportsec/cve-2024-54772 %28ejemplo de ficha individual oficial%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://blog.mikrotik.com/rss/?cat=security> — UNKNOWN como feed utilizable: el intento de lectura no verificó respuesta RSS/XML diferenciada; no implementar basado en esta URL
+**Verified endpoints:** https://mikrotik.com/supportsec — index page with integrated advisories; endpoint reviewed, see profile limitations. https://mikrotik.com/supportsec/cve-2024-54772 — official individual-page example; endpoint reviewed, see profile limitations. https://blog.mikrotik.com/rss/?cat=security — UNKNOWN as a usable feed: the read attempt did not verify a distinct RSS/XML response; do not implement based on this URL.
 
 **Formats and access:** Public HTML over HTTPS; the index and advisory pages were accessible without observed authentication. No public API, JSON, structured export, or advisory-feed specification was verified. Reading pages through a browser/extractor does not establish authorization for large-scale automated extraction.
 
@@ -1573,7 +1522,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **History and revisions:** The CVE-2024-54772 page shows an initial date (2025-02-18) and an update note dated 2026-10-06. The September 2026 page explicitly says it was updated on 2026-10-06, adds a CVE, and corrects the solution version. Complete public revision history, changelog, and version API were not verified.
 
-**Límites, autenticación y paginación:** Acceso HTTP público sin login observado para páginas revisadas; límites de tasa, cuotas, paginación/API y disponibilidad contractual: UNKNOWN. El índice es extenso y el extractor truncó su respuesta, lo cual no demuestra límite del servidor. Sin crawling o scraping inferido.
+**Limits, authentication, and pagination:** Public HTTP access without login was observed for the pages reviewed; rate limits, quotas, API pagination, and contractual availability: UNKNOWN. The index is extensive and the extractor truncated its response, which does not demonstrate a server limit. No crawling/scraping is inferred.
 
 **Identifiers, products, and versions:** Pages use CVE IDs when assigned and describe affected products/services, RouterOS branches, and earlier/fixed versions (e.g. CVE-2024-54772: RouterOS before 6.49.18 and 7.18). Some general articles may not identify a CVE; verify each notice. No common structured schema was found.
 
@@ -1581,7 +1530,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary source for RouterOS vulnerabilities: exposure, conditions, mitigations, affected branches/versions, and fixes; sometimes includes CVE and point-in-time history. It is not a universal CVE catalog, does not guarantee normalized fields or cadence, and offers no verified synchronization interface. Keep the record limited to this source; do not mix it with CISA/NVD or other databases as though they were MikroTik components.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://mikrotik.com/supportsec>
 - <https://mikrotik.com/supportsec/cve-2024-54772>
 - <https://blog.mikrotik.com/rss/?cat=security>
@@ -1592,12 +1541,9 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Source / publisher:** Ubiquiti Inc. (UI-Team publishes the bulletins). **Domain:** networking and telecommunications; Ubiquiti product cybersecurity. **Priority suggested by this profile:** high. **Confidence:** medium: primary official page inspected and specific fields verified; full index interface, historical coverage, limits, and redistribution rights are not established.
 
-**URL canónica:** <https://community.ui.com/RELEASES>. **Documentación:** <https://help.ui.com/hc/en-us/sections/9189667713943-Advisory-Notices>.
+**Canonical URL:** <https://community.ui.com/RELEASES>. **Documentation:** <https://help.ui.com/hc/en-us/sections/9189667713943-Advisory-Notices>.
 
-**Endpoints verificados:**
-- <https://community.ui.com/RELEASES> — sección Releases de la comunidad; navegación visible solo parcialmente vía extracción textual
-- <https://community.ui.com/releases/Security-Advisory-Bulletin-062-062/c29719c0-405e-4d4a-8f26-e343e99f931b> — boletín primario inspeccionado, Bulletin 062
-- <https://help.ui.com/hc/en-us/sections/9189667713943-Advisory-Notices> — la sección denominada Advisory Notices no enumera esos boletines de seguridad en el contenido extraído
+**Verified endpoints:** https://community.ui.com/RELEASES — community Releases section; navigation was only partially visible through text extraction. https://community.ui.com/releases/Security-Advisory-Bulletin-062-062/c29719c0-405e-4d4a-8f26-e343e99f931b — primary bulletin inspected, Bulletin 062. https://help.ui.com/hc/en-us/sections/9189667713943-Advisory-Notices — the section named Advisory Notices does not list those security bulletins in the extracted content.
 
 **Formats and access:** Public HTML pages readable without observed authentication; Bulletin 062 was extracted as page text from the community site. Observed bulletin fields: number/title, Published date, Updated date, Version, Revision, summary, affected product/versions, mitigation, severity/CVSS, CVE, and reference links. Structured downloadable format, RSS/Atom, JSON, CSV, documented API, dedicated advisory-list endpoint: UNKNOWN. No file download was verified, and no executable content/PoC was downloaded.
 
@@ -1605,7 +1551,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Incremental synchronization:** UNKNOWN. No feed, API, cursor, delta, queryable modification dates, or incremental mechanism is documented or verified; do not infer scraping as a supported interface.
 
-**Cadencia:** UNKNOWN; el bulletin consultado muestra Published: 18 marzo 2026 y Updated: 21 marzo 2026. Estos ejemplos no establecen cadencia periódica.
+**Cadence:** UNKNOWN; the bulletin consulted shows Published: March 18, 2026 and Updated: March 21, 2026. These examples do not establish a periodic schedule.
 
 **History and revisions:** Bulletin 062 declares Version/Revision 1.1 and Published/Updated; the body says a third vulnerability was added. The page shows a Version history section, but exhaustive access or a stable mechanism to review all revisions was not verified. Global retention/history: UNKNOWN.
 
@@ -1617,7 +1563,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Useful primary source for vulnerability bulletins, affected products/versions, mitigations, CVE, CVSS, and bulletin revisions. Broad group: the recorded collection is Security Advisory Bulletins in Releases, not other notices or all community content. No API/feed/full download/cadence is confirmed; the Help section titled Advisory Notices is separate and did not list the bulletins in inspected content. Exploitation metadata only; no PoCs were sought or downloaded.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://community.ui.com/releases/Security-Advisory-Bulletin-062-062/c29719c0-405e-4d4a-8f26-e343e99f931b>
 - <https://community.ui.com/RELEASES>
 - <https://help.ui.com/hc/en-us/sections/9189667713943-Advisory-Notices>
@@ -1627,16 +1573,13 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Source / publisher:** TP-Link Systems Inc. / TP-Link (publisher attribution on reviewed official pages). **Domain:** networking and telecommunications. **Priority suggested by this profile:** medium. **Confidence:** medium for existence, typical content, and terms restrictions; low for synchronization capabilities, exhaustive coverage, and cadence (not documented). Reviewed 2026-11-14.
 
-**URL canónica:** <https://www.tp-link.com/us/product-security/security-advisory/>. **Documentación:** <https://www.tp-link.com/us/product-security/>.
+**Canonical URL:** <https://www.tp-link.com/us/product-security/security-advisory/>. **Documentation:** <https://www.tp-link.com/us/product-security/>.
 
-**Endpoints verificados:**
-- <https://www.tp-link.com/us/product-security/security-advisory/> — índice oficial; muestra advisories 1–10 de 139 al revisar.
-- <https://www.tp-link.com/us/support/faq/5253/> — ejemplo de ficha individual (FAQ 5253).
-- <https://www.tp-link.com/us/support/faq/5101/> — ejemplo adicional (FAQ 5101).
+**Verified endpoints:** https://www.tp-link.com/us/product-security/security-advisory/ — official index; shows advisories 1–10 of 139 at inspection. https://www.tp-link.com/us/support/faq/5253/ — individual advisory example (FAQ 5253). https://www.tp-link.com/us/support/faq/5101/ — additional example (FAQ 5101).
 
 **Formats and access:** Public HTML pages; listings are converted into text/tables during extraction, and advisory pages contain text and firmware links. The index advertises selection of 10/20/50 items per page; structured data export and official API: UNKNOWN. No authentication was observed for pages examined; catalog API/authentication: UNKNOWN.
 
-**Descarga completa:** UNKNOWN. No se encontró documentación oficial que ofrezca descarga completa/archivo del conjunto; índice web observado muestra 139 artículos y paginación, sin enlace de exportación confirmado.
+**Full download:** UNKNOWN. No official documentation was found offering a complete download/archive of the set; the observed web index shows 139 articles and pagination, with no confirmed export link.
 
 **Incremental synchronization:** UNKNOWN. No feed, delta, cursor, or change mechanism is documented; do not infer an API or scraping. Manual review of index/advisory pages only, subject to terms.
 
@@ -1652,7 +1595,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary source of TP-Link product advisories, with CVE/CVSS, description, affected models, hardware/firmware versions, and fixes in examples. It is a broad web index (139 observed entries), not a documented feed; history, bulk download, API, stable schema, and cadence were not verified. It does not by itself represent advisories for all TP-Link divisions/brands/regions; distinguish divisions and separate pages, e.g. Omada Networks. No code/PoC was downloaded or analyzed.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.tp-link.com/us/product-security/security-advisory/>
 - <https://www.tp-link.com/us/product-security/>
 - <https://www.tp-link.com/us/support/faq/5253/>
@@ -1662,39 +1605,39 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 64. NETGEAR Security Advisories
 
-**Editor/publicador:** NETGEAR, Inc. (Product Security Team). **Dominio:** networking and telecommunications security advisories. **Prioridad propuesta por la ficha:** high. **Confianza:** high for official publisher, publication policy/cadence, and sample advisory fields; low/UNKNOWN for machine access, complete downloads, deltas, limits, revisions, and content reuse rights.
+**Source / publisher:** NETGEAR, Inc. (Product Security Team). **Domain:** networking and telecommunications security advisories. **Priority suggested by this profile:** high. **Confidence:** high for official publisher, publication policy/cadence, and sample advisory fields; low/UNKNOWN for machine access, complete downloads, deltas, limits, revisions, and content reuse rights.
 
-**URL canónica:** <https://www.netgear.com/security/advisories/>. **Documentación:** <https://www.netgear.com/security/product-security/>.
+**Canonical URL:** <https://www.netgear.com/security/advisories/>. **Documentation:** <https://www.netgear.com/security/product-security/>.
 
-**Endpoints verificados:**
+**Verified endpoints:**
 - <https://www.netgear.com/security/advisories/> — official advisories landing page; provides purpose text, but extracted page does not expose archive/API/RSS details.
 - <https://www.netgear.com/security/product-security/> — official disclosure policy: advisories published on the landing page; urgent issues as soon as reasonably possible; other issues in monthly security patch update.
 - <https://kb.netgear.com/000070958/October-2026-NETGEAR-Security-Advisory> — representative monthly bulletin.
 - <https://kb.netgear.com/000070960/NETGEAR-Security-Advisory-for-PHP2Shell-Vulnerabilities> — individual issue advisory, potentially separately updated.
 - <https://www.cve.org/CVERecord?id=CVE-2026-11731> — CVE record example, separate CVE service, not an advisory-feed endpoint.
 
-**Formatos y acceso:**
+**Formats and access:**
 - Human-readable HTML pages; advisory text includes headings/tables rendered as page content.
 - UNKNOWN: machine-readable JSON/XML/CSV, RSS/Atom, bulk export, or downloadable archive for advisories.
 - Public pages accessible without account/authentication in checked examples; no API credentials, cookies, or access limitations were documented in reviewed sources.
 
-**Descarga completa:** UNKNOWN: no documented complete/bulk download URL or export mechanism found. Individual public HTML pages can be opened; this does not establish permission or a supported method for bulk collection. Do not infer scraping/API behavior.
+**Full download:** UNKNOWN: no documented complete/bulk download URL or export mechanism found. Individual public HTML pages can be opened; this does not establish permission or a supported method for bulk collection. Do not infer scraping/API behavior.
 
-**Sincronización incremental:** UNKNOWN: no official feed, cursor, change token, delta endpoint, or pagination contract found. Policy says advisories may be updated as information becomes available, so re-fetch/delta behavior is not specified.
+**Incremental synchronization:** UNKNOWN: no official feed, cursor, change token, delta endpoint, or pagination contract found. Policy says advisories may be updated as information becomes available, so re-fetch/delta behavior is not specified.
 
-**Cadencia:** Documented by NETGEAR Product Security page (marked LAST UPDATED: DECEMBER 2025): urgent issues published as soon as reasonably possible; other issues in a monthly security patch update. No guaranteed publication date/time or feed refresh SLA stated.
+**Cadence:** Documented by NETGEAR Product Security page (marked LAST UPDATED: DECEMBER 2025): urgent issues published as soon as reasonably possible; other issues in a monthly security patch update. No guaranteed publication date/time or feed refresh SLA stated.
 
-**Historial y revisiones:** Individual advisory disclaimer reserves NETGEAR's right to change/update and says it expects to update as new information becomes available. No public revision log, version IDs, prior revisions archive, or change API verified. Example advisory can include fixes after initial publication; revision timestamps/history UNKNOWN.
+**History and revisions:** Individual advisory disclaimer reserves NETGEAR's right to change/update and says it expects to update as new information becomes available. No public revision log, version IDs, prior revisions archive, or change API verified. Example advisory can include fixes after initial publication; revision timestamps/history UNKNOWN.
 
-**Límites, autenticación y paginación:** No documented rate limits, pagination parameters, request quotas, authentication requirement for public advisory pages, API terms, or bulk-access controls found; these are UNKNOWN, not evidence of unlimited access. Page navigation/archive completeness is not established. Avoid automated collection absent explicit authorization and technical documentation.
+**Limits, authentication, and pagination:** No documented rate limits, pagination parameters, request quotas, authentication requirement for public advisory pages, API terms, or bulk-access controls found; these are UNKNOWN, not evidence of unlimited access. Page navigation/archive completeness is not established. Avoid automated collection absent explicit authorization and technical documentation.
 
-**Identificadores, productos y versiones:** Advisories identify CVE IDs (sometimes multiple), vulnerability title/description, severity, affected product model identifiers, recommendation, and fixed firmware versions when available; may name end-of-support status, acknowledgments, and CVSS/CWE/CPE information. NETGEAR states it is a CNA and publishes CVE records within scope. Fields vary: PHP2Shell example notes affected models with impact under review and no fixed version yet; monthly bulletin example has CVE-2026-11732 and model-to-fixed-version details. Hardware revision/firmware ranges are not uniformly present. CVE links/records are related metadata, not proof of a NETGEAR bulk endpoint.
+**Product and version identity:** Advisories identify CVE IDs (sometimes multiple), vulnerability title/description, severity, affected product model identifiers, recommendation, and fixed firmware versions when available; may name end-of-support status, acknowledgments, and CVSS/CWE/CPE information. NETGEAR states it is a CNA and publishes CVE records within scope. Fields vary: PHP2Shell example notes affected models with impact under review and no fixed version yet; monthly bulletin example has CVE-2026-11732 and model-to-fixed-version details. Hardware revision/firmware ranges are not uniformly present. CVE links/records are related metadata, not proof of a NETGEAR bulk endpoint.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. No separate license or reuse grant for advisory text/content was located. NETGEAR individual advisory carries an 'as is' disclaimer and reservation to change/update; this is not a content license. General website terms address NETGEAR products/services and do not establish a specific permissive license for security-advisory text. Do not assume software-client licensing applies to content, or vice versa. Conservatively treat content as copyrighted/all rights reserved unless NETGEAR grants written permission or applicable law authorizes the use. REVIEW_REQUIRED before republication, redistribution, commercial use, or public mirroring. No verified blanket permission, attribution-only grant, or open-content license. If limited factual metadata use is approved, retain source URL, publisher attribution (NETGEAR Product Security Team), CVE identifiers, and retrieval/publication date; do not reproduce full advisory prose absent permission. Terms/legal interpretation should be reviewed by counsel. No PoCs or executable material collected.
+**License and redistribution:** REVIEW_REQUIRED. No separate license or reuse grant for advisory text/content was located. NETGEAR individual advisory carries an 'as is' disclaimer and reservation to change/update; this is not a content license. General website terms address NETGEAR products/services and do not establish a specific permissive license for security-advisory text. Do not assume software-client licensing applies to content, or vice versa. Conservatively treat content as copyrighted/all rights reserved unless NETGEAR grants written permission or applicable law authorizes the use. REVIEW_REQUIRED before republication, redistribution, commercial use, or public mirroring. No verified blanket permission, attribution-only grant, or open-content license. If limited factual metadata use is approved, retain source URL, publisher attribution (NETGEAR Product Security Team), CVE identifiers, and retrieval/publication date; do not reproduce full advisory prose absent permission. Terms/legal interpretation should be reviewed by counsel. No PoCs or executable material collected.
 
-**Valor y limitaciones:** High-value primary source for NETGEAR product security notices, affected models, severity, mitigation/fixed firmware guidance, and disclosure metadata. A broad advisory program rather than a documented structured dataset/feed: individual KB bulletins and urgent advisories may differ in structure and timing; coverage, historical completeness, machine interface, pagination, revision history and content reuse rights remain unverified. CVE database records are complementary, separately governed sources.
+**Value and limitations:** High-value primary source for NETGEAR product security notices, affected models, severity, mitigation/fixed firmware guidance, and disclosure metadata. A broad advisory program rather than a documented structured dataset/feed: individual KB bulletins and urgent advisories may differ in structure and timing; coverage, historical completeness, machine interface, pagination, revision history and content reuse rights remain unverified. CVE database records are complementary, separately governed sources.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.netgear.com/security/advisories/>
 - <https://www.netgear.com/security/product-security/>
 - <https://www.netgear.com/security/bug-bounty-policy/>
@@ -1708,7 +1651,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Source / publisher:** Hewlett Packard Enterprise Development LP (HPE Product Security Response Team; Aruba Networking advisories). **Domain:** networking and telecommunications; product security. **Priority suggested by this profile:** high. **Confidence:** medium-high for endpoints/example content and policy; low for automation, bulk access, limits, and general license.
 
-**URL canónica:** <https://www.arubanetworks.com/support-services/security-bulletins/>. **Documentación:** <https://arubanetworking.hpe.com/techdocs/AOS-CX/10.15/HTML/hardening/Content/Chp_hard-mgmt/advis.htm>.
+**Canonical URL:** <https://www.arubanetworks.com/support-services/security-bulletins/>. **Documentation:** <https://arubanetworking.hpe.com/techdocs/AOS-CX/10.15/HTML/hardening/Content/Chp_hard-mgmt/advis.htm>.
 
 **Verified endpoints:** https://www.arubanetworks.com/support-services/security-bulletins/ — HPE Security Bulletin Library, public HTML query/listing (2,784 results on the consultation date; dynamic count). https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05133en_us&docLocale=en_US — individual notice presentation template; the accessible text extraction did not return the advisory body, full access UNKNOWN. https://csaf.arubanetworking.hpe.com/2026/hpe_aruba_networking_-_hpesbnw05049.txt — individual TXT file containing a PGP-signed advisory; full content was verified. https://www.arubanetworks.com/techdocs/sdwan/docs/advisories/ — legacy Silver Peak advisory archive; page says new notices from 2022-05-01 are in the HPE library. https://www.arubanetworks.com/support-services/sirt — HPE PSRT policy and official repository/archive location.
 
@@ -1730,7 +1673,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** High-value primary manufacturer source for vulnerability disclosure, CVE, severity/CVSS, product/version scope, mitigations, and fixes. This record is limited to one logical HPE Aruba advisory-library profile; it spans heterogeneous components (shared HPE library with HPE products and Aruba notices, individual Aruba notices, and the Silver Peak archive before 2022-05-01). Do not assume every catalog result is Aruba-specific. Exploitation metadata only; do not collect or execute PoCs/code. No automated interface, bulk export format, fixed cadence, or general reuse terms were verified.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.arubanetworks.com/support-services/security-bulletins/>
 - <https://www.arubanetworks.com/support-services/sirt>
 - <https://arubanetworking.hpe.com/techdocs/AOS-CX/10.15/HTML/hardening/Content/Chp_hard-mgmt/advis.htm>
@@ -1742,19 +1685,17 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Source / publisher:** F5, Inc. **Domain:** networking and infrastructure; vulnerability disclosure for F5 products. **Priority suggested by this profile:** medium. **Confidence:** medium for content; low for ingestion interface and article-specific terms.
 
-**URL canónica:** <https://my.f5.com/manage/s/article/K12201527>. **Documentación:** <https://my.f5.com/manage/s/article/K12201527>.
+**Canonical URL:** <https://my.f5.com/manage/s/article/K12201527>. **Documentation:** <https://my.f5.com/manage/s/article/K12201527>.
 
-**Endpoints verificados:**
+**Verified endpoints:**
 
-**Formatos y acceso:**
-- HTML páginas de artículos MyF5; enlaces a artículos detallados documentados en overview.
-- RSS histórico/custom feed descrito en K9957; endpoints/API actuales no verificados.
+**Formats and access:** HTML pages for MyF5 articles; overview links to detailed articles. Historical RSS/custom feed is described in K9957; current endpoints/API were not verified.
 
 **Full download:** UNKNOWN: no structured complete export/download of advisories or downloadable complete archive was verified; the HTML overview maintains a historical listing by period.
 
 **Incremental synchronization:** UNKNOWN; legacy RSS APIs v1/v2 were retired on 2023-10-16 according to the K9957 search snippet. Current RSS/custom feed requires manual research; do not infer endpoints/scraping.
 
-**Cadencia:** F5 publica notificaciones trimestrales y out-of-band/individuales; el calendario futuro no siempre está definido. La fuente enumera fechas pasadas y aconseja suscribirse a F5 Security Announcements. No implica garantía fija universal.
+**Cadence:** F5 publishes quarterly and out-of-band/individual notifications; future calendar is not always defined. The source lists past dates and recommends subscribing to F5 Security Announcements. This does not imply a universal fixed schedule.
 
 **History and revisions:** K12201527 lists notices, dates, and K-IDs for 2022–2026; individual articles may be updated, but revision/version history is not documented/verified.
 
@@ -1766,7 +1707,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Useful primary source for F5 disclosures, impact, recommendations, and fixes; covers a broad range including BIG-IP, NGINX, and other products. This profile covers only advisory articles/overview, not BIG-IP product APIs or all MyF5. No confirmed current API, machine-readable format, full download, delta synchronization, or limits; review K9957 directly before any integration.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://my.f5.com/manage/s/article/K12201527>
 - <https://my.f5.com/manage/s/article/K9957>
 - <https://community.f5.com/t/rss-feeds-are-now-available-for-the-f5-support-knowledge-base-on-myf5/71436>
@@ -1775,51 +1716,53 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 67. Cloudflare security advisories and infrastructure components (narrow source set)
 
-**Editor/publicador:** Cloudflare, Inc.. **Dominio:** cloudflare.com. **Prioridad propuesta por la ficha:** medium. **Confianza:** medium: status endpoints and caps, ToS, Radar data license, and IPv4 list directly verified from official sources; changelog RSS endpoint URLs, IPv6 response, content-specific redistribution rights, update guarantees, and full advisory coverage remain REVIEW_REQUIRED/UNKNOWN.
+**Source / publisher:** Cloudflare, Inc. **Domain:** cloudflare.com. **Priority suggested by this profile:** medium. **Confidence:** medium: status endpoints and caps, ToS, Radar data license, and IPv4 list directly verified from official sources; changelog RSS endpoint URLs, IPv6 response, content-specific redistribution rights, update guarantees, and full advisory coverage remain REVIEW_REQUIRED/UNKNOWN.
 
-**URL canónica:** <https://www.cloudflarestatus.com/>. **Documentación:** <https://www.cloudflarestatus.com/api>.
+**Canonical URL:** <https://www.cloudflarestatus.com/>. **Documentation:** <https://www.cloudflarestatus.com/api>.
 
-**Endpoints verificados:**
-- <GET https://www.cloudflarestatus.com/api/v2/summary.json> — endpoint revisado; ver limitaciones en la ficha
-- <GET https://www.cloudflarestatus.com/api/v2/status.json> — endpoint revisado; ver limitaciones en la ficha
-- <GET https://www.cloudflarestatus.com/api/v2/components.json> — endpoint revisado; ver limitaciones en la ficha
-- <GET https://www.cloudflarestatus.com/api/v2/incidents/unresolved.json> — endpoint revisado; ver limitaciones en la ficha
-- <GET https://www.cloudflarestatus.com/api/v2/incidents.json> — endpoint revisado; ver limitaciones en la ficha
-- <GET https://www.cloudflarestatus.com/api/v2/scheduled-maintenances/upcoming.json> — endpoint revisado; ver limitaciones en la ficha
-- <GET https://www.cloudflarestatus.com/api/v2/scheduled-maintenances/active.json> — endpoint revisado; ver limitaciones en la ficha
-- <GET https://www.cloudflarestatus.com/api/v2/scheduled-maintenances.json> — endpoint revisado; ver limitaciones en la ficha
-- <GET https://www.cloudflarestatus.com/api/v3/incidents.rss> — endpoint revisado; ver limitaciones en la ficha
-- <GET https://www.cloudflarestatus.com/api/v3/incidents.atom> — endpoint revisado; ver limitaciones en la ficha
-- <GET https://www.cloudflarestatus.com/api/v3/maintenance.rss> — endpoint revisado; ver limitaciones en la ficha
-- <GET https://www.cloudflarestatus.com/api/v3/maintenance.atom> — endpoint revisado; ver limitaciones en la ficha
-- <GET https://www.cloudflare.com/ips-v4 %28plain-text IPv4 CIDRs%29> — endpoint revisado; ver limitaciones en la ficha
-- <GET https://www.cloudflare.com/ips-v6 %28plain-text IPv6 CIDRs; documentation links the shared ranges page%29> — endpoint revisado; ver limitaciones en la ficha
-- <Cloudflare changelog RSS: exact feed URLs are linked by the official RSS directory; URL values not exposed in extracted documentation and require manual link verification.> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:**
+- `GET https://www.cloudflarestatus.com/api/v2/summary.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v2/status.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v2/components.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v2/incidents/unresolved.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v2/incidents.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v2/scheduled-maintenances/upcoming.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v2/scheduled-maintenances/active.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v2/scheduled-maintenances.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v3/incidents.rss` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v3/incidents.atom` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v3/maintenance.rss` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v3/maintenance.atom` — reviewed endpoint; see profile limitations.
 
-**Formatos y acceso:**
+**Additional endpoint references requiring verification:**
+- `GET https://www.cloudflare.com/ips-v4` — plain-text IPv4 CIDR list; see profile limitations.
+- `GET https://www.cloudflare.com/ips-v6` — IPv6 CIDR endpoint reference; the URL convention and response were not fully inspected directly, so availability and format remain REVIEW_REQUIRED.
+- Cloudflare product changelog RSS feeds are linked from the official RSS directory. Exact feed URLs were not exposed in the extracted documentation and require manual verification before use.
+
+**Formats and access:**
 - Status API v2: JSON; public, no authentication stated; official docs request identifiable User-Agent and discourage HTML scraping.
 - Status API v3: RSS 2.0 and Atom 1.0; public.
 - IPv4/IP ranges: plain text CIDR list at /ips-v4; IPv6 endpoint URL convention not fully inspected directly; REVIEW_REQUIRED.
 - Product changelog: RSS feeds by product/product group, official directory; exact URLs not verified in extracted output.
 - Security advisories as standalone comprehensive feed/API: UNKNOWN; documented evidence supports individual security-related product changelog posts, not a unified advisory database.
 
-**Descarga completa:** Status APIs are snapshots/lists, not bulk archive downloads. /api/v2/incidents.json and /scheduled-maintenances.json each return 50 most recent records only. IP ranges can be fetched as full small text lists. No verified full export for all Cloudflare advisories or entire infrastructure data; UNKNOWN.
+**Full download:** Status APIs are snapshots/lists, not bulk archive downloads. /api/v2/incidents.json and /scheduled-maintenances.json each return 50 most recent records only. IP ranges can be fetched as full small text lists. No verified full export for all Cloudflare advisories or entire infrastructure data; UNKNOWN.
 
-**Sincronización incremental:** Status API has unresolved and latest-50 endpoints; use documented polling and compare incident/maintenance IDs/timestamps. No delta cursor, webhook, or pagination documented. Changelog RSS supports feed consumption but retention/backfill behavior UNKNOWN. IP list has no delta mechanism; compare snapshots.
+**Incremental synchronization:** Status API has unresolved and latest-50 endpoints; use documented polling and compare incident/maintenance IDs/timestamps. No delta cursor, webhook, or pagination documented. Changelog RSS supports feed consumption but retention/backfill behavior UNKNOWN. IP list has no delta mechanism; compare snapshots.
 
-**Cadencia:** Status and maintenance update cadence is event-driven; no fixed interval documented. Cloudflare states IP ranges do not change frequently and changes are added before production. Changelog updates follow product releases; fixed cadence UNKNOWN.
+**Cadence:** Status and maintenance update cadence is event-driven; no fixed interval documented. Cloudflare states IP ranges do not change frequently and changes are added before production. Changelog updates follow product releases; fixed cadence UNKNOWN.
 
-**Historial y revisiones:** Status endpoints return latest 50 resolved/recent incidents and latest 50 maintenance records, not full history. Incident pages may preserve event updates; API history depth beyond 50 UNKNOWN. Changelog pages are dated posts but archival completeness/retention guarantee UNKNOWN. IP list has no revision history verified.
+**History and revisions:** Status endpoints return latest 50 resolved/recent incidents and latest 50 maintenance records, not full history. Incident pages may preserve event updates; API history depth beyond 50 UNKNOWN. Changelog pages are dated posts but archival completeness/retention guarantee UNKNOWN. IP list has no revision history verified.
 
-**Límites, autenticación y paginación:** Status API docs explicitly say most endpoints require no authentication; endpoints provided have no pagination parameters documented and list endpoints cap at 50 most recent. Send User-Agent with contact URL/email; missing User-Agent gets more aggressive rate limiting. No numeric rate limit documented. Do not scrape HTML. Cloudflare global API limits do not automatically apply to this separate status API. IP text endpoints are public; limits/auth UNKNOWN.
+**Limits, authentication, and pagination:** Status API documentation explicitly says most endpoints require no authentication; the endpoints provided have no documented pagination parameters and list endpoints cap at the 50 most recent items. Send a User-Agent with contact URL/email; a missing User-Agent receives more aggressive rate limiting. No numeric rate limit is documented. Do not scrape HTML. Cloudflare global API limits do not automatically apply to this separate status API. IP text endpoints are public; limits/authentication: UNKNOWN.
 
-**Identificadores, productos y versiones:** Status incidents and maintenance have provider-native IDs, names, status/state, timestamps, components, and incident updates; exact schema fields beyond documented descriptions UNKNOWN. Component status values include operational/degraded_performance/partial_outage/major_outage. IPv4 list identifies CIDR network ranges; no product version. Changelog posts can identify product and publication date/version where provided. This is not a CVE advisory feed; advisory identifiers and affected product/version data are per post and not normalized/comprehensive (UNKNOWN).
+**Product and version identity:** Status incidents and maintenance have provider-native IDs, names, status/state, timestamps, components, and incident updates; exact schema fields beyond documented descriptions UNKNOWN. Component status values include operational/degraded_performance/partial_outage/major_outage. IPv4 list identifies CIDR network ranges; no product version. Changelog posts can identify product and publication date/version where provided. This is not a CVE advisory feed; advisory identifiers and affected product/version data are per post and not normalized/comprehensive (UNKNOWN).
 
-**Licencia y redistribución:** Conservative: REVIEW_REQUIRED before reproducing or redistributing source content. Cloudflare Radar API data is explicitly CC BY-NC 4.0 and therefore non-commercial only; it is a separate dataset and is excluded from this record. Cloudflare Website and Online Services Terms say Materials are protected/proprietary and no use absent express authorization; terms are not a blanket content license for status/changelog/IP data. Software/client licenses are separate and do not grant rights to source content. Treat source text and records as all-rights-reserved unless applicable license/permission is verified. Public accessibility is not permission to republish. Commercial redistribution, bulk republication, and public mirroring of status prose/changelog/advisory content: REVIEW_REQUIRED; use minimal factual metadata, source links, timestamps and attribution pending permission/legal review. Radar dataset has CC BY-NC 4.0 (noncommercial; attribution required); do not assume it covers these sources or permits commercial/public redistribution. Preserve Cloudflare attribution and original URLs where quotation is authorized.
+**License and redistribution:** Conservative: REVIEW_REQUIRED before reproducing or redistributing source content. Cloudflare Radar API data is explicitly CC BY-NC 4.0 and therefore non-commercial only; it is a separate dataset and is excluded from this record. Cloudflare Website and Online Services Terms say Materials are protected/proprietary and no use absent express authorization; terms are not a blanket content license for status/changelog/IP data. Software/client licenses are separate and do not grant rights to source content. Treat source text and records as all-rights-reserved unless applicable license/permission is verified. Public accessibility is not permission to republish. Commercial redistribution, bulk republication, and public mirroring of status prose/changelog/advisory content: REVIEW_REQUIRED; use minimal factual metadata, source links, timestamps and attribution pending permission/legal review. Radar dataset has CC BY-NC 4.0 (noncommercial; attribution required); do not assume it covers these sources or permits commercial/public redistribution. Preserve Cloudflare attribution and original URLs where quotation is authorized.
 
-**Valor y limitaciones:** Useful direct primary sources for service incidents/components/maintenance and shared anycast IP ranges; includes product changelog posts that may report security mitigations. Broad label is split into status API, IP range list, and changelog RSS. No verified standalone unified security-advisory endpoint; no inference of API/scraping. Excludes Radar datasets, customer-specific infrastructure, BGP feed/history, and vulnerability exploit/PoC material.
+**Value and limitations:** Useful direct primary sources for service incidents/components/maintenance and shared anycast IP ranges; includes product changelog posts that may report security mitigations. Broad label is split into status API, IP range list, and changelog RSS. No verified standalone unified security-advisory endpoint; no inference of API/scraping. Excludes Radar datasets, customer-specific infrastructure, BGP feed/history, and vulnerability exploit/PoC material.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.cloudflarestatus.com/api>
 - <https://developers.cloudflare.com/fundamentals/concepts/cloudflare-ip-addresses/>
 - <https://www.cloudflare.com/ips-v4>
@@ -1833,14 +1776,14 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Source / publisher:** 3rd Generation Partnership Project (3GPP); supported and hosted by the Mobile Competence Centre (MCC), ETSI, on behalf of the Organizational Partners. **Domain:** telecommunications / 4G-5G core and RAN; related USIM/UICC standards. **Priority suggested by this profile:** high. **Confidence:** high for source, periodicity, version schema, and copyright; medium for persistence/index structure; UNKNOWN for API, quotas, pagination, client license, and exhaustive formats.
 
-**URL canónica:** <https://www.3gpp.org/ftp/specs/>. **Documentación:** <https://www.3gpp.org/specifications-technologies>.
+**Canonical URL:** <https://www.3gpp.org/ftp/specs/>. **Documentation:** <https://www.3gpp.org/specifications-technologies>.
 
-**Endpoints verificados:**
-- <https://www.3gpp.org/ftp/specs/ %28índice por rondas/fechas; latest, latest-drafts y archivos visibles%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.3gpp.org/ftp/Specs/archive/ %28archivo por series; p. ej. 23_series, 31_series, 36_series, 38_series%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.3gpp.org/dynareport/23-series.htm %28índice de serie y números/títulos%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.3gpp.org/specifications-technologies/releases %28releases y convención de versiones%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://portal.3gpp.org/ %28portal: listados por release; no se verificó API pública%29> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:**
+- <https://www.3gpp.org/ftp/specs/> — index by round/date; latest, latest-drafts, and visible archives.
+- <https://www.3gpp.org/ftp/Specs/archive/> — archive by series, e.g. 23_series, 31_series, 36_series, and 38_series.
+- <https://www.3gpp.org/dynareport/23-series.htm> — series index and specification numbers/titles.
+- <https://www.3gpp.org/specifications-technologies/releases> — releases and versioning convention.
+- <https://portal.3gpp.org/> — release-oriented portal; no public API was verified.
 
 **Formats and access:** Specification documents are published as downloadable files; extensions/formats for all items: REVIEW_REQUIRED. Public, free access to specifications; web directories were verified without credentials on inspected indexes. Do not assume FTP/API, automated scraping, or unverified download endpoints; the historical URL ftp://ftp.3gpp.org appears in older documentation, while current HTTPS web indexes were confirmed.
 
@@ -1848,7 +1791,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Incremental synchronization:** No API/delta/cursor/programmatic pagination is documented in the evidence reviewed. The release tree dates folders and shows specification sets; automated incremental synchronization: REVIEW_REQUIRED.
 
-**Cadencia:** 3GPP indica que las especificaciones aprobadas se publican gratuitamente cuatro veces al año, después de cada reunión plenaria trimestral TSG; MCC las publica tan pronto como sea posible tras la ronda. El ritmo de correcciones fuera de ronda no se garantiza.
+**Cadence:** 3GPP says approved specifications are published free of charge four times per year, after each quarterly TSG plenary meeting; MCC publishes them as soon as possible after the round. Out-of-round correction cadence is not guaranteed.
 
 **History and revisions:** Archive folders by series retain previous versions when available; the ETSI download page says older versions are in the archive and versions are grouped by specification name. TS/TR versioning follows the release.x.y scheme: x changes for an approved CR; y for editorial changes (with documented exceptions); changes are recorded in a Change History annex. Historical coverage is not guaranteed.
 
@@ -1860,7 +1803,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary source of interoperable standards for 4G/5G core and RAN and some USIM/UICC specifications. It is not an inventory of equipment, commercial SIMs, eSIM profiles, or vendor product/version data. This record is deliberately limited to the 3GPP repository; it does not combine GSMA, ETSI deliverables, manufacturers, or vulnerability databases. Do not execute or download code/PoCs; exploitation references, if cataloged separately, are metadata only.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.3gpp.org/specifications-technologies>
 - <https://www.3gpp.org/ftp/specs/>
 - <https://www.3gpp.org/ftp/Specs/archive/>
@@ -1876,39 +1819,35 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 69. Axis Communications PSIRT Security Advisories
 
-**Editor/publicador:** Axis Communications AB / Axis Product Security Team (PSIRT); Axis states it is a CVE Numbering Authority (CNA) since April 2021. **Dominio:** axis.com. **Prioridad propuesta por la ficha:** high. **Confianza:** high for official pages, published scope and listed record fields; low/UNKNOWN for machine access, cadence, full export and reuse permissions
+**Source / publisher:** Axis Communications AB / Axis Product Security Team (PSIRT); Axis states it is a CVE Numbering Authority (CNA) since April 2021. **Domain:** axis.com. **Priority suggested by this profile:** high. **Confidence:** high for official pages, published scope and listed record fields; low/UNKNOWN for machine access, cadence, full export and reuse permissions
 
-**URL canónica:** <https://help.axis.com/en-us/security-advisories>. **Documentación:** <https://help.axis.com/en-us/axis-vulnerability-management-policy>.
+**Canonical URL:** <https://help.axis.com/en-us/security-advisories>. **Documentation:** <https://help.axis.com/en-us/axis-vulnerability-management-policy>.
 
-**Endpoints verificados:**
-- <https://help.axis.com/en-us/security-advisories %28official web registry; directly verified%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://help.axis.com/download/release_notes_security_advisories_t10217090_2506.pdf %28official PDF download; static document, not established as complete/current machine feed%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.axis.com/support/cybersecurity/security-notification-service %28official email subscription, not a data API%29> — endpoint revisado; ver limitaciones en la ficha
-- <No API, JSON/CSV export, RSS/Atom endpoint, or pagination endpoint verified; do not infer or scrape other routes.> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://help.axis.com/en-us/security-advisories — official web registry; directly verified. https://help.axis.com/download/release_notes_security_advisories_t10217090_2506.pdf — official PDF download; static document, not established as a complete/current machine feed. https://www.axis.com/support/cybersecurity/security-notification-service — official email subscription, not a data API. No API, JSON/CSV export, RSS/Atom endpoint, or pagination was verified.
 
-**Formatos y acceso:**
+**Formats and access:**
 - HTML web registry, publicly readable without observed login.
 - PDF release-notes/advisory document, direct public URL.
 - Email notification subscription form for future notices; subscription access details beyond form are UNKNOWN.
 - Structured machine-readable formats: UNKNOWN.
 
-**Descarga completa:** Registry is a browsable HTML page and provides no verified bulk dataset/export. One directly linked official PDF exists, but completeness and synchronization with the registry are UNKNOWN; do not treat it as a full feed.
+**Full download:** Registry is a browsable HTML page and provides no verified bulk dataset/export. One directly linked official PDF exists, but completeness and synchronization with the registry are UNKNOWN; do not treat it as a full feed.
 
-**Sincronización incremental:** UNKNOWN; no documented API, cursor, delta, webhook, or feed verified. Official email notification service is documented for future information but its payload/schema/delivery mechanics are UNKNOWN.
+**Incremental synchronization:** UNKNOWN; no documented API, cursor, delta, webhook, or feed verified. Official email notification service is documented for future information but its payload/schema/delivery mechanics are UNKNOWN.
 
-**Cadencia:** No fixed publication/update cadence documented on the registry or policy pages. Security notification emails are sent for Axis-specific vulnerabilities regardless of CVSS v4 score (policy).
+**Cadence:** No fixed publication/update cadence documented on the registry or policy pages. Security notification emails are sent for Axis-specific vulnerabilities regardless of CVSS v4 score (policy).
 
-**Historial y revisiones:** Registry contains historical CVE records grouped by product and year and says earlier Axis Critical Vulnerability (ACV) IDs changed to CVE IDs after CNA approval in April 2021. Versioned page revisions/changelog and guaranteed retention policy UNKNOWN.
+**History and revisions:** Registry contains historical CVE records grouped by product and year and says earlier Axis Critical Vulnerability (ACV) IDs changed to CVE IDs after CNA approval in April 2021. Versioned page revisions/changelog and guaranteed retention policy UNKNOWN.
 
-**Límites, autenticación y paginación:** Public registry page read without authentication; no API auth scheme, rate limits, page-size limits, or pagination documented/verified. Do not invent API access or scraping behavior.
+**Limits, authentication, and pagination:** Public registry page read without authentication; no API auth scheme, rate limits, page-size limits, or pagination documented/verified. Do not invent API access or scraping behavior.
 
-**Identificadores, productos y versiones:** CVE identifiers used; pre-April-2021 Axis issues used ACV IDs. Registry provides product/service grouping, CVSS severity, patched/released versions, and advisory summaries where available (e.g., AXIS OS, AXIS Camera Station, analytics). Exact affected-product/version details vary by record; some entries show TBA or limited disclosure. Registry says it covers Axis-specific vulnerabilities and lists selected open-source vulnerabilities; policy says advisories are typically only for Axis-specific issues.
+**Product and version identity:** CVE identifiers used; pre-April-2021 Axis issues used ACV IDs. Registry provides product/service grouping, CVSS severity, patched/released versions, and advisory summaries where available (e.g., AXIS OS, AXIS Camera Station, analytics). Exact affected-product/version details vary by record; some entries show TBA or limited disclosure. Registry says it covers Axis-specific vulnerabilities and lists selected open-source vulnerabilities; policy says advisories are typically only for Axis-specific issues.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. No explicit content license, copyright permission, or reuse license for the advisory registry/PDF was verified. Treat content as copyrighted proprietary publisher material; allow only link/reference and minimal factual metadata pending legal review. This is separate from any software/client license and does not assert one. REVIEW_REQUIRED for republication, bulk copying, mirroring, commercial use, or redistribution of advisory text/PDF. Attribution should identify Axis Communications and link the canonical advisory/registry; attribution does not itself grant reuse rights. CVE identifiers and factual metadata may be recorded cautiously, but bulk rights are UNKNOWN.
+**License and redistribution:** REVIEW_REQUIRED. No explicit content license, copyright permission, or reuse license for the advisory registry/PDF was verified. Treat content as copyrighted proprietary publisher material; allow only link/reference and minimal factual metadata pending legal review. This is separate from any software/client license and does not assert one. REVIEW_REQUIRED for republication, bulk copying, mirroring, commercial use, or redistribution of advisory text/PDF. Attribution should identify Axis Communications and link the canonical advisory/registry; attribution does not itself grant reuse rights. CVE identifiers and factual metadata may be recorded cautiously, but bulk rights are UNKNOWN.
 
-**Valor y limitaciones:** High-value primary vulnerability notices for Axis cameras, AXIS OS and related products/services, with CVE, severity, affected/fixed-version details and advisory links when disclosed. The source is a broad registry across Axis products/software/services, not a camera-only feed; disclosure may be intentionally minimal and fields vary. It excludes 2N under the policy. No verified structured export, full-download guarantee, revision feed, or content-reuse license.
+**Value and limitations:** High-value primary vulnerability notices for Axis cameras, AXIS OS and related products/services, with CVE, severity, affected/fixed-version details and advisory links when disclosed. The source is a broad registry across Axis products/software/services, not a camera-only feed; disclosure may be intentionally minimal and fields vary. It excludes 2N under the policy. No verified structured export, full-download guarantee, revision feed, or content-reuse license.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://help.axis.com/en-us/security-advisories>
 - <https://help.axis.com/en-us/axis-vulnerability-management-policy>
 - <https://www.axis.com/support/cybersecurity/vulnerability-management>
@@ -1916,11 +1855,11 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://www.axis.com/report-vulnerability>
 - <https://help.axis.com/download/release_notes_security_advisories_t10217090_2506.pdf>
 
-### 70. Hikvision Security Advisories (HSRC; IoT y cámaras)
+### 70. Hikvision Security Advisories (HSRC; IoT and cameras)
 
 **Source / publisher:** Hikvision Security Response Center (HSRC), Hikvision. **Domain:** cybersecurity / vulnerability advisories for IoT, video-surveillance, and other Hikvision products. **Priority suggested by this profile:** high. **Confidence:** medium: two official individual advisories were verified; the index page and policy were located but their content could not be extracted, so access/cadence/terms details remain UNKNOWN or REVIEW_REQUIRED.
 
-**URL canónica:** <https://www.hikvision.com/us-en/support/cybersecurity/security-advisory/>. **Documentación:** <https://www.hikvision.com/us-en/policies/vulnerability-disclosure-policy/>.
+**Canonical URL:** <https://www.hikvision.com/us-en/support/cybersecurity/security-advisory/>. **Documentation:** <https://www.hikvision.com/us-en/policies/vulnerability-disclosure-policy/>.
 
 **Verified endpoints:** https://www.hikvision.com/us-en/support/cybersecurity/security-advisory/ — canonical index located; its content could not be extracted during this review. https://www.hikvision.com/us-en/support/cybersecurity/security-advisory/security-vulnerability-in-some-hikvision-products/ — verified primary advisory, HSRC-202311-03. https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerabilities-in-some-hikvision-cameras/ — verified primary advisory, HSRC-202607-01; five CVEs. No API, feed, dedicated sitemap, export, or bulk-download endpoint was verified. https://www.hikvision.com/us-en/policies/vulnerability-disclosure-policy/ — official URL found; content could not be extracted in this check.
 
@@ -1942,18 +1881,13 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary manufacturer source for Hikvision security notices; provides CVE/CVSS, product/version scope, mitigations, and sometimes revisions. Broad grouping includes cameras, recorders, Hik-Connect, and other products; this profile covers advisory content only, not firmware or downloads. The index and disclosure policy were not readable through extraction in this verification; cadence, limits, API, and export were not verified. Do not execute or download PoCs/code; record descriptive vulnerability metadata only.
 
-**Evidencia primaria revisada:**
-- <https://www.hikvision.com/us-en/support/cybersecurity/security-advisory/>
-- <https://www.hikvision.com/us-en/support/cybersecurity/security-advisory/security-vulnerability-in-some-hikvision-products/>
-- <https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerabilities-in-some-hikvision-cameras/>
-- <https://www.hikvision.com/us-en/policies/vulnerability-disclosure-policy/>
-- <https://www.hikvision.com/us-en/legal/terms-of-use/>
+**Primary sources reviewed:** https://www.hikvision.com/us-en/support/cybersecurity/security-advisory/; https://www.hikvision.com/us-en/support/cybersecurity/security-advisory/security-vulnerability-in-some-hikvision-products/; https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerabilities-in-some-hikvision-cameras/; https://www.hikvision.com/us-en/policies/vulnerability-disclosure-policy/; https://www.hikvision.com/us-en/legal/terms-of-use/.
 
 ### 71. Dahua PSIRT Security Advisories (SA)
 
 **Source / publisher:** Zhejiang Dahua Technology Co., Ltd. (Dahua PSIRT). **Domain:** dahuasecurity.com. **Priority suggested by this profile:** high. **Confidence:** medium-high for fields and restrictions verified on official pages; low for total coverage, full download, listing interface, limits, and cadence (UNKNOWN). Review requested: 2026-11-14.
 
-**URL canónica:** <https://www.dahuasecurity.com/about-dahua/trust-center/dahua-psirt>. **Documentación:** <https://www.dahuasecurity.com/about-dahua/trust-center/dahua-psirt>.
+**Canonical URL:** <https://www.dahuasecurity.com/about-dahua/trust-center/dahua-psirt>. **Documentation:** <https://www.dahuasecurity.com/about-dahua/trust-center/dahua-psirt>.
 
 **Verified endpoints:** https://www.dahuasecurity.com/about-dahua/trust-center/dahua-psirt — official PSIRT page, with access to Security Advisories and Security Notices; listing shows a “Go to Page”/pagination control, but technical mechanism/API not verified. https://www.dahuasecurity.com/about-dahua/trust-center/dahua-psirt/security-advisory-%E2%80%93vulnerability-found-in-some-dahua-products — official advisory DHCC-SA-202510-001. https://www.dahuasecurity.com/about-dahua/trust-center/dahua-psirt/dhcc-sa-202302-001:security-advisory-%E2%80%93-unauthorized-device-timestamp-modification-vulnerability-exists-in-some-dahua-embedded-products — historical advisory DHCC-SA-202302-001. https://www.dahuasecurity.com/page/terms-of-use — official site terms. https://www.dahuasecurity.com/support/downloadCenter — official software download center cited by advisories; not part of advisory-content download.
 
@@ -1975,7 +1909,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary manufacturer source for Dahua product vulnerabilities (IoT, cameras, NVRs, and other products/solutions), CVE, CVSS, firmware/build ranges, corrective actions, and revisions. The portal groups SA and SN; scope here is SA only. It is not a structured feed and may not be exhaustive/downloadable; access and available data vary by record, and complete listing/history were not verified.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.dahuasecurity.com/about-dahua/trust-center/dahua-psirt>
 - <https://www.dahuasecurity.com/es/about-dahua/trust-center/dahua-psirt>
 - <https://www.dahuasecurity.com/about-dahua/trust-center/dahua-psirt/security-advisory-%E2%80%93vulnerability-found-in-some-dahua-products>
@@ -1987,7 +1921,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Source / publisher:** Hanwha Vision Co., Ltd. (S-CERT); the company says it has participated as a CVE CNA since September 2023. **Domain:** IoT / video-surveillance cameras and WISENET products. **Priority suggested by this profile:** medium — high relevance as a primary manufacturer and remediation source, but lower verified automation/discoverability. **Confidence:** medium for official policy, sample PDF endpoints, and access; low for completeness, synchronization, and licensing.
 
-**URL canónica:** <https://www.hanwhavision.com/global/support/cybersecurity>. **Documentación:** <https://www.hanwhavision.com/global/support/cybersecurity>.
+**Canonical URL:** <https://www.hanwhavision.com/global/support/cybersecurity>. **Documentation:** <https://www.hanwhavision.com/global/support/cybersecurity>.
 
 **Verified endpoints:** https://www.hanwhavision.com/global/support/cybersecurity — official S-CERT process/policy page; says reports and corrected firmware are published on the site; extracted display shows “No data exists” in Add RSS Feed. https://www.hanwhavision.com/wp-content/uploads/2024/06/Camera-Vulnerability-Report-CVE-2023-5037-5038.pdf — direct official vulnerability-report PDF, accessible without authentication in the check. https://www.hanwhavision.com/wp-content/uploads/2025/12/Camera-Vulnerability-ReportCVE-2025-5259852601-8075.pdf — direct official vulnerability-report PDF, accessible without authentication in the check. https://www.cve.org/PartnerInformation/ListofPartners/partner/Hanwha_Vision — official CVE CNA partner profile (extraction returned only the general header; record endpoints not verified).
 
@@ -2009,7 +1943,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary manufacturer source for WISENET product vulnerabilities, remediation, and affected versions when a patch is released. Camera/IoT coverage must not be extrapolated to all Hanwha products: the policy focuses on WISENET. No exhaustive catalog, useful automated endpoint/feed, structured format, incremental sync, or content terms were verified; disclosure is delayed. Respect the scope: exploitation references as metadata only; do not execute or download PoCs/code.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.hanwhavision.com/global/support/cybersecurity>
 - <https://www.hanwhavision.com/wp-content/uploads/2024/06/Camera-Vulnerability-Report-CVE-2023-5037-5038.pdf>
 - <https://www.hanwhavision.com/wp-content/uploads/2025/12/Camera-Vulnerability-ReportCVE-2025-5259852601-8075.pdf>
@@ -2017,16 +1951,13 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://compliance.hanwhavision.com/>
 - <https://www.hanwhavision.com/us/policy/terms>
 
-### 73. Bosch PSIRT security advisories (incl. IoT y consumo)
+### 73. Bosch PSIRT security advisories (including IoT and consumer products)
 
 **Source / publisher:** Robert Bosch GmbH / Bosch PSIRT (includes Bosch brands and divisions). **Domain:** Bosch product security advisories. **Priority suggested by this profile:** medium. **Confidence:** medium for advisory content/fields and feed existence; low for license, exact API/feed, limits, and bulk download.
 
-**URL canónica:** <https://psirt.bosch.com/security-advisories/>. **Documentación:** <https://psirt.bosch.com/security-advisories/>.
+**Canonical URL:** <https://psirt.bosch.com/security-advisories/>. **Documentation:** <https://psirt.bosch.com/security-advisories/>.
 
-**Endpoints verificados:**
-- <https://psirt.bosch.com/security-advisories/ %28página pública HTML; listado por años y enlaces a fichas individuales%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://psirt.bosch.com/security-advisories/bosch-sa-196933-bt.html %28ficha de ejemplo, URL publicada directamente%29> — endpoint revisado; ver limitaciones en la ficha
-- <Feeds Atom/RSS anunciados por el portal, pero URL exacta de cada feed: UNKNOWN; no construir por inferencia.> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://psirt.bosch.com/security-advisories/ — public HTML page; listing by year and links to individual profiles. https://psirt.bosch.com/security-advisories/bosch-sa-196933-bt.html — example profile, URL published directly. Atom/RSS feeds are announced by the portal, but the exact URL of each feed is UNKNOWN; do not infer it.
 
 **Formats and access:** Publicly accessible HTML in a browser, with no login observed. Individual pages contain structured text with advisory ID, CVEs, CVSS, affected product, publication/last-update dates, and solution. The portal advertises Atom/RSS subscription; exact feed URL/format and access mechanism: REVIEW_REQUIRED. No JSON/CSV/XML dataset download or API was verified; do not infer endpoints or scraping.
 
@@ -2046,26 +1977,20 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary Bosch source for vulnerabilities in multiple divisions, including IoT/Smart Home, cameras, applications, and consumer devices; includes CVE/CVSS, product/version, mitigations, and dates. It is not limited to consumer products: includes industrial, enterprise, and third-party products as well. For consumer scope, filter by product with human curation and preserve the advisory reference; coverage, exact feed endpoint, bulk download, limits, and content license need further validation. No PoCs/code were consulted or downloaded.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://psirt.bosch.com/security-advisories/>
 - <https://psirt.bosch.com/security-advisories/bosch-sa-196933-bt.html>
 - <https://psirt.bosch.com/>
 - <https://github.com/BoschSmartHome/bosch-smart-home-files>
 - <https://www.bosch-smarthome.com/gb/en/software-securityupdates/>
 
-### 74. Synology Product Security Advisories (NAS y productos Synology)
+### 74. Synology Product Security Advisories (NAS and Synology products)
 
 **Source / publisher:** Synology Inc. (Synology Security Team). **Domain:** synology.com. **Priority suggested by this profile:** high. **Confidence:** high for RSS endpoints, observed fields, advisory-page content, and terms; medium for completeness/scope; legal review required for reuse.
 
-**URL canónica:** <https://www.synology.com/en-global/security/advisory>. **Documentación:** <https://global.download.synology.com/download/Document/Software/WhitePaper/Os/DSM/All/enu/Synology_Security_White_Paper_enu.pdf>.
+**Canonical URL:** <https://www.synology.com/en-global/security/advisory>. **Documentation:** <https://global.download.synology.com/download/Document/Software/WhitePaper/Os/DSM/All/enu/Synology_Security_White_Paper_enu.pdf>.
 
-**Endpoints verificados:**
-- <https://www.synology.com/en-global/security/advisory> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.synology.com/api/rssfeed/security/en-global> — RSS 2.0 XML confirmado directamente, sin login observado.
-- <https://www.synology.com/en-global/security/advisory/Synology_SA_26_19> — ficha actual examinada.
-- <https://www.synology.com/en-global/security/advisory/Synology_SA_24_20> — ficha histórica examinada.
-- <En el RSS los links usan /en-global/support/security/{ID}; endpoint final canónico no confirmado para esa ruta.> — endpoint revisado; ver limitaciones en la ficha
-- <No verificados endpoints de API distintos del RSS, bulk export, paginación, ni scraping.> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://www.synology.com/en-global/security/advisory — endpoint reviewed; see profile limitations. https://www.synology.com/api/rssfeed/security/en-global — RSS 2.0 XML directly confirmed, no login observed. https://www.synology.com/en-global/security/advisory/Synology_SA_26_19 — current profile examined. https://www.synology.com/en-global/security/advisory/Synology_SA_24_20 — historical profile examined. RSS links use `/en-global/support/security/{ID}`; final canonical endpoint for that route was not confirmed. No API, bulk download, complete archive, or downloadable dataset was verified.
 
 **Formats and access:** Public RSS 2.0 XML with `title`, `link`, `description`, `pubDate`, `author`, GUID, and `lastBuildDate`. Public individual HTML pages include identifier, severity/status, summary, affected/fixed products/versions, mitigation, CVE/CVSS/CWE, acknowledgements, and a Revision section when available. JSON, CSV, and complete archive: UNKNOWN. Synology says it publishes vulnerabilities once fixes are available and may not disclose exact details.
 
@@ -2085,7 +2010,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Vendor notices provide CVE, severity, product/version, and recommended fix; RSS is useful for detecting publications. No complete download, documented API, global history, pagination, retention, quotas, or fixed cadence was verified. Notices may be published after fixes and omit some details. Broad source (NAS/DSM and other Synology products/software), not an IoT-specific catalog. No code/PoC was executed or downloaded; references are metadata only.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.synology.com/en-global/security/advisory>
 - <https://www.synology.com/api/rssfeed/security/en-global>
 - <https://www.synology.com/en-global/security/advisory/Synology_SA_26_19>
@@ -2096,73 +2021,73 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 75. QNAP Security Advisories
 
-**Editor/publicador:** QNAP Systems, Inc.. **Dominio:** qnap.com. **Prioridad propuesta por la ficha:** high. **Confianza:** medium — official index and individual advisory content verified; source delivery mechanisms and content licensing remain unverified.
+**Source / publisher:** QNAP Systems, Inc. **Domain:** qnap.com. **Priority suggested by this profile:** high. **Confidence:** medium — official index and individual advisory content verified; source delivery mechanisms and content licensing remain unverified.
 
-**URL canónica:** <https://www.qnap.com/en-us/security-advisories>. **Documentación:** <https://www.qnap.com/en-us/security-advisories>.
+**Canonical URL:** <https://www.qnap.com/en-us/security-advisories>. **Documentation:** <https://www.qnap.com/en-us/security-advisories>.
 
-**Endpoints verificados:**
+**Verified endpoints:**
 - <https://www.qnap.com/en-us/security-advisories> — official advisory index/reporting/subscription page; browser-accessible HTML
 - <https://www.qnap.com/en-us/security-advisory/qsa-25-40> — verified individual advisory HTML, demonstrating QSA identifier route
 
-**Formatos y acceso:**
+**Formats and access:**
 - Public HTML pages verified via official QNAP website, no authentication shown for sample advisory
 - RSS/API/JSON/XML/CSV/CVRF or bulk export: UNKNOWN; do not infer an API or scraping interface
 - Page uses subscriber prompt for latest updates/news; exact subscription mechanics and access boundary UNKNOWN
 
-**Descarga completa:** UNKNOWN. No documented complete corpus download/export verified. Individual advisory page content is accessible as HTML; attachments/download behavior for the full advisory set UNKNOWN.
+**Full download:** UNKNOWN. No documented complete corpus download/export verified. Individual advisory page content is accessible as HTML; attachments/download behavior for the full advisory set UNKNOWN.
 
-**Sincronización incremental:** UNKNOWN. No official API, feed, delta token, cursor, or change-notification endpoint verified. Do not implement scraping as an assumed interface.
+**Incremental synchronization:** UNKNOWN. No official API, feed, delta token, cursor, or change-notification endpoint verified. Do not implement scraping as an assumed interface.
 
-**Cadencia:** UNKNOWN; no fixed publishing schedule verified. Index invites users to subscribe for latest updates/news but provides no cadence commitment.
+**Cadence:** UNKNOWN; no fixed publishing schedule verified. Index invites users to subscribe for latest updates/news but provides no cadence commitment.
 
-**Historial y revisiones:** Individual pages may include explicit revision history. Verified QSA-25-40 lists V1.0 (November 8, 2025) — Published. Historical retention/completeness and revision retrieval mechanism UNKNOWN.
+**History and revisions:** Individual pages may include explicit revision history. Verified QSA-25-40 lists V1.0 (November 8, 2025) — Published. Historical retention/completeness and revision retrieval mechanism UNKNOWN.
 
-**Límites, autenticación y paginación:** Sample HTML pages load without an observed login requirement. API auth, rate limits, pagination, page-size limits, retention limits, and subscriber-only content boundary UNKNOWN. Index listing mechanics could not be verified from extracted primary-page text.
+**Limits, authentication, and pagination:** Sample HTML pages load without an observed login requirement. API auth, rate limits, pagination, page-size limits, retention limits, and subscriber-only content boundary UNKNOWN. Index listing mechanics could not be verified from extracted primary-page text.
 
-**Identificadores, productos y versiones:** Sample advisory provides Security ID QSA-25-40, CVE-2025-54167, release date, severity, status, affected product/application versions, fixed versions, recommendation, and revision history. Advisories may concern QNAP NAS/OS, applications, and other products; scope is a family, not a single normalized dataset. IoT coverage/categories and identifier completeness UNKNOWN.
+**Product and version identity:** Sample advisory provides Security ID QSA-25-40, CVE-2025-54167, release date, severity, status, affected product/application versions, fixed versions, recommendation, and revision history. Advisories may concern QNAP NAS/OS, applications, and other products; scope is a family, not a single normalized dataset. IoT coverage/categories and identifier completeness UNKNOWN.
 
-**Licencia y redistribución:** No content-specific open license or permission to reuse advisory text/data was verified. QNAP website Terms of Use assert proprietary rights over products/software/documentation, but do not establish a clear license for redistributing advisory content. Treat content license as UNKNOWN / REVIEW_REQUIRED; do not equate software-client licensing with advisory-content rights. Attribution should identify QNAP Systems, Inc. and link the original advisory, but attribution alone is not permission. Commercial reuse, republication, bulk redistribution, or republishing full advisory text: REVIEW_REQUIRED; obtain written permission/legal review. Store minimal factual metadata and source URL pending review.
+**License and redistribution:** No content-specific open license or permission to reuse advisory text/data was verified. QNAP website Terms of Use assert proprietary rights over products/software/documentation, but do not establish a clear license for redistributing advisory content. Treat content license as UNKNOWN / REVIEW_REQUIRED; do not equate software-client licensing with advisory-content rights. Attribution should identify QNAP Systems, Inc. and link the original advisory, but attribution alone is not permission. Commercial reuse, republication, bulk redistribution, or republishing full advisory text: REVIEW_REQUIRED; obtain written permission/legal review. Store minimal factual metadata and source URL pending review.
 
-**Valor y limitaciones:** High-value primary source for vendor-authored vulnerability notices and remediation; structured fields and revision history visible on sampled advisory. Limits: no verified bulk/feed/API or complete history, no verified cadence/pagination/limits, and content reuse rights unresolved. Do not fetch or execute code/PoCs; this record covers advisory metadata only.
+**Value and limitations:** High-value primary source for vendor-authored vulnerability notices and remediation; structured fields and revision history visible on sampled advisory. Limits: no verified bulk/feed/API or complete history, no verified cadence/pagination/limits, and content reuse rights unresolved. Do not fetch or execute code/PoCs; this record covers advisory metadata only.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.qnap.com/en-us/security-advisories>
 - <https://www.qnap.com/en-us/security-advisory/qsa-25-40>
 - <https://www.qnap.com/en-us/legal/terms-of-use>
 
 ### 76. Amazon Ring security advisories / software-security-update information
 
-**Editor/publicador:** Ring LLC (Amazon affiliate); reporting intake linked to HackerOne. **Dominio:** IoT and connected-home product security. **Prioridad propuesta por la ficha:** medium. **Confianza:** high for the two official Ring pages' stated functions and support table; low/unknown for any advisory-feed completeness, revisions, formats, or reuse rights.
+**Source / publisher:** Ring LLC (Amazon affiliate); reporting intake linked to HackerOne. **Domain:** IoT and connected-home product security. **Priority suggested by this profile:** medium. **Confidence:** high for the two official Ring pages' stated functions and support table; low/unknown for any advisory-feed completeness, revisions, formats, or reuse rights.
 
-**URL canónica:** <https://ring.com/security>. **Documentación:** <https://ring.com/support/articles/ri2p1/ring-devices-software-security-updates>.
+**Canonical URL:** <https://ring.com/security>. **Documentation:** <https://ring.com/support/articles/ri2p1/ring-devices-software-security-updates>.
 
-**Endpoints verificados:**
+**Verified endpoints:**
 - <https://ring.com/security> — official security issue reporting information; links/references the Ring Bug Bounty Program; not a published advisory feed.
 - <https://ring.com/support/articles/ri2p1/ring-devices-software-security-updates> — official product software-security-support date table; not vulnerability advisories.
 - <https://hackerone.com/ring> — Ring bounty-program page referenced by Ring; dynamic program interface, not verified as a downloadable advisory archive.
 
-**Formatos y acceso:**
+**Formats and access:**
 - Human-readable HTML via public HTTPS pages; page content was accessible without authentication during review.
 - No official JSON, XML, RSS, CSV, API, bulk export, or machine-readable advisory format verified.
 - No authentication is indicated for the public Ring support/security pages; submitting reports uses the linked bounty program and may involve account requirements (details UNKNOWN).
 
-**Descarga completa:** UNKNOWN for an advisory corpus: no corpus or complete advisory-download mechanism identified. The support page is a complete published list/table of device software-update support end dates as rendered, not downloadable advisories.
+**Full download:** UNKNOWN for an advisory corpus: no corpus or complete advisory-download mechanism identified. The support page is a complete published list/table of device software-update support end dates as rendered, not downloadable advisories.
 
-**Sincronización incremental:** UNKNOWN. No documented delta endpoint, feed, API, cursor, change log, or notification subscription for advisories verified; do not infer scraping or API behavior.
+**Incremental synchronization:** UNKNOWN. No documented delta endpoint, feed, API, cursor, change log, or notification subscription for advisories verified; do not infer scraping or API behavior.
 
-**Cadencia:** UNKNOWN for security advisories. Ring's support table states minimum software-security-update support periods by product, but does not state a publication/update cadence for advisories. Dates depend on purchase channel/new-device purchase as described on the page.
+**Cadence:** UNKNOWN for security advisories. Ring's support table states minimum software-security-update support periods by product, but does not state a publication/update cadence for advisories. Dates depend on purchase channel/new-device purchase as described on the page.
 
-**Historial y revisiones:** No public revision history, versioned snapshots, changelog, or prior revisions verified for the security page or support table. Current Ring privacy notice shows last updated June 5, 2026; that is not advisory-history evidence.
+**History and revisions:** No public revision history, versioned snapshots, changelog, or prior revisions verified for the security page or support table. Current Ring privacy notice shows last updated June 5, 2026; that is not advisory-history evidence.
 
-**Límites, autenticación y paginación:** Advisory endpoint limits, pagination, authentication, rate limits, and retention: UNKNOWN; no advisory endpoint found. Public support table is HTML and organized by product categories; pagination or machine retrieval is not documented. HackerOne page is dynamic and its full policy content was not extractable in this check, so program-specific limits/auth remain REVIEW_REQUIRED.
+**Limits, authentication, and pagination:** Advisory endpoint limits, pagination, authentication, rate limits, and retention: UNKNOWN; no advisory endpoint found. Public support table is HTML and organized by product categories; pagination or machine retrieval is not documented. HackerOne page is dynamic and its full policy content was not extractable in this check, so program-specific limits/auth remain REVIEW_REQUIRED.
 
-**Identificadores, productos y versiones:** No advisory IDs, CVE mapping, affected/fixed software versions, or vulnerability-specific product/version records were found in the Ring security/support pages reviewed. Support table identifies device product names/generations and minimum support-through dates; it does not provide firmware versions. Privacy notice says Ring may collect device model, serial number, and software version, but these are account/device data, not public advisory identifiers.
+**Product and version identity:** No advisory IDs, CVE mapping, affected/fixed software versions, or vulnerability-specific product/version records were found in the Ring security/support pages reviewed. Support table identifies device product names/generations and minimum support-through dates; it does not provide firmware versions. Privacy notice says Ring may collect device model, serial number, and software version, but these are account/device data, not public advisory identifiers.
 
-**Licencia y redistribución:** Conservative: no separate open license or reuse permission for advisory/support-page content was verified. Ring Terms of Service govern Ring Offerings and user-shared Content; they do not establish an open license to republish Ring's site/advisory content. Treat copied text, page structure, marks, and any third-party content as all-rights-reserved unless counsel verifies permission. This is distinct from the license governing client software, which is UNKNOWN and outside this content-source record. Commercial reuse, republication, mirroring, and bulk redistribution of Ring page content: REVIEW_REQUIRED / no affirmative permission verified. The Terms' grant concerning content shared by a user applies to user-shared content and grants rights to Ring; it is not a license from Ring to downstream catalog users. Attribution is prudent but does not substitute for permission. Link to official sources and store minimal factual metadata unless legal review authorizes more.
+**License and redistribution:** Conservative: no separate open license or reuse permission for advisory/support-page content was verified. Ring Terms of Service govern Ring Offerings and user-shared Content; they do not establish an open license to republish Ring's site/advisory content. Treat copied text, page structure, marks, and any third-party content as all-rights-reserved unless counsel verifies permission. This is distinct from the license governing client software, which is UNKNOWN and outside this content-source record. Commercial reuse, republication, mirroring, and bulk redistribution of Ring page content: REVIEW_REQUIRED / no affirmative permission verified. The Terms' grant concerning content shared by a user applies to user-shared content and grants rights to Ring; it is not a license from Ring to downstream catalog users. Attribution is prudent but does not substitute for permission. Link to official sources and store minimal factual metadata unless legal review authorizes more.
 
-**Valor y limitaciones:** Useful official evidence for Ring's reporting channel and product support lifecycle dates across doorbells, cameras, Ring Alarm, accessories, and lighting. This is a broad source group rather than an advisory database: Ring's security page invites issue reports, while its support article lists support commitments; neither is a public vulnerability-advisory corpus. No exploitation instructions or PoC material collected. Do not infer an API or scrape site; use as manually verified reference until a documented feed/archive or reuse terms are confirmed.
+**Value and limitations:** Useful official evidence for Ring's reporting channel and product support lifecycle dates across doorbells, cameras, Ring Alarm, accessories, and lighting. This is a broad source group rather than an advisory database: Ring's security page invites issue reports, while its support article lists support commitments; neither is a public vulnerability-advisory corpus. No exploitation instructions or PoC material collected. Do not infer an API or scrape site; use as manually verified reference until a documented feed/archive or reuse terms are confirmed.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://ring.com/security>
 - <https://ring.com/support/articles/ri2p1/ring-devices-software-security-updates>
 - <https://hackerone.com/ring>
@@ -2171,16 +2096,13 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 77. Google Nest / Google devices security
 
-**Editor/publicador:** Google Devices & Services Security Team / Google Nest. **Dominio:** IoT y hogar conectado. **Prioridad propuesta por la ficha:** medium. **Confianza:** medium
+**Source / publisher:** Google Devices & Services Security Team / Google Nest. **Domain:** IoT and connected home. **Priority suggested by this profile:** medium. **Confidence:** medium.
 
-**URL canónica:** <https://support.google.com/product-documentation/answer/10231940?hl=en>. **Documentación:** <https://support.google.com/product-documentation/answer/17071745?hl=en-GB>.
+**Canonical URL:** <https://support.google.com/product-documentation/answer/10231940?hl=en>. **Documentation:** <https://support.google.com/product-documentation/answer/17071745?hl=en-GB>.
 
 **Verified endpoints:** https://support.google.com/product-documentation/answer/17071745?hl=en-GB (Nest bulletin, May 2026; content page, not a verified API); https://support.google.com/product-documentation/answer/16782296?hl=en (acknowledgements page; identifies bulletin/archive references); https://support.google.com/product-documentation/answer/10231940?hl=en (product table, dates, and validation results; HTML page). No API endpoint, feed, bulk download, dataset, or automated export mechanism was verified.
 
-**Formatos y acceso:**
-- Páginas HTML legibles públicamente; sin autenticación observada en la documentación consultada.
-- Boletín presenta tablas HTML con CVE, tipo, severidad, subcomponente y versión de firmware; algunos elementos enlazan resultados de validación en PDF.
-- No se constató un formato estructurado descargable (JSON/CSV/XML) ni acceso API.
+**Formats and access:** Publicly readable HTML pages; no authentication was observed in the documentation consulted. The bulletin presents HTML tables with CVE, type, severity, subcomponent, and firmware version; some items link to PDF validation results. No structured downloadable format (JSON/CSV/XML) or API access was identified.
 
 **Full download:** UNKNOWN. No complete download or consolidated package is documented. The archive links individual bulletins; automated capture/scraping is not assumed authorized or recommended without confirming applicable terms/policies.
 
@@ -2198,7 +2120,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Useful primary source for corrected historical notices, CVE, severity, affected component, firmware, and support/update status for Google/Nest home products. Broad group: this profile covers Nest security bulletins and the product-update/validation page only; it excludes telemetry, configuration, home-management APIs, exploit feeds, and all Android/Google bulletins. Observed documentation says bulletin vulnerabilities were already addressed and OTA updates began in June 2023. Do not execute PoCs or download code; only reference metadata was investigated.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://support.google.com/product-documentation/answer/17071745?hl=en-GB>
 - <https://support.google.com/product-documentation/answer/16782296?hl=en>
 - <https://support.google.com/product-documentation/answer/10231940?hl=en>
@@ -2209,11 +2131,9 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Source / publisher:** Samsung Electronics Co., Ltd. (Samsung Mobile Security). **Domain:** IoT / connected home (only notices applicable to the SmartThings app published within Samsung Mobile Security; this is not the full security scope of SmartThings, hubs, or home devices). **Priority suggested by this profile:** medium — primary source useful for SmartThings app vulnerabilities, but incomplete home/IoT coverage and non-open/unverified reuse terms. **Confidence:** medium for existence, public access, HTML format, and the SmartThings record; low/UNKNOWN for full download, synchronization, limits, specific cadence, exhaustive archive, and content license.
 
-**URL canónica:** <https://security.samsungmobile.com/>. **Documentación:** <https://security.samsungmobile.com/serviceWeb.smsb>.
+**Canonical URL:** <https://security.samsungmobile.com/>. **Documentation:** <https://security.samsungmobile.com/serviceWeb.smsb>.
 
-**Endpoints verificados:**
-- <https://security.samsungmobile.com/> — portal oficial y acceso a Security Updates Detailed View
-- <https://security.samsungmobile.com/serviceWeb.smsb> — página de detalle/avisos; se verificó una entrada SmartThings: SVE-2026-2076 (CVE-2026-21084), resolved version 1.8.47.24
+**Verified endpoints:** https://security.samsungmobile.com/ — official portal and access to Security Updates Detailed View. https://security.samsungmobile.com/serviceWeb.smsb — detail/advisory page; a SmartThings entry was verified: SVE-2026-2076 (CVE-2026-21084), resolved version 1.8.47.24.
 
 **Formats and access:** Browser-readable HTML; notices are structured as text with category, Samsung SVE identifier, CVE where assigned, fixed version, summary, and sometimes acknowledgements. No feed, public API, JSON, XML, CSV, RSS, or bulk-download mechanism was verified.
 
@@ -2221,7 +2141,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Incremental synchronization:** UNKNOWN. No deltas, cursor, incremental API, webhook, or synchronization protocol is documented. The detail page exposes notices, but automatic synchronization requires separate verification/authorization.
 
-**Cadencia:** La portada describe actualizaciones de aplicaciones/PC 'as needed'; no publica calendario fijo de SmartThings. Cadencia específica de entradas SmartThings: UNKNOWN.
+**Cadence:** The landing page describes app/PC updates “as needed”; it does not publish a fixed SmartThings schedule. Specific cadence of SmartThings entries: UNKNOWN.
 
 **History and revisions:** The detail page shows revision metadata per bulletin; the consulted capture displays Version 1.0, Aug 4, 2026, Bulletin published. A complete revision archive or immutable history was not verified, nor was guaranteed historical retention.
 
@@ -2233,7 +2153,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Samsung Mobile primary advisories may provide CVE/SVE, fixed version, and vulnerability summary for the SmartThings app. Material limitation: narrow source focused on Samsung Mobile; it does not establish coverage of the SmartThings ecosystem, hubs, IoT firmware, integrations, or all Samsung notices. Evidence was confirmed only for the Android Applications Updates category. Do not execute or download PoCs/code; exploitation references are limited to advisory metadata.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://security.samsungmobile.com/>
 - <https://security.samsungmobile.com/serviceWeb.smsb>
 - <https://security.samsungmobile.com/securityReporting.smsb>
@@ -2243,15 +2163,9 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Source / publisher:** LG Electronics, LG Product Security Response Center (PSRC). **Domain:** LG consumer electronics — product and service security notices. **Priority suggested by this profile:** medium — relevant primary source for LG product security; automated integration is pending functional/legal and format verification. **Confidence:** medium for publisher identity, purpose, and categories; low/UNKNOWN for current content coverage, download, structure, history, limits, and content-reuse rights.
 
-**URL canónica:** <https://lgsecurity.lge.com/>. **Documentación:** <https://www.lg.com/global/newsroom/news/statements/product-security-incident-response/>.
+**Canonical URL:** <https://lgsecurity.lge.com/>. **Documentation:** <https://www.lg.com/global/newsroom/news/statements/product-security-incident-response/>.
 
-**Endpoints verificados:**
-- <https://lgsecurity.lge.com/> — portal oficial LG PSRC
-- <https://lgsecurity.lge.com/bulletins/mobile> — boletines móviles (ruta listada oficialmente)
-- <https://lgsecurity.lge.com/bulletins/tv> — boletines TV (ruta listada oficialmente)
-- <https://lgsecurity.lge.com/bulletins/idproducts> — boletines ID Products (ruta listada oficialmente)
-- <https://lgsecurity.lge.com/bulletins/homeappliance> — boletines de electrodomésticos (ruta listada oficialmente)
-- <No se verificó endpoint descargable ni interfaz de API; no inferir URL o mecanismo de consulta.> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://lgsecurity.lge.com/ — official LG PSRC portal. https://lgsecurity.lge.com/bulletins/mobile — mobile bulletins (officially listed route). https://lgsecurity.lge.com/bulletins/tv — TV bulletins (officially listed route). https://lgsecurity.lge.com/bulletins/idproducts — ID Products bulletins (officially listed route). https://lgsecurity.lge.com/bulletins/homeappliance — home-appliance bulletins (officially listed route). No downloadable endpoint or API interface was verified; do not infer a URL or query mechanism.
 
 **Formats and access:** Public access through HTML web pages; the browser view showed header/footer, but dynamic notice/table content was not extracted during the research session. Advisory/attachment formats: UNKNOWN; JSON, CSV, XML, RSS, PDF, and feeds were not verified. The 2016 institutional page describes notices and updates for mobile products and Android vulnerabilities, but does not establish the current format.
 
@@ -2259,7 +2173,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Incremental synchronization:** UNKNOWN. No deltas, feed, cursor, synchronization timestamps, or incremental synchronization method are documented; do not infer an API/scraping.
 
-**Cadencia:** El aviso oficial institucional de 2016 dice que el sitio publicará regularmente boletines y actualizaciones para seguridad móvil. Las páginas de boletines actuales describen publicación periódica (texto indexado por buscador); intervalo/SLA exacto UNKNOWN.
+**Cadence:** The official institutional notice from 2016 says the site will publish regular bulletins and updates for mobile security. Current bulletin pages describe periodic publication (search-indexed text); exact interval/SLA: UNKNOWN.
 
 **History and revisions:** UNKNOWN. The current site and category pages are publicly addressable, but no archived history, advisory revisions/versions, modification timestamps, or retention policy were verified. Profile reviewed: 2026-11-14.
 
@@ -2271,7 +2185,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary PSRC source for security notices across multiple LG product/service lines. This entry is limited to an aggregated source profile; category routes are distinct components, not verified ingestion endpoints. No verified evidence of full download, delta, API, formats, data schema, or notice revision history; dynamic extraction prevented inspection of specific advisories. Any future exploitation metadata should be limited to references/identifiers, without code/PoCs.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://lgsecurity.lge.com/>
 - <https://lgsecurity.lge.com/bulletins/mobile>
 - <https://lgsecurity.lge.com/bulletins/tv>
@@ -2281,36 +2195,36 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 80. Samsung TV security advisories / Security Updates
 
-**Editor/publicador:** Samsung Electronics; Samsung Security for Smart TV, Audio and Displays. **Dominio:** Consumer electronics security advisories. **Prioridad propuesta por la ficha:** medium. **Confianza:** high for official page, exposed fields, scope and stated support periods; low/UNKNOWN for API, bulk access, cadence, revision semantics and content reuse rights
+**Source / publisher:** Samsung Electronics; Samsung Security for Smart TV, Audio and Displays. **Domain:** Consumer electronics security advisories. **Priority suggested by this profile:** medium. **Confidence:** high for official page, exposed fields, scope and stated support periods; low/UNKNOWN for API, bulk access, cadence, revision semantics and content reuse rights
 
-**URL canónica:** <https://security.samsungtv.com/securityUpdates>. **Documentación:** <https://security.samsungtv.com/>.
+**Canonical URL:** <https://security.samsungtv.com/securityUpdates>. **Documentation:** <https://security.samsungtv.com/>.
 
-**Endpoints verificados:**
+**Verified endpoints:**
 - <https://security.samsungtv.com/securityUpdates> — public security update list, opened successfully
 - <https://security.samsungtv.com/post> — public dated Security Post archive, opened successfully
 - <https://www.samsung.com> — firmware download location linked by Samsung; exact TV download endpoints UNKNOWN
 
-**Formatos y acceso:**
+**Formats and access:**
 - Human-readable web page (HTML rendered as text); access public, no login observed
 - Structured API/feed or bulk-export format UNKNOWN; do not infer or scrape undocumented endpoints
 
-**Descarga completa:** Advisory content can be read from the public updates page; no complete export/download mechanism for advisory corpus was documented or verified. Samsung directs users to samsung.com for firmware downloads; those binary firmware files are separate from advisory content.
+**Full download:** Advisory content can be read from the public updates page; no complete export/download mechanism for advisory corpus was documented or verified. Samsung directs users to samsung.com for firmware downloads; those binary firmware files are separate from advisory content.
 
-**Sincronización incremental:** UNKNOWN. No documented API, RSS/feed, delta token, pagination contract, or change endpoint verified. Manual review of public update page and dated posts only; do not assume scraping is authorized or stable.
+**Incremental synchronization:** UNKNOWN. No documented API, RSS/feed, delta token, pagination contract, or change endpoint verified. Manual review of public update page and dated posts only; do not assume scraping is authorized or stable.
 
-**Cadencia:** UNKNOWN / no fixed advisory publication schedule verified. Samsung says delivery time for patches varies by region and model; post dated 2026-06-01 states eligible 2023+ TV/monitor products receive security updates for 7 years, other listed TV/monitor/audio products 5 years.
+**Cadence:** UNKNOWN / no fixed advisory publication schedule verified. Samsung says delivery time for patches varies by region and model; post dated 2026-06-01 states eligible 2023+ TV/monitor products receive security updates for 7 years, other listed TV/monitor/audio products 5 years.
 
-**Historial y revisiones:** Security Updates page contains historical SVE entries reaching at least 2018, with CVE identifiers and some product/model coverage; Security Post archive has dated notices (including 2026-06-01, 2024-04-29, 2023-02-02, 2021-03-18). Revision/change log, stable snapshots, and deletion policy UNKNOWN.
+**History and revisions:** Security Updates page contains historical SVE entries reaching at least 2018, with CVE identifiers and some product/model coverage; Security Post archive has dated notices (including 2026-06-01, 2024-04-29, 2023-02-02, 2021-03-18). Revision/change log, stable snapshots, and deletion policy UNKNOWN.
 
-**Límites, autenticación y paginación:** Public page access; no authentication observed. Page contains extensive history but no documented pagination or per-page limits; technical response-size/export limits UNKNOWN. Patch delivery timing varies by region and model. Do not infer API or automated scraping permission.
+**Limits, authentication, and pagination:** Public page access; no authentication observed. Page contains extensive history but no documented pagination or per-page limits; technical response-size/export limits UNKNOWN. Patch delivery timing varies by region and model. Do not infer API or automated scraping permission.
 
-**Identificadores, productos y versiones:** Uses Samsung Vulnerabilities and Exposures identifiers (SVE-YYYY-NNNNN), sometimes paired with CVE IDs. Advisories may specify weakness, patch information, update models/year groups and TV software/model codes. Affected/fixed firmware-version fields are inconsistently present or UNKNOWN; verify per entry and official Samsung support page.
+**Product and version identity:** Uses Samsung Vulnerabilities and Exposures identifiers (SVE-YYYY-NNNNN), sometimes paired with CVE IDs. Advisories may specify weakness, patch information, update models/year groups and TV software/model codes. Affected/fixed firmware-version fields are inconsistently present or UNKNOWN; verify per entry and official Samsung support page.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. No explicit license or reuse grant for advisory-page content verified. Treat content separately from firmware/software: no assumed open license, database rights waiver, or redistribution permission. Samsung privacy policy is not a content license. Conservative: store source URLs, identifiers, dates and minimal factual metadata with attribution to Samsung; link to original rather than republish full advisory text. Commercial use, bulk copying, republication, derivative database distribution, and firmware redistribution require legal review/permission. Software/firmware terms are separate and not established by this advisory source.
+**License and redistribution:** REVIEW_REQUIRED. No explicit license or reuse grant for advisory-page content verified. Treat content separately from firmware/software: no assumed open license, database rights waiver, or redistribution permission. Samsung privacy policy is not a content license. Conservative: store source URLs, identifiers, dates and minimal factual metadata with attribution to Samsung; link to original rather than republish full advisory text. Commercial use, bulk copying, republication, derivative database distribution, and firmware redistribution require legal review/permission. Software/firmware terms are separate and not established by this advisory source.
 
-**Valor y limitaciones:** Primary Samsung source for security notices across Smart TV, audio and displays, with historical SVE/CVE references and some update model codes. Broad scope includes non-TV consumer electronics and in some entries MagicINFO; this record should be treated as the TV/security-updates page, filtering product relevance manually. No verified machine-readable interface or complete downloadable corpus.
+**Value and limitations:** Primary Samsung source for security notices across Smart TV, audio and displays, with historical SVE/CVE references and some update model codes. Broad scope includes non-TV consumer electronics and in some entries MagicINFO; this record should be treated as the TV/security-updates page, filtering product relevance manually. No verified machine-readable interface or complete downloadable corpus.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://security.samsungtv.com/>
 - <https://security.samsungtv.com/securityUpdates>
 - <https://security.samsungtv.com/post>
@@ -2319,37 +2233,37 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 81. Sony product security advisories (consumer electronics)
 
-**Editor/publicador:** Sony Group Corporation / Sony Electronics support (individual content ownership UNKNOWN). **Dominio:** sony.com. **Prioridad propuesta por la ficha:** medium. **Confianza:** medium for existence/content of cited pages and described reporting channel; low for archive coverage, cadence, machine access, and reuse rights.
+**Source / publisher:** Sony Group Corporation / Sony Electronics support (individual content ownership UNKNOWN). **Domain:** sony.com. **Priority suggested by this profile:** medium. **Confidence:** medium for existence/content of cited pages and described reporting channel; low for archive coverage, cadence, machine access, and reuse rights.
 
-**URL canónica:** <https://www.sony.com/en/SonyInfo/product_security/>. **Documentación:** <https://www.sony.com/en/SonyInfo/product_security/>.
+**Canonical URL:** <https://www.sony.com/en/SonyInfo/product_security/>. **Documentation:** <https://www.sony.com/en/SonyInfo/product_security/>.
 
-**Endpoints verificados:**
+**Verified endpoints:**
 - <https://www.sony.com/en/SonyInfo/product_security/> — Sony product-security overview and links to reporting programs
 - <https://secure.sony.com/> — Secure@Sony reporting-program overview
 - <https://www.sony.com/electronics/support/articles/00017539> — example Sony/VAIO security advisory article
 - <https://www.sony.com/electronics/support/articles/00152621> — example Sony support security notice
 
-**Formatos y acceso:**
+**Formats and access:**
 - Human-readable HTML pages, publicly reachable without authentication in checked examples
 - No documented advisory API, RSS/Atom feed, bulk endpoint, machine-readable format, or download facility verified
 
-**Descarga completa:** UNKNOWN; no complete corpus export or full-download mechanism documented or verified.
+**Full download:** UNKNOWN; no complete corpus export or full-download mechanism documented or verified.
 
-**Sincronización incremental:** UNKNOWN; no delta, cursor, change feed, or synchronization interface documented. Do not infer scraping/API use.
+**Incremental synchronization:** UNKNOWN; no delta, cursor, change feed, or synchronization interface documented. Do not infer scraping/API use.
 
-**Cadencia:** UNKNOWN for advisory publication. Sony describes ongoing security processes, but no advisory cadence or service-level publication schedule was found.
+**Cadence:** UNKNOWN for advisory publication. Sony describes ongoing security processes, but no advisory cadence or service-level publication schedule was found.
 
-**Historial y revisiones:** UNKNOWN for advisory archive completeness and revision history. Individual support articles are accessible by article ID; the checked pages do not establish a comprehensive historical index or revision log.
+**History and revisions:** UNKNOWN for advisory archive completeness and revision history. Individual support articles are accessible by article ID; the checked pages do not establish a comprehensive historical index or revision log.
 
-**Límites, autenticación y paginación:** Checked HTML pages require no login. API authentication, rate limits, pagination, and corpus limits: UNKNOWN; no API documented. HackerOne is a vulnerability reporting workflow, not a verified public advisory feed.
+**Limits, authentication, and pagination:** Checked HTML pages require no login. API authentication, rate limits, pagination, and corpus limits: UNKNOWN; no API documented. HackerOne is a vulnerability reporting workflow, not a verified public advisory feed.
 
-**Identificadores, productos y versiones:** Some individual notices identify Sony support article IDs, affected models/software and versions, update names/file names, and sometimes an external vulnerability/advisory reference. Example VAIO notice lists affected component versions and update filenames. CVE presence/consistency across Sony notices: UNKNOWN.
+**Product and version identity:** Some individual notices identify Sony support article IDs, affected models/software and versions, update names/file names, and sometimes an external vulnerability/advisory reference. Example VAIO notice lists affected component versions and update filenames. CVE presence/consistency across Sony notices: UNKNOWN.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. No explicit license or reuse permission for advisory/support-page content was found in reviewed primary sources. Treat content as copyrighted; do not assume software-download terms grant rights to republish the separate advisory content. Commercial reuse, republication, mirroring, bulk extraction, and public display: REVIEW_REQUIRED; obtain permission/legal review. Attribute Sony and link to the original page if quoting is separately approved; no blanket attribution or redistribution license verified. Do not redistribute client software, patches, or binaries as part of this source record.
+**License and redistribution:** REVIEW_REQUIRED. No explicit license or reuse permission for advisory/support-page content was found in reviewed primary sources. Treat content as copyrighted; do not assume software-download terms grant rights to republish the separate advisory content. Commercial reuse, republication, mirroring, bulk extraction, and public display: REVIEW_REQUIRED; obtain permission/legal review. Attribute Sony and link to the original page if quoting is separately approved; no blanket attribution or redistribution license verified. Do not redistribute client software, patches, or binaries as part of this source record.
 
-**Valor y limitaciones:** Useful primary-source notices for particular Sony products, impact, affected configurations/versions, and remediation. This is a broad publisher/source grouping, not a verified structured feed. Coverage, completeness, stable indexing, machine access, and update history are unverified; sampled Sony pages can also discuss third-party vulnerabilities rather than Sony-authored product flaws.
+**Value and limitations:** Useful primary-source notices for particular Sony products, impact, affected configurations/versions, and remediation. This is a broad publisher/source grouping, not a verified structured feed. Coverage, completeness, stable indexing, machine access, and update history are unverified; sampled Sony pages can also discuss third-party vulnerabilities rather than Sony-authored product flaws.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.sony.com/en/SonyInfo/product_security/>
 - <https://secure.sony.com/>
 - <https://www.sony.com/electronics/support/articles/00017539>
@@ -2359,37 +2273,37 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 82. Xiaomi Product Security Center — Security Bulletins
 
-**Editor/publicador:** Xiaomi Communications Co., Ltd. (Xiaomi; legal publisher entity for this specific portal: UNKNOWN). **Dominio:** consumer electronics / product security. **Prioridad propuesta por la ficha:** medium. **Confianza:** medium — official portal and sample listing/detail/policy pages checked; technical access contract, completeness, and reuse rights remain unverified.
+**Source / publisher:** Xiaomi Communications Co., Ltd. (Xiaomi; legal publisher entity for this specific portal: UNKNOWN). **Domain:** consumer electronics / product security. **Priority suggested by this profile:** medium. **Confidence:** medium — official portal and sample listing/detail/policy pages checked; technical access contract, completeness, and reuse rights remain unverified.
 
-**URL canónica:** <https://trust.mi.com/misrc/bulletins>. **Documentación:** <https://trust.mi.com/misrc>.
+**Canonical URL:** <https://trust.mi.com/misrc/bulletins>. **Documentation:** <https://trust.mi.com/misrc>.
 
-**Endpoints verificados:**
+**Verified endpoints:**
 - <https://trust.mi.com/misrc/bulletins> — official bulletin listing (verified).
 - <https://trust.mi.com/misrc/bulletins/advisory?cveId=558> — verified example detail route; cveId value 558 corresponds to displayed MiSVD-2025-558 / CVE-2024-45361.
 - <https://trust.mi.com/misrc/updates> — official security updates section; phone and IoT subpages are separate components, not included as separately catalogued feeds.
 
-**Formatos y acceso:**
+**Formats and access:**
 - Public human-readable HTML pages; official pages are accessible without observed login for browsing.
 - Listing renders advisory/notice headings and records; detail page exposes fields including internal ID, CVE ID, CVSS score, publish date, last update, description/impact, affected scope/remediation, acknowledgement, revision, disclaimer.
 - No official JSON, XML, CSV, RSS, API specification, or downloadable dataset verified; do not infer API or scraping access.
 
-**Descarga completa:** UNKNOWN. No official bulk export or complete archive download was verified; individual browser-accessible HTML advisory pages are observed. The listing shows numbered page controls, but page count/loading behavior and exhaustive coverage were not fully verified.
+**Full download:** UNKNOWN. No official bulk export or complete archive download was verified; individual browser-accessible HTML advisory pages are observed. The listing shows numbered page controls, but page count/loading behavior and exhaustive coverage were not fully verified.
 
 **Incremental synchronization:** UNKNOWN. No documented feed, cursor, stable update API, delta protocol, or change-notification endpoint was found. Detail pages include a Last Update field, but that does not establish an incremental synchronization mechanism.
 
-**Cadencia:** UNKNOWN for security advisories/notices. Xiaomi says it publishes security information regularly; no fixed bulletin schedule verified. Phone/IoT security update support pages are distinct and do not establish advisory cadence.
+**Cadence:** UNKNOWN for security advisories/notices. Xiaomi says it publishes security information regularly; no fixed bulletin schedule verified. Phone/IoT security update support pages are distinct and do not establish advisory cadence.
 
-**Historial y revisiones:** Individual details expose Last Update and Revision labels, but revision values/history behavior were not verified. Listing contains records at least from 2018 through 2025 in the observed rendered view; this is not proof of a complete archive. Example listing record MiSVD-2025-558 / CVE-2024-45361 published 2025-03-27. No reliable archival snapshot or versioned history verified.
+**History and revisions:** Individual details expose Last Update and Revision labels, but revision values/history behavior were not verified. Listing contains records at least from 2018 through 2025 in the observed rendered view; this is not proof of a complete archive. Example listing record MiSVD-2025-558 / CVE-2024-45361 published 2025-03-27. No reliable archival snapshot or versioned history verified.
 
-**Límites, autenticación y paginación:** Browsing the public pages required no observed authentication. No published rate limits, access limits, pagination contract, stable ordering guarantee, or API terms were verified. Listing visibly renders page controls (example 7 for advisory list and 1 for notices), but page navigation semantics and total page counts are UNKNOWN. Avoid automated collection absent explicit authorization/terms review.
+**Limits, authentication, and pagination:** Browsing the public pages required no observed authentication. No published rate limits, access limits, pagination contract, stable ordering guarantee, or API terms were verified. Listing visibly renders page controls (example 7 for advisory list and 1 for notices), but page navigation semantics and total page counts are UNKNOWN. Avoid automated collection absent explicit authorization/terms review.
 
-**Identificadores, productos y versiones:** Observed identifiers include Xiaomi internal MiSVD-YYYY-NNN and MiSIN-YYYY-NNN, CVE IDs where assigned, CVSS scores, publication dates, titles, and affected-scope/remediation fields. Detail page includes product/affected-scope information, but completeness and version granularity vary/UNKNOWN. Product-support page separately lists device names and security-update end-of-life dates; it is not the advisory feed.
+**Product and version identity:** Observed identifiers include Xiaomi internal MiSVD-YYYY-NNN and MiSIN-YYYY-NNN, CVE IDs where assigned, CVSS scores, publication dates, titles, and affected-scope/remediation fields. Detail page includes product/affected-scope information, but completeness and version granularity vary/UNKNOWN. Product-support page separately lists device names and security-update end-of-life dates; it is not the advisory feed.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. No explicit license or permission granting reuse of advisory content was verified. Detail-page disclaimer states information is reference-only, at user's own risk, and disclaims warranties/liability; it is not a content reuse license. Conservatively treat content as copyrighted/all rights reserved unless Xiaomi grants permission or counsel confirms applicable rights. Commercial reuse, republication, mirroring, bulk redistribution, and public display permission: UNKNOWN / REVIEW_REQUIRED. Attribution does not itself grant a license. If limited references are used after legal review, attribute Xiaomi, retain original advisory URL and identifiers, and avoid republishing full text; obtain permission for substantive redistribution/publication.
+**License and redistribution:** REVIEW_REQUIRED. No explicit license or permission granting reuse of advisory content was verified. Detail-page disclaimer states information is reference-only, at user's own risk, and disclaims warranties/liability; it is not a content reuse license. Conservatively treat content as copyrighted/all rights reserved unless Xiaomi grants permission or counsel confirms applicable rights. Commercial reuse, republication, mirroring, bulk redistribution, and public display permission: UNKNOWN / REVIEW_REQUIRED. Attribution does not itself grant a license. If limited references are used after legal review, attribute Xiaomi, retain original advisory URL and identifiers, and avoid republishing full text; obtain permission for substantive redistribution/publication.
 
-**Valor y limitaciones:** Primary-source vulnerability notices for Xiaomi consumer products/services with identifiers, severity, dates, descriptions, affected scope, and remediation fields; useful for vulnerability intelligence and product-risk triage. Coverage spans advisory and notice content and multiple product classes. Limitations: no verified structured feed or bulk download; unclear completeness, pagination and historical revisions; content reuse rights unresolved. Keep this record scoped to the bulletin source; device security update/support pages are related but distinct.
+**Value and limitations:** Primary-source vulnerability notices for Xiaomi consumer products/services with identifiers, severity, dates, descriptions, affected scope, and remediation fields; useful for vulnerability intelligence and product-risk triage. Coverage spans advisory and notice content and multiple product classes. Limitations: no verified structured feed or bulk download; unclear completeness, pagination and historical revisions; content reuse rights unresolved. Keep this record scoped to the bulletin source; device security update/support pages are related but distinct.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://trust.mi.com/misrc>
 - <https://trust.mi.com/misrc/bulletins>
 - <https://trust.mi.com/misrc/bulletins/advisory?cveId=558>
@@ -2402,16 +2316,11 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Source / publisher:** TP-Link Corporation Limited. **Domain:** IoT and smart home; TP-Link device security. **Priority suggested by this profile:** high. **Confidence:** medium for existence, public HTML content, and examples; low for historical integrity, automation, export formats, and reuse rights.
 
-**URL canónica:** <https://www.tp-link.com/us/product-security/security-advisory/>. **Documentación:** <https://www.tp-link.com/baltic/product-security/>.
-
-**Endpoints verificados:**
-- <https://www.tp-link.com/us/product-security/security-advisory/> — portal de advisories; documento visible informa 139 registros y 10 por página, pero no expone en HTML extraído sus mecanismos internos.
-- <https://www.tp-link.com/us/support/faq/5352/> — advisory Tapo C210 con CVE, versión HW/firmware afectada y corregida.
-- <https://www.tp-link.com/uy/support/faq/3722/> — declaración conjunta Tapo/Kasa con CVE e historial de revisiones.
+**Canonical URL:** <https://www.tp-link.com/us/product-security/security-advisory/>. **Documentation:** <https://www.tp-link.com/baltic/product-security/>.
 
 **Formats and access:** Public browsable HTML portal and FAQ/advisory pages; no apparent authentication for the pages examined. Structured download/export format (JSON, CSV, XML, RSS): UNKNOWN. Automated access/documented API: UNKNOWN; do not infer an endpoint or scraping.
 
-**Descarga completa:** UNKNOWN. Portal muestra paginación y 139 elementos; descarga completa o exportación documentada no verificada.
+**Verified endpoints:** https://www.tp-link.com/us/product-security/security-advisory/ — official advisory portal; the visible page reports 139 records and 10 per page, but its internal mechanisms are not exposed in the extracted HTML. https://www.tp-link.com/us/support/faq/5352/ — Tapo C210 advisory with CVE and affected/fixed hardware/firmware versions. https://www.tp-link.com/uy/support/faq/3722/ — joint Tapo/Kasa statement with CVE and revision history.
 
 **Incremental synchronization:** UNKNOWN. No primary documentation for a feed, cursor, delta, API, or incremental synchronization mechanism was found.
 
@@ -2427,17 +2336,17 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary source useful for manufacturer-recognized vulnerabilities, CVEs, affected models/versions, and mitigations. Broad group containing Kasa/Tapo notices within a general TP-Link portal; limit this profile to Kasa/Tapo product advisories; other products are out of scope. The dynamic portal does not document extraction interfaces or verifiable historical completeness.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.tp-link.com/us/product-security/security-advisory/>
 - <https://www.tp-link.com/baltic/product-security/>
 - <https://www.tp-link.com/us/support/faq/5352/>
 - <https://www.tp-link.com/uy/support/faq/3722/>
 
-### 84. DJI Security Response Center (DSRC) — programa de reporte de vulnerabilidades de productos DJI
+### 84. DJI Security Response Center (DSRC) — DJI product vulnerability reporting program
 
 **Source / publisher:** SZ DJI Technology Co., Ltd. (according to official terms). **Domain:** drones, consumer/enterprise hardware, DJI applications and services; scope as stated by DSRC policies. **Priority suggested by this profile:** high for identifying the official reporting channel and disclosure rules; low/not applicable as an automatable public advisory source until DJI documents a feed/dataset and reuse rights. **Confidence:** high for policy content and restrictions present in the official pages consulted; UNKNOWN for API, dataset, full download, pagination, technical authentication, limits, public-advisory cadence, open license, and revision history.
 
-**URL canónica:** <https://security.dji.com/en>. **Documentación:** <https://security.dji.com/en/guidelines>.
+**Canonical URL:** <https://security.dji.com/en>. **Documentation:** <https://security.dji.com/en/guidelines>.
 
 **Verified endpoints:** https://security.dji.com/en — public DSRC portal; indicates report intake and links to policy/process. https://security.dji.com/en/guidelines — official program policy/guidelines. https://security.dji.com/en/before-submit — official program terms. mailto:bugbounty@dji.com — reporting channel published in the guide.
 
@@ -2459,47 +2368,41 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Highly relevant primary source for reporting vulnerabilities in DJI drones/products and understanding scope, requirements, and process. Based on what was verified, it is not a public downloadable intelligence source: it offers no advisory format, API endpoint, feed, complete archive, or verifiable revision history. Do not capture or redistribute private reports; external exploitation references are metadata only if cataloged separately.
 
-**Evidencia primaria revisada:**
-- <https://security.dji.com/en>
-- <https://security.dji.com/en/guidelines>
-- <https://security.dji.com/en/before-submit>
-- <https://security.dji.com/en/post/announcement-34>
-- <https://security.dji.com/en/guidelines/products>
-- <https://security.dji.com/en/product-test>
+**Primary sources reviewed:** https://security.dji.com/en; https://security.dji.com/en/guidelines; https://security.dji.com/en/before-submit; https://security.dji.com/en/post/announcement-34; https://security.dji.com/en/guidelines/products; https://security.dji.com/en/product-test.
 
 ### 85. Parrot drone security advisories (no verified central catalog)
 
-**Editor/publicador:** Parrot Drones (publisher); individual historical security research also published by independent researchers. **Dominio:** Product security / UAVs. **Prioridad propuesta por la ficha:** Low for automated vulnerability-feed ingestion; moderate for manually curated source discovery/reference.. **Confianza:** High that the cited Parrot pages are official and that no central advisory feed was verified in this research; low/UNKNOWN on completeness of Parrot’s public advisory publishing and rights terms.
+**Source / publisher:** Parrot Drones (publisher); individual historical security research also published by independent researchers. **Domain:** Product security / UAVs. **Priority suggested by this profile:** Low for automated vulnerability-feed ingestion; moderate for manually curated source discovery/reference. **Confidence:** High that the cited Parrot pages are official and that no central advisory feed was verified in this research; low/UNKNOWN on completeness of Parrot’s public advisory publishing and rights terms.
 
-**URL canónica:** <https://www.parrot.com/en/drones/anafi-ai/technical-documentation/cybersecurity>. **Documentación:** <https://www.parrot.com/en/drones/anafi-ai/technical-documentation/cybersecurity>.
+**Canonical URL:** <https://www.parrot.com/en/drones/anafi-ai/technical-documentation/cybersecurity>. **Documentation:** <https://www.parrot.com/en/drones/anafi-ai/technical-documentation/cybersecurity>.
 
-**Endpoints verificados:**
+**Verified endpoints:**
 - <https://www.parrot.com/en/drones/anafi-ai/technical-documentation/cybersecurity> — official ANAFI Ai cybersecurity product documentation; not an advisory endpoint
 - <https://www.parrot.com/en/newsroom/ff6-audit> — official 2020 FreeFlight 6 security/privacy audit announcement; not an advisory feed
 - <https://www.tenable.com/security/research/tra-2019-22> — independent Tenable advisory for Parrot Anafi; not Parrot-published
 
-**Formatos y acceso:**
+**Formats and access:**
 - Official Parrot pages are accessible as public HTML/web pages in a browser; cybersecurity page links to technical documentation download, but a downloadable advisory corpus was not verified.
 - No official JSON, XML, CSV, RSS, API, archive index, or advisory-specific endpoint verified.
 - Independent Tenable example is a public HTML advisory page.
 
-**Descarga completa:** UNKNOWN / not verified: no official complete advisory archive or bulk download identified. The linked ANAFI Ai technical-documentation download is product documentation, not an advisory archive.
+**Full download:** UNKNOWN / not verified: no official complete advisory archive or bulk download identified. The linked ANAFI Ai technical-documentation download is product documentation, not an advisory archive.
 
-**Sincronización incremental:** UNKNOWN / not verified: no official feed, delta mechanism, pagination contract, API, or change log for advisories found. Do not infer scraping or an API.
+**Incremental synchronization:** UNKNOWN / not verified: no official feed, delta mechanism, pagination contract, API, or change log for advisories found. Do not infer scraping or an API.
 
-**Cadencia:** UNKNOWN: no documented cadence for Parrot-published public advisories verified. Parrot’s 2021 bug-bounty announcement describes private-then-public program phases, not a release cadence for advisories.
+**Cadence:** UNKNOWN: no documented cadence for Parrot-published public advisories verified. Parrot’s 2021 bug-bounty announcement describes private-then-public program phases, not a release cadence for advisories.
 
-**Historial y revisiones:** No official advisory revision history/archive verified. Official Parrot pages found include a 2020 audit announcement; independent Tenable page records two CVEs and a disclosure timeline heading, but is not Parrot’s publication record. Revision/update semantics UNKNOWN.
+**History and revisions:** No official advisory revision history/archive verified. Official Parrot pages found include a 2020 audit announcement; independent Tenable page records two CVEs and a disclosure timeline heading, but is not Parrot’s publication record. Revision/update semantics UNKNOWN.
 
-**Límites, autenticación y paginación:** Pages inspected are publicly readable without sign-in; this does not establish access terms for linked downloads. No rate limits, authentication contract, pagination, or API limits documented/verified. UNKNOWN beyond those pages.
+**Limits, authentication, and pagination:** Pages inspected are publicly readable without sign-in; this does not establish access terms for linked downloads. No rate limits, authentication contract, pagination, or API limits documented/verified. UNKNOWN beyond those pages.
 
-**Identificadores, productos y versiones:** Official documentation covers ANAFI Ai and describes Secure Element, signed software updates, TLS/DTLS/SRTP, and other security design features; it is not a vulnerability record. Historical independent Tenable advisory identifies CVE-2019-3944 and CVE-2019-3945, Parrot Anafi firmware versions prior to 1.5.0, with upgrade recommendation 1.5.0 or later. These are metadata references only; no PoC/code retrieved. Parrot-specific advisory IDs/schema: UNKNOWN.
+**Product and version identity:** Official documentation covers ANAFI Ai and describes Secure Element, signed software updates, TLS/DTLS/SRTP, and other security design features; it is not a vulnerability record. Historical independent Tenable advisory identifies CVE-2019-3944 and CVE-2019-3945, Parrot Anafi firmware versions prior to 1.5.0, with upgrade recommendation 1.5.0 or later. These are metadata references only; no PoC/code retrieved. Parrot-specific advisory IDs/schema: UNKNOWN.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. No explicit license for security-advisory content or blanket reuse permission verified on the Parrot pages reviewed. Do not assume software/open-source licenses cover advisory text, images, or other content. Conservative handling: metadata-only internal reference pending rights review; no republication of full text absent permission or confirmed license. Commercial reuse, bulk redistribution, mirroring, public republication, and attribution requirements for Parrot advisory content: REVIEW_REQUIRED / UNKNOWN. Preserve source URL and publisher attribution for factual metadata; obtain legal review/permission before republishing protected text or downloading/bulk redistributing documents. Third-party Tenable material has separate publisher rights and terms; do not treat it as Parrot content.
+**License and redistribution:** REVIEW_REQUIRED. No explicit license for security-advisory content or blanket reuse permission verified on the Parrot pages reviewed. Do not assume software/open-source licenses cover advisory text, images, or other content. Conservative handling: metadata-only internal reference pending rights review; no republication of full text absent permission or confirmed license. Commercial reuse, bulk redistribution, mirroring, public republication, and attribution requirements for Parrot advisory content: REVIEW_REQUIRED / UNKNOWN. Preserve source URL and publisher attribution for factual metadata; obtain legal review/permission before republishing protected text or downloading/bulk redistributing documents. Third-party Tenable material has separate publisher rights and terms; do not treat it as Parrot content.
 
-**Valor y limitaciones:** Potential value: manufacturer technical security context for ANAFI Ai plus scattered independent vulnerability records with affected firmware/CVEs. Not a verified Parrot security-advisory service/catalog; scope mixes product cybersecurity documentation, audit announcements, bug bounty information, and third-party research. Keep components distinguished; no inferred feed or scraping.
+**Value and limitations:** Potential value: manufacturer technical security context for ANAFI Ai plus scattered independent vulnerability records with affected firmware/CVEs. Not a verified Parrot security-advisory service/catalog; scope mixes product cybersecurity documentation, audit announcements, bug bounty information, and third-party research. Keep components distinguished; no inferred feed or scraping.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.parrot.com/en/drones/anafi-ai/technical-documentation/cybersecurity>
 - <https://www.parrot.com/en/newsroom/ff6-audit>
 - <https://www.tenable.com/security/research/tra-2019-22>
@@ -2509,7 +2412,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Source / publisher:** Autel Robotics (exact editorial entity for notices: UNKNOWN). **Domain:** autelrobotics.com. **Priority suggested by this profile:** low — the source was not verified as an advisory catalog/feed; reassess if Autel publishes a directory or confirms an official feed/channel. **Confidence:** medium for the official page and general content restrictions; low for advisory characterization because no verifiable catalog was found. Reviewed 2026-11-14.
 
-**URL canónica:** <https://www.autelrobotics.com/data-security/>. **Documentación:** <https://www.autelrobotics.com/data-security/>.
+**Canonical URL:** <https://www.autelrobotics.com/data-security/>. **Documentation:** <https://www.autelrobotics.com/data-security/>.
 
 **Verified endpoints:** https://www.autelrobotics.com/data-security/ — official data-security page; one capture showed headings “Vulnerability Submission Process” and “Latest Announcements” at the bottom, but no downloadable notices or advisory endpoint were evidenced. A fresh extraction did not show the headings; consistency/dynamic content: UNKNOWN.
 
@@ -2519,7 +2422,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Incremental synchronization:** UNKNOWN; no delta endpoint, feed, cursor, pagination, or synchronization mechanism was identified; do not infer scraping/API.
 
-**Cadencia:** UNKNOWN; sin frecuencia documentada en las fuentes oficiales consultadas.
+**Cadence:** UNKNOWN; no publication frequency is documented in the official sources reviewed.
 
 **History and revisions:** UNKNOWN for advisory history/revisions. The Data Security page describes general practices, and its extraction did not show advisory publications or history. An official white paper was linked as a news item dated 2025-10-29 and updated September 2025, but it is not an advisory.
 
@@ -2531,47 +2434,42 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary Autel source for general statements about security/data and a possible vulnerability-reporting channel. No collection of drone security advisories, advisory content, or publication workflow was verified; do not treat it as a vulnerability feed or collect by scraping without evidence/permission. This profile is limited to the official Data Security page and related official terms/content; the white paper is separate contextual material, not an advisory.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.autelrobotics.com/data-security/>
 - <https://www.autelrobotics.com/clause/>
 - <https://www.autelrobotics.com/news/white-paper/>
 
 ### 87. PX4 Autopilot
 
-**Editor/publicador:** PX4 Project / Dronecode Foundation. **Dominio:** drones and robotics. **Prioridad propuesta por la ficha:** high. **Confianza:** High for official URLs, documented clone workflow, project scope and code/documentation license split; medium for asset scope; UNKNOWN for quotas, pagination policy, retention and bulk docs export.
+**Source / publisher:** PX4 Project / Dronecode Foundation. **Domain:** drones and robotics. **Priority suggested by this profile:** high. **Confidence:** High for official URLs, documented clone workflow, project scope and code/documentation license split; medium for asset scope; UNKNOWN for quotas, pagination policy, retention and bulk docs export.
 
-**URL canónica:** <https://github.com/PX4/PX4-Autopilot>. **Documentación:** <https://docs.px4.io/main/en/>.
+**Canonical URL:** <https://github.com/PX4/PX4-Autopilot>. **Documentation:** <https://docs.px4.io/main/en/>.
 
-**Endpoints verificados:**
-- <https://github.com/PX4/PX4-Autopilot> — endpoint revisado; ver limitaciones en la ficha
-- <https://github.com/PX4/PX4-Autopilot/releases> — endpoint revisado; ver limitaciones en la ficha
-- <https://api.github.com/repos/PX4/PX4-Autopilot/releases> — endpoint revisado; ver limitaciones en la ficha
-- <https://docs.px4.io/main/en/> — endpoint revisado; ver limitaciones en la ficha
-- <https://docs.px4.io/main/en/contribute/licenses> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://github.com/PX4/PX4-Autopilot — endpoint reviewed; see profile limitations. https://github.com/PX4/PX4-Autopilot/releases — endpoint reviewed; see profile limitations. https://api.github.com/repos/PX4/PX4-Autopilot/releases — endpoint reviewed; see profile limitations. https://docs.px4.io/main/en/ — endpoint reviewed; see profile limitations. https://docs.px4.io/main/en/contribute/licenses — endpoint reviewed; see profile limitations.
 
-**Formatos y acceso:**
+**Formats and access:**
 - Git source; recursive clone documented by PX4 build guide.
 - Public GitHub Releases API endpoint returns JSON release and asset metadata; observed assets include board-specific .px4/.bin and SPDX JSON.
 - Versioned web documentation; archived guide repository points source to PX4-Autopilot/docs.
 - No documentation bulk export endpoint verified: UNKNOWN.
 
-**Descarga completa:** Source can be obtained via documented recursive Git clone. Prebuilt firmware is release- and board-specific. Complete documentation export: UNKNOWN; no scraping inferred.
+**Full download:** Source can be obtained via documented recursive Git clone. Prebuilt firmware is release- and board-specific. Complete documentation export: UNKNOWN; no scraping inferred.
 
-**Sincronización incremental:** Git history/tags and GitHub release records are available. PX4-specific delta feed or documentation sync API: UNKNOWN.
+**Incremental synchronization:** Git history/tags and GitHub release records are available. PX4-specific delta feed or documentation sync API: UNKNOWN.
 
-**Cadencia:** UNKNOWN; no guaranteed schedule verified.
+**Cadence:** UNKNOWN; no guaranteed schedule verified.
 
-**Historial y revisiones:** Git history, branches and tags; versioned release archive and notes (main and v1.12-v1.18 documented). Release API exposes release IDs/timestamps and stable/prerelease metadata. Retention guarantees: UNKNOWN.
+**History and revisions:** Git history, branches and tags; versioned release archive and notes (main and v1.12-v1.18 documented). Release API exposes release IDs/timestamps and stable/prerelease metadata. Retention guarantees: UNKNOWN.
 
-**Límites, autenticación y paginación:** Public access observed for repository, docs and Releases API. Exact API quota, pagination limits and auth policy: UNKNOWN; no source-specific requirements verified.
+**Limits, authentication, and pagination:** Public access observed for repository, docs and Releases API. Exact API quota, pagination limits and auth policy: UNKNOWN; no source-specific requirements verified.
 
-**Identificadores, productos y versiones:** Repository PX4/PX4-Autopilot; release tags such as v1.17.0 and v1.18.0-rc1; numeric GitHub release/asset IDs. Flight stack supports drones and unmanned vehicles including multirotor, fixed-wing, VTOL and rovers. Build guide says firmware/custom version is derived from Git tag and exposed in MAVLink AUTOPILOT_VERSION.
+**Product and version identity:** Repository PX4/PX4-Autopilot; release tags such as v1.17.0 and v1.18.0-rc1; numeric GitHub release/asset IDs. Flight stack supports drones and unmanned vehicles including multirotor, fixed-wing, VTOL and rovers. Build guide says firmware/custom version is derived from Git tag and exposed in MAVLink AUTOPILOT_VERSION.
 
-**Licencia y redistribución:** Distinct licenses: flight stack and middleware BSD 3-Clause; PX4 User Guide documentation CC BY 4.0, per official license page. Treat firmware bundles, SBOMs and third-party/embedded materials as REVIEW_REQUIRED by artifact. Conservative disposition: metadata indexing only pending artifact-level rights review. Preserve applicable notices and provide CC BY 4.0 attribution for covered documentation. Do not assume the code license covers docs, firmware bundles, dependencies, trademarks or logos. Commercial/public redistribution of selected artifacts: REVIEW_REQUIRED until scope and notices are checked.
+**License and redistribution:** Distinct licenses: flight stack and middleware BSD 3-Clause; PX4 User Guide documentation CC BY 4.0, per official license page. Treat firmware bundles, SBOMs and third-party/embedded materials as REVIEW_REQUIRED by artifact. Conservative disposition: metadata indexing only pending artifact-level rights review. Preserve applicable notices and provide CC BY 4.0 attribution for covered documentation. Do not assume the code license covers docs, firmware bundles, dependencies, trademarks or logos. Commercial/public redistribution of selected artifacts: REVIEW_REQUIRED until scope and notices are checked.
 
-**Valor y limitaciones:** Primary source for PX4 software, release metadata/notes, firmware assets and engineering documentation. Broad project record only: software, docs, hardware references and release components have distinct formats and rights. No verified generic docs API, delta feed, fixed cadence or complete docs export; no scraping inferred.
+**Value and limitations:** Primary source for PX4 software, release metadata/notes, firmware assets and engineering documentation. Broad project record only: software, docs, hardware references and release components have distinct formats and rights. No verified generic docs API, delta feed, fixed cadence or complete docs export; no scraping inferred.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://docs.px4.io/main/en/>
 - <https://docs.px4.io/main/en/contribute/licenses>
 - <https://docs.px4.io/main/en/dev_setup/building_px4>
@@ -2581,20 +2479,15 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://api.github.com/repos/PX4/PX4-Autopilot/releases>
 - <https://github.com/PX4/PX4-user_guide>
 
-### 88. ArduPilot — documentación oficial y firmware builds
+### 88. ArduPilot — official documentation and firmware builds
 
-**Editor/publicador:** ArduPilot Dev Team / ArduPilot project. **Dominio:** ardupilot.org. **Prioridad propuesta por la ficha:** high. **Confianza:** medium
+**Source / publisher:** ArduPilot Dev Team / ArduPilot project. **Domain:** ardupilot.org. **Priority suggested by this profile:** high. **Confidence:** medium.
 
-**URL canónica:** <https://ardupilot.org/>. **Documentación:** <https://ardupilot.org/ardupilot/>.
+**Canonical URL:** <https://ardupilot.org/>. **Documentation:** <https://ardupilot.org/ardupilot/>.
 
 **Verified endpoints:** https://ardupilot.org/ — portal; vehicle/product documentation in HTML. https://firmware.ardupilot.org/ — browsable firmware/build index. https://firmware.ardupilot.org/Copter/ — checked route; points to the prebuilt-binary guide. https://github.com/ArduPilot/ardupilot/releases — repository release history. https://ardupilot.org/dev/docs/wiki-offline-copies.html — documented offline-download mechanism; manifests/generated files are described in the guide.
 
-**Formatos y acceso:**
-- Documentación web HTML legible públicamente; guía explica exportación offline a un archivo HTML portátil con páginas, imágenes e índice de búsqueda.
-- Servidor de firmware de navegación web, clasificado por vehículo/producto y tipo stable/beta/latest; formatos de cada binario varían por destino y no se inventaría una lista global; UNKNOWN sin enumerar cada directorio/build.
-- La documentación offline especifica archivos .tar.gz, offline-manifest.json, <wiki>-offline.tar.gz y <wiki>-files.json en el contexto de esa función web.
-- Acceso sin autenticación observado para las páginas consultadas; credenciales/API keys no documentadas ni requeridas en ellas.
-- No se verificó endpoint API genérico ni se presupone que el sitio autorice scraping o extracción automatizada.
+**Formats and access:** Publicly readable HTML web documentation; the guide explains exporting an offline portable HTML file with pages, images, and search index. The firmware server provides a browsable index categorized by vehicle/product and type (stable/beta/latest); formats vary by target, so no global list is invented; UNKNOWN without enumerating every directory/build. Offline documentation specifies `.tar.gz`, `offline-manifest.json`, `<wiki>-offline.tar.gz`, and `<wiki>-files.json` in the context of this web feature. Unauthenticated access was observed for the pages consulted; credentials/API keys are not documented or required for them.
 
 **Full download:** Partially verified: the official Offline Copies feature lets a user save a wiki and export a single HTML file with pages/images/index. The technical guide documents one archive per wiki and a shared image archive (~440 MB stated on the page). This does not establish an export covering every ArduPilot product/source or authorize automated downloads. The server provides browsable files; no guaranteed bulk-download mechanism was verified.
 
@@ -2612,7 +2505,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary source useful for operational/technical manuals, products, official binary downloads, firmware channels, and releases. This profile is limited to official documentation plus the build/release index; it is not an API catalog. Documentation and firmware have distinct components/licenses/versioning. Automated full snapshot, API, exhaustive per-build format, quotas, scraping policy, and individual asset-license coverage were not verified (UNKNOWN/REVIEW_REQUIRED). Do not execute or download code/PoCs; no operational exploitation references are included.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://ardupilot.org/>
 - <https://ardupilot.org/ardupilot/>
 - <https://ardupilot.org/ardupilot/docs/common-downloads_firmware.html>
@@ -2625,11 +2518,11 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://github.com/ArduPilot/ardupilot_wiki>
 - <https://github.com/ArduPilot/ardupilot/releases>
 
-### 89. Betaflight (firmware/controladores de vuelo)
+### 89. Betaflight (firmware/flight controllers)
 
 **Source / publisher:** Team Betaflight; firmware source hosted under the betaflight organization on GitHub. **Domain:** betaflight.com; github.com/betaflight. **Priority suggested by this profile:** medium. **Confidence:** medium for documented functionality and firmware-repository license; low/UNKNOWN for public cloud API, bulk download, and editorial-content license/reuse.
 
-**URL canónica:** <https://betaflight.com/>. **Documentación:** <https://betaflight.com/docs/wiki>.
+**Canonical URL:** <https://betaflight.com/>. **Documentation:** <https://betaflight.com/docs/wiki>.
 
 **Verified endpoints:** https://betaflight.com/docs/wiki/app/firmware-flasher-tab — documentation for the UI cloud-build process; it does not document a public HTTP URL/contract for the service. https://github.com/betaflight/betaflight — firmware repository, README, and releases. https://github.com/betaflight/config — target configuration definitions used in builds.
 
@@ -2651,7 +2544,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary source valuable for firmware versions, target compatibility/configuration, flashing guides, and release notes. This profile is limited to wiki/documentation plus firmware/config repositories; it is not a catalog of manufacturers or physical flight controllers. No public data endpoint or complete dumps guarantee was confirmed; new documentation is a work in progress. Do not execute/download code/PoCs; no PoCs were consulted.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://betaflight.com/docs/wiki/app/firmware-flasher-tab>
 - <https://betaflight.com/docs/wiki/getting-started/firmware-installation>
 - <https://betaflight.com/docs/wiki/release/Betaflight-2025-12-Release-Notes>
@@ -2663,36 +2556,36 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 90. INAV flight-controller firmware and official project documentation
 
-**Editor/publicador:** INAV project / iNavFlight contributors. **Dominio:** inavflight.github.io / github.com/iNavFlight. **Prioridad propuesta por la ficha:** Medium — valuable primary technical/version source, but chiefly software/documentation rather than a structured reference dataset.. **Confianza:** Medium for official identity, release/docs locations, cadence statement, and firmware repository GPLv3 text; Low/UNKNOWN for complete download, endpoint semantics, pagination/limits, and documentation/content reuse rights. Reviewed 2026-11-14 as requested.
+**Source / publisher:** INAV project / iNavFlight contributors. **Domain:** inavflight.github.io / github.com/iNavFlight. **Priority suggested by this profile:** Medium — valuable primary technical/version source, but chiefly software/documentation rather than a structured reference dataset. **Confidence:** Medium for official identity, release/docs locations, cadence statement, and firmware repository GPLv3 text; Low/UNKNOWN for complete download, endpoint semantics, pagination/limits, and documentation/content reuse rights. Reviewed: 2026-11-14.
 
-**URL canónica:** <https://github.com/iNavFlight/inav>. **Documentación:** <https://inavflight.github.io/>.
+**Canonical URL:** <https://github.com/iNavFlight/inav>. **Documentation:** <https://inavflight.github.io/>.
 
-**Endpoints verificados:**
+**Verified endpoints:**
 - <https://github.com/iNavFlight/inav/releases> — public GitHub release listing; firmware release page is linked from the official repository README. No separate stable machine-readable API endpoint is asserted.
 - <https://github.com/iNavFlight/inav/wiki> — official wiki/documentation index
 
-**Formatos y acceso:**
+**Formats and access:**
 - Public web documentation in HTML/Markdown on GitHub Pages/GitHub Wiki.
 - Firmware is linked from official release materials and is flashed with INAV Configurator; exact asset filenames/formats vary by release/target and are UNKNOWN here.
 - Firmware source repository is publicly viewable on GitHub; no authentication requirement for public pages was observed.
 
-**Descarga completa:** UNKNOWN as a complete bulk-download mechanism for all firmware targets/releases. The official release page exposes individual release assets; README directs users to download firmware and flash using Configurator. No verified archive/catalog covering every target was established.
+**Full download:** UNKNOWN as a complete bulk-download mechanism for all firmware targets/releases. The official release page exposes individual release assets; README directs users to download firmware and flash using Configurator. No verified archive/catalog covering every target was established.
 
 **Incremental synchronization:** UNKNOWN. Releases and changelogs exist, but no documented delta feed, cursor, or incremental-sync protocol was verified. Do not infer an API or scrape undocumented endpoints.
 
-**Cadencia:** Official docs state large releases annually and smaller/support/maintenance releases as needed or throughout the year; not a fixed schedule. Evidence: https://inavflight.github.io/ and https://github.com/iNavFlight/inav/wiki
+**Cadence:** Official docs state large releases annually and smaller/support/maintenance releases as needed or throughout the year; not a fixed schedule. Evidence: https://inavflight.github.io/ and https://github.com/iNavFlight/inav/wiki
 
-**Historial y revisiones:** GitHub Releases and changelog/release notes provide versioned history; official wiki lists historical notes through older versions. Version scheme is SemVer since INAV 4.0; matching firmware and Configurator major versions is required/recommended. Evidence: https://github.com/iNavFlight/inav/releases and https://github.com/iNavFlight/inav/wiki
+**History and revisions:** GitHub Releases and changelog/release notes provide versioned history; official wiki lists historical notes through older versions. Version scheme is SemVer since INAV 4.0; matching firmware and Configurator major versions is required/recommended. Evidence: https://github.com/iNavFlight/inav/releases and https://github.com/iNavFlight/inav/wiki
 
-**Límites, autenticación y paginación:** Public GitHub access; authenticated access was not indicated for the reviewed pages. GitHub release listing may paginate as a website, but page size, API pagination/rate limits, asset retention limits, and any full-history guarantees are UNKNOWN. No API use is proposed.
+**Limits, authentication, and pagination:** Public GitHub access; authenticated access was not indicated for the reviewed pages. GitHub release listing may paginate as a website, but page size, API pagination/rate limits, asset retention limits, and any full-history guarantees are UNKNOWN. No API use is proposed.
 
-**Identificadores, productos y versiones:** Project/repository identifier iNavFlight/inav; products are INAV flight-controller firmware and a separate INAV Configurator client (iNavFlight/inav-configurator). Firmware supports multiple flight-controller targets; exact target identifiers are release-specific. Releases use major.minor.patch SemVer since 4.0, with corresponding major versions for firmware and Configurator. Evidence: https://github.com/iNavFlight/inav/wiki and https://github.com/iNavFlight/inav-configurator
+**Product and version identity:** Project/repository identifier iNavFlight/inav; products are INAV flight-controller firmware and a separate INAV Configurator client (iNavFlight/inav-configurator). Firmware supports multiple flight-controller targets; exact target identifiers are release-specific. Releases use major.minor.patch SemVer since 4.0, with corresponding major versions for firmware and Configurator. Evidence: https://github.com/iNavFlight/inav/wiki and https://github.com/iNavFlight/inav-configurator
 
-**Licencia y redistribución:** Firmware repository LICENSE contains GNU GPL version 3 text; verify per-file notices and release component provenance before reuse. That software license does not establish a license for wiki/docs, release prose, artwork, maps, or other content. Content license/permissions are UNKNOWN; conservative ingestion/republication disposition: REVIEW_REQUIRED, no republication absent confirmation. For covered GPLv3 software, redistribution (including commercial distribution) is permitted subject to GPLv3 conditions, including notices/license and corresponding-source obligations where applicable; confirm exact covered components and binary obligations with counsel. Commercial/public redistribution of documentation, images, release prose, or bundled third-party material: REVIEW_REQUIRED because a content license was not verified. Attribute INAV/iNavFlight and preserve copyright/license notices for software where required; required content attribution terms are UNKNOWN.
+**License and redistribution:** Firmware repository LICENSE contains GNU GPL version 3 text; verify per-file notices and release component provenance before reuse. That software license does not establish a license for wiki/docs, release prose, artwork, maps, or other content. Content license/permissions are UNKNOWN; conservative ingestion/republication disposition: REVIEW_REQUIRED, no republication absent confirmation. For covered GPLv3 software, redistribution (including commercial distribution) is permitted subject to GPLv3 conditions, including notices/license and corresponding-source obligations where applicable; confirm exact covered components and binary obligations with counsel. Commercial/public redistribution of documentation, images, release prose, or bundled third-party material: REVIEW_REQUIRED because a content license was not verified. Attribute INAV/iNavFlight and preserve copyright/license notices for software where required; required content attribution terms are UNKNOWN.
 
-**Valor y limitaciones:** Primary source for INAV firmware releases, target support, release notes, installation/configuration documentation, and version history. This is a multi-component project: firmware, Configurator, docs/wiki, and possible third-party assets have distinct licensing/provenance. This record covers official firmware/release/docs links only; it does not assert a firmware API, complete data dump, stable asset schema, or scraping permission.
+**Value and limitations:** Primary source for INAV firmware releases, target support, release notes, installation/configuration documentation, and version history. This is a multi-component project: firmware, Configurator, docs/wiki, and possible third-party assets have distinct licensing/provenance. This record covers official firmware/release/docs links only; it does not assert a firmware API, complete data dump, stable asset schema, or scraping permission.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://github.com/iNavFlight/inav>
 - <https://github.com/iNavFlight/inav/releases>
 - <https://github.com/iNavFlight/inav/wiki>
@@ -2704,7 +2597,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Source / publisher:** Open Robotics / ROS 2 Security Working Group; specific advisories may be managed by different maintainer repositories. **Domain:** robotics; ROS 2 software vulnerabilities. **Priority suggested by this profile:** medium — relevant to robotics security inventory, but the complete feed and reuse conditions for individual advisories are not verified. **Confidence:** high for REP content and official URLs; low for availability, completeness, format, and license of individual advisories.
 
-**URL canónica:** <https://github.com/ros2/sros2/security>. **Documentación:** <https://ros.org/reps/rep-2006.html>.
+**Canonical URL:** <https://github.com/ros2/sros2/security>. **Documentation:** <https://ros.org/reps/rep-2006.html>.
 
 **Verified endpoints:** https://ros.org/reps/rep-2006.html — REP-2006, active policy and ROS 2 Common Packages scope according to REP-2005. https://ros.org/reps/rep-2005.html — ROS 2 Common Packages index; composition varies by distribution. https://github.com/ros2/sros2/security — repository security page reproducing the official policy. https://github.com/ros2/ros2/security/advisories — repository advisory page; visible interface, but a downloadable inventory was not verified. mailto:security@openrobotics.org — private report intake channel, not an advisory feed.
 
@@ -2726,7 +2619,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary source for ROS 2 scope and disclosure policy; the REP defines scope for common packages, private reporting channel, and coordination practices, but is not a complete public vulnerability catalog. This profile is limited to policy and official advisory surfaces; it excludes CVE/NVD, Robot Vulnerability Database, and third-party vendor advisories. Do not execute/download PoCs; exploitation references are metadata only.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://ros.org/reps/rep-2006.html>
 - <https://ros.org/reps/rep-2005.html>
 - <https://github.com/ros2/sros2/security>
@@ -2737,13 +2630,9 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Source / publisher:** Qualcomm Technologies, Inc. (QTI). **Domain:** docs.qualcomm.com; qualcomm.com. **Priority suggested by this profile:** high. **Confidence:** medium-high for content and general terms; low/UNKNOWN for synchronization mechanisms, technical limits, and archive completeness. Reviewed 2026-11-14.
 
-**URL canónica:** <https://www.qualcomm.com/company/product-security>. **Documentación:** <https://docs.qualcomm.com/product/publicresources/securitybulletin>.
+**Canonical URL:** <https://www.qualcomm.com/company/product-security>. **Documentation:** <https://docs.qualcomm.com/product/publicresources/securitybulletin>.
 
-**Endpoints verificados:**
-- <https://docs.qualcomm.com/product/publicresources/securitybulletin %28oficial; índice dinámico, contenido de lista no extraíble en consulta textual%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://docs.qualcomm.com/securitybulletin/may-2026-bulletin.html %28boletín individual HTML verificado%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://qualcomm.com/company/product-security/bulletins/november-2019-bulletin %28URL histórica oficial verificada%29> — endpoint revisado; ver limitaciones en la ficha
-- <No se verificó endpoint API, feed, exportación masiva ni URL estable para descarga completa; no inferirlos.> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://docs.qualcomm.com/product/publicresources/securitybulletin — official dynamic index; the listing content was not extractable in the text review. https://docs.qualcomm.com/securitybulletin/may-2026-bulletin.html — verified individual HTML bulletin. https://qualcomm.com/company/product-security/bulletins/november-2019-bulletin — verified historical official URL. No API endpoint, feed, bulk export, or stable complete-download URL was verified; do not infer one.
 
 **Formats and access:** Publicly readable HTML through browser/web; individual bulletin page. JSON/XML/CSV formats, downloadable attachments, required authentication, and API documentation were not verified. The current index may render dynamically: text extraction did not show the list, although the page was accessible.
 
@@ -2763,7 +2652,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary source useful for Qualcomm vulnerabilities and CVE-chipset/technology/severity correspondence; bulletins describe remediated issues and sometimes link to publicly available code. Broad profile: this record covers security bulletins for products/chipsets; it excludes third-party trackers and source code. Notices target customers/OEMs and do not always identify affected/fixed versions or device patch status. Do not access/download code or PoCs; exploitation is metadata only.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://docs.qualcomm.com/product/publicresources/securitybulletin>
 - <https://docs.qualcomm.com/securitybulletin/may-2026-bulletin.html>
 - <https://qualcomm.com/company/product-security/bulletins/november-2019-bulletin>
@@ -2772,39 +2661,34 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 93. MediaTek Product Security Bulletins (chipsets)
 
-**Editor/publicador:** MediaTek Inc.. **Dominio:** security-vulnerabilities. **Prioridad propuesta por la ficha:** high. **Confianza:** medium (official HTML/policy/terms verified; archive, machine access, cadence, completeness, and separate content license remain unknown)
+**Source / publisher:** MediaTek Inc. **Domain:** security-vulnerabilities. **Priority suggested by this profile:** high. **Confidence:** medium (official HTML/policy/terms verified; archive, machine access, cadence, completeness, and separate content license remain unknown)
 
-**URL canónica:** <https://www.mediatek.com/product-security-bulletin>. **Documentación:** <https://www.mediatek.com/product-security-bulletin>.
+**Canonical URL:** <https://www.mediatek.com/product-security-bulletin>. **Documentation:** <https://www.mediatek.com/product-security-bulletin>.
 
-**Endpoints verificados:**
-- <https://www.mediatek.com/product-security-bulletin %28official bulletin landing page; accessible HTML, no bulletin listing visible in extracted static page%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.mediatek.com/product-security-bulletin/march-2026 %28official dated bulletin page; accessible HTML with full extracted content%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.mediatek.com/vulnerability-disclosure-policy %28official reporting/disclosure policy%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.mediatek.com/terms-of-use %28official website terms%29> — endpoint revisado; ver limitaciones en la ficha
-- <Exact backend/API, feed, JSON/XML/CSV, downloadable file, or archive endpoints: UNKNOWN; none verified; do not infer or scrape.> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://www.mediatek.com/product-security-bulletin — official bulletin landing page; accessible HTML, no bulletin listing visible in the extracted static page. https://www.mediatek.com/product-security-bulletin/march-2026 — official dated bulletin page; accessible HTML with full extracted content. https://www.mediatek.com/vulnerability-disclosure-policy — official reporting/disclosure policy. https://www.mediatek.com/terms-of-use — official website terms. Exact backend/API, feed, JSON/XML/CSV, downloadable file, or archive endpoints: UNKNOWN; none were verified; do not infer or scrape.
 
-**Formatos y acceso:**
+**Formats and access:**
 - Public HTTPS web pages, HTML content; no login observed for sampled bulletin.
 - Bulletin page fields include CVE, subcomponent, severity, CWE, description, affected chipsets and report source.
 - No official machine-readable format or public API verified.
 
-**Descarga completa:** The March 2026 bulletin content was accessible in full through the official HTML page and extracted without truncation. No standalone download/export endpoint verified. Completeness is as published on that page; MediaTek says affected chipset lists may be incomplete.
+**Full download:** The March 2026 bulletin content was accessible in full through the official HTML page and extracted without truncation. No standalone download/export endpoint verified. Completeness is as published on that page; MediaTek says affected chipset lists may be incomplete.
 
-**Sincronización incremental:** UNKNOWN. No documented API, feed, delta mechanism, pagination, or change endpoint verified. Do not infer API or scraping behavior; manual review of official dated pages only is a research proposal, not verified sync support.
+**Incremental synchronization:** UNKNOWN. No documented API, feed, delta mechanism, pagination, or change endpoint verified. Do not infer API or scraping behavior; manual review of official dated pages only is a research proposal, not verified sync support.
 
-**Cadencia:** UNKNOWN as a guaranteed schedule. Official dated pages sampled show bulletins at selected monthly dates; March 2026 page published 2026-03-02. This is not evidence of a contractual monthly cadence.
+**Cadence:** UNKNOWN as a guaranteed schedule. Official dated pages sampled show bulletins at selected monthly dates; March 2026 page published 2026-03-02. This is not evidence of a contractual monthly cadence.
 
-**Historial y revisiones:** Dated bulletin pages constitute discoverable dated releases, but no consolidated archive/revision API verified. March 2026 page states Version 1.0, date March 2, 2026, description 'Bulletin published'; no subsequent revision history seen. Historical coverage/completeness UNKNOWN.
+**History and revisions:** Dated bulletin pages constitute discoverable dated releases, but no consolidated archive/revision API verified. March 2026 page states Version 1.0, date March 2, 2026, description 'Bulletin published'; no subsequent revision history seen. Historical coverage/completeness UNKNOWN.
 
-**Límites, autenticación y paginación:** Sampled pages publicly accessible without authentication. No documented pagination, rate limits, quotas, or programmatic access terms found. Data may be incomplete by publisher's note; OEMs are directed to contact their MediaTek contact for more information.
+**Limits, authentication, and pagination:** Sampled pages publicly accessible without authentication. No documented pagination, rate limits, quotas, or programmatic access terms found. Data may be incomplete by publisher's note; OEMs are directed to contact their MediaTek contact for more information.
 
-**Identificadores, productos y versiones:** CVE identifiers; CVSS v3.1 severity; CWE IDs; subcomponent labels; affected MediaTek chipset model identifiers (e.g., MT7902); report source Internal/External. Bulletin publication date/version. No affected firmware/software version or fixed-build field verified in sampled bulletin.
+**Product and version identity:** CVE identifiers; CVSS v3.1 severity; CWE IDs; subcomponent labels; affected MediaTek chipset model identifiers (e.g., MT7902); report source Internal/External. Bulletin publication date/version. No affected firmware/software version or fixed-build field verified in sampled bulletin.
 
-**Licencia y redistribución:** Conservative: REVIEW_REQUIRED for any reuse beyond private/internal review. Website Terms of Use say content is copyright-protected and intended for personal, non-commercial internal use unless specified otherwise; duplication, publication, distribution, transmission, derivative works, or sale are prohibited without prior written permission. No separate content license for security bulletin data verified. Software/client licensing is not applicable/UNKNOWN; do not treat content as open data. No attribution grant or redistribution/commercial/publication permission verified. Obtain prior written MediaTek permission before republication, redistribution, derivative use, or commercial use; attribution alone does not override Terms. Keep CVE/exploitation references to metadata only; do not fetch or execute PoCs/code.
+**License and redistribution:** Conservative: REVIEW_REQUIRED for any reuse beyond private/internal review. Website Terms of Use say content is copyright-protected and intended for personal, non-commercial internal use unless specified otherwise; duplication, publication, distribution, transmission, derivative works, or sale are prohibited without prior written permission. No separate content license for security bulletin data verified. Software/client licensing is not applicable/UNKNOWN; do not treat content as open data. No attribution grant or redistribution/commercial/publication permission verified. Obtain prior written MediaTek permission before republication, redistribution, derivative use, or commercial use; attribution alone does not override Terms. Keep CVE/exploitation references to metadata only; do not fetch or execute PoCs/code.
 
-**Valor y limitaciones:** Useful primary-source chipset vulnerability metadata and CVE-to-chipset mapping. One source record covers a broad, changing bulletin family; separate components/archive not verified. Bulletin says OEMs were notified and patches provided at least two months before publication (March 2026 page), and says chipset list may not be complete. No exploit code should be collected.
+**Value and limitations:** Useful primary-source chipset vulnerability metadata and CVE-to-chipset mapping. One source record covers a broad, changing bulletin family; separate components/archive not verified. Bulletin says OEMs were notified and patches provided at least two months before publication (March 2026 page), and says chipset list may not be complete. No exploit code should be collected.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.mediatek.com/product-security-bulletin>
 - <https://www.mediatek.com/product-security-bulletin/march-2026>
 - <https://www.mediatek.com/vulnerability-disclosure-policy>
@@ -2812,9 +2696,9 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 94. NXP Product Security Vulnerability / PSIRT (advisory documentation; semiconductor products/chipsets)
 
-**Editor/publicador:** NXP Semiconductors B.V. (NXP PSIRT). **Dominio:** hardware_vendor_psirt_advisories. **Prioridad propuesta por la ficha:** high. **Confianza:** medium: políticas PSIRT y términos generales verificados directamente; cobertura/endpoint de advisory individual corroborados, pero no catálogo ni cadencia completos.
+**Source / publisher:** NXP Semiconductors B.V. (NXP PSIRT). **Domain:** hardware_vendor_psirt_advisories. **Priority suggested by this profile:** high. **Confidence:** medium: PSIRT policies and general terms were verified directly; coverage/individual advisory endpoint corroborated, but no complete catalog or cadence was verified.
 
-**URL canónica:** <https://www.nxp.com/support/support/product-security-vulnerability:PSIRT>. **Documentación:** <https://www.nxp.com/support/support/product-security-vulnerability:PSIRT>.
+**Canonical URL:** <https://www.nxp.com/support/support/product-security-vulnerability:PSIRT>. **Documentation:** <https://www.nxp.com/support/support/product-security-vulnerability:PSIRT>.
 
 **Verified endpoints:** https://www.nxp.com/support/support/product-security-vulnerability:PSIRT — official PSIRT page; shows process, disclosure, and access to secure information (not an open advisory catalog). https://www.nxp.com/webapp/sps/download/license.jsp?colCode=NXP_SECUIRTY_ADVISORY_ANSSI_VULNERABILITY&appType=file1&DOWNLOAD_ID=null — license/download endpoint for an advisory cited by NXP; requires acceptance of confidentiality terms. The collection identifier contains the literal SECUIRTY as published in the URL. https://www.nxp.com/docs/en/release-note/RN00104.pdf — official release note links an Engineering Bulletin “NXP Security Advisory – Bluetooth Vulnerability – ANSSI”; a complete index was not verified.
 
@@ -2836,7 +2720,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Primary NXP source on product vulnerabilities, impact, severity, and mitigation, important for chipsets/embedded products. The public page describes PSIRT and its process but also says communications are usually direct to customers and secure information requires access rights; a sample advisory is behind confidentiality terms. It is not a verifiable complete public corpus; do not assume availability, coverage, frequency, API, uniform format, or redistribution permission.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.nxp.com/support/support/product-security-vulnerability:PSIRT>
 - <https://www.nxp.com/pages/terms-of-use:TERMSOFUSE>
 - <https://www.nxp.com/webapp/sps/download/license.jsp?colCode=NXP_SECUIRTY_ADVISORY_ANSSI_VULNERABILITY&appType=file1&DOWNLOAD_ID=null>
@@ -2844,37 +2728,37 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 95. Broadcom Product Security / Security Advisories (chipsets scope unverified)
 
-**Editor/publicador:** Broadcom Inc.. **Dominio:** broadcom.com. **Prioridad propuesta por la ficha:** low (until chipset coverage and legal access are verified). **Confianza:** High for cited official page behavior and restrictive terms; low for chipset scope, because no explicit chipset advisory endpoint/dataset was confirmed.
+**Source / publisher:** Broadcom Inc. **Domain:** broadcom.com. **Priority suggested by this profile:** low (until chipset coverage and legal access are verified). **Confidence:** High for cited official page behavior and restrictive terms; low for chipset scope, because no explicit chipset advisory endpoint/dataset was confirmed.
 
-**URL canónica:** <https://support.broadcom.com/web/ecx/security-advisory>. **Documentación:** <https://www.broadcom.com/support/resources/product-security-center>.
+**Canonical URL:** <https://support.broadcom.com/web/ecx/security-advisory>. **Documentation:** <https://www.broadcom.com/support/resources/product-security-center>.
 
-**Endpoints verificados:**
+**Verified endpoints:**
 - <https://support.broadcom.com/web/ecx/security-advisory> — portal landing/list route; fetch returned access/portal gating text, not a downloadable corpus
 - <https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/22209> — verified individual Mainframe advisory page
 - <https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39445> — verified individual VMware advisory page; demonstrates revision log
 
-**Formatos y acceso:**
+**Formats and access:**
 - Individual advisories rendered as HTML/text on Broadcom Support Portal; machine-readable export/API/RSS/JSON/XML/CSV UNKNOWN.
 - Broadcom Product Security Center provides PSIRT email and downloadable PGP public key for vulnerability submissions, not a public advisory dataset.
 - Portal list availability may depend on product/account entitlement; open fetch of list yielded portal/access-block message. Exact unauthenticated/authenticated access behavior UNKNOWN.
 
-**Descarga completa:** UNKNOWN. No official bulk archive, complete corpus download or documented export verified. Do not infer crawling/API access from page routes.
+**Full download:** UNKNOWN. No official bulk archive, complete corpus download or documented export verified. Do not infer crawling/API access from page routes.
 
-**Sincronización incremental:** UNKNOWN. No documented feed, API, delta token, modified-since parameter, or pagination contract verified. Individual advisory page has numeric content ID in URL, but that does not establish a discoverable sequence or delta mechanism.
+**Incremental synchronization:** UNKNOWN. No documented feed, API, delta token, modified-since parameter, or pagination contract verified. Individual advisory page has numeric content ID in URL, but that does not establish a discoverable sequence or delta mechanism.
 
-**Cadencia:** No chipset-specific publication cadence verified. A Mainframe advisory says customers may subscribe to Proactive Notifications; cadence/schedule is not specified. VMware policy is separate and does not establish chipset cadence.
+**Cadence:** No chipset-specific publication cadence verified. A Mainframe advisory says customers may subscribe to Proactive Notifications; cadence/schedule is not specified. VMware policy is separate and does not establish chipset cadence.
 
-**Historial y revisiones:** Individual VMware example includes numbered revision and dated change log (VMSA-2026-0008, .1); Mainframe sample provides date/status but no revision log. Chipset advisory history/revision practice UNKNOWN.
+**History and revisions:** Individual VMware example includes numbered revision and dated change log (VMSA-2026-0008, .1); Mainframe sample provides date/status but no revision log. Chipset advisory history/revision practice UNKNOWN.
 
-**Límites, autenticación y paginación:** Portal landing was gated/returned access-denied/portal content on fetch; full login and entitlement requirements for each advisory UNKNOWN. List count/pagination/filters/limits UNKNOWN. One Mainframe notice states customer portal and notifications; no chipset-specific access statement verified.
+**Limits, authentication, and pagination:** Portal landing was gated/returned access-denied/portal content on fetch; full login and entitlement requirements for each advisory UNKNOWN. List count/pagination/filters/limits UNKNOWN. One Mainframe notice states customer portal and notifications; no chipset-specific access statement verified.
 
-**Identificadores, productos y versiones:** Observed Broadcom portal examples use numeric notification/content IDs, advisory title, CVE, severity/CVSS, product/component/platform and affected/fixed versions. VMware example uses VMSA-YYYY-NNNN[.revision]. Mainframe example uses CVE and product/version. Chipset-specific identifier conventions and exact product/version coverage UNKNOWN.
+**Product and version identity:** Observed Broadcom portal examples use numeric notification/content IDs, advisory title, CVE, severity/CVSS, product/component/platform and affected/fixed versions. VMware example uses VMSA-YYYY-NNNN[.revision]. Mainframe example uses CVE and product/version. Chipset-specific identifier conventions and exact product/version coverage UNKNOWN.
 
-**Licencia y redistribución:** Conservative: REVIEW_REQUIRED before ingestion beyond minimal factual metadata or redistribution. Broadcom Terms of Use allow viewing/downloading materials only for personal, non-commercial use with notices retained and prohibit modification, reproduction, public display/distribution, and public/commercial use absent separate permission. A Mainframe advisory expressly labels security matter confidential and internal-use-only, with third-party disclosure barred absent prior written consent. These terms apply to CONTENT; no software-client license is implied. Obtain legal review/permission for any republication or commercial use. Do not republish advisory text, tables, CVSS details or full records without Broadcom's prior written consent/clear applicable license. Keep harvested records private and internal pending legal review; attribute Broadcom and preserve notices if authorized. Terms of Use prohibit public/commercial use and redistribution; sample Mainframe advisory imposes stricter confidentiality. Minimal factual metadata treatment still REVIEW_REQUIRED.
+**License and redistribution:** Conservative: REVIEW_REQUIRED before ingestion beyond minimal factual metadata or redistribution. Broadcom Terms of Use allow viewing/downloading materials only for personal, non-commercial use with notices retained and prohibit modification, reproduction, public display/distribution, and public/commercial use absent separate permission. A Mainframe advisory expressly labels security matter confidential and internal-use-only, with third-party disclosure barred absent prior written consent. These terms apply to CONTENT; no software-client license is implied. Obtain legal review/permission for any republication or commercial use. Do not republish advisory text, tables, CVSS details or full records without Broadcom's prior written consent/clear applicable license. Keep harvested records private and internal pending legal review; attribute Broadcom and preserve notices if authorized. Terms of Use prohibit public/commercial use and redistribution; sample Mainframe advisory imposes stricter confidentiality. Minimal factual metadata treatment still REVIEW_REQUIRED.
 
-**Valor y limitaciones:** Potentially valuable primary-source security notices with CVE/severity, product, component, version, remediation and sometimes revision history. This record is limited to a Broadcom chipset-scope investigation: reviewed official pages establish Broadcom PSIRT and a portal with component-specific advisories, but do not verify any semiconductor/chipset advisory collection. Do not conflate Symantec Security Center, VMware VMSAs, Mainframe notices or Brocade notices with semiconductor chipset coverage; no chipset endpoint, feed, corpus, or terms exception was confirmed.
+**Value and limitations:** Potentially valuable primary-source security notices with CVE/severity, product, component, version, remediation and sometimes revision history. This record is limited to a Broadcom chipset-scope investigation: reviewed official pages establish Broadcom PSIRT and a portal with component-specific advisories, but do not verify any semiconductor/chipset advisory collection. Do not conflate Symantec Security Center, VMware VMSAs, Mainframe notices or Brocade notices with semiconductor chipset coverage; no chipset endpoint, feed, corpus, or terms exception was confirmed.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://support.broadcom.com/web/ecx/security-advisory>
 - <https://www.broadcom.com/support/resources/product-security-center>
 - <https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/22209>
@@ -2885,37 +2769,34 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 96. Espressif Security Advisories (chipsets; advisory catalogue/documentation)
 
-**Editor/publicador:** Espressif Systems. **Dominio:** espressif.com. **Prioridad propuesta por la ficha:** high. **Confianza:** medium (primary sources directly checked; corpus transport and reuse permissions beyond posted terms remain unresolved)
+**Source / publisher:** Espressif Systems. **Domain:** espressif.com. **Priority suggested by this profile:** high. **Confidence:** medium (primary sources directly checked; corpus transport and reuse permissions beyond posted terms remain unresolved)
 
-**URL canónica:** <https://www.espressif.com/en/support/documents/advisories>. **Documentación:** <https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/vulnerabilities.html>.
+**Canonical URL:** <https://www.espressif.com/en/support/documents/advisories>. **Documentation:** <https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/vulnerabilities.html>.
 
-**Endpoints verificados:**
-- <https://www.espressif.com/en/support/documents/advisories %28official advisory landing/list page; exact dynamic document-record/download endpoint not verified%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://documentation.espressif.com/AR2026-006_Security_Advisory_Concerning_ECDSA_Secure_Boot_Issue_in_ESP32-H2_ESP32-C5_ESP32-C61_ESP32-P4_ESP32-S31_EN.html> — endpoint revisado; ver limitaciones en la ficha
-- <https://documentation.espressif.com/AR2026-006_Security_Advisory_Concerning_ECDSA_Secure_Boot_Issue_in_ESP32-H2_ESP32-C5_ESP32-C61_ESP32-P4_ESP32-S31_EN.pdf> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://www.espressif.com/en/support/documents/advisories — official advisory landing/list page; exact dynamic document-record/download endpoint not verified. https://documentation.espressif.com/AR2026-006_Security_Advisory_Concerning_ECDSA_Secure_Boot_Issue_in_ESP32-H2_ESP32-C5_ESP32-C61_ESP32-P4_ESP32-S31_EN.html — endpoint reviewed; see profile limitations. https://documentation.espressif.com/AR2026-006_Security_Advisory_Concerning_ECDSA_Secure_Boot_Issue_in_ESP32-H2_ESP32-C5_ESP32-C61_ESP32-P4_ESP32-S31_EN.pdf — endpoint reviewed; see profile limitations.
 
-**Formatos y acceso:**
+**Formats and access:**
 - Public web page/HTML advisory verified; corresponding PDF verified for sampled AR2026-006.
 - No stable bulk API, machine-readable feed, or format contract verified. Do not infer or implement scraping/API access.
 - Public page/document access; authentication requirement UNKNOWN.
 
-**Descarga completa:** Individual sample advisory is fully readable as HTML and downloadable as PDF via exact URLs above. Complete corpus/bulk download or export: UNKNOWN; landing page did not expose a verifiable full-download mechanism.
+**Full download:** Individual sample advisory is fully readable as HTML and downloadable as PDF via exact URLs above. Complete corpus/bulk download or export: UNKNOWN; landing page did not expose a verifiable full-download mechanism.
 
-**Sincronización incremental:** UNKNOWN. No documented delta, change feed, cursor, or synchronization interface verified.
+**Incremental synchronization:** UNKNOWN. No documented delta, change feed, cursor, or synchronization interface verified.
 
-**Cadencia:** No fixed publication cadence found. Product Security page describes coordinated disclosure of approximately 90 days; that is a vulnerability disclosure workflow target, not a cadence guarantee for published advisories.
+**Cadence:** No fixed publication cadence found. Product Security page describes coordinated disclosure of approximately 90 days; that is a vulnerability disclosure workflow target, not a cadence guarantee for published advisories.
 
-**Historial y revisiones:** Sample AR2026-006 exposes Version V1.1 and revision history: V1.0 initial release 2026-06-24; V1.1 added ESP32-S31 on 2026-07-28. ESP-IDF vulnerabilities page says it lists vulnerabilities discovered/fixed per release and warns embargoed/on-going cases may appear after resolution; latest docs recommended. Per-advisory history format beyond sample: UNKNOWN.
+**History and revisions:** Sample AR2026-006 exposes Version V1.1 and revision history: V1.0 initial release 2026-06-24; V1.1 added ESP32-S31 on 2026-07-28. ESP-IDF vulnerabilities page says it lists vulnerabilities discovered/fixed per release and warns embargoed/on-going cases may appear after resolution; latest docs recommended. Per-advisory history format beyond sample: UNKNOWN.
 
-**Límites, autenticación y paginación:** Authentication: no login required to read the verified public HTML/PDF sample; catalogue-wide access rules UNKNOWN. Pagination, rate limits, maximum result/page size, and retention: UNKNOWN. Exact stable endpoint parameters not verified.
+**Limits, authentication, and pagination:** Authentication: no login required to read the verified public HTML/PDF sample; catalogue-wide access rules UNKNOWN. Pagination, rate limits, maximum result/page size, and retention: UNKNOWN. Exact stable endpoint parameters not verified.
 
-**Identificadores, productos y versiones:** Official ESP-IDF index includes CVE identifiers and Espressif AR identifiers, with some GitHub GHSA pointers. Entries distinguish ESP-IDF applicability and hardware scope. Sample AR2026-006 identifies ESP32-H2 up to rev v1.2, ESP32-C5 up to v1.2, ESP32-C61 up to v1.1, ESP32-P4 up to v3.2, ESP32-S31 rev v0.0; revision history/version V1.0/V1.1. Coverage mixes chipset/hardware and software/framework advisories; not a chip-only feed.
+**Product and version identity:** Official ESP-IDF index includes CVE identifiers and Espressif AR identifiers, with some GitHub GHSA pointers. Entries distinguish ESP-IDF applicability and hardware scope. Sample AR2026-006 identifies ESP32-H2 up to rev v1.2, ESP32-C5 up to v1.2, ESP32-C61 up to v1.1, ESP32-P4 up to v3.2, ESP32-S31 rev v0.0; revision history/version V1.0/V1.1. Coverage mixes chipset/hardware and software/framework advisories; not a chip-only feed.
 
-**Licencia y redistribución:** Conservative: REVIEW_REQUIRED for reuse of advisory content. Espressif Terms of Use reserve intellectual-property rights, prohibit reproducing/distributing website components, and state website content may not be used commercially without prior written consent unless expressly stated otherwise. No separate advisory-content license identified. This is distinct from any software/client license; do not apply ESP-IDF or other software licenses to advisory text/PDFs. Do not republish or commercially redistribute full advisory text/PDFs absent explicit permission. Link to canonical official documents and use minimal factual metadata with attribution pending legal review/permission. Attribution does not itself grant reuse rights. Public availability is not a reuse license.
+**License and redistribution:** Conservative: REVIEW_REQUIRED for reuse of advisory content. Espressif Terms of Use reserve intellectual-property rights, prohibit reproducing/distributing website components, and state website content may not be used commercially without prior written consent unless expressly stated otherwise. No separate advisory-content license identified. This is distinct from any software/client license; do not apply ESP-IDF or other software licenses to advisory text/PDFs. Do not republish or commercially redistribute full advisory text/PDFs absent explicit permission. Link to canonical official documents and use minimal factual metadata with attribution pending legal review/permission. Attribution does not itself grant reuse rights. Public availability is not a reuse license.
 
-**Valor y limitaciones:** High-value first-party security impact, affected chip/revision and mitigation information; useful authoritative references include AR, CVE, and GHSA IDs. Limitations: grouped source spans hardware and software/framework issues; no verified bulk endpoint, machine feed, deltas, pagination, cadence, or corpus completeness guarantee. Use official links; metadata-only ingestion is the conservative approach pending permission/legal review.
+**Value and limitations:** High-value first-party security impact, affected chip/revision and mitigation information; useful authoritative references include AR, CVE, and GHSA IDs. Limitations: grouped source spans hardware and software/framework issues; no verified bulk endpoint, machine feed, deltas, pagination, cadence, or corpus completeness guarantee. Use official links; metadata-only ingestion is the conservative approach pending permission/legal review.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.espressif.com/en/support/documents/advisories>
 - <https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/vulnerabilities.html>
 - <https://documentation.espressif.com/AR2026-006_Security_Advisory_Concerning_ECDSA_Secure_Boot_Issue_in_ESP32-H2_ESP32-C5_ESP32-C61_ESP32-P4_ESP32-S31_EN.html>
@@ -2925,37 +2806,34 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 97. Nordic Semiconductor Security Advisories (silicon/chipset-related scope; public TechDocs collection is broader/unclear)
 
-**Editor/publicador:** Nordic Semiconductor ASA. **Dominio:** docs.nordicsemi.com. **Prioridad propuesta por la ficha:** High for authoritative component security evidence; implementation gated on access and licensing review.. **Confianza:** Medium on publisher, notification channel, advisory metadata description and SDK LTS release behavior; Low/UNKNOWN on data access mechanics, exhaustive chipset coverage, archive completeness, cadence of advisories, revision history and redistribution rights.
+**Source / publisher:** Nordic Semiconductor ASA. **Domain:** docs.nordicsemi.com. **Priority suggested by this profile:** High for authoritative component security evidence; implementation gated on access and licensing review. **Confidence:** Medium on publisher, notification channel, advisory metadata description and SDK LTS release behavior; Low/UNKNOWN on data access mechanics, exhaustive chipset coverage, archive completeness, cadence of advisories, revision history and redistribution rights.
 
-**URL canónica:** <https://docs.nordicsemi.com/r/bundle/featured/page/featured/security/security-advisories/security-advisories?contentId=AuDPgpam2cQpwQbqicfJaQ>. **Documentación:** <https://www.nordicsemi.com/Products/Technologies/Security/CRA>.
+**Canonical URL:** <https://docs.nordicsemi.com/r/bundle/featured/page/featured/security/security-advisories/security-advisories?contentId=AuDPgpam2cQpwQbqicfJaQ>. **Documentation:** <https://www.nordicsemi.com/Products/Technologies/Security/CRA>.
 
-**Endpoints verificados:**
-- <https://docs.nordicsemi.com/r/bundle/featured/page/featured/security/security-advisories/security-advisories?contentId=AuDPgpam2cQpwQbqicfJaQ %28official TechDocs page; extraction yielded only ‘Loading application...’, so individual advisory URLs/endpoints UNKNOWN%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.nordicsemi.com/Products/Technologies/Security/Vulnerability-Disclosure %28official process page; content extraction did not expose policy text%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.nordicsemi.com/Products/Technologies/Security/CRA %28official directions to myNordic security notifications; user account/subscription required per page%29> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://docs.nordicsemi.com/r/bundle/featured/page/featured/security/security-advisories/security-advisories?contentId=AuDPgpam2cQpwQbqicfJaQ — official TechDocs page; extraction yielded only “Loading application...”, so individual advisory URLs/endpoints are UNKNOWN. https://www.nordicsemi.com/Products/Technologies/Security/Vulnerability-Disclosure — official process page; content extraction did not expose policy text. https://www.nordicsemi.com/Products/Technologies/Security/CRA — official directions to myNordic security notifications; user account/subscription required according to the page.
 
-**Formatos y acceso:**
+**Formats and access:**
 - Official TechDocs HTML application page is confirmed by Nordic's own LTS blog; machine-readable feed/API format UNKNOWN.
 - Nordic says security notifications/advisories delivered through myNordic portal and email to subscribed customers; public unauthenticated complete collection access UNKNOWN.
 - Do not infer APIs, scraping, or download endpoints from site behavior.
 
-**Descarga completa:** UNKNOWN. No complete export or bulk-download facility verified. Opening the official advisory collection through text extraction returned only the application loading placeholder; no downloadable complete corpus established.
+**Full download:** UNKNOWN. No complete export or bulk-download facility verified. Opening the official advisory collection through text extraction returned only the application loading placeholder; no downloadable complete corpus established.
 
-**Sincronización incremental:** No public feed, delta token, pagination mechanism, or update endpoint verified (UNKNOWN). Nordic states subscriptions in myNordic can notify customers of new relevant issues; subscriptions are notification delivery, not verified data sync API.
+**Incremental synchronization:** No public feed, delta token, pagination mechanism, or update endpoint verified (UNKNOWN). Nordic states subscriptions in myNordic can notify customers of new relevant issues; subscriptions are notification delivery, not verified data sync API.
 
-**Cadencia:** No fixed advisory publication cadence documented. Official Nordic blog says nRF Connect SDK is normally released quarterly, but LTS patch releases depend on discovered/reported issue severity, are likely periodic once a number of fixes accumulates, and have no predefined calendar. This is SDK cadence, not guaranteed advisory cadence.
+**Cadence:** No fixed advisory publication cadence documented. Official Nordic blog says nRF Connect SDK is normally released quarterly, but LTS patch releases depend on discovered/reported issue severity, are likely periodic once a number of fixes accumulates, and have no predefined calendar. This is SDK cadence, not guaranteed advisory cadence.
 
-**Historial y revisiones:** Advisory list/archive depth, stable revision history, changelog, and record-level revision semantics UNKNOWN. Nordic describes advisories as issue description, affected products, optional public CVE, indicative base score, and remediation/fixed version; no revision guarantees verified.
+**History and revisions:** Advisory list/archive depth, stable revision history, changelog, and record-level revision semantics UNKNOWN. Nordic describes advisories as issue description, affected products, optional public CVE, indicative base score, and remediation/fixed version; no revision guarantees verified.
 
-**Límites, autenticación y paginación:** Nordic directs customers to create a myNordic account and subscribe to product notifications; this indicates account-based access for email/portal notices. Whether every advisory is gated, public collection pagination, rate limits, robots/automation rules, and account eligibility are UNKNOWN. No automated access method assumed.
+**Limits, authentication, and pagination:** Nordic directs customers to create a myNordic account and subscribe to product notifications; this indicates account-based access for email/portal notices. Whether every advisory is gated, public collection pagination, rate limits, robots/automation rules, and account eligibility are UNKNOWN. No automated access method assumed.
 
-**Identificadores, productos y versiones:** Nordic says advisories include affected products, CVE when linked to a public CVE, severity/base score, and mitigation or fixed version. Exact schema/mandatory fields UNKNOWN. Broad TechDocs collection scope not established as chipsets-only; Nordic security overview names nRF52840, nRF5340, nRF9160 and nRF54L as hardware families, but do not treat that list as advisory coverage. Nordic LTS blog notes nRF Connect SDK 3.4.0 as first LTS and five-year patch support; SDK advisories may concern software rather than silicon, so separate from chipset advisories unless each record confirms hardware affected.
+**Product and version identity:** Nordic says advisories include affected products, CVE when linked to a public CVE, severity/base score, and mitigation or fixed version. Exact schema/mandatory fields UNKNOWN. Broad TechDocs collection scope not established as chipsets-only; Nordic security overview names nRF52840, nRF5340, nRF9160 and nRF54L as hardware families, but do not treat that list as advisory coverage. Nordic LTS blog notes nRF Connect SDK 3.4.0 as first LTS and five-year patch support; SDK advisories may concern software rather than silicon, so separate from chipset advisories unless each record confirms hardware affected.
 
-**Licencia y redistribución:** REVIEW_REQUIRED; conservative default: proprietary copyrighted Nordic documentation/content, no open-content license or general reproduction license verified. Do not confuse software component licenses (e.g. SDK/open-source licenses) with rights to advisory text, metadata, graphics, or PDFs. Nordic's MCP-server terms apply specifically to its MCP Materials and prohibit bulk extraction there; they are not verified as the governing license for TechDocs advisories. Commercial republication, mirroring, repackaging, or bulk redistribution of advisory content: REVIEW_REQUIRED / not authorized by evidence found. Prefer retaining minimal factual identifiers/links and attribution ‘Nordic Semiconductor ASA’; attribution alone is not permission. Public posting/commercial use permissions for this specific advisory collection UNKNOWN; obtain Nordic written permission or legal review before redistributing full text or files.
+**License and redistribution:** REVIEW_REQUIRED; conservative default: proprietary copyrighted Nordic documentation/content, no open-content license or general reproduction license verified. Do not confuse software component licenses (e.g. SDK/open-source licenses) with rights to advisory text, metadata, graphics, or PDFs. Nordic's MCP-server terms apply specifically to its MCP Materials and prohibit bulk extraction there; they are not verified as the governing license for TechDocs advisories. Commercial republication, mirroring, repackaging, or bulk redistribution of advisory content: REVIEW_REQUIRED / not authorized by evidence found. Prefer retaining minimal factual identifiers/links and attribution ‘Nordic Semiconductor ASA’; attribution alone is not permission. Public posting/commercial use permissions for this specific advisory collection UNKNOWN; obtain Nordic written permission or legal review before redistributing full text or files.
 
-**Valor y limitaciones:** Primary vendor advisories can describe affected Nordic products, CVE linkage, severity, remediation and fixed versions; useful for authoritative Nordic component risk tracking. Evidence verifies notification process and field descriptions, not a complete public chip-only advisory dataset, machine-readable endpoint, full download, stable history, or permissive content license. Distinguish silicon advisories from SDK/software advisories and verify each record's scope.
+**Value and limitations:** Primary vendor advisories can describe affected Nordic products, CVE linkage, severity, remediation and fixed versions; useful for authoritative Nordic component risk tracking. Evidence verifies notification process and field descriptions, not a complete public chip-only advisory dataset, machine-readable endpoint, full download, stable history, or permissive content license. Distinguish silicon advisories from SDK/software advisories and verify each record's scope.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://docs.nordicsemi.com/r/bundle/featured/page/featured/security/security-advisories/security-advisories?contentId=AuDPgpam2cQpwQbqicfJaQ>
 - <https://www.nordicsemi.com/Products/Technologies/Security/CRA>
 - <https://www.nordicsemi.com/Products/Technologies/Security>
@@ -2966,37 +2844,34 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 98. Exploit-DB reference metadata (Exploit Database index)
 
-**Editor/publicador:** Offensive Security / Exploit Database (repository owner: exploit-database). **Dominio:** exploit-db.com. **Prioridad propuesta por la ficha:** medium. **Confianza:** high for documented Git/CSV fields, access and published SearchSploit cadence; low/REVIEW_REQUIRED for content license, redistribution, API contract and identifier guarantees
+**Source / publisher:** Offensive Security / Exploit Database (repository owner: exploit-database). **Domain:** exploit-db.com. **Priority suggested by this profile:** medium. **Confidence:** high for documented Git/CSV fields, access and published SearchSploit cadence; low/REVIEW_REQUIRED for content license, redistribution, API contract and identifier guarantees
 
-**URL canónica:** <https://www.exploit-db.com/>. **Documentación:** <https://www.exploit-db.com/searchsploit>.
+**Canonical URL:** <https://www.exploit-db.com/>. **Documentation:** <https://www.exploit-db.com/searchsploit>.
 
-**Endpoints verificados:**
-- <https://gitlab.com/exploit-database/exploitdb/-/raw/main/files_exploits.csv %28verified direct raw CSV; metadata index%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://gitlab.com/exploit-database/exploitdb %28official Git repository; manual documents git clone/update%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://www.exploit-db.com/exploits/{EDB-ID} %28individual website record pattern evidenced by live record pages; no bulk API inferred%29> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://gitlab.com/exploit-database/exploitdb/-/raw/main/files_exploits.csv — verified direct raw CSV; metadata index. https://gitlab.com/exploit-database/exploitdb — official Git repository; manual documents `git clone`/update. https://www.exploit-db.com/exploits/{EDB-ID} — individual website record pattern evidenced by live record pages; no bulk API inferred.
 
-**Formatos y acceso:**
+**Formats and access:**
 - Public Git repository and directly accessible raw CSV; files_exploits.csv is comma-separated text with header id,file,description,date_published,author,type,platform,port,date_added,date_updated,verified,codes,tags,aliases,screenshot_url,application_url,source_url.
 - SearchSploit documentation describes files_*.CSV as containing EDB-ID, title, author, publication date, etc.; locally checked-out Git working copy is the documented access pattern.
 - No official machine-readable web API endpoint or schema for an API was verified. This record covers exploit index metadata only; do not fetch referenced file paths/PoCs or other repository components.
 
-**Descarga completa:** The full raw files_exploits.csv endpoint responded as a public CSV (document extraction reports ~10.18 MB original length). A full repository checkout is documented using git clone https://gitlab.com/exploit-database/exploitdb.git; it includes exploit files as well as index data, so metadata-only collection should retrieve the CSV alone. No separate metadata-only packaged export verified.
+**Full download:** The full raw files_exploits.csv endpoint responded as a public CSV (document extraction reports ~10.18 MB original length). A full repository checkout is documented using git clone https://gitlab.com/exploit-database/exploitdb.git; it includes exploit files as well as index data, so metadata-only collection should retrieve the CSV alone. No separate metadata-only packaged export verified.
 
-**Sincronización incremental:** No documented delta feed, cursor, since parameter, or pagination for metadata CSV. SearchSploit/Git instructions use updating the local repository (searchsploit -u); an implementation could compare versions/commits or hashes, but that would be a proposed client strategy, not a source-provided delta contract.
+**Incremental synchronization:** No documented delta feed, cursor, since parameter, or pagination for metadata CSV. SearchSploit/Git instructions use updating the local repository (searchsploit -u); an implementation could compare versions/commits or hashes, but that would be a proposed client strategy, not a source-provided delta contract.
 
-**Cadencia:** SearchSploit manual states Git/Homebrew copies can expect daily updates at 05:05 UTC; Kali package weekly. This is documented expectation for client/package updates, not a guaranteed CSV publication SLA.
+**Cadence:** SearchSploit manual states Git/Homebrew copies can expect daily updates at 05:05 UTC; Kali package weekly. This is documented expectation for client/package updates, not a guaranteed CSV publication SLA.
 
-**Historial y revisiones:** CSV contains date_added and date_updated per row, but not a reliable revision log or row-level change history. Git repository has repository history; exact retention/completeness and revision endpoint contract UNKNOWN. EDB-ID is the stable-looking record identifier; uniqueness/stability policy not documented here.
+**History and revisions:** CSV contains date_added and date_updated per row, but not a reliable revision log or row-level change history. Git repository has repository history; exact retention/completeness and revision endpoint contract UNKNOWN. EDB-ID is the stable-looking record identifier; uniqueness/stability policy not documented here.
 
-**Límites, autenticación y paginación:** Raw public CSV and repository were accessible without authentication in verification. No pagination or published record/request limit for raw CSV. Website terms state API access may be suspended for abuse/excessive frequency, tokens may not be shared to evade rate limits, and subscription-based high-throughput API access may be offered; no official API URL/schema or unauthenticated API behavior verified. Do not scrape or infer endpoints; respect terms against undue automated burden.
+**Limits, authentication, and pagination:** Raw public CSV and repository were accessible without authentication in verification. No pagination or published record/request limit for raw CSV. Website terms state API access may be suspended for abuse/excessive frequency, tokens may not be shared to evade rate limits, and subscription-based high-throughput API access may be offered; no official API URL/schema or unauthenticated API behavior verified. Do not scrape or infer endpoints; respect terms against undue automated burden.
 
-**Identificadores, productos y versiones:** CSV header provides id (EDB-ID), description, date_published, author, type, platform, port, date_added, date_updated, verified, codes (includes vulnerability references such as CVEs in observed rows), tags, aliases and source/application URLs. Product/version details are embedded inconsistently in description/title text, not separate normalized fields. SearchSploit manual explicitly concerns SearchSploit version 4; source dataset schema/versioning policy UNKNOWN.
+**Product and version identity:** CSV header provides id (EDB-ID), description, date_published, author, type, platform, port, date_added, date_updated, verified, codes (includes vulnerability references such as CVEs in observed rows), tags, aliases and source/application URLs. Product/version details are embedded inconsistently in description/title text, not separate normalized fields. SearchSploit manual explicitly concerns SearchSploit version 4; source dataset schema/versioning policy UNKNOWN.
 
-**Licencia y redistribución:** REVIEW_REQUIRED / conservative. Website Terms define Content broadly to include text and data, reserve IP rights, and prohibit reproducing/copying/selling/reselling/exploiting any portion of the Service or access without express written permission. No explicit open license for the metadata CSV/content was verified. Do not treat repository availability or client software licensing as a license to republish metadata; obtain legal review/permission before storing or redistributing substantial metadata. Software-client license is separate and not a grant for database content. No redistribution, commercial reuse, or publication permission for metadata verified. Terms prohibit reproduction/duplication/copying/sale/resale/exploitation of any portion of Service/access without express written permission; require compliance with third-party rights and applicable law. Attribution requirements for metadata UNKNOWN; attribution alone does not cure absent permission. API has separate usage terms and disallows sharing tokens to evade rate limits.
+**License and redistribution:** REVIEW_REQUIRED / conservative. Website Terms define Content broadly to include text and data, reserve IP rights, and prohibit reproducing/copying/selling/reselling/exploiting any portion of the Service or access without express written permission. No explicit open license for the metadata CSV/content was verified. Do not treat repository availability or client software licensing as a license to republish metadata; obtain legal review/permission before storing or redistributing substantial metadata. Software-client license is separate and not a grant for database content. No redistribution, commercial reuse, or publication permission for metadata verified. Terms prohibit reproduction/duplication/copying/sale/resale/exploitation of any portion of Service/access without express written permission; require compliance with third-party rights and applicable law. Attribution requirements for metadata UNKNOWN; attribution alone does not cure absent permission. API has separate usage terms and disallows sharing tokens to evade rate limits.
 
-**Valor y limitaciones:** Useful metadata index for EDB-ID, title/description, author, dates, vulnerability codes, type/platform, verification flag and reference URLs. The wider Exploit-DB repository includes exploit and shellcode material; this entry intentionally limits scope to files_exploits.csv metadata and excludes executable PoCs. CSV fields are not guaranteed normalized; malformed CSV has been reported in the official issue tracker. No verified API, pagination, delta protocol, comprehensive normalized product/version field, content license, or redistribution grant.
+**Value and limitations:** Useful metadata index for EDB-ID, title/description, author, dates, vulnerability codes, type/platform, verification flag and reference URLs. The wider Exploit-DB repository includes exploit and shellcode material; this entry intentionally limits scope to files_exploits.csv metadata and excludes executable PoCs. CSV fields are not guaranteed normalized; malformed CSV has been reported in the official issue tracker. No verified API, pagination, delta protocol, comprehensive normalized product/version field, content license, or redistribution grant.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://www.exploit-db.com/searchsploit>
 - <https://www.exploit-db.com/terms>
 - <https://gitlab.com/exploit-database/exploitdb>
@@ -3004,17 +2879,13 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://gitlab.com/exploit-database/exploitdb/-/issues/1>
 - <https://www.exploit-db.com/exploits/52695>
 
-### 99. Metasploit Framework module metadata (referencias de detección/explotación)
+### 99. Metasploit Framework module metadata (detection/exploitation references)
 
 **Source / publisher:** Rapid7, Inc. (rapid7/metasploit-framework repository; documentation generated at rapid7.github.io). **Domain:** vulnerability/security module metadata. **Priority suggested by this profile:** medium. **Confidence:** medium — primary documentation, HTML catalog, repository, references guide, and COPYING were verified; export endpoints, licenses distinct from software, catalog coverage, deltas, and cadence were not verified.
 
-**URL canónica:** <https://github.com/rapid7/metasploit-framework>. **Documentación:** <https://rapid7.github.io/metasploit-framework/docs/modules.html>.
+**Canonical URL:** <https://github.com/rapid7/metasploit-framework>. **Documentation:** <https://rapid7.github.io/metasploit-framework/docs/modules.html>.
 
-**Endpoints verificados:**
-- <https://rapid7.github.io/metasploit-framework/docs/modules.html> — catálogo HTML navegable generado, indexa módulos actuales y categorías/rutas; no es una API de datos estructurados verificada.
-- <https://github.com/rapid7/metasploit-framework> — repositorio de origen; contenidos/módulos versionados en Git.
-- <https://github.com/rapid7/metasploit-framework/blob/master/docs/metasploit-framework.wiki/Module-Reference-Identifiers.md> — documentación primaria de identificadores de References.
-- <https://docs.rapid7.com/metasploit/standard-api-methods-reference/> — API RPC de instancias Framework/comerciales (funcionalidad de runtime, no endpoint público de catálogo de metadatos).
+**Verified endpoints:** https://rapid7.github.io/metasploit-framework/docs/modules.html — generated, browsable HTML catalog indexing current modules and categories/paths; not a verified structured-data API. https://github.com/rapid7/metasploit-framework — source repository; content/modules are versioned in Git. https://github.com/rapid7/metasploit-framework/blob/master/docs/metasploit-framework.wiki/Module-Reference-Identifiers.md — primary documentation for reference identifiers. https://docs.rapid7.com/metasploit/standard-api-methods-reference/ — RPC API for Framework/commercial instances (runtime functionality, not a public module-catalog endpoint).
 
 **Formats and access:** Public documentation catalog: HTML; web access without authentication was observed. Metadata source: module definitions in the Git repository, with fields declared in Ruby source code; extraction is not authorized/inferable for dataset ingestion absent license/scope review. Documented fields include References (e.g. CVE, CWE, BID, MSB, EDB, GHSA, OSV, ATT&CK, URL), DisclosureDate, Name, Description, Author, Platform, Targets, and Notes/AKA. No public JSON/CSV metadata endpoint or complete metadata-only export was verified.
 
@@ -3034,7 +2905,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Useful for vulnerability discovery/context: normalized external references, module paths/types, products/platforms/targets, and dates/identifiers where declared. It is not a detection feed, exploitability verification, or exhaustive coverage; references may be incomplete, URLs arbitrary, and modules span auxiliary, exploit, post, payload, evasion, and other categories with executable content outside this profile. Keep only a broad source profile; do not infer endpoints, APIs, or scraping.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://github.com/rapid7/metasploit-framework>
 - <https://github.com/rapid7/metasploit-framework/blob/master/COPYING>
 - <https://github.com/rapid7/metasploit-framework/blob/master/LICENSE>
@@ -3046,40 +2917,35 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 100. Nuclei community templates metadata and safety references
 
-**Editor/publicador:** ProjectDiscovery, Inc. and community contributors. **Dominio:** github.com. **Prioridad propuesta por la ficha:** medium. **Confianza:** high for documented metadata/update/signing behavior and GitHub repository endpoints; low for content licensing scope and API operational limits
+**Source / publisher:** ProjectDiscovery, Inc. and community contributors. **Domain:** github.com. **Priority suggested by this profile:** medium. **Confidence:** high for documented metadata/update/signing behavior and GitHub repository endpoints; low for content licensing scope and API operational limits
 
-**URL canónica:** <https://github.com/projectdiscovery/nuclei-templates>. **Documentación:** <https://docs.projectdiscovery.io/templates/structure>.
+**Canonical URL:** <https://github.com/projectdiscovery/nuclei-templates>. **Documentation:** <https://docs.projectdiscovery.io/templates/structure>.
 
-**Endpoints verificados:**
-- <https://github.com/projectdiscovery/nuclei-templates %28public repository%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://api.github.com/repos/projectdiscovery/nuclei-templates/releases %28public GitHub REST releases; reviewed response showed v10.5.2, published 2026-11-12%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://api.github.com/repos/projectdiscovery/nuclei-templates/commits?per_page=1 %28public GitHub REST commit metadata%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://api.github.com/repos/projectdiscovery/nuclei-templates/license %28declares LICENSE.md / MIT; scope of template content not established%29> — endpoint revisado; ver limitaciones en la ficha
-- <https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/TEMPLATES-STATS.json %28JSON summary statistics; metadata aggregate, not a canonical per-template API%29> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:** https://github.com/projectdiscovery/nuclei-templates — public repository. https://api.github.com/repos/projectdiscovery/nuclei-templates/releases — public GitHub REST releases; reviewed response showed v10.5.2, published 2026-11-12. https://api.github.com/repos/projectdiscovery/nuclei-templates/commits?per_page=1 — public GitHub REST commit metadata. https://api.github.com/repos/projectdiscovery/nuclei-templates/license — declares LICENSE.md / MIT; scope of template content not established. https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/TEMPLATES-STATS.json — JSON summary statistics; aggregate metadata, not a canonical per-template API.
 
-**Formatos y acceso:**
+**Formats and access:**
 - Individual template files are YAML using a custom, protocol-dependent DSL; documented info fields include name, author, severity, description, reference, tags and metadata.
 - Public GitHub repository and GitHub REST JSON endpoints are accessible without authentication for these reads; no access guarantee or unauthenticated rate limit verified.
 - GitHub release assets include checksum text; GitHub offers tagged tarball/zipball URLs, but no archive was downloaded.
 - No separate documented template metadata API or purpose-built catalog endpoint verified.
 
-**Descarga completa:** Nuclei client documents automatic retrieval of the latest community template release on execution. GitHub release metadata exposes tag tarball and zipball URLs (for example https://api.github.com/repos/projectdiscovery/nuclei-templates/tarball/v10.5.2); full archive downloadability verified from metadata only, not downloaded or tested. Individual YAML content is out of scope for this metadata-only integration.
+**Full download:** Nuclei client documents automatic retrieval of the latest community template release on execution. GitHub release metadata exposes tag tarball and zipball URLs (for example https://api.github.com/repos/projectdiscovery/nuclei-templates/tarball/v10.5.2); full archive downloadability verified from metadata only, not downloaded or tested. Individual YAML content is out of scope for this metadata-only integration.
 
-**Sincronización incremental:** Nuclei client checks for new community template releases and downloads latest version; disable with -duc. No public documented delta/change-feed endpoint or stable per-template metadata API verified. GitHub REST commits/releases could support later implementation, but that would be a separately designed GitHub integration, not an inferred Nuclei API.
+**Incremental synchronization:** Nuclei client checks for new community template releases and downloads latest version; disable with -duc. No public documented delta/change-feed endpoint or stable per-template metadata API verified. GitHub REST commits/releases could support later implementation, but that would be a separately designed GitHub integration, not an inferred Nuclei API.
 
-**Cadencia:** Documented client check occurs upon each Nuclei execution; repository calls itself constantly updated. No fixed release schedule/SLA verified. Reviewed latest release v10.5.2 published 2026-11-12.
+**Cadence:** Documented client check occurs upon each Nuclei execution; repository calls itself constantly updated. No fixed release schedule/SLA verified. Reviewed latest release v10.5.2 published 2026-11-12.
 
-**Historial y revisiones:** Git history, commit metadata and tagged releases publicly exposed via GitHub; release notes include changes and additions. Reviewed API returned latest release v10.5.2 and a recent commit record. Retention/completeness guarantees UNKNOWN.
+**History and revisions:** Git history, commit metadata and tagged releases publicly exposed via GitHub; release notes include changes and additions. Reviewed API returned latest release v10.5.2 and a recent commit record. Retention/completeness guarantees UNKNOWN.
 
-**Límites, autenticación y paginación:** No authentication required for public repository material in reviewed endpoints. GitHub API rate limits, pagination contract for all relevant routes, archive size limits and retention/access SLAs: UNKNOWN (not verified against official GitHub API documentation here). Releases API is a broad paged collection; do not assume one response is complete. No Nuclei-specific pagination/delta/limit contract documented.
+**Limits, authentication, and pagination:** No authentication required for public repository material in reviewed endpoints. GitHub API rate limits, pagination contract for all relevant routes, archive size limits and retention/access SLAs: UNKNOWN (not verified against official GitHub API documentation here). Releases API is a broad paged collection; do not assume one response is complete. No Nuclei-specific pagination/delta/limit contract documented.
 
-**Identificadores, productos y versiones:** Template identity is a unique YAML id; metadata may include author, severity, tags, description, references and dynamic metadata. Protocols include HTTP, DNS, File, etc. CVE/product/version details may occur in individual templates/release notes but are not guaranteed normalized fields; do not infer affected product/version solely from IDs/tags. Repository release tags identify template-set versions (reviewed v10.5.2); client is Nuclei. No stable external identifier scheme beyond template ID verified.
+**Product and version identity:** Template identity is a unique YAML id; metadata may include author, severity, tags, description, references and dynamic metadata. Protocols include HTTP, DNS, File, etc. CVE/product/version details may occur in individual templates/release notes but are not guaranteed normalized fields; do not infer affected product/version solely from IDs/tags. Repository release tags identify template-set versions (reviewed v10.5.2); client is Nuclei. No stable external identifier scheme beyond template ID verified.
 
-**Licencia y redistribución:** REVIEW_REQUIRED. GitHub license endpoint reports LICENSE.md as MIT, copyright ProjectDiscovery, Inc. 2025, but license text grants rights over Software and associated documentation; it does not clearly establish that all community-contributed detection template content is licensed identically or that third-party references/embedded material are covered. Treat template content as UNKNOWN pending per-content rights review; do not apply MIT to all template data by assumption. Nuclei client software licensing is a separate matter and not the subject of this record. REVIEW_REQUIRED before copying, republishing, commercial redistribution or publishing derived/template content. Preserve author attribution, original notices and source links where available; MIT notice applies only where confirmed to apply. External reference URLs and CVE labels are metadata, not a blanket license. Avoid storing/exposing template bodies or PoCs absent explicit rights clearance. Public availability is not permission to redistribute.
+**License and redistribution:** REVIEW_REQUIRED. GitHub license endpoint reports LICENSE.md as MIT, copyright ProjectDiscovery, Inc. 2025, but license text grants rights over Software and associated documentation; it does not clearly establish that all community-contributed detection template content is licensed identically or that third-party references/embedded material are covered. Treat template content as UNKNOWN pending per-content rights review; do not apply MIT to all template data by assumption. Nuclei client software licensing is a separate matter and not the subject of this record. REVIEW_REQUIRED before copying, republishing, commercial redistribution or publishing derived/template content. Preserve author attribution, original notices and source links where available; MIT notice applies only where confirmed to apply. External reference URLs and CVE labels are metadata, not a blanket license. Avoid storing/exposing template bodies or PoCs absent explicit rights clearance. Public availability is not permission to redistribute.
 
-**Valor y limitaciones:** Useful curated detection-reference metadata and security signals: unique template IDs, authors, severity/tags/reference plus release summaries and aggregate stats. Templates are executable scan definitions, not authoritative vulnerability facts: false positives/negatives and intrusive behavior are possible. Safety: docs say code templates require -code; unsigned code templates are disabled, and only author- or ProjectDiscovery-signed code templates execute; signature verification protects integrity, not benign intent. Headless and fuzzing templates require explicit flags; default .nuclei-ignore excludes some templates. This record covers repository metadata and safety references only; do not fetch, parse for execution, or run template code/PoCs. Product/version coverage and content rights need item-level validation.
+**Value and limitations:** Useful curated detection-reference metadata and security signals: unique template IDs, authors, severity/tags/reference plus release summaries and aggregate stats. Templates are executable scan definitions, not authoritative vulnerability facts: false positives/negatives and intrusive behavior are possible. Safety: docs say code templates require -code; unsigned code templates are disabled, and only author- or ProjectDiscovery-signed code templates execute; signature verification protects integrity, not benign intent. Headless and fuzzing templates require explicit flags; default .nuclei-ignore excludes some templates. This record covers repository metadata and safety references only; do not fetch, parse for execution, or run template code/PoCs. Product/version coverage and content rights need item-level validation.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://github.com/projectdiscovery/nuclei-templates>
 - <https://docs.projectdiscovery.io/templates/structure>
 - <https://docs.projectdiscovery.io/opensource/nuclei/running>
@@ -3093,42 +2959,42 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 101. Packet Storm Security references
 
-**Editor/publicador:** Packet Storm Security (publisher/operator name; legal entity UNKNOWN). **Dominio:** packetstorm.news; legacy packetstormsecurity.com. **Prioridad propuesta por la ficha:** medium — potentially valuable historical security reference, but current machine-access path and content rights are unresolved.. **Confianza:** Medium for the official archive description, RSS retirement date, stated commercial-access requirement and copyright policy; low/UNKNOWN for API specification, bulk download, exact limits, revisions and reuse rights. Reviewed 2026-11-14 as requested.
+**Source / publisher:** Packet Storm Security (publisher/operator name; legal entity UNKNOWN). **Domain:** packetstorm.news; legacy packetstormsecurity.com. **Priority suggested by this profile:** medium — potentially valuable historical security reference, but current machine-access path and content rights are unresolved. **Confidence:** Medium for the official archive description, RSS retirement date, stated commercial-access requirement and copyright policy; low/UNKNOWN for API specification, bulk download, exact limits, revisions and reuse rights. Reviewed: 2026-11-14.
 
-**URL canónica:** <https://packetstorm.news/>. **Documentación:** <https://packetstorm.news/help/view/4>.
+**Canonical URL:** <https://packetstorm.news/>. **Documentation:** <https://packetstorm.news/help/view/4>.
 
-**Endpoints verificados:**
-- <https://packetstorm.news/> — official service homepage; general entry point only
-- <https://packetstorm.news/help/view/4> — official About/FAQ describing archive and programmatic access
-- <https://packetstorm.news/help/view/7> — official copyright policy
-- <https://packetstorm.news/help/view/31> — official RSS decommission notice
-- <https://packetstormsecurity.com/files/129341/Drupal-WordPress-Memory-Exhaustion.html> — legacy individual-entry URL shape; request presented bot validation during review
-- <Threat Intelligence Feed %28API%29 and development API are mentioned, but exact URLs/endpoints: UNKNOWN; do not infer or call them> — endpoint revisado; ver limitaciones en la ficha
+**Verified endpoints:**
+- <https://packetstorm.news/> — official service homepage; general entry point only.
+- <https://packetstorm.news/help/view/4> — official About/FAQ describing the archive and programmatic access.
+- <https://packetstorm.news/help/view/7> — official copyright policy.
+- <https://packetstorm.news/help/view/31> — official RSS decommission notice.
+- <https://packetstormsecurity.com/files/129341/Drupal-WordPress-Memory-Exhaustion.html> — legacy individual-entry URL shape; a bot-validation challenge was presented during review.
+- The Threat Intelligence Feed (API) and development API are mentioned, but their exact URLs and endpoints are UNKNOWN. Do not infer or call them.
 
-**Formatos y acceso:**
+**Formats and access:**
 - Human-readable HTML pages and file-entry metadata are described on the official site.
 - Site describes archive files/downloads, but downloadable artifact formats vary by entry; no complete format inventory verified.
 - RSS was formerly supported but officially decommissioned 2025-10-23.
 - Paid Threat Intelligence Feed (API) and development API are mentioned; schema, transport, formats, documentation and exact endpoints UNKNOWN.
 - Human browsing described as free; programmatic access requires API subscription for commercial use and RSS is discontinued.
 
-**Descarga completa:** UNKNOWN. Site describes itself as hosting the archive and offers simple downloads for entries, but no full-archive export, bulk-download URL, or complete-download procedure verified. No files/PoCs downloaded.
+**Full download:** UNKNOWN. Site describes itself as hosting the archive and offers simple downloads for entries, but no full-archive export, bulk-download URL, or complete-download procedure verified. No files/PoCs downloaded.
 
-**Sincronización incremental:** UNKNOWN for current API. Official notice says RSS feeds were decommissioned 2025-10-23; no verified replacement endpoint, cursor/delta mechanism, webhook, or sync protocol.
+**Incremental synchronization:** UNKNOWN for current API. Official notice says RSS feeds were decommissioned 2025-10-23; no verified replacement endpoint, cursor/delta mechanism, webhook, or sync protocol.
 
-**Cadencia:** Official About page says daily updates; exact schedule/SLA and API delivery cadence UNKNOWN.
+**Cadence:** Official About page says daily updates; exact schedule/SLA and API delivery cadence UNKNOWN.
 
-**Historial y revisiones:** Site describes an archive reaching back to the 1990s and persistent historical archive. Per-record revision history, changelog, versioning semantics, deletions/tombstones and snapshot availability UNKNOWN.
+**History and revisions:** Site describes an archive reaching back to the 1990s and persistent historical archive. Per-record revision history, changelog, versioning semantics, deletions/tombstones and snapshot availability UNKNOWN.
 
-**Límites, autenticación y paginación:** Official About page says extensive rate limiting/guardrails against bots and automation. Commercial offerings must use API and pay for access; RSS notice directs programmatic users to Threat Intelligence Feed and mentions development API. Authentication method, quotas, rate limits, pagination, API endpoint and pricing details UNKNOWN. Do not scrape or infer API access.
+**Limits, authentication, and pagination:** Official About page says extensive rate limiting/guardrails against bots and automation. Commercial offerings must use API and pay for access; RSS notice directs programmatic users to Threat Intelligence Feed and mentions development API. Authentication method, quotas, rate limits, pagination, API endpoint and pricing details UNKNOWN. Do not scrape or infer API access.
 
-**Identificadores, productos y versiones:** Official About page says file records can carry title, author, homepage, tags, related CVEs, descriptions and noted release changes where available; tool titles may include product/version, exploit titles affected software/version and flaw type. CVE association is available but not guaranteed. Stable record ID, identifier format and coverage/completeness UNKNOWN.
+**Product and version identity:** Official About page says file records can carry title, author, homepage, tags, related CVEs, descriptions and noted release changes where available; tool titles may include product/version, exploit titles affected software/version and flaw type. CVE association is available but not guaranteed. Stable record ID, identifier format and coverage/completeness UNKNOWN.
 
-**Licencia y redistribución:** Conservative: CONTENT_REVIEW_REQUIRED; no blanket open license verified. Official copyright policy says copyrighted works are housed when permission is given in the document to distribute without modification; rights may differ by item/author. Website software/client licensing is separate and UNKNOWN. Do not assume public-domain, open-content, or commercial reuse permission. No bulk redistribution, republication, commercial use, or publication of content authorized by a blanket license was verified. Official About page states commercial offerings using the site are required to use the API and pay for access; RSS page says programmatic extraction/private use is a paid service and routes users to API. This does not establish rights to redistribute underlying third-party content. Obtain API contract and item-level rights/permissions, preserve author attribution, and seek legal review before reuse or publication.
+**License and redistribution:** Conservative: CONTENT_REVIEW_REQUIRED; no blanket open license verified. Official copyright policy says copyrighted works are housed when permission is given in the document to distribute without modification; rights may differ by item/author. Website software/client licensing is separate and UNKNOWN. Do not assume public-domain, open-content, or commercial reuse permission. No bulk redistribution, republication, commercial use, or publication of content authorized by a blanket license was verified. Official About page states commercial offerings using the site are required to use the API and pay for access; RSS page says programmatic extraction/private use is a paid service and routes users to API. This does not establish rights to redistribute underlying third-party content. Obtain API contract and item-level rights/permissions, preserve author attribution, and seek legal review before reuse or publication.
 
-**Valor y limitaciones:** Broad security research archive/news reference with historical material and metadata useful for discovery; coverage includes tools, exploits, advisories, whitepapers and more. This record is limited to the Packet Storm archive as a source, not a verified API integration. RSS discontinued; API access details and bulk export unverified. Content can be copyrighted/third-party. Exploit references are metadata only; do not retrieve or execute payloads.
+**Value and limitations:** Broad security research archive/news reference with historical material and metadata useful for discovery; coverage includes tools, exploits, advisories, whitepapers and more. This record is limited to the Packet Storm archive as a source, not a verified API integration. RSS discontinued; API access details and bulk export unverified. Content can be copyrighted/third-party. Exploit references are metadata only; do not retrieve or execute payloads.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://packetstorm.news/>
 - <https://packetstorm.news/help/view/4>
 - <https://packetstorm.news/help/view/7>
@@ -3137,9 +3003,9 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 102. GitHub public PoC repositories and metadata
 
-**Editor/publicador:** GitHub, Inc. / contributors and repository owners (content publisher varies by repository). **Dominio:** github.com. **Prioridad propuesta por la ficha:** medium. **Confianza:** medium; endpoints/términos de GitHub verificados en documentación primaria; exhaustividad, cadencia global y licencias por repo UNKNOWN/REVIEW_REQUIRED
+**Source / publisher:** GitHub, Inc. / contributors and repository owners (content publisher varies by repository). **Domain:** github.com. **Priority suggested by this profile:** medium. **Confidence:** medium; GitHub endpoints/terms were verified in primary documentation; completeness, global cadence, and repository-specific licenses are UNKNOWN/REVIEW_REQUIRED.
 
-**URL canónica:** <https://github.com/>. **Documentación:** <https://docs.github.com/en/rest>.
+**Canonical URL:** <https://github.com/>. **Documentation:** <https://docs.github.com/en/rest>.
 
 **Verified endpoints:** GET https://api.github.com/repos/{owner}/{repo} — metadata for a known repository; not global search. GET https://api.github.com/repos/{owner}/{repo}/contents/{path}?ref={ref} — metadata/content by path/ref; anonymous public read is allowed. GET https://api.github.com/repos/{owner}/{repo}/git/trees/{tree_sha}?recursive=1 — Git Trees API for traversing trees; subject to truncation in large trees. GET https://api.github.com/repos/{owner}/{repo}/commits?sha={sha}&since={ISO8601}&until={ISO8601}&per_page={n}&page={n} — commits/history. GET https://api.github.com/repos/{owner}/{repo}/releases?per_page={n}&page={n} — published releases, not tags without releases. GET https://api.github.com/repos/{owner}/{repo}/tags?per_page={n}&page={n} — tags; separate endpoint. GET https://api.github.com/search/repositories?q={query}&page={n}&per_page={n} — repository search; not a corpus or full content download. GET https://api.github.com/repos/{owner}/{repo}/license — reported license detection; does not certify rights for all files.
 
@@ -3161,7 +3027,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Value and limitations:** Useful as a signal/index of research references: repository metadata, authors, topics, descriptions, dates, tags/releases, and verifiable SHAs, with links to origin. “PoC” is not an official category; results are not exhaustive or curated; names/descriptions may be misleading; deletions, visibility changes, forks, heterogeneous licenses, and malicious content are risks. Limit use to metadata; do not execute/download PoCs. This profile is limited to the public GitHub REST source: do not confuse it with an official dataset, exploit corpus, GitHub Archive, or code-search API.
 
-**Evidencia primaria revisada:**
+**Primary sources reviewed:**
 - <https://docs.github.com/en/rest/repos/repos>
 - <https://docs.github.com/en/rest/repos/contents>
 - <https://docs.github.com/en/rest/git/trees>
@@ -3175,15 +3041,15 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 - <https://docs.github.com/site-policy/github-terms/github-terms-of-service>
 - <https://docs.github.com/articles/licensing-a-repository>
 
-## Licencias: tratamiento consolidado
+## Consolidated license handling
 
 Public or free access is not treated as redistribution permission. Confirmed permissions are limited to the content and scope stated by each source; aggregated records may include third-party material. Where an applicable license was not verified, the catalog retains `review_required` or a more restrictive status. Commercial redistribution or republication is not authorized by inference from the license of client software, a repository, or an API. No bulk collections or code, PoCs, templates, shellcode, or payloads were downloaded.
 
-## Incertidumbres y brechas restantes
+## Remaining uncertainties and gaps
 
 Research across the 106 profiles is complete; remaining work is source-specific verification wherever `UNKNOWN` or `REVIEW_REQUIRED` is marked, not execution of research already completed. Sources still lack stable APIs, full downloads, have portal/account-restricted access, undocumented limits, or unclear content licenses. Coverage is broad but not exhaustive: additional manufacturer sources, specific models/products, and parts of the 4G/5G, RAN, core, SIM/eSIM, router, and appliance ecosystems remain to be identified. Generic public PoC repository sources are not a complete corpus or official taxonomy; they are treated only as references and metadata. Each uncertainty is recorded alongside its source in the catalog and report.
 
-## Prioridad para los siguientes lanes
+## Priorities for the next workstreams
 
 1. **D0 — permissions and provenance:** legally review every source marked `review_required`, especially redistribution, sublicensing, commercial use, and third-party content rights; preserve origin, review details, and notices.
 2. **D1 — high-priority structured sources:** design separate connectors for CVE, NVD/CPE, KEV, EPSS, EUVD, and OSV, respecting their distinct terms, limits, histories, and licenses. Do not duplicate original identifiers or convert scores into applicability claims.
@@ -3193,9 +3059,9 @@ Research across the 106 profiles is complete; remaining work is source-specific 
 
 Source consolidation did not change `plan.md`; the branch PR also includes the Andromeda planning and architecture from its foundation commit, plus three new schemas that were already on that branch before this consolidation. This research did not modify pre-existing schemas or CVE controls; those foundational artifacts are explicitly within the PR review scope.
 
-## Validación y estado Git
+## Validation and Git status
 
-Validaciones ejecutadas en la rama: YAML válido, catálogo conforme a `schemas/intelligence/source-catalog.schema.json`, `python -m scripts.review_knowledge --format text` PASS (0 errores/0 advertencias) y `git diff --check` PASS. La matriz completa local de CI (Ruff, pytest en Python 3.10/3.11/3.12, safety self-test, inventory guard, wheel/SBOM y onboarding aplicable) sigue pendiente antes de cualquier merge; no se despachan workflows de Actions. La consolidación de la investigación modificó el informe y el catálogo. La rama aporta además arquitectura, plan y schemas fundacionales descritos arriba. No se cambiaron controles CVE ni código de ingestión y ninguna fuente se marca como `implemented`.
+Validations performed on the branch: YAML valid; catalog conforms to `schemas/intelligence/source-catalog.schema.json`; `python -m scripts.review_knowledge --format text` PASS (0 errors/0 warnings); and `git diff --check` PASS. The full local CI matrix (Ruff, pytest on Python 3.10/3.11/3.12, safety self-test, inventory guard, wheel/SBOM, and applicable onboarding) remained pending before any merge; no Actions workflows were dispatched. Research consolidation changed the report and catalog. The branch also contains the foundational architecture, plan, and schemas described above. No CVE controls or ingestion code were changed, and no source is marked as `implemented`.
 
 ## References
 
