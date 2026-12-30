@@ -1720,7 +1720,24 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Canonical URL:** <https://www.cloudflarestatus.com/>. **Documentation:** <https://www.cloudflarestatus.com/api>.
 
-**Verified endpoints:** GET https://www.cloudflarestatus.com/api/v2/summary.json — endpoint reviewed; see profile limitations. GET https://www.cloudflarestatus.com/api/v2/status.json — endpoint reviewed; see profile limitations. GET https://www.cloudflarestatus.com/api/v2/components.json — endpoint reviewed; see profile limitations. GET https://www.cloudflarestatus.com/api/v2/incidents/unresolved.json — endpoint reviewed; see profile limitations. GET https://www.cloudflarestatus.com/api/v2/incidents.json — endpoint reviewed; see profile limitations. GET https://www.cloudflarestatus.com/api/v2/scheduled-maintenances/upcoming.json — endpoint reviewed; see profile limitations. GET https://www.cloudflarestatus.com/api/v2/scheduled-maintenances/active.json — endpoint reviewed; see profile limitations. GET https://www.cloudflarestatus.com/api/v2/scheduled-maintenances.json — endpoint reviewed; see profile limitations. GET https://www.cloudflarestatus.com/api/v3/incidents.rss — endpoint reviewed; see profile limitations.
+**Verified endpoints:**
+- `GET https://www.cloudflarestatus.com/api/v2/summary.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v2/status.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v2/components.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v2/incidents/unresolved.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v2/incidents.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v2/scheduled-maintenances/upcoming.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v2/scheduled-maintenances/active.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v2/scheduled-maintenances.json` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v3/incidents.rss` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v3/incidents.atom` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v3/maintenance.rss` — reviewed endpoint; see profile limitations.
+- `GET https://www.cloudflarestatus.com/api/v3/maintenance.atom` — reviewed endpoint; see profile limitations.
+
+**Additional endpoint references requiring verification:**
+- `GET https://www.cloudflare.com/ips-v4` — plain-text IPv4 CIDR list; see profile limitations.
+- `GET https://www.cloudflare.com/ips-v6` — IPv6 CIDR endpoint reference; the URL convention and response were not fully inspected directly, so availability and format remain REVIEW_REQUIRED.
+- Cloudflare product changelog RSS feeds are linked from the official RSS directory. Exact feed URLs were not exposed in the extracted documentation and require manual verification before use.
 
 **Formats and access:**
 - Status API v2: JSON; public, no authentication stated; official docs request identifiable User-Agent and discourage HTML scraping.
@@ -1761,7 +1778,12 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Canonical URL:** <https://www.3gpp.org/ftp/specs/>. **Documentation:** <https://www.3gpp.org/specifications-technologies>.
 
-**Verified endpoints:** https://www.3gpp.org/ftp/specs/ — index by round/date; latest, latest-drafts, and visible archives. https://www.3gpp.org/ftp/Specs/archive/ — archive by series, e.g. 23_series, 31_series, 36_series, 38_series. https://www.3gpp.org/dynareport/23-series.htm — series index and numbers/titles. https://www.3gpp.org/specifications-technologies/releases — releases and versioning convention. Endpoints reviewed; see profile limitations.
+**Verified endpoints:**
+- <https://www.3gpp.org/ftp/specs/> — index by round/date; latest, latest-drafts, and visible archives.
+- <https://www.3gpp.org/ftp/Specs/archive/> — archive by series, e.g. 23_series, 31_series, 36_series, and 38_series.
+- <https://www.3gpp.org/dynareport/23-series.htm> — series index and specification numbers/titles.
+- <https://www.3gpp.org/specifications-technologies/releases> — releases and versioning convention.
+- <https://portal.3gpp.org/> — release-oriented portal; no public API was verified.
 
 **Formats and access:** Specification documents are published as downloadable files; extensions/formats for all items: REVIEW_REQUIRED. Public, free access to specifications; web directories were verified without credentials on inspected indexes. Do not assume FTP/API, automated scraping, or unverified download endpoints; the historical URL ftp://ftp.3gpp.org appears in older documentation, while current HTTPS web indexes were confirmed.
 
@@ -2943,7 +2965,13 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Canonical URL:** <https://packetstorm.news/>. **Documentation:** <https://packetstorm.news/help/view/4>.
 
-**Verified endpoints:** https://packetstorm.news/ — official service homepage; general entry point only. https://packetstorm.news/help/view/4 — official About/FAQ describing archive and programmatic access. https://packetstorm.news/help/view/7 — official copyright policy. https://packetstorm.news/rss.xml — RSS endpoint declared by the service. https://packetstorm.news/feeds/full — documented full-feed path (specific authentication/availability and scope must be validated before use). No other API or endpoint is inferred.
+**Verified endpoints:**
+- <https://packetstorm.news/> — official service homepage; general entry point only.
+- <https://packetstorm.news/help/view/4> — official About/FAQ describing the archive and programmatic access.
+- <https://packetstorm.news/help/view/7> — official copyright policy.
+- <https://packetstorm.news/help/view/31> — official RSS decommission notice.
+- <https://packetstormsecurity.com/files/129341/Drupal-WordPress-Memory-Exhaustion.html> — legacy individual-entry URL shape; a bot-validation challenge was presented during review.
+- The Threat Intelligence Feed (API) and development API are mentioned, but their exact URLs and endpoints are UNKNOWN. Do not infer or call them.
 
 **Formats and access:**
 - Human-readable HTML pages and file-entry metadata are described on the official site.
