@@ -608,7 +608,7 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 28. Apple macOS, iOS, iPadOS security releases
 
-**Source / publisher:** Apple Inc.. **Domain:** support.apple.com. **Priority suggested by this profile:** high. **Confidence:** high for official public index and advisory fields; low/UNKNOWN for machine interface, bulk download, cadence guarantees, revision history and content reuse rights.
+**Source / publisher:** Apple Inc. **Domain:** support.apple.com. **Priority suggested by this profile:** high. **Confidence:** high for official public index and advisory fields; low/UNKNOWN for machine interface, bulk download, cadence guarantees, revision history and content reuse rights.
 
 **Canonical URL:** https://support.apple.com/en-us/100100 [199] [200] [201] [202] [203]
 
@@ -740,7 +740,7 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 34. Rockwell Automation PSIRT Security Advisories
 
-**Source / publisher:** Rockwell Automation, Inc.. **Domain:** OT / industrial automation product security. **Priority suggested by this profile:** high. **Confidence:** high for official pages, examples and stated content restrictions; low/unknown for programmatic access, cadence, full-history coverage and sync capabilities
+**Source / publisher:** Rockwell Automation, Inc. **Domain:** OT / industrial automation product security. **Priority suggested by this profile:** high. **Confidence:** high for official pages, examples and stated content restrictions; low/unknown for programmatic access, cadence, full-history coverage and sync capabilities
 
 **Canonical URL:** https://www.rockwellautomation.com/en-us/trust-center/security-advisories.html [240] [241] [242] [243]
 
@@ -828,7 +828,7 @@ Most sources remain in `research_required` or are only partially researched. `UN
 
 ### 38. Emerson cybersecurity advisories (OT/product security)
 
-**Source / publisher:** Emerson Electric Co.. **Domain:** emerson.com; emerson-css.my.site.com. **Priority suggested by this profile:** high. **Confidence:** medium; official source pages and a representative PDF checked, but access completeness, licensing, bulk-download and synchronization contract remain unverified
+**Source / publisher:** Emerson Electric Co. **Domain:** emerson.com; emerson-css.my.site.com. **Priority suggested by this profile:** high. **Confidence:** medium; official source pages and a representative PDF checked, but access completeness, licensing, bulk-download and synchronization contract remain unverified
 
 **Canonical URL:** https://www.emerson.com/en/corporate/trust-center [256] [257] [258] [259] [260] [261]
 
@@ -1161,7 +1161,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 51. GE Vernova cybersecurity advisories
 
-**Source / publisher:** GE Vernova Inc. (business-unit pages; Gas Power listing and separate Steam Power listing verified). **Domain:** gevernova.com. **Priority suggested by this profile:** High for OT product vulnerability monitoring; integration priority conditional on explicit authorization and manual/official delivery paths because bulk machine interface and republication rights are unverified.. **Confidence:** Medium for verified public landing pages, one direct PDF, portal access distinction, and website terms; low for completeness, systematic data fields, update synchronization and uninspected business-unit components. Review date requested: 2026-11-14.
+**Source / publisher:** GE Vernova Inc. (business-unit pages; Gas Power listing and separate Steam Power listing verified). **Domain:** gevernova.com. **Priority suggested by this profile:** High for OT product vulnerability monitoring; integration priority conditional on explicit authorization and manual/official delivery paths because bulk machine interface and republication rights are unverified. **Confidence:** Medium for verified public landing pages, one direct PDF, portal access distinction, and website terms; low for completeness, systematic data fields, update synchronization and uninspected business-unit components. Review date: 2026-11-14.
 
 **Canonical URL:** <https://www.gevernova.com/security>. **Documentation:** <https://www.gevernova.com/gas-power/products/digital-and-controls/cybersecurity/security-advisories>.
 
@@ -1716,7 +1716,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 67. Cloudflare security advisories and infrastructure components (narrow source set)
 
-**Source / publisher:** Cloudflare, Inc.. **Domain:** cloudflare.com. **Priority suggested by this profile:** medium. **Confidence:** medium: status endpoints and caps, ToS, Radar data license, and IPv4 list directly verified from official sources; changelog RSS endpoint URLs, IPv6 response, content-specific redistribution rights, update guarantees, and full advisory coverage remain REVIEW_REQUIRED/UNKNOWN.
+**Source / publisher:** Cloudflare, Inc. **Domain:** cloudflare.com. **Priority suggested by this profile:** medium. **Confidence:** medium: status endpoints and caps, ToS, Radar data license, and IPv4 list directly verified from official sources; changelog RSS endpoint URLs, IPv6 response, content-specific redistribution rights, update guarantees, and full advisory coverage remain REVIEW_REQUIRED/UNKNOWN.
 
 **Canonical URL:** <https://www.cloudflarestatus.com/>. **Documentation:** <https://www.cloudflarestatus.com/api>.
 
@@ -2021,7 +2021,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 75. QNAP Security Advisories
 
-**Source / publisher:** QNAP Systems, Inc.. **Domain:** qnap.com. **Priority suggested by this profile:** high. **Confidence:** medium — official index and individual advisory content verified; source delivery mechanisms and content licensing remain unverified.
+**Source / publisher:** QNAP Systems, Inc. **Domain:** qnap.com. **Priority suggested by this profile:** high. **Confidence:** medium — official index and individual advisory content verified; source delivery mechanisms and content licensing remain unverified.
 
 **Canonical URL:** <https://www.qnap.com/en-us/security-advisories>. **Documentation:** <https://www.qnap.com/en-us/security-advisories>.
 
@@ -2318,8 +2318,6 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 **Canonical URL:** <https://www.tp-link.com/us/product-security/security-advisory/>. **Documentation:** <https://www.tp-link.com/baltic/product-security/>.
 
-**Verified endpoints:** https://www.tp-link.com/us/product-security/security-advisory/ — advisory portal; the visible page reports 139 records and 10 per page, but its internal mechanisms are not exposed in extracted HTML. https://www.tp-link.com/us/support/faq/5352/ — Tapo C210 advisory with CVE and affected/fixed hardware/firmware versions. https://www.tp-link.com/uy/support/faq/3722/ — joint Tapo/Kasa statement with CVE and revision history.
-
 **Formats and access:** Public browsable HTML portal and FAQ/advisory pages; no apparent authentication for the pages examined. Structured download/export format (JSON, CSV, XML, RSS): UNKNOWN. Automated access/documented API: UNKNOWN; do not infer an endpoint or scraping.
 
 **Verified endpoints:** https://www.tp-link.com/us/product-security/security-advisory/ — official advisory portal; the visible page reports 139 records and 10 per page, but its internal mechanisms are not exposed in the extracted HTML. https://www.tp-link.com/us/support/faq/5352/ — Tapo C210 advisory with CVE and affected/fixed hardware/firmware versions. https://www.tp-link.com/uy/support/faq/3722/ — joint Tapo/Kasa statement with CVE and revision history.
@@ -2374,7 +2372,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 85. Parrot drone security advisories (no verified central catalog)
 
-**Source / publisher:** Parrot Drones (publisher); individual historical security research also published by independent researchers. **Domain:** Product security / UAVs. **Priority suggested by this profile:** Low for automated vulnerability-feed ingestion; moderate for manually curated source discovery/reference.. **Confidence:** High that the cited Parrot pages are official and that no central advisory feed was verified in this research; low/UNKNOWN on completeness of Parrot’s public advisory publishing and rights terms.
+**Source / publisher:** Parrot Drones (publisher); individual historical security research also published by independent researchers. **Domain:** Product security / UAVs. **Priority suggested by this profile:** Low for automated vulnerability-feed ingestion; moderate for manually curated source discovery/reference. **Confidence:** High that the cited Parrot pages are official and that no central advisory feed was verified in this research; low/UNKNOWN on completeness of Parrot’s public advisory publishing and rights terms.
 
 **Canonical URL:** <https://www.parrot.com/en/drones/anafi-ai/technical-documentation/cybersecurity>. **Documentation:** <https://www.parrot.com/en/drones/anafi-ai/technical-documentation/cybersecurity>.
 
@@ -2558,7 +2556,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 90. INAV flight-controller firmware and official project documentation
 
-**Source / publisher:** INAV project / iNavFlight contributors. **Domain:** inavflight.github.io / github.com/iNavFlight. **Priority suggested by this profile:** Medium — valuable primary technical/version source, but chiefly software/documentation rather than a structured reference dataset.. **Confidence:** Medium for official identity, release/docs locations, cadence statement, and firmware repository GPLv3 text; Low/UNKNOWN for complete download, endpoint semantics, pagination/limits, and documentation/content reuse rights. Reviewed 2026-11-14 as requested.
+**Source / publisher:** INAV project / iNavFlight contributors. **Domain:** inavflight.github.io / github.com/iNavFlight. **Priority suggested by this profile:** Medium — valuable primary technical/version source, but chiefly software/documentation rather than a structured reference dataset. **Confidence:** Medium for official identity, release/docs locations, cadence statement, and firmware repository GPLv3 text; Low/UNKNOWN for complete download, endpoint semantics, pagination/limits, and documentation/content reuse rights. Reviewed: 2026-11-14.
 
 **Canonical URL:** <https://github.com/iNavFlight/inav>. **Documentation:** <https://inavflight.github.io/>.
 
@@ -2663,7 +2661,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 93. MediaTek Product Security Bulletins (chipsets)
 
-**Source / publisher:** MediaTek Inc.. **Domain:** security-vulnerabilities. **Priority suggested by this profile:** high. **Confidence:** medium (official HTML/policy/terms verified; archive, machine access, cadence, completeness, and separate content license remain unknown)
+**Source / publisher:** MediaTek Inc. **Domain:** security-vulnerabilities. **Priority suggested by this profile:** high. **Confidence:** medium (official HTML/policy/terms verified; archive, machine access, cadence, completeness, and separate content license remain unknown)
 
 **Canonical URL:** <https://www.mediatek.com/product-security-bulletin>. **Documentation:** <https://www.mediatek.com/product-security-bulletin>.
 
@@ -2730,7 +2728,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 95. Broadcom Product Security / Security Advisories (chipsets scope unverified)
 
-**Source / publisher:** Broadcom Inc.. **Domain:** broadcom.com. **Priority suggested by this profile:** low (until chipset coverage and legal access are verified). **Confidence:** High for cited official page behavior and restrictive terms; low for chipset scope, because no explicit chipset advisory endpoint/dataset was confirmed.
+**Source / publisher:** Broadcom Inc. **Domain:** broadcom.com. **Priority suggested by this profile:** low (until chipset coverage and legal access are verified). **Confidence:** High for cited official page behavior and restrictive terms; low for chipset scope, because no explicit chipset advisory endpoint/dataset was confirmed.
 
 **Canonical URL:** <https://support.broadcom.com/web/ecx/security-advisory>. **Documentation:** <https://www.broadcom.com/support/resources/product-security-center>.
 
@@ -2808,7 +2806,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 97. Nordic Semiconductor Security Advisories (silicon/chipset-related scope; public TechDocs collection is broader/unclear)
 
-**Source / publisher:** Nordic Semiconductor ASA. **Domain:** docs.nordicsemi.com. **Priority suggested by this profile:** High for authoritative component security evidence; implementation gated on access and licensing review.. **Confidence:** Medium on publisher, notification channel, advisory metadata description and SDK LTS release behavior; Low/UNKNOWN on data access mechanics, exhaustive chipset coverage, archive completeness, cadence of advisories, revision history and redistribution rights.
+**Source / publisher:** Nordic Semiconductor ASA. **Domain:** docs.nordicsemi.com. **Priority suggested by this profile:** High for authoritative component security evidence; implementation gated on access and licensing review. **Confidence:** Medium on publisher, notification channel, advisory metadata description and SDK LTS release behavior; Low/UNKNOWN on data access mechanics, exhaustive chipset coverage, archive completeness, cadence of advisories, revision history and redistribution rights.
 
 **Canonical URL:** <https://docs.nordicsemi.com/r/bundle/featured/page/featured/security/security-advisories/security-advisories?contentId=AuDPgpam2cQpwQbqicfJaQ>. **Documentation:** <https://www.nordicsemi.com/Products/Technologies/Security/CRA>.
 
@@ -2961,7 +2959,7 @@ The 106 task profiles do not correspond to 106 unique upstream records. The cata
 
 ### 101. Packet Storm Security references
 
-**Source / publisher:** Packet Storm Security (publisher/operator name; legal entity UNKNOWN). **Domain:** packetstorm.news; legacy packetstormsecurity.com. **Priority suggested by this profile:** medium — potentially valuable historical security reference, but current machine-access path and content rights are unresolved.. **Confidence:** Medium for the official archive description, RSS retirement date, stated commercial-access requirement and copyright policy; low/UNKNOWN for API specification, bulk download, exact limits, revisions and reuse rights. Reviewed 2026-11-14 as requested.
+**Source / publisher:** Packet Storm Security (publisher/operator name; legal entity UNKNOWN). **Domain:** packetstorm.news; legacy packetstormsecurity.com. **Priority suggested by this profile:** medium — potentially valuable historical security reference, but current machine-access path and content rights are unresolved. **Confidence:** Medium for the official archive description, RSS retirement date, stated commercial-access requirement and copyright policy; low/UNKNOWN for API specification, bulk download, exact limits, revisions and reuse rights. Reviewed: 2026-11-14.
 
 **Canonical URL:** <https://packetstorm.news/>. **Documentation:** <https://packetstorm.news/help/view/4>.
 
