@@ -4,10 +4,14 @@
 
 Cyber Defense Skills connects a defensive knowledge catalog and local tools to MCP-compatible AI clients such as ChatGPT, Claude, Gemini, DeepSeek, and other clients that support the protocol. AI can coordinate investigations and explain results, but it never replaces local policy, approved scope, cryptographic authorization, or operator responsibility.
 
-**Local candidate version:** `0.4.0`  
-**Python:** 3.10–3.12  
-**License:** MIT  
-**Status:** Alpha; this does not imply universal coverage or autonomous remediation.
+[![Version](https://img.shields.io/badge/version-0.4.0--candidate-blue.svg)](https://github.com/frangelbarrera/Cyber-Defense-Skills/releases)
+[![Python](https://img.shields.io/badge/python-3.10--3.12-blue.svg)](https://www.python.org/)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://github.com/frangelbarrera/Cyber-Defense-Skills/blob/main/LICENSE)
+[![Status: Alpha](https://img.shields.io/badge/status-alpha-orange.svg)](https://github.com/frangelbarrera/Cyber-Defense-Skills#readme)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/frangelbarrera/Cyber-Defense-Skills/pulls)
+[![Last Commit](https://img.shields.io/github/last-commit/frangelbarrera/Cyber-Defense-Skills)](https://github.com/frangelbarrera/Cyber-Defense-Skills/commits/main)
+[![PyPI version](https://img.shields.io/pypi/v/cyber-defense-skills)](https://pypi.org/project/cyber-defense-skills/)
+[![MCP](https://img.shields.io/badge/Model_Context_Protocol-server-black.svg)](https://modelcontextprotocol.io/)
 
 ## Available capabilities
 
