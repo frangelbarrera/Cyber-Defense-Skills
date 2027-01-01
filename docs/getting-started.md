@@ -27,8 +27,8 @@ You need Git and access to the repository. Docker is not required for the first 
 From a terminal:
 
 ```bash
-git clone https://<REPO_URL>.git
-cd actions-runner-check
+git clone https://github.com/frangelbarrera/Cyber-Defense-Skills.git
+cd Cyber-Defense-Skills
 
 python3 --version
 python3 -m venv .venv
@@ -45,8 +45,8 @@ If your system has several Python versions, create the environment with the vers
 Open PowerShell in the directory where you keep your source projects:
 
 ```powershell
-git clone https://<REPO_URL>.git
-Set-Location actions-runner-check
+git clone https://github.com/frangelbarrera/Cyber-Defense-Skills.git
+Set-Location Cyber-Defense-Skills
 
 py -3.12 --version
 py -3.12 -m venv .venv
@@ -70,8 +70,8 @@ This is a process-scoped setting; do not change the machine-wide execution polic
 The package declares Python >=3.10, but macOS is not part of the current CI matrix. If you choose to evaluate it natively, use an isolated virtual environment and report any platform-specific issues:
 
 ```bash
-git clone https://<REPO_URL>.git
-cd actions-runner-check
+git clone https://github.com/frangelbarrera/Cyber-Defense-Skills.git
+cd Cyber-Defense-Skills
 python3 --version
 python3 -m venv .venv
 source .venv/bin/activate
